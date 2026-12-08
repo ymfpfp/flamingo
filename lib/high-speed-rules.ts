@@ -26,8 +26,8 @@ export const usb4Rules = {
   bgaViaDiameter: 0.25,
 } as const;
 
-// Only the direct top-side RX1/TX2 launches use short, matched 3 mil necks.
-// All pad clearances retain the global 0.10 mm minimum.
+// Only the direct top-side RX1/TX2 launches use short, matched BGA necks.
+// Listed neighboring BGA pads permit 0.09 mm locally; all others retain 0.10 mm.
 const topEscapeNames = new Set(["USB4_RX1_P_PHY_A", "USB4_RX1_N_PHY_A", "USB4_TX2_P_PHY_A", "USB4_TX2_N_PHY_A"]);
 export function isUsb4NeckSegment(name: string, a: {x: number; y: number; layer: string}, b: {x: number; y: number; layer: string}) {
   const inside = (p: typeof a) => p.layer === "top" && p.x >= 33.5 && p.x <= 34.7 && p.y >= 98.1 && p.y <= 101;

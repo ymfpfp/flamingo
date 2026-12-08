@@ -48,7 +48,8 @@ export function reviewBridgeBga(json, physicalBallMap, process=defaultProcess) {
     const matchedTx3=process.pcieTxEscape.matchedLand.balls.includes(pad.port_hints[1]);
     const expectedDiameter=matchedTx3?process.pcieTxEscape.matchedLand.circularLandDiameterMm:process.footprint.circularLandDiameterMm;
     require(round?near(pad.radius*2,expectedDiameter):near(Math.min(pad.width,pad.height),0.1778)&&near(Math.max(pad.width,pad.height),0.3302),`Unexpected land: ${pad.port_hints[1]}`);
-    require(near(pad.soldermask_margin,round?process.footprint.circularSolderMaskMarginMm:process.footprint.oblongSolderMaskMarginMm),`Unexpected mask margin: ${pad.port_hints[1]}`);
+    const localMask=process.footprint.localNeckMask.balls.includes(pad.port_hints[1]);
+    require(near(pad.soldermask_margin,localMask?process.footprint.localNeckMask.marginMm:round?process.footprint.circularSolderMaskMarginMm:process.footprint.oblongSolderMaskMarginMm),`Unexpected mask margin: ${pad.port_hints[1]}`);
     const paste=pastes.find(p=>p.pcb_smtpad_id===pad.pcb_smtpad_id);
     if(!paste){require(false,`Missing paste for ${pad.port_hints[1]}`);continue;}
     require(paste.shape===pad.shape&&near(paste.x,pad.x)&&near(paste.y,pad.y)&&(round?near(paste.radius,pad.radius):near(paste.width,pad.width)&&near(paste.height,pad.height)),`Paste aperture changed from 1:1 copper: ${pad.port_hints[1]}`);
@@ -58,13 +59,15 @@ export function reviewBridgeBga(json, physicalBallMap, process=defaultProcess) {
   }
   const width=process.escape.outerEscapeTraceWidthMm;
   const outerPadClearance=(process.footprint.outerPitchMm-process.footprint.oblongWidthMm-width)/2;
-  const outerMaskClearance=outerPadClearance-process.footprint.oblongSolderMaskMarginMm;
+  const neckMaskPads=process.footprint.localNeckMask.balls.map(ball=>byBall[ball]);
+  require(neckMaskPads.length===10&&neckMaskPads.every(p=>p?.shape==="pill"),"Missing scoped neck-mask lands");
+  const outerMaskClearance=outerPadClearance-Math.max(...neckMaskPads.map(p=>p?.soldermask_margin??Infinity));
   const diagonal=Math.SQRT2*process.escape.innerDogboneOffsetMm;
   const dogboneCopper=diagonal-process.footprint.circularLandDiameterMm/2-process.escape.viaCopperDiameterMm/2;
   const dogboneDrill=diagonal-process.footprint.circularLandDiameterMm/2-process.escape.viaDrillMm/2;
   require(minimumCopper>=0.15-1e-7,"BGA copper spacing is below 0.15 mm");
   require(minimumMaskWeb>=process.escape.minimumMaskWebMm-1e-7,"BGA mask web is too small");
-  require(outerPadClearance>=0.1-1e-7&&outerMaskClearance>=0.09-1e-7,"Proposed outer-row escape corridor violates copper/mask clearance");
+  require(outerPadClearance>=process.escape.outerEscapeMinimumPadToTraceMm-1e-7&&outerMaskClearance>=0.09-1e-7,"Proposed outer-row escape corridor violates copper/mask clearance");
   require(dogboneCopper>=0.125-1e-7&&dogboneDrill>=0.2-1e-7,"Proposed coarse-array dogbone does not fit");
   require(minimumAreaRatio>=process.assembly.minimumApertureAreaRatio,"Proposed stencil is too thick for its apertures");
   const aa1=byBall.AA1;require(aa1?.shape==="pill"&&aa1.width>aa1.height,"AA1 orientation changed");
@@ -74,5 +77,5 @@ export function reviewBridgeBga(json, physicalBallMap, process=defaultProcess) {
     measurementsMm:{minimumCopper,closestCopper,minimumMaskWeb,closestMask,outerEscapePadClearance:outerPadClearance,outerEscapeMaskClearance:outerMaskClearance,
       coarseDogbonePadToViaCopper:dogboneCopper,coarseDogbonePadToDrill:dogboneDrill},
     minimumApertureAreaRatio:minimumAreaRatio,
-    limits:["Nominal geometry only; mask registration and stencil transfer require assembler acceptance.","The 0.20 mm circular land is a project candidate, not an ASMedia-specified land diameter.","The local dogbone calculation is a single-cell feasibility check, not a completed escape or plane-continuity proof.","Global 0.10 mm routing rules remain active. Local 3 mil escapes require explicit region checks during layout."]};
+    limits:["Nominal geometry only; mask registration and stencil transfer require assembler acceptance.","The 0.20 mm circular land is a project candidate, not an ASMedia-specified land diameter.","The local dogbone calculation is a single-cell feasibility check, not a completed escape or plane-continuity proof.","Global 0.10 mm routing rules remain active outside the listed local BGA neck/pad pairs; those use the published 0.09 mm multilayer allowance."]};
 }

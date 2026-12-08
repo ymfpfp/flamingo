@@ -1,0 +1,29 @@
+{
+  "notice": "Assistant draft recommendations only. No evidence that user sent these replies or that factory accepted them.",
+  "items": [
+    {
+      "thread_id": "01a18f28-4c2e-7431-92c3-7e4a64031583",
+      "source_path": "/Users/jc/.codex/sessions/2026/10/30/rollout-2026-10-30T16-32-25-01a18f28-4c2e-7431-92c3-7e4a64031583.jsonl",
+      "source_line": 1258,
+      "timestamp": "2026-11-02T17:43:20.687Z",
+      "turn_id": "01a19d59-c055-7080-b592-4597a3bedd8e",
+      "assistant_text_verbatim": "**Their proposal makes sense: only the 50 \u03a9 control traces need widening.**\n\n| Item | Their recommendation |\n|---|---|\n| 85 \u03a9 differential pairs, top and bottom | Keep **4.85 mil width / 3.94 mil gap** |\n| 50 \u03a9 single-ended controls, top and bottom | Increase **5 \u2192 5.9 mil** (about **0.150 mm**) |\n| Stackup | Keep **JLC06161H-3313** |\n\nOur earlier calculation estimated approximately **55 \u03a9 at 5 mil**, so widening toward 50 \u03a9 is consistent with [JLCPCB\u2019s impedance-control process](https://jlcpcb.com/blog/pcb-characteristic-impedance). They also specify **\u00b110%** for the 50 \u03a9 traces, tighter than our submitted \u00b115%.\n\nI\u2019d accept the proposed dimensions **subject to their clearance check**. The widening should apply only to the **17 control nets identified in the spreadsheet**, with necessary short pad/BGA neckdowns retained. Their screenshot also leaves the requested **NP-155F material family** unconfirmed.\n\nYou could reply:\n\n> The proposed 5.9 mil width for the identified 50 \u03a9 single-ended control traces on L1 and L6 is acceptable, subject to verifying copper clearances and retaining necessary short pad/BGA neckdowns. Please keep the 85 \u03a9 differential geometry unchanged and retain stackup JLC06161H-3313.\n>\n> Please also confirm the requested Nan Ya NP-155F material family and provide the revised CAM preview for review before production."
+    },
+    {
+      "thread_id": "01a19d5a-353b-7a93-8bb5-07fa51b2a357",
+      "source_path": "/Users/jc/.codex/sessions/2026/11/02/rollout-2026-11-02T09-41-37-01a19d5a-353b-7a93-8bb5-07fa51b2a357.jsonl",
+      "source_line": 50,
+      "timestamp": "2026-11-02T17:42:20.810Z",
+      "turn_id": "01a19d5a-50d2-7771-ac6c-b39c5d23a2b1",
+      "assistant_text_verbatim": "The **0.06 mm proposal applies only to the ASM2464PDX bridge**, covering all its BGA paste apertures. I verified that its BOM/CPL designator is **ASM2464PDX**, with My Parts code **C9900153838**.\n\nYou can reply:\n\n> Hi Grace,\n>\n> Thank you for checking.\n>\n> For order SMT026103064861, the proposed 0.06 mm local stepped-stencil thickness applies only to the ASM2464PDX BGA:\n>\n> - BOM/CPL designator: ASM2464PDX\n> - My Parts code: C9900153838\n> - Location: top side, one component per board\n>\n> This proposal covers all solder-paste apertures for that BGA. It is fine for your stencil engineer to evaluate and select the appropriate stencil process for all other components.\n>\n> Please also confirm that the proposed process is suitable for the bridge\u2019s custom mixed-pitch lands, mask/paste openings, and filled/capped via-in-pad construction. If your engineer recommends a different local thickness or aperture design for the bridge, please send the recommendation for review before proceeding.\n>\n> Best regards,\n> JC\n\nTheir email clarifies scope; it does **not yet confirm acceptance** of the combined BGA construction and assembly process."
+    },
+    {
+      "thread_id": "01a1aecf-d697-7463-b2e2-eaf83789f44a",
+      "source_path": "/Users/jc/.codex/sessions/2026/11/05/rollout-2026-11-05T19-03-38-01a1aecf-d697-7463-b2e2-eaf83789f44a.jsonl",
+      "source_line": 84,
+      "timestamp": "2026-11-06T03:05:50.182Z",
+      "turn_id": "01a1aed0-2d18-7fa0-b532-2f4b22264ef5",
+      "assistant_text_verbatim": "**XCLK\u2019s orientation in the image is correct.** The red dot belongs at the **upper-left corner**, as shown.\n\nViewed exactly as Doris\u2019s picture:\n\n| | Left | Right |\n|---|---|---|\n| Upper pads | Pin 1: XO | Pin 4: GND |\n| Lower pads | Pin 2: GND | Pin 3: XI |\n\nXCLK is a passive crystal with no +/\u2212 polarity, but its grounded case terminals must align correctly. Taitien specifies pins 2 and 4 as case ground. [Manufacturer pinout](https://www.taitien.com/tw/wp-content/uploads/sites/2/2016/01/AT-0002_XX.pdf). This also matches the order\u2019s datasheet: :codex-file-citation{path=\"/Users/jc/Programming/flamingo/datasheets/XXCBCLNANF-25M.pdf\" purpose=\"source\"}\n\nThe other clearly visible polarity markers agree with the exported footprints. I would confirm **XCLK\u2019s placement**, without describing this image review as full-board production qualification.\n\nSuggested reply:\n\n> Hi Doris,\n>\n> Thank you for checking. I have verified XCLK, part XXCBCLNANF-25M (C124313), against its datasheet and our PCB footprint.\n>\n> Its orientation in your image is correct. Please keep pin 1 at the upper-left corner, where your red dot is shown. Pins 2 and 4 connect to ground.\n>\n> Please proceed with XCLK placed as shown, with assembly otherwise following the approved BOM and placement files.\n>\n> Best regards"
+    }
+  ]
+}

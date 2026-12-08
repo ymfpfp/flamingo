@@ -22,6 +22,59 @@ export interface DrcFinding {
   elementIds: string[];
 }
 
+// Preserve the ordinary rule on every other pad and on the rest of each route.
+// The split inputs are measurement fixtures for the native clearance checker;
+// they never replace, reroute or modify the caller's PCB copper.
+function localBgaPadTraceScope(json: AnyCircuitElement[]) {
+  const sources = new Map(json.filter(e => e.type === "source_component").map(e => [e.source_component_id, e]));
+  const components = new Map(json.filter(e => e.type === "pcb_component").map(e => [e.pcb_component_id, e]));
+  const sourceTraces = new Map(json.filter(e => e.type === "source_trace").map(e => [e.source_trace_id, e]));
+  const sourcePorts = new Map(json.filter(e => e.type === "source_port").map(e => [e.source_port_id, e]));
+  const pads = json.filter((e): e is Extract<AnyCircuitElement, {type: "pcb_smtpad"}> => e.type === "pcb_smtpad" && sources.get(components.get(e.pcb_component_id ?? "")?.source_component_id ?? "")?.name === "ASM2464PDX");
+  const allowed = new Set<string>();
+  const local: AnyCircuitElement[] = [], ordinary: AnyCircuitElement[] = [];
+  const originalIds = new Map<string, string>();
+  for (const trace of json.filter(e => e.type === "pcb_trace")) {
+    const source = sourceTraces.get(trace.source_trace_id ?? "");
+    const portNames = source?.connected_source_port_ids.map(id => sourcePorts.get(id)?.name ?? "") ?? [];
+    const matches = rules.bgaFanoutReferenceMm.localPadTracePairs.filter(pair =>
+      ("traceName" in pair && pair.traceName === source?.name)
+      || ("bridgePortName" in pair && portNames.includes(pair.bridgePortName!)));
+    if (!matches.length) continue;
+    let scoped = false;
+    for (let i = 0; i < trace.route.length - 1; i++) {
+      const a = trace.route[i], b = trace.route[i + 1];
+      if (a.route_type !== "wire" || b.route_type !== "wire" || a.layer !== b.layer
+        || Math.hypot(a.x - b.x, a.y - b.y) < 1e-9) continue;
+      const neck = Math.abs(a.width - usb4Rules.neckWidth) < 1e-9
+        && (isUsb4NeckSegment(source?.name ?? "", a, b)
+          || isPcieRxNeckSegment(portNames, a, b) || isClockNeckSegment(source?.name ?? "", a, b));
+      const id = `${trace.pcb_trace_id}__${neck ? "local_bga" : "ordinary"}_${i}`;
+      const segment = {...trace, pcb_trace_id: id, route: [a, b]};
+      originalIds.set(id, trace.pcb_trace_id);
+      (neck ? local : ordinary).push(segment);
+      scoped ||= neck;
+    }
+    if (scoped) for (const pad of pads) if (matches.some(pair => pair.neighborBalls.some(ball => pad.port_hints?.includes(ball)))) {
+      allowed.add(`${trace.pcb_trace_id}:${pad.pcb_smtpad_id}`);
+    }
+  }
+  const context = json.filter(e => e.type !== "pcb_trace");
+  const rechecks = [
+    ...checkPadTraceClearance([...context, ...local], {minClearance: rules.bgaFanoutReferenceMm.padToTrace}),
+    ...checkPadTraceClearance([...context, ...ordinary], {minClearance: rules.minimumMm.padToTrace}),
+  ].map(d => ({...d, pcb_trace_id: originalIds.get(d.pcb_trace_id) ?? d.pcb_trace_id}));
+  return {
+    rechecks,
+    accepts(d: AnyCircuitElement) {
+      return d.type === "pcb_pad_trace_clearance_error"
+        && allowed.has(`${d.pcb_trace_id}:${d.pcb_pad_id}`)
+        && typeof d.actual_clearance === "number" && Number.isFinite(d.actual_clearance)
+        && d.actual_clearance + 1e-9 >= rules.bgaFanoutReferenceMm.padToTrace;
+    },
+  };
+}
+
 export function checkJlcpcbDimensions(json: AnyCircuitElement[]): DrcFinding[] {
   const findings: DrcFinding[] = [];
   const add = (rule: string, message: string, elementIds: string[]) =>
@@ -125,6 +178,7 @@ export async function runJlcpcbDrc(input: AnyCircuitElement[], {requireRouted = 
   addNative(checkViaPadClearance(json, {minClearance: rules.minimumMm.viaToPad}));
 
   const traceCount = json.filter(e => e.type === "pcb_trace").length;
+  const bgaScope = localBgaPadTraceScope(json);
   if (requireRouted) {
     // The aggregate native check uses the generic pad/pad limit for vias,
     // ignoring min_via_edge_to_pad_edge_clearance. Recheck those exact pairs
@@ -132,11 +186,12 @@ export async function runJlcpcbDrc(input: AnyCircuitElement[], {requireRouted = 
     addNative((await runAllRoutingChecks(json)).filter(d => !(
       d.type === "pcb_pad_pad_clearance_error"
       && d.pcb_pad_pad_clearance_error_id?.startsWith("via_pad_clearance_")
-    )));
+    ) && !bgaScope.accepts(d)));
   }
   if (traceCount) {
     addNative(checkEachPcbTraceNonOverlapping(json, {minClearance: rules.minimumMm.traceToTrace}));
-    addNative(checkPadTraceClearance(json, {minClearance: rules.minimumMm.padToTrace}));
+    addNative(checkPadTraceClearance(json, {minClearance: rules.minimumMm.padToTrace}).filter(d => !bgaScope.accepts(d)));
+    addNative(bgaScope.rechecks);
     addNative(checkViaTraceClearance(json, {minClearance: rules.minimumMm.viaToTrace}));
     addNative(checkHoleTraceClearance(json, {minClearance: rules.minimumMm.npthToCopper}));
   }

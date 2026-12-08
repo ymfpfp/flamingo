@@ -1,0 +1,510 @@
+[
+  {
+    "body_offset_hex": "0x0068c",
+    "text": "000000000000"
+  },
+  {
+    "body_offset_hex": "0x006a5",
+    "text": "Asmedia"
+  },
+  {
+    "body_offset_hex": "0x006ce",
+    "text": "AS2462"
+  },
+  {
+    "body_offset_hex": "0x006f2",
+    "text": "<https://www.asmedia.com.tw/products-list/d8cyq6FXzaUH8XJa/C64ZX59yu4sY1GW5.html"
+  },
+  {
+    "body_offset_hex": "0x00747",
+    "text": "USB4 or Thunderbolt device functionality might be limited"
+  },
+  {
+    "body_offset_hex": "0x00785",
+    "text": "https://www.asmedia.com.tw/zh-Hant/contactus"
+  },
+  {
+    "body_offset_hex": "0x007b6",
+    "text": "Firmware does not support this chipset"
+  },
+  {
+    "body_offset_hex": "0x007ed",
+    "text": "ASMT    2462 NVME       0   "
+  },
+  {
+    "body_offset_hex": "0x0089a",
+    "text": "000000L"
+  },
+  {
+    "body_offset_hex": "0x01acf",
+    "text": "Fd!`#t:%F"
+  },
+  {
+    "body_offset_hex": "0x02513",
+    "text": "\"[flp="
+  },
+  {
+    "body_offset_hex": "0x0251c",
+    "text": "[SB Init]"
+  },
+  {
+    "body_offset_hex": "0x02528",
+    "text": "[Spd 10G]"
+  },
+  {
+    "body_offset_hex": "0x02534",
+    "text": "[Spd 20G]"
+  },
+  {
+    "body_offset_hex": "0x02540",
+    "text": "[RstRxpll...]"
+  },
+  {
+    "body_offset_hex": "0x0254e",
+    "text": "[Done]"
+  },
+  {
+    "body_offset_hex": "0x02555",
+    "text": "CLSE Err, drop"
+  },
+  {
+    "body_offset_hex": "0x0256c",
+    "text": "[ConnRout]"
+  },
+  {
+    "body_offset_hex": "0x02577",
+    "text": "[ConnRtmr]"
+  },
+  {
+    "body_offset_hex": "0x02582",
+    "text": "[L0 OS1]"
+  },
+  {
+    "body_offset_hex": "0x0258b",
+    "text": "[L1 OS1]"
+  },
+  {
+    "body_offset_hex": "0x02594",
+    "text": "[Trig]"
+  },
+  {
+    "body_offset_hex": "0x0259d",
+    "text": "[Pend Int]"
+  },
+  {
+    "body_offset_hex": "0x025a8",
+    "text": "[WrCmdErr]"
+  },
+  {
+    "body_offset_hex": "0x025b3",
+    "text": "[RdCmdErr]"
+  },
+  {
+    "body_offset_hex": "0x025be",
+    "text": "[TargetErr]"
+  },
+  {
+    "body_offset_hex": "0x025cc",
+    "text": "[===SB Con===]"
+  },
+  {
+    "body_offset_hex": "0x025df",
+    "text": "[===SB Dis===]"
+  },
+  {
+    "body_offset_hex": "0x025f2",
+    "text": "Lane Bonded"
+  },
+  {
+    "body_offset_hex": "0x02600",
+    "text": "L0:CL0 "
+  },
+  {
+    "body_offset_hex": "0x0260a",
+    "text": "L1:CL0 "
+  },
+  {
+    "body_offset_hex": "0x02614",
+    "text": "L0:Abr2"
+  },
+  {
+    "body_offset_hex": "0x0261e",
+    "text": "L1:Abr2"
+  },
+  {
+    "body_offset_hex": "0x02628",
+    "text": "L0:Bnd Fail"
+  },
+  {
+    "body_offset_hex": "0x02636",
+    "text": "L1:Bnd Fail"
+  },
+  {
+    "body_offset_hex": "0x02644",
+    "text": "L0:Disable"
+  },
+  {
+    "body_offset_hex": "0x02651",
+    "text": "L1:Disable"
+  },
+  {
+    "body_offset_hex": "0x0265e",
+    "text": "L0:Training"
+  },
+  {
+    "body_offset_hex": "0x0266c",
+    "text": "L1:Training"
+  },
+  {
+    "body_offset_hex": "0x0267a",
+    "text": "L1:Training OS2"
+  },
+  {
+    "body_offset_hex": "0x0268c",
+    "text": "L0 Sts: "
+  },
+  {
+    "body_offset_hex": "0x02697",
+    "text": "L1 Sts: "
+  },
+  {
+    "body_offset_hex": "0x026a2",
+    "text": "[Abrt 1]"
+  },
+  {
+    "body_offset_hex": "0x026e3",
+    "text": "APP EM  "
+  },
+  {
+    "body_offset_hex": "0x029eb",
+    "text": "U\"[InternalPD_StateInit]"
+  },
+  {
+    "body_offset_hex": "0x02a04",
+    "text": "[Data_Reset_TX]"
+  },
+  {
+    "body_offset_hex": "0x02a14",
+    "text": "[RemoveRd to enable term]"
+  },
+  {
+    "body_offset_hex": "0x02a2e",
+    "text": "[HardReset to enable term]"
+  },
+  {
+    "body_offset_hex": "0x02a49",
+    "text": "[Soft_Rst_Int]"
+  },
+  {
+    "body_offset_hex": "0x02a58",
+    "text": "[Soft_Rst]"
+  },
+  {
+    "body_offset_hex": "0x02a63",
+    "text": "[Hard_Rst_Int]"
+  },
+  {
+    "body_offset_hex": "0x02a72",
+    "text": "[CC_state="
+  },
+  {
+    "body_offset_hex": "0x02a7d",
+    "text": "][Drive_HardRst]"
+  },
+  {
+    "body_offset_hex": "0x02a8e",
+    "text": "][CCOpen_neednt_HardRst]"
+  },
+  {
+    "body_offset_hex": "0x02aa7",
+    "text": "[Enter_USB 4]"
+  },
+  {
+    "body_offset_hex": "0x02ab5",
+    "text": "[Enter_USB 3.2]"
+  },
+  {
+    "body_offset_hex": "0x02ac5",
+    "text": "[Enter_USB 2.0]"
+  },
+  {
+    "body_offset_hex": "0x02ad5",
+    "text": "[Enter_USB - reserved]"
+  },
+  {
+    "body_offset_hex": "0x02aec",
+    "text": "[Connect_U4]"
+  },
+  {
+    "body_offset_hex": "0x02af9",
+    "text": "[Enter_Mode_Suc]"
+  },
+  {
+    "body_offset_hex": "0x02b0a",
+    "text": "[Discover_ID]"
+  },
+  {
+    "body_offset_hex": "0x02b18",
+    "text": "[Discover_SIDs]"
+  },
+  {
+    "body_offset_hex": "0x02b28",
+    "text": "[Discover_Modes]"
+  },
+  {
+    "body_offset_hex": "0x02b39",
+    "text": "[Enter_Mode]"
+  },
+  {
+    "body_offset_hex": "0x02b46",
+    "text": "[Connect TBT]"
+  },
+  {
+    "body_offset_hex": "0x02b54",
+    "text": "[Error_Recovery]"
+  },
+  {
+    "body_offset_hex": "0x02b65",
+    "text": "[Error_Recovery_end]"
+  },
+  {
+    "body_offset_hex": "0x02b80",
+    "text": "[Source_Cap]"
+  },
+  {
+    "body_offset_hex": "0x02b8d",
+    "text": "[Enter_USB]"
+  },
+  {
+    "body_offset_hex": "0x02b99",
+    "text": "[Accept]"
+  },
+  {
+    "body_offset_hex": "0x02ba2",
+    "text": "[PS_RDY]"
+  },
+  {
+    "body_offset_hex": "0x02bab",
+    "text": "[5V3A]"
+  },
+  {
+    "body_offset_hex": "0x02bb2",
+    "text": "[5V1.5A]"
+  },
+  {
+    "body_offset_hex": "0x02bbb",
+    "text": "[Reject]"
+  },
+  {
+    "body_offset_hex": "0x02bc4",
+    "text": "[Data_Reset]"
+  },
+  {
+    "body_offset_hex": "0x02bd1",
+    "text": "[Data_Reset_Complete]"
+  },
+  {
+    "body_offset_hex": "0x02be7",
+    "text": "[Not_Supported]"
+  },
+  {
+    "body_offset_hex": "0x02bf7",
+    "text": "[PD_int:"
+  },
+  {
+    "body_offset_hex": "0x02c00",
+    "text": "[TxRtyErr]"
+  },
+  {
+    "body_offset_hex": "0x0414a",
+    "text": "[PcieTunnel-"
+  },
+  {
+    "body_offset_hex": "0x04157",
+    "text": "DisPath]"
+  },
+  {
+    "body_offset_hex": "0x04160",
+    "text": "USP_Rst_Assert]"
+  },
+  {
+    "body_offset_hex": "0x04170",
+    "text": "Deassert]"
+  },
+  {
+    "body_offset_hex": "0x0417a",
+    "text": "Enable]"
+  },
+  {
+    "body_offset_hex": "0x04182",
+    "text": "UPS_NotLinkUp]"
+  },
+  {
+    "body_offset_hex": "0x04197",
+    "text": "DSP_NoEnum]"
+  },
+  {
+    "body_offset_hex": "0x041a3",
+    "text": "PwrOn]"
+  },
+  {
+    "body_offset_hex": "0x041aa",
+    "text": "Pwroff]"
+  },
+  {
+    "body_offset_hex": "0x041b2",
+    "text": "Sleep]"
+  },
+  {
+    "body_offset_hex": "0x041b9",
+    "text": "USP_Rst_Deassert]"
+  },
+  {
+    "body_offset_hex": "0x041f7",
+    "text": "[*** PCIE Gen"
+  },
+  {
+    "body_offset_hex": "0x04208",
+    "text": "[*** PCIE LinkDn ***]"
+  },
+  {
+    "body_offset_hex": "0x04220",
+    "text": "[*** DSP 0 Bus#: "
+  },
+  {
+    "body_offset_hex": "0x04232",
+    "text": "PcieLinkUp]"
+  },
+  {
+    "body_offset_hex": "0x0423e",
+    "text": "PcieLinkDn]"
+  },
+  {
+    "body_offset_hex": "0x05322",
+    "text": "Lzdy@t"
+  },
+  {
+    "body_offset_hex": "0x05335",
+    "text": "Lzhy@t"
+  },
+  {
+    "body_offset_hex": "0x056f5",
+    "text": "S~B}S|U"
+  },
+  {
+    "body_offset_hex": "0x05be0",
+    "text": "[S_clk]"
+  },
+  {
+    "body_offset_hex": "0x05bee",
+    "text": "[Sus_E]"
+  },
+  {
+    "body_offset_hex": "0x05c05",
+    "text": " 8@T`p"
+  },
+  {
+    "body_offset_hex": "0x0601a",
+    "text": "L\"Diconnect]"
+  },
+  {
+    "body_offset_hex": "0x06029",
+    "text": "[Enable WoP]"
+  },
+  {
+    "body_offset_hex": "0x06038",
+    "text": "[Disable WoP]"
+  },
+  {
+    "body_offset_hex": "0x06048",
+    "text": "[Fallback legacy]"
+  },
+  {
+    "body_offset_hex": "0x060d3",
+    "text": " Fail-Auto"
+  },
+  {
+    "body_offset_hex": "0x062bf",
+    "text": "\"[Trig]"
+  },
+  {
+    "body_offset_hex": "0x0631b",
+    "text": "[PCIe_FwUpdate] CpuRst Invalid parameters"
+  },
+  {
+    "body_offset_hex": "0x065d8",
+    "text": "\"[1 sec time out]"
+  },
+  {
+    "body_offset_hex": "0x06609",
+    "text": "[CDRV ok]"
+  },
+  {
+    "body_offset_hex": "0x06991",
+    "text": "GB/IT~"
+  },
+  {
+    "body_offset_hex": "0x06b6a",
+    "text": "10000000"
+  },
+  {
+    "body_offset_hex": "0x0b872",
+    "text": "o`Jtf%R"
+  },
+  {
+    "body_offset_hex": "0x0c4ae",
+    "text": "!\"tO%!"
+  },
+  {
+    "body_offset_hex": "0x0cc2f",
+    "text": "S~B}S|U"
+  },
+  {
+    "body_offset_hex": "0x11c60",
+    "text": "z(yZt@"
+  },
+  {
+    "body_offset_hex": "0x13216",
+    "text": "P#t %Q"
+  },
+  {
+    "body_offset_hex": "0x13650",
+    "text": " ~R}R|E\""
+  },
+  {
+    "body_offset_hex": "0x136fc",
+    "text": "D~M}C|!\""
+  },
+  {
+    "body_offset_hex": "0x13865",
+    "text": "R~E}B|B"
+  },
+  {
+    "body_offset_hex": "0x144e8",
+    "text": "(\"t/%("
+  },
+  {
+    "body_offset_hex": "0x14dd6",
+    "text": "z(` yPt@"
+  },
+  {
+    "body_offset_hex": "0x150b0",
+    "text": "T`d``^"
+  },
+  {
+    "body_offset_hex": "0x16322",
+    "text": "z`yCtp"
+  },
+  {
+    "body_offset_hex": "0x1659e",
+    "text": "p$z%y&"
+  },
+  {
+    "body_offset_hex": "0x166d2",
+    "text": "Lz`yCtp"
+  },
+  {
+    "body_offset_hex": "0x17a5f",
+    "text": "G~M}H|R"
+  }
+]

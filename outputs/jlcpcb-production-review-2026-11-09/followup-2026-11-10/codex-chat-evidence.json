@@ -1,0 +1,65 @@
+{
+  "scope": "Local Codex root chats for /Users/jc/Programming/flamingo. October 30 through November 5, 2026, America/Los_Angeles. User clarified Codex only; browser search stopped and created tab closed.",
+  "findings": [
+    {
+      "thread_title": "Explain how to fill the JLCPCB form",
+      "thread_id": "01a18f28-4c2e-7431-92c3-7e4a64031583",
+      "date_local": "2026-11-02 09:42",
+      "turn_id": "01a19d59-c055-7080-b592-4597a3bedd8e",
+      "user_quote": "Regarding your impedance control requirement, based on calculations from our engineers, the trace width and spacing should be changed as shown below. The stack-up will be kept as JLC06161H-3313.",
+      "factory_screenshot_transcription": {
+        "stackup": "JLC06161H-3313",
+        "board_thickness_mm": 1.6,
+        "thickness_tolerance_percent": 10,
+        "L1_L6_differential": {
+          "width_mil": 4.85,
+          "gap_mil": 3.94,
+          "ohms": 85,
+          "tolerance_percent": 10
+        },
+        "L1_L6_single_ended": {
+          "original_width_mil": 5,
+          "recommended_width_mil": 5.9,
+          "ohms": 50,
+          "tolerance_percent": 10
+        },
+        "outer_copper_oz": 1
+      },
+      "assistant_recommendation": "Conditionally accept 5.9 mil widening only on the 17 control nets in the spreadsheet, subject to clearances and retained pad/BGA neckdowns. Keep differential geometry and stackup. Request NP-155F confirmation and revised CAM preview.",
+      "status": "Factory proposal and assistant draft; no user message confirms reply sent or factory clearance/material acceptance."
+    },
+    {
+      "thread_title": "Clarify JLCPCB stencil requirements",
+      "thread_id": "01a19d5a-353b-7a93-8bb5-07fa51b2a357",
+      "date_local": "2026-11-02 09:41",
+      "turn_id": "01a19d5a-50d2-7771-ac6c-b39c5d23a2b1",
+      "user_quote": "Could you please confirm which components require 0.06 mm thick stepped stencil openings?",
+      "factory_context": "Grace, order SMT026103064861. Email quotes the customer\u2019s custom BGA land/mask/paste and filled/capped via-in-pad request; quoting it does not accept it.",
+      "assistant_recommendation": "0.06 mm local stencil applies to all paste apertures for ASM2464PDX only (C9900153838, top side). Other parts left to stencil engineer. Ask manufacturer to confirm suitability of combined BGA construction and recommend any changes before proceeding.",
+      "status": "Assistant reply draft only; no user message confirms sent reply or factory acceptance."
+    },
+    {
+      "thread_title": "Check SMT component polarity",
+      "thread_id": "01a1aecf-d697-7463-b2e2-eaf83789f44a",
+      "date_local": "2026-11-05 19:04",
+      "turn_id": "01a1aed0-2d18-7fa0-b532-2f4b22264ef5",
+      "user_quote": "Since we are not so sure about the polarities of the components XCLK are correct or not.",
+      "factory_context": "Doris requests XCLK polarity/placement confirmation using assembly image.",
+      "assistant_recommendation": "XCLK image orientation correct: pin 1 upper left, case grounds pins 2/4. Draft says proceed with XCLK as shown and otherwise follow approved BOM/CPL. Explicitly not full-board production qualification.",
+      "status": "Verified orientation and assistant reply draft only; no user message confirms sent reply."
+    }
+  ],
+  "negative_search_scope": "Searched all local root Codex Flamingo user messages in the specified date range for sent, email, mask, BGA, reduce, 0.2, 0.06, resin, accept, impedance, confirm; 24 user messages scanned, 4 matching messages found. The 4 matches are the Oct30 impedance template request and the three supplier correspondence messages above.",
+  "not_found_in_scope": [
+    "User statement that an assistant-drafted email was sent",
+    "Supplier acceptance of resin fill/copper capping or NP-155F assignment",
+    "Supplier-requested or customer-accepted BGA mask reduction to 0.199 mm",
+    "Discussion or acceptance of the final CAM lost:67 comparison count"
+  ],
+  "attachments": {
+    "impedance_image": "/private/tmp/flamingo-chat-confirmation-review/factory-impedance-proposal-2026-11-02.png",
+    "image_provenance": "Retained original input-image bytes restored from scoped Codex history; viewed directly.",
+    "stencil_email_image": "No attachment in this turn."
+  },
+  "link_note": "read_thread provides IDs and titles but no canonical chat URL. Do not invent a Codex URL scheme."
+}

@@ -1,0 +1,6699 @@
+[
+  {
+    "ball": "A1",
+    "shape": "circle",
+    "x": 34.1,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO3",
+      "pin1",
+      "1",
+      "A1"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.03141277084048802,
+    "new_mask_core_fraction": 1.0000000000000013,
+    "new_estimated_finished_core_fraction": 0.9901279038716225,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716225,
+    "mask_edge_radius_from_land_center": 0.12448323030029189,
+    "missing_centroid": [
+      34.10100295609937,
+      92.80153189329681
+    ]
+  },
+  {
+    "ball": "A2",
+    "shape": "rotated_pill",
+    "x": 33.64,
+    "y": 92.80000740000006,
+    "nets": [
+      "ASM_SPI_CS_N"
+    ],
+    "pinlabels": [
+      "SPI_CS_N",
+      "SPI_CS",
+      "pin2",
+      "2",
+      "A2"
+    ],
+    "nominal_land_area": 0.05192476328834211,
+    "old_core_exposed_area": 0.05191898847090307,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9996159750988433,
+    "standard_0p2_circle_exposed_fraction": 0.8788854457313019,
+    "mask_edge_radius_from_land_center": 0.10196429999999879,
+    "missing_centroid": [
+      33.650245220606486,
+      92.95229246826496
+    ]
+  },
+  {
+    "ball": "A3",
+    "shape": "rotated_pill",
+    "x": 33.18,
+    "y": 92.80000740000006,
+    "nets": [
+      "ASM_SPI_MOSI"
+    ],
+    "pinlabels": [
+      "SPI_DO",
+      "pin3",
+      "3",
+      "A3"
+    ],
+    "nominal_land_area": 0.05192476328834212,
+    "old_core_exposed_area": 0.05191771789965383,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9996167389424206,
+    "standard_0p2_circle_exposed_fraction": 0.8681686840757304,
+    "mask_edge_radius_from_land_center": 0.10197029999999785,
+    "missing_centroid": [
+      33.18848205650089,
+      92.95152058819964
+    ]
+  },
+  {
+    "ball": "A4",
+    "shape": "rotated_pill",
+    "x": 32.72,
+    "y": 92.80000740000006,
+    "nets": [
+      "ASM_SPI_MISO"
+    ],
+    "pinlabels": [
+      "SPI_DI",
+      "pin4",
+      "4",
+      "A4"
+    ],
+    "nominal_land_area": 0.05192476328834211,
+    "old_core_exposed_area": 0.051917717899653805,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9996027577255827,
+    "standard_0p2_circle_exposed_fraction": 0.8681685875664501,
+    "mask_edge_radius_from_land_center": 0.10195089999999851,
+    "missing_centroid": [
+      32.73584367437779,
+      92.94747299312792
+    ]
+  },
+  {
+    "ball": "A5",
+    "shape": "rotated_pill",
+    "x": 32.26,
+    "y": 92.80000740000006,
+    "nets": [
+      "ASM_SPI_CLK"
+    ],
+    "pinlabels": [
+      "SPI_CLK",
+      "pin5",
+      "5",
+      "A5"
+    ],
+    "nominal_land_area": 0.05192476328834212,
+    "old_core_exposed_area": 0.05191771789965383,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9996080236918636,
+    "standard_0p2_circle_exposed_fraction": 0.8681686234984207,
+    "mask_edge_radius_from_land_center": 0.10195690000000468,
+    "missing_centroid": [
+      32.27354798267304,
+      92.94900009857152
+    ]
+  },
+  {
+    "ball": "A6",
+    "shape": "rotated_pill",
+    "x": 31.8,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO15",
+      "pin6",
+      "6",
+      "A6"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484338,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993258716946639,
+    "standard_0p2_circle_exposed_fraction": 0.8681686539822959,
+    "mask_edge_radius_from_land_center": 0.10196289999999664,
+    "missing_centroid": [
+      31.811520562535595,
+      92.82114630365346
+    ]
+  },
+  {
+    "ball": "A7",
+    "shape": "rotated_pill",
+    "x": 31.34,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO16",
+      "pin7",
+      "7",
+      "A7"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484338,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993310289760169,
+    "standard_0p2_circle_exposed_fraction": 0.8681686790180163,
+    "mask_edge_radius_from_land_center": 0.10196889999999571,
+    "missing_centroid": [
+      31.349314362460827,
+      92.82138153613872
+    ]
+  },
+  {
+    "ball": "A8",
+    "shape": "rotated_pill",
+    "x": 30.88,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO17",
+      "pin8",
+      "8",
+      "A8"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484338,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993350857993409,
+    "standard_0p2_circle_exposed_fraction": 0.8681686986056114,
+    "mask_edge_radius_from_land_center": 0.10197490000000187,
+    "missing_centroid": [
+      30.887086995111524,
+      92.82156605557492
+    ]
+  },
+  {
+    "ball": "A9",
+    "shape": "rotated_pill",
+    "x": 30.419999999999998,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO18",
+      "pin9",
+      "9",
+      "A9"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484296,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993179869676365,
+    "standard_0p2_circle_exposed_fraction": 0.8681686156016281,
+    "mask_edge_radius_from_land_center": 0.10195550000000253,
+    "missing_centroid": [
+      30.434196121369514,
+      92.82080161487227
+    ]
+  },
+  {
+    "ball": "A10",
+    "shape": "rotated_pill",
+    "x": 29.96,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO19",
+      "pin10",
+      "10",
+      "A10"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484339,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993245182897151,
+    "standard_0p2_circle_exposed_fraction": 0.868168647356703,
+    "mask_edge_radius_from_land_center": 0.10196149999999804,
+    "missing_centroid": [
+      29.972030454464637,
+      92.82108552038042
+    ]
+  },
+  {
+    "ball": "A11",
+    "shape": "rotated_pill",
+    "x": 29.5,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO20",
+      "pin11",
+      "11",
+      "A11"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484339,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993299159672178,
+    "standard_0p2_circle_exposed_fraction": 0.868168673663653,
+    "mask_edge_radius_from_land_center": 0.1019674999999971,
+    "missing_centroid": [
+      29.5098324854624,
+      92.82133041710503
+    ]
+  },
+  {
+    "ball": "A12",
+    "shape": "rotated_pill",
+    "x": 29.04,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO21",
+      "pin12",
+      "12",
+      "A12"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484339,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993342451061017,
+    "standard_0p2_circle_exposed_fraction": 0.8681686945224772,
+    "mask_edge_radius_from_land_center": 0.10197350000000327,
+    "missing_centroid": [
+      29.047608156185465,
+      92.82152655707019
+    ]
+  },
+  {
+    "ball": "A13",
+    "shape": "rotated_pill",
+    "x": 28.58,
+    "y": 92.80000740000006,
+    "nets": [
+      "ASM_WAKE_N"
+    ],
+    "pinlabels": [
+      "GPIO22",
+      "pin13",
+      "13",
+      "A13"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.0519174388297124,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.99944759685017,
+    "standard_0p2_circle_exposed_fraction": 0.9081834679631506,
+    "mask_edge_radius_from_land_center": 0.10195409999999684,
+    "missing_centroid": [
+      28.60355349614973,
+      92.86345372859486
+    ]
+  },
+  {
+    "ball": "A14",
+    "shape": "rotated_pill",
+    "x": 28.119999999999997,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO23",
+      "pin14",
+      "14",
+      "A14"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484295,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993230923914879,
+    "standard_0p2_circle_exposed_fraction": 0.86816864043449,
+    "mask_edge_radius_from_land_center": 0.101960100000003,
+    "missing_centroid": [
+      28.13253867062402,
+      92.821022830061
+    ]
+  },
+  {
+    "ball": "A15",
+    "shape": "rotated_pill",
+    "x": 27.66,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO24",
+      "pin15",
+      "15",
+      "A15"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484338,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993287497469953,
+    "standard_0p2_circle_exposed_fraction": 0.868168668012669,
+    "mask_edge_radius_from_land_center": 0.10196609999999852,
+    "missing_centroid": [
+      27.670348713634702,
+      92.82127744375941
+    ]
+  },
+  {
+    "ball": "A16",
+    "shape": "rotated_pill",
+    "x": 27.2,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO25",
+      "pin16",
+      "16",
+      "A16"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484338,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993333453768443,
+    "standard_0p2_circle_exposed_fraction": 0.8681686901427227,
+    "mask_edge_radius_from_land_center": 0.10197209999999757,
+    "missing_centroid": [
+      27.20812828071745,
+      92.82148534620258
+    ]
+  },
+  {
+    "ball": "A17",
+    "shape": "rotated_pill",
+    "x": 26.74,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO26",
+      "pin17",
+      "17",
+      "A17"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484338,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993145890236987,
+    "standard_0p2_circle_exposed_fraction": 0.8681685989181233,
+    "mask_edge_radius_from_land_center": 0.10195269999999823,
+    "missing_centroid": [
+      26.755195072708585,
+      92.8206521884976
+    ]
+  },
+  {
+    "ball": "A18",
+    "shape": "rotated_pill",
+    "x": 26.28,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO27",
+      "pin18",
+      "18",
+      "A18"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484339,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993215991009851,
+    "standard_0p2_circle_exposed_fraction": 0.868168633215657,
+    "mask_edge_radius_from_land_center": 0.10195870000000085,
+    "missing_centroid": [
+      26.293045127885964,
+      92.82095811245388
+    ]
+  },
+  {
+    "ball": "A19",
+    "shape": "rotated_pill",
+    "x": 25.82,
+    "y": 92.80000740000006,
+    "nets": [
+      "ASM_CLKREQ_N"
+    ],
+    "pinlabels": [
+      "GPIO8",
+      "pin19",
+      "19",
+      "A19"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191774984026871,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9996158812173521,
+    "standard_0p2_circle_exposed_fraction": 0.868168662065065,
+    "mask_edge_radius_from_land_center": 0.10196469999999991,
+    "missing_centroid": [
+      25.830050226588224,
+      92.95212375642174
+    ]
+  },
+  {
+    "ball": "A20",
+    "shape": "rotated_pill",
+    "x": 25.36,
+    "y": 92.80000740000006,
+    "nets": [],
+    "pinlabels": [
+      "GPIO14",
+      "pin20",
+      "20",
+      "A20"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484339,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993323735890247,
+    "standard_0p2_circle_exposed_fraction": 0.8681686854663481,
+    "mask_edge_radius_from_land_center": 0.10197069999999898,
+    "missing_centroid": [
+      25.368647390602423,
+      92.82144204495323
+    ]
+  },
+  {
+    "ball": "A21",
+    "shape": "circle",
+    "x": 24.9,
+    "y": 92.80000740000006,
+    "nets": [
+      "ASM_UART_RX"
+    ],
+    "pinlabels": [
+      "UART_RX",
+      "pin21",
+      "21",
+      "A21"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141323879896503,
+    "new_mask_core_fraction": 0.9959331624346707,
+    "new_estimated_finished_core_fraction": 0.9889885333359316,
+    "standard_0p2_circle_exposed_fraction": 0.9889885333359316,
+    "mask_edge_radius_from_land_center": 0.09906263641034689,
+    "missing_centroid": [
+      24.902652536916534,
+      92.79247851855592
+    ]
+  },
+  {
+    "ball": "B1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 93.26000740000005,
+    "nets": [
+      "ASM_PRESENT_N"
+    ],
+    "pinlabels": [
+      "GPIO2",
+      "pin22",
+      "22",
+      "B1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.051916284047907574,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 1.0,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000009,
+    "mask_edge_radius_from_land_center": 0.10197249999994541,
+    "missing_centroid": null
+  },
+  {
+    "ball": "B2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B2",
+      "pin23",
+      "23",
+      "B2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031412770840488255,
+    "new_mask_core_fraction": 1.0000000000000016,
+    "new_estimated_finished_core_fraction": 0.9901279038716221,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716221,
+    "mask_edge_radius_from_land_center": 0.12447985056981827,
+    "missing_centroid": [
+      33.640401182443505,
+      93.26213366692933
+    ]
+  },
+  {
+    "ball": "B3",
+    "shape": "circle",
+    "x": 33.18,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B3",
+      "pin24",
+      "24",
+      "B3"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.03141277084048827,
+    "new_mask_core_fraction": 1.0000000000000013,
+    "new_estimated_finished_core_fraction": 0.9901279038716216,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716216,
+    "mask_edge_radius_from_land_center": 0.12448013114369957,
+    "missing_centroid": [
+      33.17979940878309,
+      93.26213366693953
+    ]
+  },
+  {
+    "ball": "B4",
+    "shape": "circle",
+    "x": 32.72,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B4",
+      "pin25",
+      "25",
+      "B4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031412770840488255,
+    "new_mask_core_fraction": 1.0000000000000016,
+    "new_estimated_finished_core_fraction": 0.990127903871623,
+    "standard_0p2_circle_exposed_fraction": 0.990127903871623,
+    "mask_edge_radius_from_land_center": 0.1244740003508372,
+    "missing_centroid": [
+      32.72174514362034,
+      93.26213366694493
+    ]
+  },
+  {
+    "ball": "B5",
+    "shape": "circle",
+    "x": 32.26,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B5",
+      "pin26",
+      "26",
+      "B5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.03141277084048827,
+    "new_mask_core_fraction": 1.0000000000000013,
+    "new_estimated_finished_core_fraction": 0.9901279038716216,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716216,
+    "mask_edge_radius_from_land_center": 0.12447735498470715,
+    "missing_centroid": [
+      32.26114336995455,
+      93.26213366694039
+    ]
+  },
+  {
+    "ball": "B6",
+    "shape": "circle",
+    "x": 31.8,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B6",
+      "pin27",
+      "27",
+      "B6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.12447954838995448,
+    "missing_centroid": [
+      31.80054159629927,
+      93.26213366692681
+    ]
+  },
+  {
+    "ball": "B7",
+    "shape": "circle",
+    "x": 31.34,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B7",
+      "pin28",
+      "28",
+      "B7"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.12448021684681958,
+    "missing_centroid": [
+      31.33993982263538,
+      93.26213366694043
+    ]
+  },
+  {
+    "ball": "B8",
+    "shape": "circle",
+    "x": 30.88,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B8",
+      "pin29",
+      "29",
+      "B8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716084,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716084,
+    "mask_edge_radius_from_land_center": 0.12447922123838642,
+    "missing_centroid": [
+      30.879338048976294,
+      93.26213366693243
+    ]
+  },
+  {
+    "ball": "B9",
+    "shape": "circle",
+    "x": 30.419999999999998,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B9",
+      "pin30",
+      "30",
+      "B9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141277084048809,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.12447666108767776,
+    "missing_centroid": [
+      30.421283783813063,
+      93.26213366692647
+    ]
+  },
+  {
+    "ball": "B10",
+    "shape": "circle",
+    "x": 29.96,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B10",
+      "pin31",
+      "31",
+      "B10"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.1244791608371948,
+    "missing_centroid": [
+      29.96068201014454,
+      93.26213366691053
+    ]
+  },
+  {
+    "ball": "B11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B11",
+      "pin32",
+      "32",
+      "B11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716084,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716084,
+    "mask_edge_radius_from_land_center": 0.12448020948537505,
+    "missing_centroid": [
+      29.500080236486706,
+      93.26213366691918
+    ]
+  },
+  {
+    "ball": "B12",
+    "shape": "circle",
+    "x": 29.04,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B12",
+      "pin33",
+      "33",
+      "B12"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716084,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716084,
+    "mask_edge_radius_from_land_center": 0.12447959673655723,
+    "missing_centroid": [
+      29.03947846282575,
+      93.26213366692868
+    ]
+  },
+  {
+    "ball": "B13",
+    "shape": "circle",
+    "x": 28.58,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B13",
+      "pin34",
+      "34",
+      "B13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.12447590988078391,
+    "missing_centroid": [
+      28.581424197663004,
+      93.2621336669264
+    ]
+  },
+  {
+    "ball": "B14",
+    "shape": "circle",
+    "x": 28.12,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B14",
+      "pin35",
+      "35",
+      "B14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716084,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716084,
+    "mask_edge_radius_from_land_center": 0.12447869543580946,
+    "missing_centroid": [
+      28.12082242400151,
+      93.26213366692997
+    ]
+  },
+  {
+    "ball": "B15",
+    "shape": "circle",
+    "x": 27.66,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B15",
+      "pin36",
+      "36",
+      "B15"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.12448011124908794,
+    "missing_centroid": [
+      27.660220650346183,
+      93.26213366693409
+    ]
+  },
+  {
+    "ball": "B16",
+    "shape": "circle",
+    "x": 27.2,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B16",
+      "pin37",
+      "37",
+      "B16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.12447988717779725,
+    "missing_centroid": [
+      27.199618876678915,
+      93.26213366692343
+    ]
+  },
+  {
+    "ball": "B17",
+    "shape": "circle",
+    "x": 26.74,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B17",
+      "pin38",
+      "38",
+      "B17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716084,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716084,
+    "mask_edge_radius_from_land_center": 0.12447510442653686,
+    "missing_centroid": [
+      26.741564611513834,
+      93.26213366691782
+    ]
+  },
+  {
+    "ball": "B18",
+    "shape": "circle",
+    "x": 26.28,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B18",
+      "pin39",
+      "39",
+      "B18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.12447815248068855,
+    "missing_centroid": [
+      26.28096283786,
+      93.26213366693183
+    ]
+  },
+  {
+    "ball": "B19",
+    "shape": "circle",
+    "x": 25.82,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B19",
+      "pin40",
+      "40",
+      "B19"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716084,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716084,
+    "mask_edge_radius_from_land_center": 0.1244799218863231,
+    "missing_centroid": [
+      25.820361064196778,
+      93.26213366692039
+    ]
+  },
+  {
+    "ball": "B20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 93.26000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_B20",
+      "pin41",
+      "41",
+      "B20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.12448008920464722,
+    "missing_centroid": [
+      25.35975929053384,
+      93.26213366692858
+    ]
+  },
+  {
+    "ball": "B21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 93.26000740000005,
+    "nets": [
+      "ASM_UART_TX"
+    ],
+    "pinlabels": [
+      "UART_TX",
+      "pin42",
+      "42",
+      "B21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.05191770753514773,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.9995313266908762,
+    "standard_0p2_circle_exposed_fraction": 0.8681686914242612,
+    "mask_edge_radius_from_land_center": 0.1019724999999454,
+    "missing_centroid": [
+      25.05179172776344,
+      93.26659791000178
+    ]
+  },
+  {
+    "ball": "C1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 93.72000740000004,
+    "nets": [],
+    "pinlabels": [
+      "GPIO1",
+      "pin43",
+      "43",
+      "C1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.05191535536483602,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.9993376366714439,
+    "standard_0p2_circle_exposed_fraction": 0.8681687247747693,
+    "mask_edge_radius_from_land_center": 0.10199189999994474,
+    "missing_centroid": [
+      34.150483003734365,
+      93.72067355373174
+    ]
+  },
+  {
+    "ball": "C2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 93.72000740000004,
+    "nets": [],
+    "pinlabels": [
+      "NC_C2",
+      "pin44",
+      "44",
+      "C2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031412770840488255,
+    "new_mask_core_fraction": 1.0000000000000016,
+    "new_estimated_finished_core_fraction": 0.9901279038716221,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716221,
+    "mask_edge_radius_from_land_center": 0.12449703832058809,
+    "missing_centroid": [
+      33.640401182443625,
+      93.72018793209253
+    ]
+  },
+  {
+    "ball": "C20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 93.72000740000004,
+    "nets": [],
+    "pinlabels": [
+      "NC_C20",
+      "pin45",
+      "45",
+      "C20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.12449842463727824,
+    "missing_centroid": [
+      25.35975929053145,
+      93.7201879320822
+    ]
+  },
+  {
+    "ball": "C21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 93.72000740000004,
+    "nets": [
+      "ASM_HDDPC"
+    ],
+    "pinlabels": [
+      "HDDPC",
+      "pin46",
+      "46",
+      "C21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.05191706771000796,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.99938661106441,
+    "standard_0p2_circle_exposed_fraction": 0.8681834528180431,
+    "mask_edge_radius_from_land_center": 0.10199189999994474,
+    "missing_centroid": [
+      24.977378279306333,
+      93.71651342890904
+    ]
+  },
+  {
+    "ball": "D1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 94.18000740000005,
+    "nets": [],
+    "pinlabels": [
+      "GPIO0",
+      "pin47",
+      "47",
+      "D1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.05191535536483602,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.9993367357785085,
+    "standard_0p2_circle_exposed_fraction": 0.8681687204705539,
+    "mask_edge_radius_from_land_center": 0.10198589999993146,
+    "missing_centroid": [
+      34.15038280288859,
+      94.1828858776486
+    ]
+  },
+  {
+    "ball": "D2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 94.18000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_D2",
+      "pin48",
+      "48",
+      "D2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031412770840488255,
+    "new_mask_core_fraction": 1.0000000000000016,
+    "new_estimated_finished_core_fraction": 0.9901279038716221,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716221,
+    "mask_edge_radius_from_land_center": 0.12449265882181067,
+    "missing_centroid": [
+      33.640401182444045,
+      94.18078970575155
+    ]
+  },
+  {
+    "ball": "D4",
+    "shape": "circle",
+    "x": 32.75,
+    "y": 94.15000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin49",
+      "49",
+      "D4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.03141320306184991,
+    "new_mask_core_fraction": 0.9965228530318168,
+    "new_estimated_finished_core_fraction": 0.9887190730571052,
+    "standard_0p2_circle_exposed_fraction": 0.9887190730571052,
+    "mask_edge_radius_from_land_center": 0.09867379999994343,
+    "missing_centroid": [
+      32.7497289525987,
+      94.16223131140259
+    ]
+  },
+  {
+    "ball": "D5",
+    "shape": "circle",
+    "x": 32.1,
+    "y": 94.15000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin50",
+      "50",
+      "D5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.03141388188378307,
+    "new_mask_core_fraction": 0.9891919985303905,
+    "new_estimated_finished_core_fraction": 0.9856471416365657,
+    "standard_0p2_circle_exposed_fraction": 0.9856471416365657,
+    "mask_edge_radius_from_land_center": 0.09764947791232532,
+    "missing_centroid": [
+      32.086126695544166,
+      94.15452363959805
+    ]
+  },
+  {
+    "ball": "D6",
+    "shape": "circle",
+    "x": 31.45,
+    "y": 94.15000740000005,
+    "nets": [
+      "VCCH"
+    ],
+    "pinlabels": [
+      "VCCH",
+      "pin51",
+      "51",
+      "D6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141319134607374,
+    "new_mask_core_fraction": 0.9968128301231768,
+    "new_estimated_finished_core_fraction": 0.9889520991084136,
+    "standard_0p2_circle_exposed_fraction": 0.9889520991084136,
+    "mask_edge_radius_from_land_center": 0.09885375731813921,
+    "missing_centroid": [
+      31.44413959630126,
+      94.1571863212478
+    ]
+  },
+  {
+    "ball": "D8",
+    "shape": "circle",
+    "x": 30.8,
+    "y": 94.15000740000005,
+    "nets": [
+      "VCCH"
+    ],
+    "pinlabels": [
+      "VCCH",
+      "pin52",
+      "52",
+      "D8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413191346073746,
+    "new_mask_core_fraction": 0.9966820124559023,
+    "new_estimated_finished_core_fraction": 0.9888755467549601,
+    "standard_0p2_circle_exposed_fraction": 0.9888755467549601,
+    "mask_edge_radius_from_land_center": 0.09881934757138788,
+    "missing_centroid": [
+      30.80769938676445,
+      94.15786648187711
+    ]
+  },
+  {
+    "ball": "D9",
+    "shape": "circle",
+    "x": 30.15,
+    "y": 94.15000740000005,
+    "nets": [
+      "VCCH"
+    ],
+    "pinlabels": [
+      "VCCH",
+      "pin53",
+      "53",
+      "D9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141361185165928,
+    "new_mask_core_fraction": 0.9930265119578735,
+    "new_estimated_finished_core_fraction": 0.9872547462628642,
+    "standard_0p2_circle_exposed_fraction": 0.9872547462628642,
+    "mask_edge_radius_from_land_center": 0.09851202512729311,
+    "missing_centroid": [
+      30.153149838289778,
+      94.16521300535435
+    ]
+  },
+  {
+    "ball": "D11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 94.15000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin54",
+      "54",
+      "D11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413141323126864,
+    "new_mask_core_fraction": 0.9968393027375602,
+    "new_estimated_finished_core_fraction": 0.9890158161345313,
+    "standard_0p2_circle_exposed_fraction": 0.9890158161345313,
+    "mask_edge_radius_from_land_center": 0.09877143118798427,
+    "missing_centroid": [
+      29.508335786894666,
+      94.14590444678302
+    ]
+  },
+  {
+    "ball": "D13",
+    "shape": "circle",
+    "x": 28.849999999999998,
+    "y": 94.15000740000005,
+    "nets": [
+      "VCCH"
+    ],
+    "pinlabels": [
+      "VCCH",
+      "pin55",
+      "55",
+      "D13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141351738612043,
+    "new_mask_core_fraction": 0.9951036205161464,
+    "new_estimated_finished_core_fraction": 0.9885725229794509,
+    "standard_0p2_circle_exposed_fraction": 0.9885725229794509,
+    "mask_edge_radius_from_land_center": 0.09900593303024985,
+    "missing_centroid": [
+      28.85551215027635,
+      94.16113728046369
+    ]
+  },
+  {
+    "ball": "D14",
+    "shape": "circle",
+    "x": 28.2,
+    "y": 94.15000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin56",
+      "56",
+      "D14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489473,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489473,
+    "mask_edge_radius_from_land_center": 0.09947880573375957,
+    "missing_centroid": [
+      28.19982554900577,
+      94.15051136956042
+    ]
+  },
+  {
+    "ball": "D16",
+    "shape": "circle",
+    "x": 27.55,
+    "y": 94.15000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin57",
+      "57",
+      "D16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947339082188918,
+    "missing_centroid": [
+      27.55093040533104,
+      94.15051136955495
+    ]
+  },
+  {
+    "ball": "D17",
+    "shape": "circle",
+    "x": 26.9,
+    "y": 94.15000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin58",
+      "58",
+      "D17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141319134607374,
+    "new_mask_core_fraction": 0.9967565048193227,
+    "new_estimated_finished_core_fraction": 0.9889446120159439,
+    "standard_0p2_circle_exposed_fraction": 0.9889446120159439,
+    "mask_edge_radius_from_land_center": 0.09884245744188508,
+    "missing_centroid": [
+      26.89242349317073,
+      94.15738896013654
+    ]
+  },
+  {
+    "ball": "D18",
+    "shape": "circle",
+    "x": 26.25,
+    "y": 94.15000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin59",
+      "59",
+      "D18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413191346073746,
+    "new_mask_core_fraction": 0.9967140773105424,
+    "new_estimated_finished_core_fraction": 0.988907616678741,
+    "standard_0p2_circle_exposed_fraction": 0.988907616678741,
+    "mask_edge_radius_from_land_center": 0.09883899497847062,
+    "missing_centroid": [
+      26.257783469797666,
+      94.15784025847834
+    ]
+  },
+  {
+    "ball": "D20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 94.18000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_D20",
+      "pin60",
+      "60",
+      "D20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716084,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716084,
+    "mask_edge_radius_from_land_center": 0.12449326396430085,
+    "missing_centroid": [
+      25.35975929053352,
+      94.18078970574767
+    ]
+  },
+  {
+    "ball": "D21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 94.18000740000005,
+    "nets": [],
+    "pinlabels": [
+      "PERST3_N",
+      "PERST3",
+      "pin61",
+      "61",
+      "D21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.051915355364836026,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.9993351181329835,
+    "standard_0p2_circle_exposed_fraction": 0.8681687204705534,
+    "mask_edge_radius_from_land_center": 0.10198589999993145,
+    "missing_centroid": [
+      24.960130196297293,
+      94.18284862521998
+    ]
+  },
+  {
+    "ball": "E1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 94.64000740000004,
+    "nets": [],
+    "pinlabels": [
+      "I2C_CLK_P",
+      "pin62",
+      "62",
+      "E1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.05191535536483602,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.9993346816278433,
+    "standard_0p2_circle_exposed_fraction": 0.8681687107860684,
+    "mask_edge_radius_from_land_center": 0.10197989999994662,
+    "missing_centroid": [
+      34.15016177789331,
+      94.64509664105269
+    ]
+  },
+  {
+    "ball": "E2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 94.64000740000004,
+    "nets": [],
+    "pinlabels": [
+      "NC_E2",
+      "pin63",
+      "63",
+      "E2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031412770840488255,
+    "new_mask_core_fraction": 1.0000000000000016,
+    "new_estimated_finished_core_fraction": 0.9901279038716221,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716221,
+    "mask_edge_radius_from_land_center": 0.12448705654577968,
+    "missing_centroid": [
+      33.6404011824491,
+      94.64139147943237
+    ]
+  },
+  {
+    "ball": "E4",
+    "shape": "circle",
+    "x": 32.75,
+    "y": 94.80000740000006,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin64",
+      "64",
+      "E4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.03141383367432561,
+    "new_mask_core_fraction": 0.9916235900757532,
+    "new_estimated_finished_core_fraction": 0.9870979798573352,
+    "standard_0p2_circle_exposed_fraction": 0.9870979798573352,
+    "mask_edge_radius_from_land_center": 0.09864981533174139,
+    "missing_centroid": [
+      32.7467441507113,
+      94.80676213031545
+    ]
+  },
+  {
+    "ball": "E5",
+    "shape": "circle",
+    "x": 32.1,
+    "y": 94.80000740000006,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin65",
+      "65",
+      "E5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.0314138706302736,
+    "new_mask_core_fraction": 0.989454843306474,
+    "new_estimated_finished_core_fraction": 0.9858889533985715,
+    "standard_0p2_circle_exposed_fraction": 0.9858889533985715,
+    "mask_edge_radius_from_land_center": 0.09827274793481568,
+    "missing_centroid": [
+      32.088281604259606,
+      94.79690870399553
+    ]
+  },
+  {
+    "ball": "E6",
+    "shape": "circle",
+    "x": 31.45,
+    "y": 94.80000740000006,
+    "nets": [
+      "VCCH"
+    ],
+    "pinlabels": [
+      "VCCH",
+      "pin66",
+      "66",
+      "E6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.0314135675595125,
+    "new_mask_core_fraction": 0.9928496330399886,
+    "new_estimated_finished_core_fraction": 0.9870521872750263,
+    "standard_0p2_circle_exposed_fraction": 0.9870521872750263,
+    "mask_edge_radius_from_land_center": 0.09858461484787658,
+    "missing_centroid": [
+      31.44587702483159,
+      94.81094461923185
+    ]
+  },
+  {
+    "ball": "E8",
+    "shape": "circle",
+    "x": 30.8,
+    "y": 94.80000740000006,
+    "nets": [
+      "VCCH"
+    ],
+    "pinlabels": [
+      "VCCH",
+      "pin67",
+      "67",
+      "E8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141313533814939,
+    "new_mask_core_fraction": 0.9969903624077373,
+    "new_estimated_finished_core_fraction": 0.9890945408174888,
+    "standard_0p2_circle_exposed_fraction": 0.9890945408174888,
+    "mask_edge_radius_from_land_center": 0.09888688575705513,
+    "missing_centroid": [
+      30.806672775324124,
+      94.79567872815302
+    ]
+  },
+  {
+    "ball": "E9",
+    "shape": "circle",
+    "x": 30.15,
+    "y": 94.80000740000006,
+    "nets": [
+      "VCCH"
+    ],
+    "pinlabels": [
+      "VCCH",
+      "pin68",
+      "68",
+      "E9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413191346074655,
+    "new_mask_core_fraction": 0.9966037162381649,
+    "new_estimated_finished_core_fraction": 0.9888664845429794,
+    "standard_0p2_circle_exposed_fraction": 0.9888664845429794,
+    "mask_edge_radius_from_land_center": 0.09883824786776091,
+    "missing_centroid": [
+      30.158780199051698,
+      94.8091851503407
+    ]
+  },
+  {
+    "ball": "E11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 94.80000740000006,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin69",
+      "69",
+      "E11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946509201480844,
+    "missing_centroid": [
+      29.500077533772803,
+      94.80186821066275
+    ]
+  },
+  {
+    "ball": "E13",
+    "shape": "circle",
+    "x": 28.85,
+    "y": 94.80000740000006,
+    "nets": [
+      "VCCH"
+    ],
+    "pinlabels": [
+      "VCCH",
+      "pin70",
+      "70",
+      "E13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141355630600212,
+    "new_mask_core_fraction": 0.9927364871602282,
+    "new_estimated_finished_core_fraction": 0.9869027117932839,
+    "standard_0p2_circle_exposed_fraction": 0.9869027117932839,
+    "mask_edge_radius_from_land_center": 0.0985919929900442,
+    "missing_centroid": [
+      28.85115533106357,
+      94.80260561861652
+    ]
+  },
+  {
+    "ball": "E14",
+    "shape": "circle",
+    "x": 28.2,
+    "y": 94.80000740000006,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin71",
+      "71",
+      "E14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946502481305937,
+    "missing_centroid": [
+      28.19982554900188,
+      94.80186821065959
+    ]
+  },
+  {
+    "ball": "E16",
+    "shape": "circle",
+    "x": 27.55,
+    "y": 94.80000740000006,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin72",
+      "72",
+      "E16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489473,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489473,
+    "mask_edge_radius_from_land_center": 0.09946284318474918,
+    "missing_centroid": [
+      27.55093040533374,
+      94.80186821067
+    ]
+  },
+  {
+    "ball": "E17",
+    "shape": "circle",
+    "x": 26.9,
+    "y": 94.80000740000006,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin73",
+      "73",
+      "E17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141319134607464,
+    "new_mask_core_fraction": 0.9967906627845636,
+    "new_estimated_finished_core_fraction": 0.9890147527849085,
+    "standard_0p2_circle_exposed_fraction": 0.9890147527849085,
+    "mask_edge_radius_from_land_center": 0.09889644362800878,
+    "missing_centroid": [
+      26.892900472856034,
+      94.80836923292662
+    ]
+  },
+  {
+    "ball": "E18",
+    "shape": "circle",
+    "x": 26.25,
+    "y": 94.80000740000006,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin74",
+      "74",
+      "E18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141397634932247,
+    "new_mask_core_fraction": 0.9893109051416826,
+    "new_estimated_finished_core_fraction": 0.9861108946155432,
+    "standard_0p2_circle_exposed_fraction": 0.9861108946155432,
+    "mask_edge_radius_from_land_center": 0.0987642992096633,
+    "missing_centroid": [
+      26.25914223591987,
+      94.8074126588994
+    ]
+  },
+  {
+    "ball": "E20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 94.64000740000004,
+    "nets": [],
+    "pinlabels": [
+      "NC_E20",
+      "pin75",
+      "75",
+      "E20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.12448741841424833,
+    "missing_centroid": [
+      25.35975929053627,
+      94.6413914794381
+    ]
+  },
+  {
+    "ball": "E21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 94.64000740000004,
+    "nets": [],
+    "pinlabels": [
+      "PERST2_N",
+      "PERST2",
+      "pin76",
+      "76",
+      "E21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.051915355364836026,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.9993330358824319,
+    "standard_0p2_circle_exposed_fraction": 0.8681687107860682,
+    "mask_edge_radius_from_land_center": 0.1019798999999466,
+    "missing_centroid": [
+      24.95986553472605,
+      94.64502607383216
+    ]
+  },
+  {
+    "ball": "F1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 95.10000740000005,
+    "nets": [],
+    "pinlabels": [
+      "I2C_DATA_P",
+      "pin77",
+      "77",
+      "F1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.05191535536483602,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.9993315136152975,
+    "standard_0p2_circle_exposed_fraction": 0.8681686957192676,
+    "mask_edge_radius_from_land_center": 0.10197389999993335,
+    "missing_centroid": [
+      34.1498200580147,
+      95.10728804593917
+    ]
+  },
+  {
+    "ball": "F2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 95.10000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_F2",
+      "pin78",
+      "78",
+      "F2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031412770840488255,
+    "new_mask_core_fraction": 1.0000000000000016,
+    "new_estimated_finished_core_fraction": 0.9901279038716221,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716221,
+    "mask_edge_radius_from_land_center": 0.12448122543624886,
+    "missing_centroid": [
+      33.64040118244276,
+      95.10199325308243
+    ]
+  },
+  {
+    "ball": "F4",
+    "shape": "circle",
+    "x": 32.75,
+    "y": 95.45000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin79",
+      "79",
+      "F4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031413124084640566,
+    "new_mask_core_fraction": 0.9968973900031709,
+    "new_estimated_finished_core_fraction": 0.988979059079808,
+    "standard_0p2_circle_exposed_fraction": 0.988979059079808,
+    "mask_edge_radius_from_land_center": 0.09877576825721564,
+    "missing_centroid": [
+      32.749916183435644,
+      95.44086081738628
+    ]
+  },
+  {
+    "ball": "F5",
+    "shape": "circle",
+    "x": 32.1,
+    "y": 95.45000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin80",
+      "80",
+      "F5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.03141354687908172,
+    "new_mask_core_fraction": 0.9927924710503135,
+    "new_estimated_finished_core_fraction": 0.9870486035353562,
+    "standard_0p2_circle_exposed_fraction": 0.9870486035353562,
+    "mask_edge_radius_from_land_center": 0.09872557494845462,
+    "missing_centroid": [
+      32.10711985627299,
+      95.44452962358504
+    ]
+  },
+  {
+    "ball": "F6",
+    "shape": "circle",
+    "x": 31.45,
+    "y": 95.45000740000005,
+    "nets": [
+      "VCCH"
+    ],
+    "pinlabels": [
+      "VCCH",
+      "pin81",
+      "81",
+      "F6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.0314135563060022,
+    "new_mask_core_fraction": 0.9927124935822469,
+    "new_estimated_finished_core_fraction": 0.9869379405006509,
+    "standard_0p2_circle_exposed_fraction": 0.9869379405006509,
+    "mask_edge_radius_from_land_center": 0.09861852956213082,
+    "missing_centroid": [
+      31.45189357407123,
+      95.452740873436
+    ]
+  },
+  {
+    "ball": "F8",
+    "shape": "circle",
+    "x": 30.8,
+    "y": 95.45000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin82",
+      "82",
+      "F8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413191346073746,
+    "new_mask_core_fraction": 0.9963751575459214,
+    "new_estimated_finished_core_fraction": 0.9885652077417963,
+    "standard_0p2_circle_exposed_fraction": 0.9885652077417963,
+    "mask_edge_radius_from_land_center": 0.09870082922648041,
+    "missing_centroid": [
+      30.809050661252034,
+      95.46001163100033
+    ]
+  },
+  {
+    "ball": "F9",
+    "shape": "circle",
+    "x": 30.15,
+    "y": 95.45000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin83",
+      "83",
+      "F9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489473,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489473,
+    "mask_edge_radius_from_land_center": 0.09946757918209265,
+    "missing_centroid": [
+      30.151434374878928,
+      95.45076335434678
+    ]
+  },
+  {
+    "ball": "F11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 95.45000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin84",
+      "84",
+      "F11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947646779826204,
+    "missing_centroid": [
+      29.50007753377283,
+      95.45076335434432
+    ]
+  },
+  {
+    "ball": "F13",
+    "shape": "circle",
+    "x": 28.85,
+    "y": 95.45000740000005,
+    "nets": [
+      "VCCH"
+    ],
+    "pinlabels": [
+      "VCCH",
+      "pin85",
+      "85",
+      "F13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141312408464053,
+    "new_mask_core_fraction": 0.996656817576348,
+    "new_estimated_finished_core_fraction": 0.9887299149550085,
+    "standard_0p2_circle_exposed_fraction": 0.9887299149550085,
+    "mask_edge_radius_from_land_center": 0.09872107294276053,
+    "missing_centroid": [
+      28.85224534859875,
+      95.43903967216505
+    ]
+  },
+  {
+    "ball": "F14",
+    "shape": "circle",
+    "x": 28.2,
+    "y": 95.45000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin86",
+      "86",
+      "F14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947630361417063,
+    "missing_centroid": [
+      28.199825549003272,
+      95.45076335433339
+    ]
+  },
+  {
+    "ball": "F16",
+    "shape": "circle",
+    "x": 27.55,
+    "y": 95.45000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin87",
+      "87",
+      "F16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947193946900879,
+    "missing_centroid": [
+      27.550930405330355,
+      95.45076335434672
+    ]
+  },
+  {
+    "ball": "F17",
+    "shape": "circle",
+    "x": 26.9,
+    "y": 95.45000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin88",
+      "88",
+      "F17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141319134607374,
+    "new_mask_core_fraction": 0.9968020253177562,
+    "new_estimated_finished_core_fraction": 0.9889994318605269,
+    "standard_0p2_circle_exposed_fraction": 0.9889994318605269,
+    "mask_edge_radius_from_land_center": 0.09880247620414878,
+    "missing_centroid": [
+      26.892844310757905,
+      95.45745303173707
+    ]
+  },
+  {
+    "ball": "F18",
+    "shape": "circle",
+    "x": 26.25,
+    "y": 95.45000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin89",
+      "89",
+      "F18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141369366687028,
+    "new_mask_core_fraction": 0.987902533212384,
+    "new_estimated_finished_core_fraction": 0.9857216778743665,
+    "standard_0p2_circle_exposed_fraction": 0.9857216778743665,
+    "mask_edge_radius_from_land_center": 0.09755273402669198,
+    "missing_centroid": [
+      26.247830917948374,
+      95.45073755124592
+    ]
+  },
+  {
+    "ball": "F20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 95.10000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_F20",
+      "pin90",
+      "90",
+      "F20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.12448148067439321,
+    "missing_centroid": [
+      25.359759290535244,
+      95.10199325308812
+    ]
+  },
+  {
+    "ball": "F21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 95.10000740000005,
+    "nets": [],
+    "pinlabels": [
+      "PERST1_N",
+      "PERST1",
+      "pin91",
+      "91",
+      "F21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.051915355364836026,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.999329866209968,
+    "standard_0p2_circle_exposed_fraction": 0.8681686957192671,
+    "mask_edge_radius_from_land_center": 0.10197389999993334,
+    "missing_centroid": [
+      24.9594552897285,
+      95.10719430967895
+    ]
+  },
+  {
+    "ball": "G1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 95.56000740000005,
+    "nets": [
+      "USB_VBUS_SENSE"
+    ],
+    "pinlabels": [
+      "VBUS",
+      "pin92",
+      "92",
+      "G1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.051916284047907574,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 1.0,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000009,
+    "mask_edge_radius_from_land_center": 0.10199329999993267,
+    "missing_centroid": null
+  },
+  {
+    "ball": "G2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 95.56000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_G2",
+      "pin93",
+      "93",
+      "G2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031412770840488255,
+    "new_mask_core_fraction": 1.0000000000000016,
+    "new_estimated_finished_core_fraction": 0.9901279038716221,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716221,
+    "mask_edge_radius_from_land_center": 0.12449740484897948,
+    "missing_centroid": [
+      33.640401182443966,
+      95.56004751824946
+    ]
+  },
+  {
+    "ball": "G20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 95.56000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_G20",
+      "pin94",
+      "94",
+      "G20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716084,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716084,
+    "mask_edge_radius_from_land_center": 0.12449899149908467,
+    "missing_centroid": [
+      25.35975929053461,
+      95.56004751824932
+    ]
+  },
+  {
+    "ball": "G21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 95.56000740000005,
+    "nets": [
+      "ASM_PERST0_N"
+    ],
+    "pinlabels": [
+      "PERST0_N",
+      "PERST0",
+      "pin95",
+      "95",
+      "G21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.05191628404790753,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 1.000000000000001,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000007,
+    "mask_edge_radius_from_land_center": 0.10199329999993267,
+    "missing_centroid": null
+  },
+  {
+    "ball": "H1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 96.02000740000005,
+    "nets": [
+      "ASM_RST_N"
+    ],
+    "pinlabels": [
+      "RST_N",
+      "RST",
+      "pin96",
+      "96",
+      "H1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.051916284047907574,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 1.0,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000009,
+    "mask_edge_radius_from_land_center": 0.10198729999993361,
+    "missing_centroid": null
+  },
+  {
+    "ball": "H2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 96.02000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_H2",
+      "pin97",
+      "97",
+      "H2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031412770840488255,
+    "new_mask_core_fraction": 1.0000000000000016,
+    "new_estimated_finished_core_fraction": 0.9901279038716221,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716221,
+    "mask_edge_radius_from_land_center": 0.12449387753373221,
+    "missing_centroid": [
+      33.6404011824386,
+      96.02064929191334
+    ]
+  },
+  {
+    "ball": "H4",
+    "shape": "circle",
+    "x": 32.75,
+    "y": 96.10000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin98",
+      "98",
+      "H4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.03141381602986673,
+    "new_mask_core_fraction": 0.9921793732206758,
+    "new_estimated_finished_core_fraction": 0.9874821070805611,
+    "standard_0p2_circle_exposed_fraction": 0.9874821070805611,
+    "mask_edge_radius_from_land_center": 0.09882434755512877,
+    "missing_centroid": [
+      32.745394240687915,
+      96.10581004621791
+    ]
+  },
+  {
+    "ball": "H5",
+    "shape": "circle",
+    "x": 32.1,
+    "y": 96.10000740000005,
+    "nets": [
+      "VCCA33"
+    ],
+    "pinlabels": [
+      "VCCA33",
+      "pin99",
+      "99",
+      "H5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.0314131913460738,
+    "new_mask_core_fraction": 0.9965722653814423,
+    "new_estimated_finished_core_fraction": 0.9887517253060548,
+    "standard_0p2_circle_exposed_fraction": 0.9887517253060548,
+    "mask_edge_radius_from_land_center": 0.09868493839346595,
+    "missing_centroid": [
+      32.092273268361346,
+      96.10987180777417
+    ]
+  },
+  {
+    "ball": "H6",
+    "shape": "circle",
+    "x": 31.45,
+    "y": 96.10000740000005,
+    "nets": [
+      "VCCH"
+    ],
+    "pinlabels": [
+      "VCCH",
+      "pin100",
+      "100",
+      "H6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141312408464053,
+    "new_mask_core_fraction": 0.9967920233396302,
+    "new_estimated_finished_core_fraction": 0.9888100475472681,
+    "standard_0p2_circle_exposed_fraction": 0.9888100475472681,
+    "mask_edge_radius_from_land_center": 0.09876484765508026,
+    "missing_centroid": [
+      31.45217615292699,
+      96.09075458234234
+    ]
+  },
+  {
+    "ball": "H8",
+    "shape": "circle",
+    "x": 30.8,
+    "y": 96.10000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin101",
+      "101",
+      "H8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141319134607373,
+    "new_mask_core_fraction": 0.9967175353346478,
+    "new_estimated_finished_core_fraction": 0.9889561266127627,
+    "standard_0p2_circle_exposed_fraction": 0.9889561266127627,
+    "mask_edge_radius_from_land_center": 0.09883089405744791,
+    "missing_centroid": [
+      30.807223113437452,
+      96.10901909172183
+    ]
+  },
+  {
+    "ball": "H9",
+    "shape": "circle",
+    "x": 30.15,
+    "y": 96.10000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin102",
+      "102",
+      "H9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09945795957279491,
+    "missing_centroid": [
+      30.1514343748831,
+      96.10212019544622
+    ]
+  },
+  {
+    "ball": "H11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 96.10000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin103",
+      "103",
+      "H11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946249377662075,
+    "missing_centroid": [
+      29.50007753377413,
+      96.1021201954441
+    ]
+  },
+  {
+    "ball": "H13",
+    "shape": "circle",
+    "x": 28.85,
+    "y": 96.10000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin104",
+      "104",
+      "H13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09945932748031813,
+    "missing_centroid": [
+      28.85118239011036,
+      96.10212019545405
+    ]
+  },
+  {
+    "ball": "H14",
+    "shape": "circle",
+    "x": 28.2,
+    "y": 96.10000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin105",
+      "105",
+      "H14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946243440027988,
+    "missing_centroid": [
+      28.199825549006555,
+      96.10212019544123
+    ]
+  },
+  {
+    "ball": "H16",
+    "shape": "circle",
+    "x": 27.55,
+    "y": 96.10000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin106",
+      "106",
+      "H16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489473,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489473,
+    "mask_edge_radius_from_land_center": 0.09946048944483595,
+    "missing_centroid": [
+      27.5509304053301,
+      96.10212019542881
+    ]
+  },
+  {
+    "ball": "H17",
+    "shape": "circle",
+    "x": 26.9,
+    "y": 96.10000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin107",
+      "107",
+      "H17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413191346073725,
+    "new_mask_core_fraction": 0.9967565233227993,
+    "new_estimated_finished_core_fraction": 0.9889932092719255,
+    "standard_0p2_circle_exposed_fraction": 0.9889932092719255,
+    "mask_edge_radius_from_land_center": 0.0987898302542832,
+    "missing_centroid": [
+      26.89279866537344,
+      96.10873762657523
+    ]
+  },
+  {
+    "ball": "H18",
+    "shape": "circle",
+    "x": 26.25,
+    "y": 96.10000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin108",
+      "108",
+      "H18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141319134607373,
+    "new_mask_core_fraction": 0.9902424761659188,
+    "new_estimated_finished_core_fraction": 0.9872852006260179,
+    "standard_0p2_circle_exposed_fraction": 0.9872852006260179,
+    "mask_edge_radius_from_land_center": 0.09883677536646054,
+    "missing_centroid": [
+      26.259896735547322,
+      96.10394274650412
+    ]
+  },
+  {
+    "ball": "H20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 96.02000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_H20",
+      "pin109",
+      "109",
+      "H20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716084,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716084,
+    "mask_edge_radius_from_land_center": 0.12449458939118858,
+    "missing_centroid": [
+      25.359759290536065,
+      96.02064929193249
+    ]
+  },
+  {
+    "ball": "H21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 96.02000740000005,
+    "nets": [
+      "ASM_TEST_EN"
+    ],
+    "pinlabels": [
+      "TEST_EN",
+      "pin110",
+      "110",
+      "H21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.05191628404790753,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 1.000000000000001,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000007,
+    "mask_edge_radius_from_land_center": 0.1019872999999336,
+    "missing_centroid": null
+  },
+  {
+    "ball": "J1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 96.48000740000005,
+    "nets": [
+      "ASM_SBU2"
+    ],
+    "pinlabels": [
+      "SBU2",
+      "pin111",
+      "111",
+      "J1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.05191770753514775,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.9997762514047861,
+    "standard_0p2_circle_exposed_fraction": 0.8681687135270169,
+    "mask_edge_radius_from_land_center": 0.10198129999993455,
+    "missing_centroid": [
+      33.94840278692112,
+      96.48668264155515
+    ]
+  },
+  {
+    "ball": "J2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 96.48000740000005,
+    "nets": [],
+    "pinlabels": [
+      "NC_J2",
+      "pin112",
+      "112",
+      "J2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031412770840488255,
+    "new_mask_core_fraction": 1.0000000000000016,
+    "new_estimated_finished_core_fraction": 0.9901279038716221,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716221,
+    "mask_edge_radius_from_land_center": 0.1244883955469968,
+    "missing_centroid": [
+      33.64040118244608,
+      96.48125106555833
+    ]
+  },
+  {
+    "ball": "J4",
+    "shape": "circle",
+    "x": 32.75,
+    "y": 96.75000740000004,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin113",
+      "113",
+      "J4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.03141387063027308,
+    "new_mask_core_fraction": 0.9915052234073674,
+    "new_estimated_finished_core_fraction": 0.9870060657238598,
+    "standard_0p2_circle_exposed_fraction": 0.9870060657238598,
+    "mask_edge_radius_from_land_center": 0.09874021941732121,
+    "missing_centroid": [
+      32.75475267295891,
+      96.74892729808444
+    ]
+  },
+  {
+    "ball": "J5",
+    "shape": "circle",
+    "x": 32.1,
+    "y": 96.75000740000004,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin114",
+      "114",
+      "J5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.03141319134607383,
+    "new_mask_core_fraction": 0.9953481808427107,
+    "new_estimated_finished_core_fraction": 0.9885643138102903,
+    "standard_0p2_circle_exposed_fraction": 0.9885643138102903,
+    "mask_edge_radius_from_land_center": 0.098969150894917,
+    "missing_centroid": [
+      32.105361499858624,
+      96.76151691769377
+    ]
+  },
+  {
+    "ball": "J6",
+    "shape": "circle",
+    "x": 31.45,
+    "y": 96.75000740000004,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin115",
+      "115",
+      "J6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413191346073746,
+    "new_mask_core_fraction": 0.9966307665087,
+    "new_estimated_finished_core_fraction": 0.9888816876635882,
+    "standard_0p2_circle_exposed_fraction": 0.9888816876635882,
+    "mask_edge_radius_from_land_center": 0.09877064048245406,
+    "missing_centroid": [
+      31.459016701875477,
+      96.75819061834504
+    ]
+  },
+  {
+    "ball": "J8",
+    "shape": "circle",
+    "x": 30.8,
+    "y": 96.75000740000004,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin116",
+      "116",
+      "J8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.0994733672473384,
+    "missing_centroid": [
+      30.800329518551465,
+      96.75101533911409
+    ]
+  },
+  {
+    "ball": "J9",
+    "shape": "circle",
+    "x": 30.15,
+    "y": 96.75000740000004,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin117",
+      "117",
+      "J9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946622091789813,
+    "missing_centroid": [
+      30.151434374880584,
+      96.75101533911669
+    ]
+  },
+  {
+    "ball": "J11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 96.75000740000004,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin118",
+      "118",
+      "J11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413191346073746,
+    "new_mask_core_fraction": 0.996615305016604,
+    "new_estimated_finished_core_fraction": 0.9888422968337623,
+    "standard_0p2_circle_exposed_fraction": 0.9888422968337623,
+    "mask_edge_radius_from_land_center": 0.09886315450839742,
+    "missing_centroid": [
+      29.50767771042086,
+      96.75850658173208
+    ]
+  },
+  {
+    "ball": "J13",
+    "shape": "circle",
+    "x": 28.85,
+    "y": 96.75000740000004,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin119",
+      "119",
+      "J13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946827756171793,
+    "missing_centroid": [
+      28.85118239010814,
+      96.75101533911128
+    ]
+  },
+  {
+    "ball": "J14",
+    "shape": "circle",
+    "x": 28.2,
+    "y": 96.75000740000004,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin120",
+      "120",
+      "J14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947375457098459,
+    "missing_centroid": [
+      28.199825549004075,
+      96.75101533911324
+    ]
+  },
+  {
+    "ball": "J16",
+    "shape": "circle",
+    "x": 27.55,
+    "y": 96.75000740000004,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin121",
+      "121",
+      "J16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947015507639727,
+    "missing_centroid": [
+      27.550930405334697,
+      96.75101533912594
+    ]
+  },
+  {
+    "ball": "J17",
+    "shape": "circle",
+    "x": 26.9,
+    "y": 96.75000740000004,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin122",
+      "122",
+      "J17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947301610135997,
+    "missing_centroid": [
+      26.89957356422858,
+      96.75101533913197
+    ]
+  },
+  {
+    "ball": "J18",
+    "shape": "circle",
+    "x": 26.25,
+    "y": 96.75000740000004,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin123",
+      "123",
+      "J18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9877790276769376,
+    "new_estimated_finished_core_fraction": 0.9864105584618209,
+    "standard_0p2_circle_exposed_fraction": 0.9864105584618209,
+    "mask_edge_radius_from_land_center": 0.09878042258837288,
+    "missing_centroid": [
+      26.253116514625805,
+      96.74991133655227
+    ]
+  },
+  {
+    "ball": "J20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 96.48000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin124",
+      "124",
+      "J20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489473,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489473,
+    "mask_edge_radius_from_land_center": 0.09947167864660524,
+    "missing_centroid": [
+      25.35976739866769,
+      96.48120917355641
+    ]
+  },
+  {
+    "ball": "J21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 96.48000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin125",
+      "125",
+      "J21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.0519208981879146,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.99980005060307,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000007,
+    "mask_edge_radius_from_land_center": 0.10198129999993455,
+    "missing_centroid": [
+      24.74481838707222,
+      96.48609758254439
+    ]
+  },
+  {
+    "ball": "K1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 96.94000740000006,
+    "nets": [
+      "ASM_SBU1"
+    ],
+    "pinlabels": [
+      "SBU1",
+      "pin126",
+      "126",
+      "K1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.051919848993857674,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.9997773577721843,
+    "standard_0p2_circle_exposed_fraction": 0.9102906772597383,
+    "mask_edge_radius_from_land_center": 0.10197529999993549,
+    "missing_centroid": [
+      33.9454520927841,
+      96.94859712851877
+    ]
+  },
+  {
+    "ball": "K2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 96.94000740000006,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin127",
+      "127",
+      "K2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.03141411865726903,
+    "new_mask_core_fraction": 0.9884488547089997,
+    "new_estimated_finished_core_fraction": 0.985756991420316,
+    "standard_0p2_circle_exposed_fraction": 0.985756991420316,
+    "mask_edge_radius_from_land_center": 0.09772188546899291,
+    "missing_centroid": [
+      33.644489154847385,
+      96.94363206863096
+    ]
+  },
+  {
+    "ball": "K20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 96.94000740000006,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin128",
+      "128",
+      "K20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946575284819253,
+    "missing_centroid": [
+      25.35976739866903,
+      96.94179067690465
+    ]
+  },
+  {
+    "ball": "K21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 96.94000740000006,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin129",
+      "129",
+      "K21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.05192089818791452,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.9997983596754704,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000007,
+    "mask_edge_radius_from_land_center": 0.10197529999993549,
+    "missing_centroid": [
+      24.745123701429076,
+      96.94900205503866
+    ]
+  },
+  {
+    "ball": "L1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 97.40000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin130",
+      "130",
+      "L1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.05192189343667693,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.999966332132043,
+    "standard_0p2_circle_exposed_fraction": 0.8819733535204042,
+    "mask_edge_radius_from_land_center": 0.10196929999993642,
+    "missing_centroid": [
+      34.23376311701031,
+      97.4380431877008
+    ]
+  },
+  {
+    "ball": "L2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 97.40000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin131",
+      "131",
+      "L2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.03141476535330167,
+    "new_mask_core_fraction": 0.9875597347022301,
+    "new_estimated_finished_core_fraction": 0.9860057456566397,
+    "standard_0p2_circle_exposed_fraction": 0.9860057456566397,
+    "mask_edge_radius_from_land_center": 0.09847065403710184,
+    "missing_centroid": [
+      33.64278422135887,
+      97.40573746806626
+    ]
+  },
+  {
+    "ball": "L4",
+    "shape": "circle",
+    "x": 32.75,
+    "y": 97.40000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin132",
+      "132",
+      "L4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031414642592880807,
+    "new_mask_core_fraction": 0.986838956281162,
+    "new_estimated_finished_core_fraction": 0.9854013453377478,
+    "standard_0p2_circle_exposed_fraction": 0.9854013453377478,
+    "mask_edge_radius_from_land_center": 0.09867075458310716,
+    "missing_centroid": [
+      32.75819286331321,
+      97.40201440529235
+    ]
+  },
+  {
+    "ball": "L5",
+    "shape": "circle",
+    "x": 32.1,
+    "y": 97.40000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin133",
+      "133",
+      "L5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.03141313533815056,
+    "new_mask_core_fraction": 0.9966626154864062,
+    "new_estimated_finished_core_fraction": 0.9887575164013563,
+    "standard_0p2_circle_exposed_fraction": 0.9887575164013563,
+    "mask_edge_radius_from_land_center": 0.09874189012981474,
+    "missing_centroid": [
+      32.108914505309194,
+      97.3945679454623
+    ]
+  },
+  {
+    "ball": "L6",
+    "shape": "circle",
+    "x": 31.45,
+    "y": 97.40000740000005,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin134",
+      "134",
+      "L6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09945434041203714,
+    "missing_centroid": [
+      31.451686359655866,
+      97.40237218022395
+    ]
+  },
+  {
+    "ball": "L8",
+    "shape": "circle",
+    "x": 30.8,
+    "y": 97.40000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin135",
+      "135",
+      "L8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09945967285167177,
+    "missing_centroid": [
+      30.800329518549944,
+      97.40237218023535
+    ]
+  },
+  {
+    "ball": "L9",
+    "shape": "circle",
+    "x": 30.15,
+    "y": 97.40000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin136",
+      "136",
+      "L9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141453840831032,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.0994557714563777,
+    "missing_centroid": [
+      30.15143437488264,
+      97.40237218022385
+    ]
+  },
+  {
+    "ball": "L11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 97.40000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin137",
+      "137",
+      "L11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09945989553841884,
+    "missing_centroid": [
+      29.50007753377691,
+      97.40237218022966
+    ]
+  },
+  {
+    "ball": "L13",
+    "shape": "circle",
+    "x": 28.85,
+    "y": 97.40000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin138",
+      "138",
+      "L13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413191346073746,
+    "new_mask_core_fraction": 0.9965786186117433,
+    "new_estimated_finished_core_fraction": 0.9888463961280918,
+    "standard_0p2_circle_exposed_fraction": 0.9888463961280918,
+    "mask_edge_radius_from_land_center": 0.09884531686888456,
+    "missing_centroid": [
+      28.85864067646514,
+      97.40977104510951
+    ]
+  },
+  {
+    "ball": "L14",
+    "shape": "circle",
+    "x": 28.2,
+    "y": 97.40000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin139",
+      "139",
+      "L14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489473,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489473,
+    "mask_edge_radius_from_land_center": 0.09945984398748625,
+    "missing_centroid": [
+      28.19982554900028,
+      97.4023721802239
+    ]
+  },
+  {
+    "ball": "L16",
+    "shape": "circle",
+    "x": 27.55,
+    "y": 97.40000740000005,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin140",
+      "140",
+      "L16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09945808825695832,
+    "missing_centroid": [
+      27.550930405334192,
+      97.40237218022207
+    ]
+  },
+  {
+    "ball": "L17",
+    "shape": "circle",
+    "x": 26.9,
+    "y": 97.40000740000005,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin141",
+      "141",
+      "L17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09945951530098227,
+    "missing_centroid": [
+      26.89957356422784,
+      97.40237218022746
+    ]
+  },
+  {
+    "ball": "L18",
+    "shape": "circle",
+    "x": 26.25,
+    "y": 97.40000740000005,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin142",
+      "142",
+      "L18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141392930053152,
+    "new_mask_core_fraction": 0.991990342209156,
+    "new_estimated_finished_core_fraction": 0.9215592177803993,
+    "standard_0p2_circle_exposed_fraction": 0.9215592177803993,
+    "mask_edge_radius_from_land_center": 0.09880137546612815,
+    "missing_centroid": [
+      26.200737711373343,
+      97.45032658381282
+    ]
+  },
+  {
+    "ball": "L20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 97.40000740000005,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin143",
+      "143",
+      "L20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413875357247684,
+    "new_mask_core_fraction": 0.9895252031039471,
+    "new_estimated_finished_core_fraction": 0.985019812855815,
+    "standard_0p2_circle_exposed_fraction": 0.985019812855815,
+    "mask_edge_radius_from_land_center": 0.09807904566320724,
+    "missing_centroid": [
+      25.35960366702155,
+      97.40488560855292
+    ]
+  },
+  {
+    "ball": "L21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 97.40000740000005,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin144",
+      "144",
+      "L21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.05191769943280925,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.9996627940318955,
+    "standard_0p2_circle_exposed_fraction": 0.8681686804932661,
+    "mask_edge_radius_from_land_center": 0.10196929999993641,
+    "missing_centroid": [
+      24.858995428339842,
+      97.41585297450379
+    ]
+  },
+  {
+    "ball": "M1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 97.86000740000004,
+    "nets": [
+      "USB_D_P"
+    ],
+    "pinlabels": [
+      "UDP",
+      "pin145",
+      "145",
+      "M1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.05191764740365392,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.9997390868962807,
+    "standard_0p2_circle_exposed_fraction": 0.8681687231487323,
+    "mask_edge_radius_from_land_center": 0.10198869999993576,
+    "missing_centroid": [
+      33.98865316365293,
+      97.86349195257556
+    ]
+  },
+  {
+    "ball": "M2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 97.86000740000004,
+    "nets": [
+      "USB_D_N"
+    ],
+    "pinlabels": [
+      "UDM",
+      "pin146",
+      "146",
+      "M2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031415138011443015,
+    "new_mask_core_fraction": 0.9897872919489537,
+    "new_estimated_finished_core_fraction": 0.989787291948954,
+    "standard_0p2_circle_exposed_fraction": 0.989787291948954,
+    "mask_edge_radius_from_land_center": 0.09947790532629529,
+    "missing_centroid": [
+      33.64038766889066,
+      97.86049198610723
+    ]
+  },
+  {
+    "ball": "M20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 97.86000740000004,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin147",
+      "147",
+      "M20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141316311097867,
+    "new_mask_core_fraction": 0.9956148494735225,
+    "new_estimated_finished_core_fraction": 0.9877950571760661,
+    "standard_0p2_circle_exposed_fraction": 0.9877950571760661,
+    "mask_edge_radius_from_land_center": 0.09822056117799485,
+    "missing_centroid": [
+      25.34194507985524,
+      97.85935755454167
+    ]
+  },
+  {
+    "ball": "M21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 97.86000740000004,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin148",
+      "148",
+      "M21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.051918880617963716,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.9998326133182349,
+    "standard_0p2_circle_exposed_fraction": 0.8681687231487321,
+    "mask_edge_radius_from_land_center": 0.10198869999993576,
+    "missing_centroid": [
+      24.971988824474256,
+      97.86572593081874
+    ]
+  },
+  {
+    "ball": "N1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 98.32000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin149",
+      "149",
+      "N1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.051916284047907574,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 1.0,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000009,
+    "mask_edge_radius_from_land_center": 0.10198269999993671,
+    "missing_centroid": null
+  },
+  {
+    "ball": "N2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 98.32000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin150",
+      "150",
+      "N2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031415138011443015,
+    "new_mask_core_fraction": 0.9897872919489537,
+    "new_estimated_finished_core_fraction": 0.989787291948954,
+    "standard_0p2_circle_exposed_fraction": 0.989787291948954,
+    "mask_edge_radius_from_land_center": 0.09947260404652906,
+    "missing_centroid": [
+      33.64038766889286,
+      98.32107348944466
+    ]
+  },
+  {
+    "ball": "N4",
+    "shape": "circle",
+    "x": 32.75,
+    "y": 98.05000740000006,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin151",
+      "151",
+      "N4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031413555843735876,
+    "new_mask_core_fraction": 0.9935594282069978,
+    "new_estimated_finished_core_fraction": 0.9877640450683363,
+    "standard_0p2_circle_exposed_fraction": 0.9877640450683363,
+    "mask_edge_radius_from_land_center": 0.0987318326362665,
+    "missing_centroid": [
+      32.75034252656721,
+      98.0503427220937
+    ]
+  },
+  {
+    "ball": "N5",
+    "shape": "circle",
+    "x": 32.1,
+    "y": 98.05000740000006,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin152",
+      "152",
+      "N5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.03141313533814936,
+    "new_mask_core_fraction": 0.9970872858882321,
+    "new_estimated_finished_core_fraction": 0.9892010677169791,
+    "standard_0p2_circle_exposed_fraction": 0.9892010677169791,
+    "mask_edge_radius_from_land_center": 0.09901009423287538,
+    "missing_centroid": [
+      32.10675372516235,
+      98.046052970744
+    ]
+  },
+  {
+    "ball": "N6",
+    "shape": "circle",
+    "x": 31.45,
+    "y": 98.05000740000006,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin153",
+      "153",
+      "N6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946258924472288,
+    "missing_centroid": [
+      31.451686359657472,
+      98.05126732389009
+    ]
+  },
+  {
+    "ball": "N8",
+    "shape": "circle",
+    "x": 30.8,
+    "y": 98.05000740000006,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin154",
+      "154",
+      "N8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947087121300872,
+    "missing_centroid": [
+      30.8003295185496,
+      98.05126732388247
+    ]
+  },
+  {
+    "ball": "N9",
+    "shape": "circle",
+    "x": 30.15,
+    "y": 98.05000740000006,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin155",
+      "155",
+      "N9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413811098224956,
+    "new_mask_core_fraction": 0.9894205319400281,
+    "new_estimated_finished_core_fraction": 0.9855257012474533,
+    "standard_0p2_circle_exposed_fraction": 0.9855257012474533,
+    "mask_edge_radius_from_land_center": 0.09749081906822114,
+    "missing_centroid": [
+      30.152103628968455,
+      98.05530559770835
+    ]
+  },
+  {
+    "ball": "N11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 98.05000740000006,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin156",
+      "156",
+      "N11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141369366687022,
+    "new_mask_core_fraction": 0.9901319867357209,
+    "new_estimated_finished_core_fraction": 0.9860942824998646,
+    "standard_0p2_circle_exposed_fraction": 0.9860942824998646,
+    "mask_edge_radius_from_land_center": 0.09748306487887036,
+    "missing_centroid": [
+      29.51063707814304,
+      98.0519959612125
+    ]
+  },
+  {
+    "ball": "N13",
+    "shape": "circle",
+    "x": 28.85,
+    "y": 98.05000740000006,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin157",
+      "157",
+      "N13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413191346074655,
+    "new_mask_core_fraction": 0.9963107198908844,
+    "new_estimated_finished_core_fraction": 0.9885579457438407,
+    "standard_0p2_circle_exposed_fraction": 0.9885579457438407,
+    "mask_edge_radius_from_land_center": 0.09867400024826882,
+    "missing_centroid": [
+      28.859953284994194,
+      98.06030118275115
+    ]
+  },
+  {
+    "ball": "N14",
+    "shape": "circle",
+    "x": 28.2,
+    "y": 98.05000740000006,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin158",
+      "158",
+      "N14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947118447084155,
+    "missing_centroid": [
+      28.199825549001584,
+      98.05126732388999
+    ]
+  },
+  {
+    "ball": "N16",
+    "shape": "circle",
+    "x": 27.55,
+    "y": 98.05000740000006,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin159",
+      "159",
+      "N16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946814884737747,
+    "missing_centroid": [
+      27.55093040533248,
+      98.05126732389041
+    ]
+  },
+  {
+    "ball": "N17",
+    "shape": "circle",
+    "x": 26.9,
+    "y": 98.05000740000006,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin160",
+      "160",
+      "N17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413163110978574,
+    "new_mask_core_fraction": 0.9956845566274255,
+    "new_estimated_finished_core_fraction": 0.9878644079142544,
+    "standard_0p2_circle_exposed_fraction": 0.9878644079142544,
+    "mask_edge_radius_from_land_center": 0.09824392233619443,
+    "missing_centroid": [
+      26.882157721773584,
+      98.05031184995728
+    ]
+  },
+  {
+    "ball": "N18",
+    "shape": "circle",
+    "x": 26.25,
+    "y": 98.05000740000006,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin161",
+      "161",
+      "N18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141359533234165,
+    "new_mask_core_fraction": 0.991712319337893,
+    "new_estimated_finished_core_fraction": 0.9860337775850441,
+    "standard_0p2_circle_exposed_fraction": 0.9860337775850441,
+    "mask_edge_radius_from_land_center": 0.09820858152033521,
+    "missing_centroid": [
+      26.26660958368812,
+      98.06342854562708
+    ]
+  },
+  {
+    "ball": "N20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 98.32000740000005,
+    "nets": [
+      "ASM_PRXN0"
+    ],
+    "pinlabels": [
+      "PRXN0",
+      "pin162",
+      "162",
+      "N20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947304989200606,
+    "missing_centroid": [
+      25.35976739866609,
+      98.321073489439
+    ]
+  },
+  {
+    "ball": "N21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 98.32000740000005,
+    "nets": [
+      "ASM_PRXP0"
+    ],
+    "pinlabels": [
+      "PRXP0",
+      "pin163",
+      "163",
+      "N21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.0519176474036539,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.9995337815384103,
+    "standard_0p2_circle_exposed_fraction": 0.8681687159750392,
+    "mask_edge_radius_from_land_center": 0.1019826999999367,
+    "missing_centroid": [
+      25.052181741989937,
+      98.32341071950454
+    ]
+  },
+  {
+    "ball": "P1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 98.78000740000004,
+    "nets": [
+      "ASM_URXP0"
+    ],
+    "pinlabels": [
+      "URXP0",
+      "pin164",
+      "164",
+      "P1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.051915355364836144,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.9423909641986816,
+    "standard_0p2_circle_exposed_fraction": 0.8052357092180876,
+    "mask_edge_radius_from_land_center": 0.09377249999995742,
+    "missing_centroid": [
+      34.099691044973305,
+      98.86121199777807
+    ]
+  },
+  {
+    "ball": "P2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 98.78000740000004,
+    "nets": [
+      "ASM_URXN0"
+    ],
+    "pinlabels": [
+      "URXN0",
+      "pin165",
+      "165",
+      "P2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.03141316835472297,
+    "new_mask_core_fraction": 0.9968651218539955,
+    "new_estimated_finished_core_fraction": 0.9890481911278155,
+    "standard_0p2_circle_exposed_fraction": 0.9890481911278155,
+    "mask_edge_radius_from_land_center": 0.09891045014533621,
+    "missing_centroid": [
+      33.646794683936214,
+      98.78821718608496
+    ]
+  },
+  {
+    "ball": "P4",
+    "shape": "circle",
+    "x": 32.75,
+    "y": 98.70000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin166",
+      "166",
+      "P4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031413191346073795,
+    "new_mask_core_fraction": 0.9968462868350781,
+    "new_estimated_finished_core_fraction": 0.9890323392919617,
+    "standard_0p2_circle_exposed_fraction": 0.9890323392919617,
+    "mask_edge_radius_from_land_center": 0.09885605308665403,
+    "missing_centroid": [
+      32.74288144400597,
+      98.70672479208406
+    ]
+  },
+  {
+    "ball": "P5",
+    "shape": "circle",
+    "x": 32.1,
+    "y": 98.70000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin167",
+      "167",
+      "P5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.03141313533815056,
+    "new_mask_core_fraction": 0.9965079123137879,
+    "new_estimated_finished_core_fraction": 0.9886978447447362,
+    "standard_0p2_circle_exposed_fraction": 0.9886978447447362,
+    "mask_edge_radius_from_land_center": 0.09879379832383428,
+    "missing_centroid": [
+      32.10936121320191,
+      98.69228105727936
+    ]
+  },
+  {
+    "ball": "P6",
+    "shape": "circle",
+    "x": 31.45,
+    "y": 98.70000740000005,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin168",
+      "168",
+      "P6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946683533528368,
+    "missing_centroid": [
+      31.451686359653547,
+      98.70016246757595
+    ]
+  },
+  {
+    "ball": "P8",
+    "shape": "circle",
+    "x": 30.8,
+    "y": 98.70000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin169",
+      "169",
+      "P8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09948055099197274,
+    "missing_centroid": [
+      30.800329518552566,
+      98.70016246757294
+    ]
+  },
+  {
+    "ball": "P9",
+    "shape": "circle",
+    "x": 30.15,
+    "y": 98.70000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin170",
+      "170",
+      "P9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413191346073746,
+    "new_mask_core_fraction": 0.9953860535882234,
+    "new_estimated_finished_core_fraction": 0.9885969171054501,
+    "standard_0p2_circle_exposed_fraction": 0.9885969171054501,
+    "mask_edge_radius_from_land_center": 0.09887740865903234,
+    "missing_centroid": [
+      30.156089568054878,
+      98.71085656876464
+    ]
+  },
+  {
+    "ball": "P11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 98.70000740000005,
+    "nets": [
+      "GND"
+    ],
+    "pinlabels": [
+      "GND",
+      "pin171",
+      "171",
+      "P11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413191346073746,
+    "new_mask_core_fraction": 0.9963869955443638,
+    "new_estimated_finished_core_fraction": 0.9885683596783039,
+    "standard_0p2_circle_exposed_fraction": 0.9885683596783039,
+    "mask_edge_radius_from_land_center": 0.09868917771526665,
+    "missing_centroid": [
+      29.50890212915232,
+      98.709297024078
+    ]
+  },
+  {
+    "ball": "P13",
+    "shape": "circle",
+    "x": 28.85,
+    "y": 98.70000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin172",
+      "172",
+      "P13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947200410914137,
+    "missing_centroid": [
+      28.851182390108864,
+      98.70016246756705
+    ]
+  },
+  {
+    "ball": "P14",
+    "shape": "circle",
+    "x": 28.2,
+    "y": 98.70000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin173",
+      "173",
+      "P14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.0994819001396478,
+    "missing_centroid": [
+      28.199825549001805,
+      98.7001624675731
+    ]
+  },
+  {
+    "ball": "P16",
+    "shape": "circle",
+    "x": 27.55,
+    "y": 98.70000740000005,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin174",
+      "174",
+      "P16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947457618378322,
+    "missing_centroid": [
+      27.55093040533389,
+      98.70016246757704
+    ]
+  },
+  {
+    "ball": "P17",
+    "shape": "circle",
+    "x": 26.9,
+    "y": 98.70000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin175",
+      "175",
+      "P17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141319134607374,
+    "new_mask_core_fraction": 0.9968225240923685,
+    "new_estimated_finished_core_fraction": 0.9890025534231621,
+    "standard_0p2_circle_exposed_fraction": 0.9890025534231621,
+    "mask_edge_radius_from_land_center": 0.09880807667002277,
+    "missing_centroid": [
+      26.89287248246806,
+      98.70688902998614
+    ]
+  },
+  {
+    "ball": "P18",
+    "shape": "circle",
+    "x": 26.25,
+    "y": 98.70000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin176",
+      "176",
+      "P18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031414378217645755,
+    "new_mask_core_fraction": 0.9902838710427649,
+    "new_estimated_finished_core_fraction": 0.9871990076307035,
+    "standard_0p2_circle_exposed_fraction": 0.9871990076307035,
+    "mask_edge_radius_from_land_center": 0.09876731011502415,
+    "missing_centroid": [
+      26.251105527522903,
+      98.6972900163049
+    ]
+  },
+  {
+    "ball": "P20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 98.78000740000004,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin177",
+      "177",
+      "P20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413555381469116,
+    "new_mask_core_fraction": 0.9909497889603011,
+    "new_estimated_finished_core_fraction": 0.985180929504047,
+    "standard_0p2_circle_exposed_fraction": 0.985180929504047,
+    "mask_edge_radius_from_land_center": 0.09806246557215298,
+    "missing_centroid": [
+      25.3607337277679,
+      98.78154074525172
+    ]
+  },
+  {
+    "ball": "P21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 98.78000740000004,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin178",
+      "178",
+      "P21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.05191711799139986,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.9996676967132336,
+    "standard_0p2_circle_exposed_fraction": 0.8681687034210767,
+    "mask_edge_radius_from_land_center": 0.10197669999993764,
+    "missing_centroid": [
+      24.858749874534244,
+      98.79116031261437
+    ]
+  },
+  {
+    "ball": "R1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 99.24000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin179",
+      "179",
+      "R1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.05191535536483606,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.942960776659241,
+    "standard_0p2_circle_exposed_fraction": 0.8053960052360745,
+    "mask_edge_radius_from_land_center": 0.09383790000006796,
+    "missing_centroid": [
+      34.10012689793587,
+      99.1584248466516
+    ]
+  },
+  {
+    "ball": "R2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 99.24000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin180",
+      "180",
+      "R2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031415138011443015,
+    "new_mask_core_fraction": 0.9897872919489537,
+    "new_estimated_finished_core_fraction": 0.989787291948954,
+    "standard_0p2_circle_exposed_fraction": 0.989787291948954,
+    "mask_edge_radius_from_land_center": 0.09946096486462054,
+    "missing_centroid": [
+      33.64038766889194,
+      99.24223649610929
+    ]
+  },
+  {
+    "ball": "R20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 99.24000740000005,
+    "nets": [
+      "ASM_PTXP0"
+    ],
+    "pinlabels": [
+      "PTXP0",
+      "pin181",
+      "181",
+      "R20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489473,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489473,
+    "mask_edge_radius_from_land_center": 0.09946118405677916,
+    "missing_centroid": [
+      25.359767398665344,
+      99.24223649611872
+    ]
+  },
+  {
+    "ball": "R21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 99.24000740000005,
+    "nets": [
+      "ASM_PTXN0"
+    ],
+    "pinlabels": [
+      "PTXN0",
+      "pin182",
+      "182",
+      "R21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.0519176474036539,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.9995199271369707,
+    "standard_0p2_circle_exposed_fraction": 0.868168685466261,
+    "mask_edge_radius_from_land_center": 0.10197069999993859,
+    "missing_centroid": [
+      25.04551841303452,
+      99.24862315112858
+    ]
+  },
+  {
+    "ball": "T1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 99.70000740000005,
+    "nets": [
+      "ASM_UTXP0"
+    ],
+    "pinlabels": [
+      "UTXP0",
+      "pin183",
+      "183",
+      "T1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.05191764740365392,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.9997392710836122,
+    "standard_0p2_circle_exposed_fraction": 0.868168724048433,
+    "mask_edge_radius_from_land_center": 0.10199009999993791,
+    "missing_centroid": [
+      33.9885925550193,
+      99.70251993946741
+    ]
+  },
+  {
+    "ball": "T2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 99.70000740000005,
+    "nets": [
+      "ASM_UTXN0"
+    ],
+    "pinlabels": [
+      "UTXN0",
+      "pin184",
+      "184",
+      "T2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031415138011443015,
+    "new_mask_core_fraction": 0.9897872919489537,
+    "new_estimated_finished_core_fraction": 0.989787291948954,
+    "standard_0p2_circle_exposed_fraction": 0.989787291948954,
+    "mask_edge_radius_from_land_center": 0.0994789272080234,
+    "missing_centroid": [
+      33.64038766889434,
+      99.7003563020052
+    ]
+  },
+  {
+    "ball": "T4",
+    "shape": "circle",
+    "x": 32.75,
+    "y": 99.35000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin185",
+      "185",
+      "T4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031413191346073795,
+    "new_mask_core_fraction": 0.9967757511791536,
+    "new_estimated_finished_core_fraction": 0.9889864419306532,
+    "standard_0p2_circle_exposed_fraction": 0.9889864419306532,
+    "mask_edge_radius_from_land_center": 0.09874307326891335,
+    "missing_centroid": [
+      32.742897188521724,
+      99.35846477722595
+    ]
+  },
+  {
+    "ball": "T5",
+    "shape": "circle",
+    "x": 32.1,
+    "y": 99.35000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin186",
+      "186",
+      "T5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.0314131913460738,
+    "new_mask_core_fraction": 0.996793931748943,
+    "new_estimated_finished_core_fraction": 0.988993871897081,
+    "standard_0p2_circle_exposed_fraction": 0.988993871897081,
+    "mask_edge_radius_from_land_center": 0.0989069157138728,
+    "missing_centroid": [
+      32.09385504811116,
+      99.35830809902508
+    ]
+  },
+  {
+    "ball": "T6",
+    "shape": "circle",
+    "x": 31.45,
+    "y": 99.35000740000005,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin187",
+      "187",
+      "T6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946093979100808,
+    "missing_centroid": [
+      31.45168635965332,
+      99.35151930865993
+    ]
+  },
+  {
+    "ball": "T8",
+    "shape": "circle",
+    "x": 30.8,
+    "y": 99.35000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin188",
+      "188",
+      "T8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946834252072664,
+    "missing_centroid": [
+      30.800329518549066,
+      99.351519308653
+    ]
+  },
+  {
+    "ball": "T9",
+    "shape": "circle",
+    "x": 30.15,
+    "y": 99.35000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin189",
+      "189",
+      "T9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946280614899532,
+    "missing_centroid": [
+      30.151434374880786,
+      99.35151930866353
+    ]
+  },
+  {
+    "ball": "T11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 99.35000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin190",
+      "190",
+      "T11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946868875123749,
+    "missing_centroid": [
+      29.50007753377266,
+      99.35151930865818
+    ]
+  },
+  {
+    "ball": "T13",
+    "shape": "circle",
+    "x": 28.85,
+    "y": 99.35000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin191",
+      "191",
+      "T13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946450566387174,
+    "missing_centroid": [
+      28.851182390105457,
+      99.35151930865906
+    ]
+  },
+  {
+    "ball": "T14",
+    "shape": "circle",
+    "x": 28.2,
+    "y": 99.35000740000005,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin192",
+      "192",
+      "T14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489473,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489473,
+    "mask_edge_radius_from_land_center": 0.09946860510168314,
+    "missing_centroid": [
+      28.19982554900224,
+      99.35151930865128
+    ]
+  },
+  {
+    "ball": "T16",
+    "shape": "circle",
+    "x": 27.55,
+    "y": 99.35000740000005,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin193",
+      "193",
+      "T16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09946599124842813,
+    "missing_centroid": [
+      27.550930405331716,
+      99.35151930867768
+    ]
+  },
+  {
+    "ball": "T17",
+    "shape": "circle",
+    "x": 26.9,
+    "y": 99.35000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin194",
+      "194",
+      "T17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141313533815049,
+    "new_mask_core_fraction": 0.9971431766945509,
+    "new_estimated_finished_core_fraction": 0.9892801203159686,
+    "standard_0p2_circle_exposed_fraction": 0.9892801203159686,
+    "mask_edge_radius_from_land_center": 0.09897124274258134,
+    "missing_centroid": [
+      26.894935550754614,
+      99.3456744591977
+    ]
+  },
+  {
+    "ball": "T18",
+    "shape": "circle",
+    "x": 26.25,
+    "y": 99.35000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin195",
+      "195",
+      "T18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141313533815049,
+    "new_mask_core_fraction": 0.9967729528810986,
+    "new_estimated_finished_core_fraction": 0.9889202620064623,
+    "standard_0p2_circle_exposed_fraction": 0.9889202620064623,
+    "mask_edge_radius_from_land_center": 0.09875993718093752,
+    "missing_centroid": [
+      26.258675237034662,
+      99.34508815630993
+    ]
+  },
+  {
+    "ball": "T20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 99.70000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin196",
+      "196",
+      "T20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141316311097867,
+    "new_mask_core_fraction": 0.9956093188057137,
+    "new_estimated_finished_core_fraction": 0.9877881917634572,
+    "standard_0p2_circle_exposed_fraction": 0.9877881917634572,
+    "mask_edge_radius_from_land_center": 0.09822056799550805,
+    "missing_centroid": [
+      25.341901203491616,
+      99.69913904449048
+    ]
+  },
+  {
+    "ball": "T21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 99.70000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin197",
+      "197",
+      "T21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.051918880617963716,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.9998327987004881,
+    "standard_0p2_circle_exposed_fraction": 0.8681687240484326,
+    "mask_edge_radius_from_land_center": 0.10199009999993791,
+    "missing_centroid": [
+      24.972104831827444,
+      99.7041290395857
+    ]
+  },
+  {
+    "ball": "U1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 100.16000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin198",
+      "198",
+      "U1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.05191823315494195,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 1.0,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000009,
+    "mask_edge_radius_from_land_center": 0.10198409999992465,
+    "missing_centroid": null
+  },
+  {
+    "ball": "U2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 100.16000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin199",
+      "199",
+      "U2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031415138011443015,
+    "new_mask_core_fraction": 0.9897872919489537,
+    "new_estimated_finished_core_fraction": 0.989787291948954,
+    "standard_0p2_circle_exposed_fraction": 0.989787291948954,
+    "mask_edge_radius_from_land_center": 0.09947390898923676,
+    "missing_centroid": [
+      33.64038766888981,
+      100.1609378053438
+    ]
+  },
+  {
+    "ball": "U4",
+    "shape": "circle",
+    "x": 32.75,
+    "y": 100.00000740000004,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin200",
+      "200",
+      "U4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031413191346073815,
+    "new_mask_core_fraction": 0.9954577755823677,
+    "new_estimated_finished_core_fraction": 0.988644534974847,
+    "standard_0p2_circle_exposed_fraction": 0.988644534974847,
+    "mask_edge_radius_from_land_center": 0.09896397629043137,
+    "missing_centroid": [
+      32.75387170969927,
+      100.01076216056201
+    ]
+  },
+  {
+    "ball": "U5",
+    "shape": "circle",
+    "x": 32.1,
+    "y": 100.00000740000004,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin201",
+      "201",
+      "U5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.03141397634932165,
+    "new_mask_core_fraction": 0.9871961024257182,
+    "new_estimated_finished_core_fraction": 0.9845101765023495,
+    "standard_0p2_circle_exposed_fraction": 0.9845101765023495,
+    "mask_edge_radius_from_land_center": 0.09820421105060302,
+    "missing_centroid": [
+      32.09655847720003,
+      100.00226024773212
+    ]
+  },
+  {
+    "ball": "U6",
+    "shape": "circle",
+    "x": 31.45,
+    "y": 100.00000740000004,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin202",
+      "202",
+      "U6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141437353830522,
+    "new_mask_core_fraction": 0.988680049010849,
+    "new_estimated_finished_core_fraction": 0.985829816203872,
+    "standard_0p2_circle_exposed_fraction": 0.985829816203872,
+    "mask_edge_radius_from_land_center": 0.09802012652495816,
+    "missing_centroid": [
+      31.453014031605232,
+      100.00079407262535
+    ]
+  },
+  {
+    "ball": "U8",
+    "shape": "circle",
+    "x": 30.8,
+    "y": 100.00000740000004,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin203",
+      "203",
+      "U8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9892427100513965,
+    "new_estimated_finished_core_fraction": 0.9874708034012282,
+    "standard_0p2_circle_exposed_fraction": 0.9874708034012282,
+    "mask_edge_radius_from_land_center": 0.09895716949302612,
+    "missing_centroid": [
+      30.80747801365518,
+      100.00354312580333
+    ]
+  },
+  {
+    "ball": "U9",
+    "shape": "circle",
+    "x": 30.15,
+    "y": 100.00000740000004,
+    "nets": [
+      "VDD"
+    ],
+    "pinlabels": [
+      "VDD",
+      "pin204",
+      "204",
+      "U9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141435176147567,
+    "new_mask_core_fraction": 0.9898679468735186,
+    "new_estimated_finished_core_fraction": 0.9864522942695099,
+    "standard_0p2_circle_exposed_fraction": 0.9864522942695099,
+    "mask_edge_radius_from_land_center": 0.09771788825653077,
+    "missing_centroid": [
+      30.153344371565336,
+      99.99751228096102
+    ]
+  },
+  {
+    "ball": "U11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 100.00000740000004,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin205",
+      "205",
+      "U11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031414500044836695,
+    "new_mask_core_fraction": 0.987586234455107,
+    "new_estimated_finished_core_fraction": 0.9849877518480562,
+    "standard_0p2_circle_exposed_fraction": 0.9849877518480562,
+    "mask_edge_radius_from_land_center": 0.09809492069517045,
+    "missing_centroid": [
+      29.500350845121105,
+      99.99930249991138
+    ]
+  },
+  {
+    "ball": "U13",
+    "shape": "circle",
+    "x": 28.85,
+    "y": 100.00000740000004,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin206",
+      "206",
+      "U13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031414500044836695,
+    "new_mask_core_fraction": 0.987972860494768,
+    "new_estimated_finished_core_fraction": 0.9853874857625087,
+    "standard_0p2_circle_exposed_fraction": 0.9853874857625087,
+    "mask_edge_radius_from_land_center": 0.09814337475090706,
+    "missing_centroid": [
+      28.84856532395069,
+      100.00054957489239
+    ]
+  },
+  {
+    "ball": "U14",
+    "shape": "circle",
+    "x": 28.2,
+    "y": 100.00000740000004,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin207",
+      "207",
+      "U14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031414500044836695,
+    "new_mask_core_fraction": 0.9884598239661619,
+    "new_estimated_finished_core_fraction": 0.9858856159568674,
+    "standard_0p2_circle_exposed_fraction": 0.9858856159568674,
+    "mask_edge_radius_from_land_center": 0.09818646146014876,
+    "missing_centroid": [
+      28.20042791083306,
+      100.00121946749597
+    ]
+  },
+  {
+    "ball": "U16",
+    "shape": "circle",
+    "x": 27.55,
+    "y": 100.00000740000004,
+    "nets": [
+      "VCCL"
+    ],
+    "pinlabels": [
+      "VCCL",
+      "pin208",
+      "208",
+      "U16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141513801144306,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947383019087307,
+    "missing_centroid": [
+      27.550930405330188,
+      100.00041445232361
+    ]
+  },
+  {
+    "ball": "U17",
+    "shape": "circle",
+    "x": 26.9,
+    "y": 100.00000740000004,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin209",
+      "209",
+      "U17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141319134607374,
+    "new_mask_core_fraction": 0.9968131453059884,
+    "new_estimated_finished_core_fraction": 0.9890007632194099,
+    "standard_0p2_circle_exposed_fraction": 0.9890007632194099,
+    "mask_edge_radius_from_land_center": 0.09880572807884817,
+    "missing_centroid": [
+      26.892851804908638,
+      100.00712497067288
+    ]
+  },
+  {
+    "ball": "U18",
+    "shape": "circle",
+    "x": 26.25,
+    "y": 100.00000740000004,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin210",
+      "210",
+      "U18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.0314132704044185,
+    "new_mask_core_fraction": 0.9964902444205932,
+    "new_estimated_finished_core_fraction": 0.9887561433042216,
+    "standard_0p2_circle_exposed_fraction": 0.9887561433042216,
+    "mask_edge_radius_from_land_center": 0.09869004876665098,
+    "missing_centroid": [
+      26.24676847819851,
+      100.01111140388494
+    ]
+  },
+  {
+    "ball": "U20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 100.16000740000005,
+    "nets": [
+      "ASM_PTXP1"
+    ],
+    "pinlabels": [
+      "PTXP1",
+      "pin211",
+      "211",
+      "U20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141323594107733,
+    "new_mask_core_fraction": 0.9960637293846506,
+    "new_estimated_finished_core_fraction": 0.9887572725992633,
+    "standard_0p2_circle_exposed_fraction": 0.9887572725992633,
+    "mask_edge_radius_from_land_center": 0.098924071825029,
+    "missing_centroid": [
+      25.367393284000332,
+      100.15319807451658
+    ]
+  },
+  {
+    "ball": "U21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 100.16000740000005,
+    "nets": [
+      "ASM_PTXN1"
+    ],
+    "pinlabels": [
+      "PTXN1",
+      "pin212",
+      "212",
+      "U21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.05191628404790737,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 1.000000000000001,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000007,
+    "mask_edge_radius_from_land_center": 0.10198409999992464,
+    "missing_centroid": null
+  },
+  {
+    "ball": "V1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 100.62000740000005,
+    "nets": [
+      "ASM_UTXN1"
+    ],
+    "pinlabels": [
+      "UTXN1",
+      "pin213",
+      "213",
+      "V1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.051915355364836144,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.9423973147856475,
+    "standard_0p2_circle_exposed_fraction": 0.8052369154176142,
+    "mask_edge_radius_from_land_center": 0.09377389999994534,
+    "missing_centroid": [
+      34.0996917761291,
+      100.70120823395675
+    ]
+  },
+  {
+    "ball": "V2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 100.62000740000005,
+    "nets": [
+      "ASM_UTXP1"
+    ],
+    "pinlabels": [
+      "UTXP1",
+      "pin214",
+      "214",
+      "V2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.03141316835472297,
+    "new_mask_core_fraction": 0.9968639162679861,
+    "new_estimated_finished_core_fraction": 0.9890433958192376,
+    "standard_0p2_circle_exposed_fraction": 0.9890433958192376,
+    "mask_edge_radius_from_land_center": 0.09890256509961032,
+    "missing_centroid": [
+      33.64681665484444,
+      100.6281303077151
+    ]
+  },
+  {
+    "ball": "V4",
+    "shape": "circle",
+    "x": 32.75,
+    "y": 100.65000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin215",
+      "215",
+      "V4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.03141313533815054,
+    "new_mask_core_fraction": 0.9970526934964561,
+    "new_estimated_finished_core_fraction": 0.9891679953298584,
+    "standard_0p2_circle_exposed_fraction": 0.9891679953298584,
+    "mask_edge_radius_from_land_center": 0.09885909280347377,
+    "missing_centroid": [
+      32.743572566729505,
+      100.64596054302227
+    ]
+  },
+  {
+    "ball": "V5",
+    "shape": "circle",
+    "x": 32.1,
+    "y": 100.65000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin216",
+      "216",
+      "V5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.03141364044398347,
+    "new_mask_core_fraction": 0.992259535965984,
+    "new_estimated_finished_core_fraction": 0.9874727895643272,
+    "standard_0p2_circle_exposed_fraction": 0.9874727895643272,
+    "mask_edge_radius_from_land_center": 0.09760322030596881,
+    "missing_centroid": [
+      32.11398855251663,
+      100.64640015725521
+    ]
+  },
+  {
+    "ball": "V6",
+    "shape": "circle",
+    "x": 31.45,
+    "y": 100.65000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin217",
+      "217",
+      "V6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141332830036823,
+    "new_mask_core_fraction": 0.9952232660433218,
+    "new_estimated_finished_core_fraction": 0.989000907555564,
+    "standard_0p2_circle_exposed_fraction": 0.989000907555564,
+    "mask_edge_radius_from_land_center": 0.09911456391632366,
+    "missing_centroid": [
+      31.454964916940035,
+      100.6442166027898
+    ]
+  },
+  {
+    "ball": "V8",
+    "shape": "circle",
+    "x": 30.8,
+    "y": 100.65000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin218",
+      "218",
+      "V8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141368440883404,
+    "new_mask_core_fraction": 0.9925860078620887,
+    "new_estimated_finished_core_fraction": 0.9875407265673074,
+    "standard_0p2_circle_exposed_fraction": 0.9875407265673074,
+    "mask_edge_radius_from_land_center": 0.09792162597070743,
+    "missing_centroid": [
+      30.787684002928387,
+      100.64645730994089
+    ]
+  },
+  {
+    "ball": "V9",
+    "shape": "circle",
+    "x": 30.150000000000002,
+    "y": 100.65000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin219",
+      "219",
+      "V9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413757006428546,
+    "new_mask_core_fraction": 0.9883902654200943,
+    "new_estimated_finished_core_fraction": 0.9861105039503287,
+    "standard_0p2_circle_exposed_fraction": 0.9861105039503287,
+    "mask_edge_radius_from_land_center": 0.09750751485167009,
+    "missing_centroid": [
+      30.15619605185074,
+      100.65203685048871
+    ]
+  },
+  {
+    "ball": "V11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 100.65000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin220",
+      "220",
+      "V11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141370261843201,
+    "new_mask_core_fraction": 0.9889201110175795,
+    "new_estimated_finished_core_fraction": 0.9836626960442632,
+    "standard_0p2_circle_exposed_fraction": 0.9836626960442632,
+    "mask_edge_radius_from_land_center": 0.09724266330684456,
+    "missing_centroid": [
+      29.5056329227086,
+      100.65151161175002
+    ]
+  },
+  {
+    "ball": "V13",
+    "shape": "circle",
+    "x": 28.85,
+    "y": 100.65000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin221",
+      "221",
+      "V13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413669260880434,
+    "new_mask_core_fraction": 0.9905433266755469,
+    "new_estimated_finished_core_fraction": 0.9851269761170072,
+    "standard_0p2_circle_exposed_fraction": 0.9851269761170072,
+    "mask_edge_radius_from_land_center": 0.0978016460500083,
+    "missing_centroid": [
+      28.851766088707937,
+      100.64877599851839
+    ]
+  },
+  {
+    "ball": "V14",
+    "shape": "circle",
+    "x": 28.2,
+    "y": 100.65000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin222",
+      "222",
+      "V14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141362977243934,
+    "new_mask_core_fraction": 0.9904700069040714,
+    "new_estimated_finished_core_fraction": 0.9849043658724476,
+    "standard_0p2_circle_exposed_fraction": 0.9849043658724476,
+    "mask_edge_radius_from_land_center": 0.09794269722676432,
+    "missing_centroid": [
+      28.196229137583945,
+      100.64840719640624
+    ]
+  },
+  {
+    "ball": "V16",
+    "shape": "circle",
+    "x": 27.55,
+    "y": 100.65000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin223",
+      "223",
+      "V16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141358631398196,
+    "new_mask_core_fraction": 0.9905520323209454,
+    "new_estimated_finished_core_fraction": 0.9848284945259922,
+    "standard_0p2_circle_exposed_fraction": 0.9848284945259922,
+    "mask_edge_radius_from_land_center": 0.09789299523969698,
+    "missing_centroid": [
+      27.550680510515402,
+      100.64906622549042
+    ]
+  },
+  {
+    "ball": "V17",
+    "shape": "circle",
+    "x": 26.9,
+    "y": 100.65000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin224",
+      "224",
+      "V17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141316635850105,
+    "new_mask_core_fraction": 0.9956818232332886,
+    "new_estimated_finished_core_fraction": 0.987819392588237,
+    "standard_0p2_circle_exposed_fraction": 0.987819392588237,
+    "mask_edge_radius_from_land_center": 0.09830354953367829,
+    "missing_centroid": [
+      26.917414882604046,
+      100.65264503559075
+    ]
+  },
+  {
+    "ball": "V18",
+    "shape": "circle",
+    "x": 26.25,
+    "y": 100.65000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin225",
+      "225",
+      "V18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.0314140287088202,
+    "new_mask_core_fraction": 0.9891321597710427,
+    "new_estimated_finished_core_fraction": 0.9850591184940001,
+    "standard_0p2_circle_exposed_fraction": 0.9850591184940001,
+    "mask_edge_radius_from_land_center": 0.09800562392867945,
+    "missing_centroid": [
+      26.23035326462323,
+      100.65057286667158
+    ]
+  },
+  {
+    "ball": "V20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 100.62000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin226",
+      "226",
+      "V20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141376805338061,
+    "new_mask_core_fraction": 0.989887829086182,
+    "new_estimated_finished_core_fraction": 0.9847002829007654,
+    "standard_0p2_circle_exposed_fraction": 0.9847002829007654,
+    "mask_edge_radius_from_land_center": 0.09703530954329898,
+    "missing_centroid": [
+      25.365963324075423,
+      100.62285633957605
+    ]
+  },
+  {
+    "ball": "V21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 100.62000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin227",
+      "227",
+      "V21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.05192142087166852,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 1.000000000000001,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000007,
+    "mask_edge_radius_from_land_center": 0.10197809999993977,
+    "missing_centroid": null
+  },
+  {
+    "ball": "W1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 101.08000740000006,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin228",
+      "228",
+      "W1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.05191535536483376,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.9425393932828866,
+    "standard_0p2_circle_exposed_fraction": 0.8053948076976907,
+    "mask_edge_radius_from_land_center": 0.09383650000006583,
+    "missing_centroid": [
+      34.101057389386156,
+      100.99911626559712
+    ]
+  },
+  {
+    "ball": "W2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 101.08000740000006,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin229",
+      "229",
+      "W2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031415138011443015,
+    "new_mask_core_fraction": 0.9897872919489537,
+    "new_estimated_finished_core_fraction": 0.989787291948954,
+    "standard_0p2_circle_exposed_fraction": 0.989787291948954,
+    "mask_edge_radius_from_land_center": 0.0994623412122911,
+    "missing_centroid": [
+      33.64038766889462,
+      101.08210081200887
+    ]
+  },
+  {
+    "ball": "W20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 101.08000740000006,
+    "nets": [
+      "ASM_PRXN1"
+    ],
+    "pinlabels": [
+      "PRXN1",
+      "pin230",
+      "230",
+      "W20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.0994625755265252,
+    "missing_centroid": [
+      25.3597673986666,
+      101.08210081199753
+    ]
+  },
+  {
+    "ball": "W21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 101.08000740000006,
+    "nets": [
+      "ASM_PRXP1"
+    ],
+    "pinlabels": [
+      "PRXP1",
+      "pin231",
+      "231",
+      "W21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.05191764740365156,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 0.9995209127329155,
+    "standard_0p2_circle_exposed_fraction": 0.8681686901426355,
+    "mask_edge_radius_from_land_center": 0.10197209999992651,
+    "missing_centroid": [
+      25.04586404158136,
+      101.08810397427186
+    ]
+  },
+  {
+    "ball": "Y1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 101.54000740000005,
+    "nets": [
+      "ASM_URXN1"
+    ],
+    "pinlabels": [
+      "URXN1",
+      "pin232",
+      "232",
+      "Y1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.05191764740365392,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 0.9997393933900323,
+    "standard_0p2_circle_exposed_fraction": 0.868168724655208,
+    "mask_edge_radius_from_land_center": 0.10199149999994007,
+    "missing_centroid": [
+      33.98855311724988,
+      101.54154443409801
+    ]
+  },
+  {
+    "ball": "Y2",
+    "shape": "circle",
+    "x": 33.64,
+    "y": 101.54000740000005,
+    "nets": [
+      "ASM_URXP1"
+    ],
+    "pinlabels": [
+      "URXP1",
+      "pin233",
+      "233",
+      "Y2"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031415138011443015,
+    "new_mask_core_fraction": 0.9897872919489537,
+    "new_estimated_finished_core_fraction": 0.989787291948954,
+    "standard_0p2_circle_exposed_fraction": 0.989787291948954,
+    "mask_edge_radius_from_land_center": 0.09947974336573273,
+    "missing_centroid": [
+      33.64038766888924,
+      101.54022061787859
+    ]
+  },
+  {
+    "ball": "Y3",
+    "shape": "circle",
+    "x": 33.18,
+    "y": 101.54000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin234",
+      "234",
+      "Y3"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.03141313533815055,
+    "new_mask_core_fraction": 0.9969851342945449,
+    "new_estimated_finished_core_fraction": 0.9891548363167476,
+    "standard_0p2_circle_exposed_fraction": 0.9891548363167476,
+    "mask_edge_radius_from_land_center": 0.09887711381067997,
+    "missing_centroid": [
+      33.17405362129622,
+      101.53413853444984
+    ]
+  },
+  {
+    "ball": "Y4",
+    "shape": "circle",
+    "x": 32.72,
+    "y": 101.54000740000005,
+    "nets": [
+      "ASM_XO"
+    ],
+    "pinlabels": [
+      "XO",
+      "pin235",
+      "235",
+      "Y4"
+    ],
+    "nominal_land_area": 0.03141513801144298,
+    "old_core_exposed_area": 0.031413168354722965,
+    "new_mask_core_fraction": 0.9970710578264349,
+    "new_estimated_finished_core_fraction": 0.9891187998199714,
+    "standard_0p2_circle_exposed_fraction": 0.9891187998199714,
+    "mask_edge_radius_from_land_center": 0.09892947658806854,
+    "missing_centroid": [
+      32.71538173664188,
+      101.54638620903397
+    ]
+  },
+  {
+    "ball": "Y5",
+    "shape": "circle",
+    "x": 32.26,
+    "y": 101.54000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin236",
+      "236",
+      "Y5"
+    ],
+    "nominal_land_area": 0.031415138011442995,
+    "old_core_exposed_area": 0.031413978110066486,
+    "new_mask_core_fraction": 0.9917085585562962,
+    "new_estimated_finished_core_fraction": 0.9875358445433071,
+    "standard_0p2_circle_exposed_fraction": 0.9875358445433071,
+    "mask_edge_radius_from_land_center": 0.09893929868746505,
+    "missing_centroid": [
+      32.27258901025125,
+      101.54229354628751
+    ]
+  },
+  {
+    "ball": "Y6",
+    "shape": "circle",
+    "x": 31.8,
+    "y": 101.54000740000005,
+    "nets": [
+      "ASM_CC2"
+    ],
+    "pinlabels": [
+      "CC2",
+      "pin237",
+      "237",
+      "Y6"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413573088459434,
+    "new_mask_core_fraction": 0.9933883893753246,
+    "new_estimated_finished_core_fraction": 0.9873986670912175,
+    "standard_0p2_circle_exposed_fraction": 0.9873986670912175,
+    "mask_edge_radius_from_land_center": 0.0973896247665018,
+    "missing_centroid": [
+      31.78378480963464,
+      101.53553100260046
+    ]
+  },
+  {
+    "ball": "Y7",
+    "shape": "circle",
+    "x": 31.34,
+    "y": 101.54000740000005,
+    "nets": [],
+    "pinlabels": [
+      "REFCLK_N3",
+      "pin238",
+      "238",
+      "Y7"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.1244991442980669,
+    "missing_centroid": [
+      31.33993982263377,
+      101.5402280503361
+    ]
+  },
+  {
+    "ball": "Y8",
+    "shape": "circle",
+    "x": 30.88,
+    "y": 101.54000740000005,
+    "nets": [
+      "ASM_REFCLK_N0"
+    ],
+    "pinlabels": [
+      "REFCLK_N0",
+      "pin239",
+      "239",
+      "Y8"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413168354722895,
+    "new_mask_core_fraction": 0.9967609169631566,
+    "new_estimated_finished_core_fraction": 0.9888818840488764,
+    "standard_0p2_circle_exposed_fraction": 0.9888818840488764,
+    "mask_edge_radius_from_land_center": 0.0988478117066425,
+    "missing_centroid": [
+      30.871677235540016,
+      101.54744845042075
+    ]
+  },
+  {
+    "ball": "Y9",
+    "shape": "circle",
+    "x": 30.42,
+    "y": 101.54000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin240",
+      "240",
+      "Y9"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413884321209465,
+    "new_mask_core_fraction": 0.9920501935972394,
+    "new_estimated_finished_core_fraction": 0.9871796718318548,
+    "standard_0p2_circle_exposed_fraction": 0.9871796718318548,
+    "mask_edge_radius_from_land_center": 0.09878110928278246,
+    "missing_centroid": [
+      30.4250647315715,
+      101.53929068766378
+    ]
+  },
+  {
+    "ball": "Y10",
+    "shape": "circle",
+    "x": 29.96,
+    "y": 101.54000740000005,
+    "nets": [],
+    "pinlabels": [
+      "REFCLK_N2",
+      "pin241",
+      "241",
+      "Y10"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716087,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716087,
+    "mask_edge_radius_from_land_center": 0.12449427767156977,
+    "missing_centroid": [
+      29.960682010146474,
+      101.54022805034094
+    ]
+  },
+  {
+    "ball": "Y11",
+    "shape": "circle",
+    "x": 29.5,
+    "y": 101.54000740000005,
+    "nets": [],
+    "pinlabels": [
+      "REFCLK_N1",
+      "pin242",
+      "242",
+      "Y11"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031412770840488206,
+    "new_mask_core_fraction": 0.9999999999999998,
+    "new_estimated_finished_core_fraction": 0.9901279038716084,
+    "standard_0p2_circle_exposed_fraction": 0.9901279038716084,
+    "mask_edge_radius_from_land_center": 0.12449908368493338,
+    "missing_centroid": [
+      29.50008023648677,
+      101.54022805033874
+    ]
+  },
+  {
+    "ball": "Y12",
+    "shape": "circle",
+    "x": 29.04,
+    "y": 101.54000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin243",
+      "243",
+      "Y12"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141320306184987,
+    "new_mask_core_fraction": 0.9964961096712253,
+    "new_estimated_finished_core_fraction": 0.9886954586269648,
+    "standard_0p2_circle_exposed_fraction": 0.9886954586269648,
+    "mask_edge_radius_from_land_center": 0.09872759999994686,
+    "missing_centroid": [
+      29.03974385895637,
+      101.55208307770236
+    ]
+  },
+  {
+    "ball": "Y13",
+    "shape": "circle",
+    "x": 28.580000000000002,
+    "y": 101.54000740000005,
+    "nets": [
+      "ASM_PRXN3"
+    ],
+    "pinlabels": [
+      "PRXN3",
+      "pin244",
+      "244",
+      "Y13"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141316835472258,
+    "new_mask_core_fraction": 0.9970623020199838,
+    "new_estimated_finished_core_fraction": 0.9891220005410593,
+    "standard_0p2_circle_exposed_fraction": 0.9891220005410593,
+    "mask_edge_radius_from_land_center": 0.09893466290372241,
+    "missing_centroid": [
+      28.57513780405969,
+      101.54639016902037
+    ]
+  },
+  {
+    "ball": "Y14",
+    "shape": "circle",
+    "x": 28.12,
+    "y": 101.54000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin245",
+      "245",
+      "Y14"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031413559631379824,
+    "new_mask_core_fraction": 0.9956963227264823,
+    "new_estimated_finished_core_fraction": 0.988652715890092,
+    "standard_0p2_circle_exposed_fraction": 0.988652715890092,
+    "mask_edge_radius_from_land_center": 0.09890567851720902,
+    "missing_centroid": [
+      28.120647168756506,
+      101.55172893959276
+    ]
+  },
+  {
+    "ball": "Y15",
+    "shape": "circle",
+    "x": 27.66,
+    "y": 101.54000740000005,
+    "nets": [
+      "ASM_PTXP3"
+    ],
+    "pinlabels": [
+      "PTXP3",
+      "pin246",
+      "246",
+      "Y15"
+    ],
+    "nominal_land_area": 0.04908615314287938,
+    "old_core_exposed_area": 0.0490824553769848,
+    "new_mask_core_fraction": 0.809890052916092,
+    "new_estimated_finished_core_fraction": 0.8098900529160925,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000004,
+    "mask_edge_radius_from_land_center": 0.112485018177311,
+    "missing_centroid": [
+      27.6600093722511,
+      101.54001677225179
+    ]
+  },
+  {
+    "ball": "Y16",
+    "shape": "circle",
+    "x": 27.2,
+    "y": 101.54000740000005,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin247",
+      "247",
+      "Y16"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141320306184987,
+    "new_mask_core_fraction": 0.9961527106185287,
+    "new_estimated_finished_core_fraction": 0.9883438359623389,
+    "standard_0p2_circle_exposed_fraction": 0.9883438359623389,
+    "mask_edge_radius_from_land_center": 0.09867140212173185,
+    "missing_centroid": [
+      27.200036971709334,
+      101.55455542319456
+    ]
+  },
+  {
+    "ball": "Y17",
+    "shape": "circle",
+    "x": 26.740000000000002,
+    "y": 101.54000740000005,
+    "nets": [
+      "ASM_PTXP2"
+    ],
+    "pinlabels": [
+      "PTXP2",
+      "pin248",
+      "248",
+      "Y17"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141323594107824,
+    "new_mask_core_fraction": 0.9964389846545952,
+    "new_estimated_finished_core_fraction": 0.9890777733567607,
+    "standard_0p2_circle_exposed_fraction": 0.9890777733567607,
+    "mask_edge_radius_from_land_center": 0.09893141389898434,
+    "missing_centroid": [
+      26.735627505112053,
+      101.53387824003339
+    ]
+  },
+  {
+    "ball": "Y18",
+    "shape": "circle",
+    "x": 26.28,
+    "y": 101.54000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin249",
+      "249",
+      "Y18"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9897872919489473,
+    "new_estimated_finished_core_fraction": 0.9897872919489465,
+    "standard_0p2_circle_exposed_fraction": 0.9897872919489465,
+    "mask_edge_radius_from_land_center": 0.09947445989904173,
+    "missing_centroid": [
+      26.280930405329826,
+      101.5402206178903
+    ]
+  },
+  {
+    "ball": "Y19",
+    "shape": "circle",
+    "x": 25.82,
+    "y": 101.54000740000005,
+    "nets": [
+      "ASM_PRXP2"
+    ],
+    "pinlabels": [
+      "PRXP2",
+      "pin250",
+      "250",
+      "Y19"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.03141322200220591,
+    "new_mask_core_fraction": 0.9961119652579841,
+    "new_estimated_finished_core_fraction": 0.9888062461526591,
+    "standard_0p2_circle_exposed_fraction": 0.9888062461526591,
+    "mask_edge_radius_from_land_center": 0.09892784835126796,
+    "missing_centroid": [
+      25.82055217033096,
+      101.52944012634707
+    ]
+  },
+  {
+    "ball": "Y20",
+    "shape": "circle",
+    "x": 25.36,
+    "y": 101.54000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin251",
+      "251",
+      "Y20"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415138011443064,
+    "new_mask_core_fraction": 0.9882444027096957,
+    "new_estimated_finished_core_fraction": 0.9862196654226025,
+    "standard_0p2_circle_exposed_fraction": 0.9862196654226025,
+    "mask_edge_radius_from_land_center": 0.0985233848653529,
+    "missing_centroid": [
+      25.358564045396943,
+      101.53575735483305
+    ]
+  },
+  {
+    "ball": "Y21",
+    "shape": "rotated_pill",
+    "x": 24.9,
+    "y": 101.54000740000005,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin252",
+      "252",
+      "Y21"
+    ],
+    "nominal_land_area": 0.05192476328833998,
+    "old_core_exposed_area": 0.0519208981879146,
+    "new_mask_core_fraction": 1.0000000000000009,
+    "new_estimated_finished_core_fraction": 1.000000000000001,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000007,
+    "mask_edge_radius_from_land_center": 0.10199149999994006,
+    "missing_centroid": null
+  },
+  {
+    "ball": "AA1",
+    "shape": "rotated_pill",
+    "x": 34.1,
+    "y": 102.00000740000004,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin253",
+      "253",
+      "AA1"
+    ],
+    "nominal_land_area": 0.05192476328833999,
+    "old_core_exposed_area": 0.051916284047907574,
+    "new_mask_core_fraction": 1.0,
+    "new_estimated_finished_core_fraction": 1.0,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000009,
+    "mask_edge_radius_from_land_center": 0.10198549999995521,
+    "missing_centroid": null
+  },
+  {
+    "ball": "AA2",
+    "shape": "rotated_pill",
+    "x": 33.64,
+    "y": 102.00000740000004,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin254",
+      "254",
+      "AA2"
+    ],
+    "nominal_land_area": 0.05192476328834211,
+    "old_core_exposed_area": 0.0519162840051942,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9999999999999999,
+    "standard_0p2_circle_exposed_fraction": 1.000000000000001,
+    "mask_edge_radius_from_land_center": 0.10196429999999879,
+    "missing_centroid": null
+  },
+  {
+    "ball": "AA3",
+    "shape": "rotated_pill",
+    "x": 33.18,
+    "y": 102.00000740000004,
+    "nets": [],
+    "pinlabels": [
+      "REXT",
+      "pin255",
+      "255",
+      "AA3"
+    ],
+    "nominal_land_area": 0.05192476328834212,
+    "old_core_exposed_area": 0.051920702560966384,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9996920345448834,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000009,
+    "mask_edge_radius_from_land_center": 0.10197029999999785,
+    "missing_centroid": [
+      33.18924484640031,
+      101.84676270130768
+    ]
+  },
+  {
+    "ball": "AA4",
+    "shape": "rotated_pill",
+    "x": 32.72,
+    "y": 102.00000740000004,
+    "nets": [
+      "ASM_XI"
+    ],
+    "pinlabels": [
+      "XI",
+      "pin256",
+      "256",
+      "AA4"
+    ],
+    "nominal_land_area": 0.05192476328834211,
+    "old_core_exposed_area": 0.0519154163248447,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.942629106316405,
+    "standard_0p2_circle_exposed_fraction": 0.8052870105923811,
+    "mask_edge_radius_from_land_center": 0.09383230000000253,
+    "missing_centroid": [
+      32.639033406771446,
+      101.9993006374465
+    ]
+  },
+  {
+    "ball": "AA5",
+    "shape": "rotated_pill",
+    "x": 32.26,
+    "y": 102.00000740000004,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin257",
+      "257",
+      "AA5"
+    ],
+    "nominal_land_area": 0.05192476328834212,
+    "old_core_exposed_area": 0.05191541632484466,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9423546355104263,
+    "standard_0p2_circle_exposed_fraction": 0.8053446323403798,
+    "mask_edge_radius_from_land_center": 0.09377810000000153,
+    "missing_centroid": [
+      32.34110935547367,
+      102.00079531640579
+    ]
+  },
+  {
+    "ball": "AA6",
+    "shape": "rotated_pill",
+    "x": 31.8,
+    "y": 102.00000740000004,
+    "nets": [
+      "ASM_CC1"
+    ],
+    "pinlabels": [
+      "CC1",
+      "pin258",
+      "258",
+      "AA6"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.051919231157479775,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9996885800451263,
+    "standard_0p2_circle_exposed_fraction": 0.8681686539822959,
+    "mask_edge_radius_from_land_center": 0.10196289999999664,
+    "missing_centroid": [
+      31.81216537938561,
+      101.84741234167723
+    ]
+  },
+  {
+    "ball": "AA7",
+    "shape": "rotated_pill",
+    "x": 31.34,
+    "y": 102.00000740000004,
+    "nets": [],
+    "pinlabels": [
+      "REFCLK_P3",
+      "pin259",
+      "259",
+      "AA7"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484357,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.999331499371936,
+    "standard_0p2_circle_exposed_fraction": 0.8681686790180163,
+    "mask_edge_radius_from_land_center": 0.10196889999999571,
+    "missing_centroid": [
+      31.349349325961846,
+      102.01154626787378
+    ]
+  },
+  {
+    "ball": "AA8",
+    "shape": "rotated_pill",
+    "x": 30.880000000000003,
+    "y": 102.00000740000004,
+    "nets": [
+      "ASM_REFCLK_P0"
+    ],
+    "pinlabels": [
+      "REFCLK_P0",
+      "pin260",
+      "260",
+      "AA8"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484295,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9426832830970139,
+    "standard_0p2_circle_exposed_fraction": 0.8053924118783052,
+    "mask_edge_radius_from_land_center": 0.09380830000000273,
+    "missing_centroid": [
+      30.798864850053853,
+      101.99924755707364
+    ]
+  },
+  {
+    "ball": "AA9",
+    "shape": "rotated_pill",
+    "x": 30.42,
+    "y": 102.00000740000004,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin261",
+      "261",
+      "AA9"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484359,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9423644721684445,
+    "standard_0p2_circle_exposed_fraction": 0.8053434241757028,
+    "mask_edge_radius_from_land_center": 0.09377669999999583,
+    "missing_centroid": [
+      30.501203676342076,
+      102.00084301419231
+    ]
+  },
+  {
+    "ball": "AA10",
+    "shape": "rotated_pill",
+    "x": 29.96,
+    "y": 102.00000740000004,
+    "nets": [],
+    "pinlabels": [
+      "REFCLK_P2",
+      "pin262",
+      "262",
+      "AA10"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484359,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993249731733453,
+    "standard_0p2_circle_exposed_fraction": 0.868168647356703,
+    "mask_edge_radius_from_land_center": 0.10196149999999804,
+    "missing_centroid": [
+      29.972072878271266,
+      102.01139169907893
+    ]
+  },
+  {
+    "ball": "AA11",
+    "shape": "rotated_pill",
+    "x": 29.5,
+    "y": 102.00000740000004,
+    "nets": [],
+    "pinlabels": [
+      "REFCLK_P1",
+      "pin263",
+      "263",
+      "AA11"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484359,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9993304075466091,
+    "standard_0p2_circle_exposed_fraction": 0.868168673663653,
+    "mask_edge_radius_from_land_center": 0.1019674999999971,
+    "missing_centroid": [
+      29.50986877380222,
+      102.0115206132148
+    ]
+  },
+  {
+    "ball": "AA12",
+    "shape": "rotated_pill",
+    "x": 29.04,
+    "y": 102.00000740000004,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin264",
+      "264",
+      "AA12"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.051920412669238955,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9998931868764251,
+    "standard_0p2_circle_exposed_fraction": 0.8686781483022787,
+    "mask_edge_radius_from_land_center": 0.10197350000000327,
+    "missing_centroid": [
+      29.03922705749117,
+      101.94580823406149
+    ]
+  },
+  {
+    "ball": "AA13",
+    "shape": "rotated_pill",
+    "x": 28.580000000000002,
+    "y": 102.00000740000004,
+    "nets": [
+      "ASM_PRXP3"
+    ],
+    "pinlabels": [
+      "PRXP3",
+      "pin265",
+      "265",
+      "AA13"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.051915416324843214,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9423756633268431,
+    "standard_0p2_circle_exposed_fraction": 0.8149098917146881,
+    "mask_edge_radius_from_land_center": 0.09382910000000777,
+    "missing_centroid": [
+      28.499299551232088,
+      101.9999993408121
+    ]
+  },
+  {
+    "ball": "AA14",
+    "shape": "rotated_pill",
+    "x": 28.12,
+    "y": 102.00000740000004,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin266",
+      "266",
+      "AA14"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191541632484355,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9426534421365409,
+    "standard_0p2_circle_exposed_fraction": 0.8053473929160213,
+    "mask_edge_radius_from_land_center": 0.09378129999999629,
+    "missing_centroid": [
+      28.201560267677777,
+      102.00011323972451
+    ]
+  },
+  {
+    "ball": "AA15",
+    "shape": "circle",
+    "x": 27.66,
+    "y": 102.00000740000004,
+    "nets": [
+      "ASM_PTXN3"
+    ],
+    "pinlabels": [
+      "PTXN3",
+      "pin267",
+      "267",
+      "AA15"
+    ],
+    "nominal_land_area": 0.04908615314287938,
+    "old_core_exposed_area": 0.0490824553769848,
+    "new_mask_core_fraction": 0.809890052916092,
+    "new_estimated_finished_core_fraction": 0.8098900529160925,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000004,
+    "mask_edge_radius_from_land_center": 0.11247963930136652,
+    "missing_centroid": [
+      27.660009372250983,
+      102.00004233293491
+    ]
+  },
+  {
+    "ball": "AA16",
+    "shape": "rotated_pill",
+    "x": 27.2,
+    "y": 102.00000740000004,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin268",
+      "268",
+      "AA16"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191889631847351,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9999999999999998,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000004,
+    "mask_edge_radius_from_land_center": 0.10197209999999757,
+    "missing_centroid": null
+  },
+  {
+    "ball": "AA17",
+    "shape": "rotated_pill",
+    "x": 26.740000000000002,
+    "y": 102.00000740000004,
+    "nets": [
+      "ASM_PTXN2"
+    ],
+    "pinlabels": [
+      "PTXN2",
+      "pin269",
+      "269",
+      "AA17"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191628400519314,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9999999999999998,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000007,
+    "mask_edge_radius_from_land_center": 0.10195269999999468,
+    "missing_centroid": null
+  },
+  {
+    "ball": "AA18",
+    "shape": "rotated_pill",
+    "x": 26.28,
+    "y": 102.00000740000004,
+    "nets": [
+      "GND",
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin270",
+      "270",
+      "AA18"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.05191713913086926,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9995536716090001,
+    "standard_0p2_circle_exposed_fraction": 0.868168633215657,
+    "mask_edge_radius_from_land_center": 0.10195870000000085,
+    "missing_centroid": [
+      26.297886074100283,
+      102.09994316096228
+    ]
+  },
+  {
+    "ball": "AA19",
+    "shape": "rotated_pill",
+    "x": 25.82,
+    "y": 102.00000740000004,
+    "nets": [
+      "ASM_PRXN2"
+    ],
+    "pinlabels": [
+      "PRXN2",
+      "pin271",
+      "271",
+      "AA19"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.051916284005193186,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9999999999999998,
+    "standard_0p2_circle_exposed_fraction": 1.0000000000000007,
+    "mask_edge_radius_from_land_center": 0.10196469999999991,
+    "missing_centroid": null
+  },
+  {
+    "ball": "AA20",
+    "shape": "rotated_pill",
+    "x": 25.36,
+    "y": 102.00000740000004,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin272",
+      "272",
+      "AA20"
+    ],
+    "nominal_land_area": 0.051924763288341,
+    "old_core_exposed_area": 0.051920829756734024,
+    "new_mask_core_fraction": 1.0000000000000004,
+    "new_estimated_finished_core_fraction": 0.9996409663757194,
+    "standard_0p2_circle_exposed_fraction": 0.9739775187438348,
+    "mask_edge_radius_from_land_center": 0.10197069999999898,
+    "missing_centroid": [
+      25.368257620981005,
+      102.15282356868607
+    ]
+  },
+  {
+    "ball": "AA21",
+    "shape": "circle",
+    "x": 24.9,
+    "y": 102.00000740000004,
+    "nets": [
+      "GNDA"
+    ],
+    "pinlabels": [
+      "GNDA",
+      "pin273",
+      "273",
+      "AA21"
+    ],
+    "nominal_land_area": 0.03141513801144304,
+    "old_core_exposed_area": 0.031415137985367436,
+    "new_mask_core_fraction": 0.9885124492727395,
+    "new_estimated_finished_core_fraction": 0.9865538217011366,
+    "standard_0p2_circle_exposed_fraction": 0.9865538217011366,
+    "mask_edge_radius_from_land_center": 0.0986299477474142,
+    "missing_centroid": [
+      24.90442112454518,
+      102.00607002903443
+    ]
+  }
+]

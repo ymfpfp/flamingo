@@ -1,0 +1,47 @@
+{
+  "source_file": "AS_USB4_260410_00_00_00.bin",
+  "source_sha256": "43e772c54d79c41baf64303e3f246733535aec8b637023a0ff017b5823420469",
+  "body_length": 98006,
+  "body_sha256": "f59d1f9db2453860da152144a29d145830d04b97ffba9680ff0be541467ab869",
+  "wrapper_checks_passed": true,
+  "body_start_in_file": 4,
+  "initial_vector_observations": [
+    {
+      "cpu_address_hex": "0x0",
+      "first_3_bytes": "024dda",
+      "instruction": "LJMP",
+      "destination_hex": "0x4dda"
+    },
+    {
+      "cpu_address_hex": "0x3",
+      "first_3_bytes": "021621",
+      "instruction": "LJMP",
+      "destination_hex": "0x1621"
+    },
+    {
+      "cpu_address_hex": "0xb",
+      "first_3_bytes": "f07d19"
+    },
+    {
+      "cpu_address_hex": "0x13",
+      "first_3_bytes": "024ffa",
+      "instruction": "LJMP",
+      "destination_hex": "0x4ffa"
+    },
+    {
+      "cpu_address_hex": "0x1b",
+      "first_3_bytes": "1fff90"
+    },
+    {
+      "cpu_address_hex": "0x23",
+      "first_3_bytes": "4ff090"
+    },
+    {
+      "cpu_address_hex": "0x2b",
+      "first_3_bytes": "900ab6"
+    }
+  ],
+  "bank_mapping_verified": false,
+  "string_count": 127,
+  "analysis_scope": "Container integrity, raw body extraction, initial 8051 jump decoding and ASCII strings only. No execution, hardware test or Flamingo compatibility validation."
+}

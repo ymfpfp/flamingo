@@ -1,12 +1,27 @@
 {
-  "revision": "1.7",
+  "revision": "1.8",
   "footprint": {
     "circularLandDiameterMm": 0.2,
     "circularSolderMaskMarginMm": 0.025,
     "oblongSolderMaskMarginMm": 0.01,
     "solderPasteMarginMm": 0,
     "outerPitchMm": 0.46,
-    "oblongWidthMm": 0.1778
+    "oblongWidthMm": 0.1778,
+    "localNeckMask": {
+      "balls": [
+        "V1",
+        "W1",
+        "P1",
+        "R1",
+        "AA13",
+        "AA14",
+        "AA4",
+        "AA5",
+        "AA8",
+        "AA9"
+      ],
+      "marginMm": 0
+    }
   },
   "escape": {
     "innerArrayNets": [
@@ -17,11 +32,12 @@
       "VCCL",
       "VDD"
     ],
-    "outerEscapeTraceWidthMm": 0.0762,
+    "outerEscapeTraceWidthMm": 0.095,
     "innerDogboneOffsetMm": 0.325,
     "viaCopperDiameterMm": 0.25,
     "viaDrillMm": 0.15,
-    "minimumMaskWebMm": 0.1
+    "minimumMaskWebMm": 0.1,
+    "outerEscapeMinimumPadToTraceMm": 0.09
   },
   "assembly": {
     "bridgeStencilThicknessMm": 0.06,
@@ -69,9 +85,9 @@
         "RX1",
         "TX2"
       ],
-      "widthMm": 0.0762,
+      "widthMm": 0.095,
       "matchedLengthPerConductorMm": 0.955269,
-      "padToTraceClearanceMm": 0.1,
+      "padToTraceClearanceMm": 0.09,
       "vendorAcceptanceReceived": false
     },
     "signalViaCountsPerConductor": {
@@ -240,11 +256,11 @@
     },
     "directTopNeck": {
       "pair": "RX3",
-      "widthMm": 0.0762,
+      "widthMm": 0.095,
       "positiveLengthMm": 0.794155,
       "negativeLengthMm": 0.794155,
-      "padToTraceClearanceMm": 0.1,
-      "note": "Equal narrow arclengths retain the original BGA clearance; the N suffix is widened to normal width. Complete drawn lengths remain matched; this is not electrical-delay matching."
+      "padToTraceClearanceMm": 0.09,
+      "note": "Equal 0.095 mm neck arclengths preserve the reviewed centerlines. Only the listed neighboring BGA pads use a 0.09 mm local pad-to-trace allowance; all other copper retains the ordinary rules. Drawn matching does not establish full electrical channel matching."
     },
     "maxPlanarSkewMm": 0.025,
     "vendorAcceptanceReceived": false,
@@ -282,7 +298,7 @@
       "CLOCK_XO_BRIDGE",
       "CLOCK_REFCLK_N_PHY"
     ],
-    "neckWidthMm": 0.0762,
+    "neckWidthMm": 0.095,
     "componentLayer": "top",
     "vendorAcceptanceReceived": false,
     "fullChannelSiVerified": false,
@@ -308,5 +324,15 @@
     "twoSidedAssemblyRequired": false,
     "powerRoutingAndPdnReviewComplete": false,
     "fullChannelSiVerified": false
+  },
+  "wideningReview": {
+    "dateLocal": "2026-10-29",
+    "traceCount": 8,
+    "maskPadCount": 10,
+    "minimumMeasuredPadAndMaskToTraceGapMm": 0.0936,
+    "sourceReview": "manufacturing/fine-trace-fee-review-2026-10-29.json",
+    "feeAudit": "manufacturing/jlcpcb-widening-fee-audit-2026-10-29.json",
+    "manufacturerAccepted": false,
+    "savingConfirmed": false
   }
 }

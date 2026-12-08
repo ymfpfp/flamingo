@@ -38,16 +38,16 @@ const pads = json.filter(e => e.type === "pcb_smtpad" && e.pcb_component_id === 
 });
 if (pads.length !== 273) throw new Error(`Expected 273 pads, found ${pads.length}`);
 const countBy = key => Object.fromEntries([...new Set(pads.map(p => p[key]))].map(k => [k, pads.filter(p => p[key] === k).length]));
-const corridor = width => ({traceWidthMm: width,
+const corridor = (width, maskMargin = process.footprint.oblongSolderMaskMarginMm) => ({traceWidthMm: width,
   padClearanceMm: +( (process.footprint.outerPitchMm - process.footprint.oblongWidthMm - width) / 2).toFixed(6),
-  maskClearanceMm: +( (process.footprint.outerPitchMm - process.footprint.oblongWidthMm - width) / 2 - process.footprint.oblongSolderMaskMarginMm).toFixed(6)});
+  maskClearanceMm: +( (process.footprint.outerPitchMm - process.footprint.oblongWidthMm - width) / 2 - maskMargin).toFixed(6)});
 const report = {
   status: "escape planning; stackup selected; no escape copper",
   stackup,
   component: {center: component.center, rotation: component.rotation, layers: 6},
   counts: {total: pads.length, active: pads.filter(p => p.active).length, byRegion: countBy("region"), byCategory: countBy("category"), bySignal: countBy("signal")},
-  corridor: {global: corridor(rules.minimumMm.traceWidth), candidate: corridor(process.escape.outerEscapeTraceWidthMm), requiredPadClearanceMm: rules.minimumMm.padToTrace,
-    candidateLocallyEnabled: false, note: "Centered straight passage between adjacent perimeter oblongs; not a complete escape proof."},
+  corridor: {global: corridor(rules.minimumMm.traceWidth), candidate: corridor(process.escape.outerEscapeTraceWidthMm, process.footprint.localNeckMask.marginMm), requiredPadClearanceMm: rules.minimumMm.padToTrace, localBgaMinimumPadClearanceMm: rules.bgaFanoutReferenceMm.padToTrace,
+    candidateLocallyEnabled: true, note: "Centered straight passage between adjacent perimeter oblongs; not a complete escape proof."},
   candidateVia: {drillMm: process.escape.viaDrillMm, copperMm: process.escape.viaCopperDiameterMm,
     dogboneDxMm: process.escape.innerDogboneOffsetMm, dogboneDyMm: process.escape.innerDogboneOffsetMm,
     status: "candidate only; all neighboring pads, vias, drill clearances and plane antipads must be checked"},

@@ -71,7 +71,7 @@ test("USB2 reaches both USB-C contact rows with matched copper and no more than 
   assert.ok(auditUsb2Routing(changed).failures.some(f=>f.includes("P/N skew")));
 });
 
-test("3 mil necks are matched and confined to the four direct top BGA launches", () => {
+test("widened BGA necks are matched and confined to the four direct top launches", () => {
   const audit = auditUsb4Routing(json);
   for (const pair of ["RX1", "TX2"]) {
     const conductors = audit.conductors.filter(c => c.name.startsWith(pair));
@@ -83,7 +83,7 @@ test("3 mil necks are matched and confined to the four direct top BGA launches",
     const changed = structuredClone(json);
     const source = changed.find(e => e.type === "source_trace" && e.name === "USB4_RX1_P_PHY_A");
     const trace = changed.find(e => e.type === "pcb_trace" && e.source_trace_id === source.source_trace_id);
-    assert.equal(trace.route[0].width, 0.0762);
+    assert.equal(trace.route[0].width, 0.095);
     if (mutation === "width") trace.route[0].width = 0.07;
     if (mutation === "bounds") trace.route[0].x = 33;
     if (mutation === "layer") trace.route[0].layer = "bottom";

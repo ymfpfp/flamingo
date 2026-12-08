@@ -1,0 +1,74 @@
+{
+  "reviewDateLocal": "2026-11-10",
+  "conclusion": "The lost:67 count and BGA mask edits do not provide a reason to reject the CAM geometry after physical comparison. Exact proprietary comparison-point identities are not recoverable from this archive.",
+  "copperAudit": {
+    "method": "Sequential ODB++ copper operations with explicit contour holes; connected copper polygons joined through drill centers; all component pad centers sampled; one-to-one original/final group correspondence.",
+    "componentPadPositions": 851,
+    "positionsTestedAcrossSides": 896,
+    "originalExposedCopperGroups": 231,
+    "productionExposedCopperGroups": 231,
+    "oneToOneMappedGroups": 231,
+    "missingPadPositions": 0,
+    "splitOriginalGroups": 0,
+    "mergedProductionGroups": 0,
+    "originalTopExposedIslands": 850,
+    "productionTopExposedIslands": 849,
+    "originalBottomExposedIslands": 43,
+    "productionBottomExposedIslands": 43,
+    "entirelyHiddenOriginalExposedIsland": {
+      "areaMm2": 0.00098323539251159,
+      "centroidMm": [
+        26.229945,
+        96.214946
+      ],
+      "sourceViaMm": [
+        26.21,
+        96.3300074
+      ],
+      "sourceViaPurpose": "PDN_BGA_H17 connectivity; GND",
+      "adjacentComponentPad": "ASM2464PDX H18 GND",
+      "interpretation": "Small fringe of an adjacent ground via previously exposed through H18 soldermask aperture; not a component land."
+    },
+    "camComparisonCounts": {
+      "break_": 0,
+      "extra": 0,
+      "lost": 67,
+      "short": 0
+    },
+    "camPointIdentityLimitation": "Archive stores comparison counts but no extracted net-point list or per-point report. Independent physical matches cannot establish the exact 67 proprietary CAM point records."
+  },
+  "maskAudit": {
+    "ordinaryCircularLands": 195,
+    "minimumOrdinaryCoreAreaExposedFraction": 0.986838956281162,
+    "oblongLands": 76,
+    "minimumOblongCoreAreaExposedFraction": 1.0,
+    "minimumMaskWebMm": 0.1574546,
+    "requiredMaskWebMm": 0.1,
+    "specialTx3Balls": [
+      "Y15",
+      "AA15"
+    ],
+    "specialTx3OpeningDiameterMm": 0.224993,
+    "interpretation": "The original0.250mm mask opening surrounds a nominal0.200mm copper land. Comparing mask-opening areas overstates solder-joint area change. Most clipping removes clearance outside the intended land. The two0.25mm TX3 lands have equal0.225mm openings, larger than ordinary0.20mm lands.",
+    "inverseEtchEstimateLimitation": "Uniform copper erosion is not a validated finished-pad model; compensation varies between circles, oblongs and local geometry. Do not treat the estimated finished fractions in the raw pad file as measured pad losses."
+  },
+  "historyScope": "Local Codex Flamingo chats, October30-November5,2026; user emails and assistant replies were read separately.",
+  "historyConclusion": {
+    "controlTraceWideningPreviouslyReviewed": true,
+    "controlTraceReplyConfirmedSent": false,
+    "bgaMaskChangesPreviouslyConfirmedInChats": false,
+    "bgaStencilScopePreviouslyReviewed": true,
+    "factoryCombinedBgaProcessAcceptanceLocated": false,
+    "xclkOrientationPreviouslyReviewed": true
+  },
+  "sources": [
+    "https://www.jlc.com/portal/server_guide_59772.html",
+    "https://jlcpcb.com/blog/basic-design-of-solder-mask"
+  ],
+  "remainingUnknowns": [
+    "The archive stores only the aggregate67lost count, not individual comparison-point records.",
+    "No user message confirms that the drafted email replies were sent; this review did not inspect a mailbox.",
+    "Final combined BGA stencil and filled/capped process acceptance is not recorded in the reviewed chats."
+  ],
+  "orderApprovalSubmitted": false
+}

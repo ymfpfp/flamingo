@@ -1,0 +1,88 @@
+{
+  "reviewDateLocal": "2026-11-09",
+  "disposition": "Hold confirmation pending supplier clarification; no proven copper open or short identified by the final supplier comparison.",
+  "supplierArchive": "/Users/jc/Downloads/flamingo-gerbers-2026-10-30_Y12.zip",
+  "supplierArchiveSha256": "749816eff3bf1ce60e7907f9d9f35e4e1771f81edaf092294468e0be7c468a76",
+  "baselineArchive": "dist/atx-c477841-replacement-2026-10-30/flamingo-gerbers-2026-10-30.zip",
+  "baselineArchiveSha256": "ec75df902cccdc84714719d58e2d62ef9f7f5bc1c6abdc757144644183a08e1a",
+  "embeddedOriginalMembersByteIdentical": 15,
+  "alignment": {
+    "productionXOffsetMm": 9,
+    "productionYOffsetMm": 0
+  },
+  "geometry": {
+    "boardWidthMm": 52.5,
+    "boardHeightMm": 123.62,
+    "panelWidthMm": 70.5,
+    "sideRailWidthMm": 9,
+    "connectorRecessRetained": true,
+    "viasRetained": 685,
+    "viaDiametersUnchanged": true,
+    "viaFillSelections": 685,
+    "openPlatedHolesRetainedAndExcludedFromFill": 45,
+    "nonPlatedHolesRetained": 4,
+    "usbShellSlotsRetained": 8,
+    "nonPolygonTopSmtPadCentresRetained": 805,
+    "bridgeBgaPadCentresRetained": 273
+  },
+  "constructionMetadata": {
+    "copperLayers": 6,
+    "nominalThicknessMm": 1.6,
+    "finish": "ENIG",
+    "solderMask": "green",
+    "laminateFamily": "NP-155F",
+    "outerCopperOz": 1,
+    "innerCopperOz": 0.5,
+    "outerDielectricMm": 0.0994,
+    "coreMm": 0.55,
+    "centrePrepregMm": 0.1088,
+    "explicitViaDescription": "resin plugged",
+    "copperCappingExplicitlyConfirmed": false,
+    "factoryCoreDk": 4.41,
+    "localCoreDk": 4.6
+  },
+  "impedanceMetadata": {
+    "differentialOhms": 85,
+    "tolerancePercent": 10,
+    "factoryCalculatedDifferentialOhms": 85.29,
+    "differentialWidthMil": 4.85,
+    "differentialGapMil": 3.94,
+    "singleEndedWidthOriginalMil": 5,
+    "singleEndedWidthRecommendedMil": 5.9,
+    "singleEndedTargetOhms": 50,
+    "factoryCalculatedSingleEndedOhms": 50.35,
+    "note": "Control-trace impedance retuning is separate from etch compensation; previous approval is not established by this archive."
+  },
+  "finalSupplierNetComparison": {
+    "timestampAsRecorded": "2026-11-04 13:06:28.766312",
+    "affectSoldermask": true,
+    "break": 0,
+    "short": 0,
+    "extra": 0,
+    "lost": 67,
+    "interpretation": "The 67 lost features require explanation; they are not evidence of 67 broken connections."
+  },
+  "bgaMaskChanges": {
+    "roundOpeningsReducedFrom025To0198984Mm": 57,
+    "twoOtherPins": [
+      "Y15",
+      "AA15"
+    ],
+    "twoOtherPinsMaskDiameterOriginalMm": 0.3,
+    "twoOtherPinsMaskDiameterProductionMm": 0.224993,
+    "additionalNonCircularClippingObserved": true,
+    "warningTimestampAsRecorded": "2026-11-04 12:59:08",
+    "warningTranslation": "Top mask openings and finished BGA pads below 0.20 mm exceed the script process threshold; inspect via-in-pad to BGA pad offset.",
+    "copperArtworkCompensationMm": 0.05,
+    "interpretation": "These changes require fabrication and assembly acceptance; threshold rounding may contribute to the warning. A failed solder joint is not established."
+  },
+  "assembly": {
+    "matchingLocalCplPositions": 157,
+    "matchingLocalCplAllTop": true,
+    "supplierPacketContainsBomOrCpl": false,
+    "supplierAssemblyPlacementsVerified": false
+  },
+  "scope": "Review of supplier production package against the final October 30 prototype fabrication export. No design changes, order approval, or supplier messages were performed.",
+  "followupReview": "followup-2026-11-10/review.json",
+  "followupDisposition": "The lost:67 count and BGA mask edits do not provide a reason to reject the CAM geometry after physical comparison. Exact proprietary comparison-point identities are not recoverable from this archive."
+}

@@ -422,5 +422,15 @@
     "newFeederTypes": 0,
     "assemblyPopulationUnchanged": true,
     "quoteQualification": "Standard silkscreen and unpopulated plated wire holes are held within the existing process quote; revised supplier quote still required."
+  },
+  "laterFineTraceSurchargeReview": {
+    "record": "manufacturing/fine-trace-fee-review-2026-10-29.json",
+    "additionalAmountRequestedUsd": "40.50",
+    "includedInEarlier459p47Projection": false,
+    "feeBreakdownConfirmed": false,
+    "waiverConfirmed": false,
+    "newLayoutOrFilesIssued": true,
+    "widenedExportRecord": "manufacturing/current-export-2026-10-29.json",
+    "newSavingConfirmed": false
   }
 }

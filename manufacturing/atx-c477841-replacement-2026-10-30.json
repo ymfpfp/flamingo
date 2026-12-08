@@ -1,0 +1,296 @@
+{
+  "dateLocal": "2026-10-30",
+  "candidate": {
+    "jlcpcb": "C477841",
+    "manufacturer": "Ckmtw",
+    "mpn": "5557R-2*12P",
+    "url": "https://jlcpcb.com/partdetail/C477841",
+    "unitPriceUSD": 0.9276,
+    "extraPerBoardUSD": 0.218,
+    "extraTwoBoardsUSD": 0.436,
+    "stockDisplayed": 338,
+    "availableOrderQtyDisplayed": 310,
+    "assemblyType": "Wave Soldering",
+    "pcbaType": "Economic and Standard",
+    "assemblyFootprintAndModelPresent": true,
+    "downloadedAssets": {
+      "A_5557R_2_12P.obj": {
+        "bytes": 91913,
+        "sha256": "9a229af81fbe7f4098759650d4d3c417bdd31ae913314bae521e7cc335e50b08"
+      },
+      "A_5557R_2_12P.tsx": {
+        "bytes": 5923,
+        "sha256": "ece7817754c78e3952a0a9bb2240016dc57227444ee14dfd34cc94c2cea370d7"
+      },
+      "A_5557R_2_12P.step": {
+        "bytes": 3045323,
+        "sha256": "5a610d388f0c4ee1e2fa906bad448a1f55b4f8f719f7f07ec077fef0c4267c98"
+      }
+    }
+  },
+  "libraryEvidence": {
+    "lookupEndpoint": "https://easyeda.com/api/components/searchByNumbers",
+    "footprintEndpoint": "https://easyeda.com/api/components/searchByUuids",
+    "rendererSource": "https://modules.lceda.cn/smt-gl-engine/3.12.6.3847d61c/smt-gl-engine.js",
+    "checks": {
+      "C19077219": {
+        "footprintUuid": "3abcc4605cc54c52ac530e20cdcf8cca",
+        "modelUuid": "1721ccfa0e6d49c4aab3a7c400d76106",
+        "pads": 24,
+        "assemblyBodyShapes": 1,
+        "assemblyPinShapes": 36,
+        "linkedModels": [
+          "1721ccfa0e6d49c4aab3a7c400d76106"
+        ]
+      },
+      "C477841": {
+        "footprintUuid": "c2f5a8aace374312a7e8701c430cca1a",
+        "modelUuid": "3f5052bfd67a453e8f7f1d743af27880",
+        "pads": 24,
+        "assemblyBodyShapes": 1,
+        "assemblyPinShapes": 24,
+        "linkedModels": [
+          "3f5052bfd67a453e8f7f1d743af27880"
+        ]
+      },
+      "C492347": {
+        "footprintUuid": "769774fd564245c6937c864daaae75f8",
+        "modelUuid": "659d4b2046354ef2bab91b2dcd6792b9",
+        "pads": 24,
+        "assemblyBodyShapes": 1,
+        "assemblyPinShapes": 26,
+        "linkedModels": [
+          "659d4b2046354ef2bab91b2dcd6792b9"
+        ]
+      },
+      "C492361": {
+        "footprintUuid": "77e40dce458f4858a5b88e10c996daa7",
+        "modelUuid": "a3f8aedfc2cd4a88b42e468422a4f66a",
+        "pads": 24,
+        "assemblyBodyShapes": 1,
+        "assemblyPinShapes": 36,
+        "linkedModels": [
+          "a3f8aedfc2cd4a88b42e468422a4f66a"
+        ]
+      },
+      "C53198398": {
+        "footprintUuid": "367d4e378ee94e29a011f3c8578404d3",
+        "modelUuid": "305aeacfcd8f43ffbce8c7f49d631fc6",
+        "pads": 24,
+        "assemblyBodyShapes": 0,
+        "assemblyPinShapes": 0,
+        "linkedModels": [
+          "305aeacfcd8f43ffbce8c7f49d631fc6"
+        ]
+      },
+      "C55061743": {
+        "footprintUuid": "f3cb073ca32c47f687ade1d625da2398",
+        "modelUuid": "",
+        "pads": 24,
+        "assemblyBodyShapes": 1,
+        "assemblyPinShapes": 36,
+        "linkedModels": []
+      }
+    }
+  },
+  "physicalScreen": {
+    "pinCount": 24,
+    "pitchMM": 4.2,
+    "rowSpacingMM": 5.5,
+    "currentRatingA": 7,
+    "temperatureC": [
+      -25,
+      85
+    ],
+    "housingWidthNominalMM": 51.7,
+    "housingDepthMM": 12.8,
+    "recommendedHoleMM": 1.55,
+    "existingHoleMM": 1.8,
+    "noLocatingPegs": true,
+    "holeGridMaxErrorMM": 0.0002540000000017528,
+    "candidateToBoardOriginYTranslationMM": 3.749970274999999,
+    "atxPinToCatalogPadMapping": {
+      "1": 2,
+      "2": 4,
+      "3": 6,
+      "4": 8,
+      "5": 10,
+      "6": 12,
+      "7": 14,
+      "8": 16,
+      "9": 18,
+      "10": 20,
+      "11": 22,
+      "12": 24,
+      "13": 1,
+      "14": 3,
+      "15": 5,
+      "16": 7,
+      "17": 9,
+      "18": 11,
+      "19": 13,
+      "20": 15,
+      "21": 17,
+      "22": 19,
+      "23": 21,
+      "24": 23
+    },
+    "keying": "Existing 24-position model mating-face cavity pattern visually matches reviewed standard ATX pattern. Family PDF depicts 20-position example.",
+    "datasheetUrl": "https://datasheet.lcsc.com/datasheet/pdf/0784eeb8baaa7d6b47cf0bd7963b4e59.pdf?productCode=C477841"
+  },
+  "limitations": [
+    "Source retains standard ATX numbering; all 24 interleaved catalog-pad mappings and CAD lead centres verified.",
+    "Order checkout was not exercised. Library presence supports avoiding missing-model notice but is not a contractual lead-time guarantee.",
+    "Physical sample fit and supplier assembly review remain unperformed."
+  ],
+  "productionFilesChanged": true,
+  "externalDesignFilesUploaded": false,
+  "supplierContacted": false,
+  "reference": "ATX",
+  "authorization": "User: ok replace and make sure that all tests run and there is no significant downgrade",
+  "previous": {
+    "manufacturerPartNumber": "W-5557R24P-B000",
+    "jlcpcb": "C55061743"
+  },
+  "replacement": {
+    "manufacturerPartNumber": "5557R-2*12P",
+    "jlcpcb": "C477841"
+  },
+  "status": "Replaced; regression, whole-board routing/DRC, native checks and manufacturing export verified. Existing hardware qualification findings remain open.",
+  "boardHardwareQualified": false,
+  "comparison": {
+    "sameRatings": {
+      "currentA": 7,
+      "temperatureC": [
+        -25,
+        85
+      ],
+      "initialContactResistanceMaxOhm": 0.01,
+      "afterEnvironmentContactResistanceMaxOhm": 0.02,
+      "pcbThicknessRecommendationMM": [
+        0.8,
+        1.6
+      ],
+      "dielectricWithstandVACMin": 1500,
+      "insulationResistanceMOhmMin": 1000
+    },
+    "retention": "Both connectors have no PCB locating pegs. Support the socket during mating and unmating.",
+    "bodyNominalMM": {
+      "previous": [
+        51.8,
+        13.0
+      ],
+      "new": [
+        51.7,
+        12.8
+      ]
+    },
+    "drawingDetail": "New drawing does not specify contact plating thickness or a contact-current temperature derating curve. No long-term equivalence is inferred.",
+    "holes": "Same 24 centres; board 1.8 mm holes exceed new recommended 1.55 +/-0.05 mm. This increases insertion clearance and solder-fill volume; physical assembly qualification remains unperformed.",
+    "expectedElectricalImpact": "No significant downgrade expected at the accepted planned steady loads, based on identical ratings and unchanged board connectivity/copper.",
+    "voltageRatingChange": {
+      "previousV": 300,
+      "newV": 250,
+      "highestBoardRailV": 12,
+      "assessment": "Lower nominal connector voltage rating, with ample margin over the ATX rails; no material effect on intended board operation."
+    },
+    "contactMaterialAndFinish": "The older C477841 family drawing does not state contact material, finish or plating thickness. The previous C55061743 drawing states brass with tin plating. Contact-resistance limits match; metallurgy and lifetime equivalence are not established."
+  },
+  "orderPlaced": false,
+  "placementExport": {
+    "policy": "Use actual JLC library origin by matching all 24 assembly-library pads to the routed ATX holes, with explicit ATX-to-catalog numbering.",
+    "nativeComponentOriginToLibraryOriginOffsetMM": {
+      "x": 0,
+      "y": 3.7499671
+    },
+    "expectedNativeCplXYMM": [
+      26.025,
+      13.07
+    ],
+    "expectedJlcCplXYMM": [
+      26.025,
+      16.82
+    ],
+    "reason": "The native CPL uses the retained custom footprint origin; the JLC assembly footprint is centred on the 24-pin array. A BOM-only change would preserve a 3.75 mm placement-origin mismatch.",
+    "geometryChanged": false,
+    "rotationDegrees": 0,
+    "verificationStatus": "Passed: all 24 JLC library pads align to routed holes after final CSV rounding.",
+    "finalCplXYMM": [
+      26.025,
+      16.82
+    ],
+    "maximumPadToHoleCentreErrorMM": 0.00027760785291511064,
+    "finalCplSha256": "b5e712d28de3b47c874ecc7724e302f560bcaddef60a04dc352a9a14fa30dffa"
+  },
+  "modelEnvelopeReview": "dist/atx-c477841-replacement-2026-10-30/model-envelope-review.json",
+  "sourceBoardSha256": "b7a96d5c2819b15b17ab51171a3788d69375f29b1a7dcc916d4f812d752696b5",
+  "verification": {
+    "regression": {
+      "passed": 195,
+      "skipped": 0,
+      "failed": 0,
+      "files": 45,
+      "expects": 326,
+      "log": "dist/atx-c477841-replacement-2026-10-30/campaign/logs/regression.log"
+    },
+    "typecheckPassed": true,
+    "netlistPassed": true,
+    "boardValidationPassed": true,
+    "nativeSchematicPlacementPassed": true,
+    "nativeAtxPlacementPassed": true,
+    "nativeGerberShortsPassed": true,
+    "nativePcbStylePassed": true,
+    "globalPlacementCommandExitCode": 1,
+    "globalPlacementDrcErrors": 0,
+    "globalPlacementDrcWarnings": 0,
+    "globalPlacementHeuristic": "Unchanged C_VDD_28 180-degree suggestion; nonpolar capacitor already routed. Source, placement and copper identical. No new actionable placement violation.",
+    "allPcbElementsIdentical": true,
+    "electricalConnectivityIdentical": true,
+    "allComponentsTop": true,
+    "positions": 157,
+    "simulationComparison": {
+      "numericAndBooleanFieldsCompared": 117213,
+      "allFunctionalResultsIdentical": true,
+      "report": "dist/atx-c477841-replacement-2026-10-30/simulation-comparison.json"
+    },
+    "fullCampaign": {
+      "stagesRun": 25,
+      "completedSuccessfully": 24,
+      "failedStages": [
+        "schematic"
+      ],
+      "reason": "Same pre-existing buck-inductor 10%-drop qualification criterion; old and new results identical.",
+      "inputChanges": [],
+      "boardUnchanged": true,
+      "report": "dist/atx-c477841-replacement-2026-10-30/campaign/report.html",
+      "execution": "dist/atx-c477841-replacement-2026-10-30/campaign/execution.json"
+    },
+    "newFailuresComparedWithPreviousSelection": [],
+    "nativeUiExport": true,
+    "exportVerificationPassed": true,
+    "exportFiles": {
+      "flamingo-gerbers-2026-10-30.zip": "ec75df902cccdc84714719d58e2d62ef9f7f5bc1c6abdc757144644183a08e1a",
+      "flamingo-bom-2026-10-30.csv": "c8105bbba684629d50f704e7ca2fbe34ebc419601e728e27b827d8da66ea5631",
+      "flamingo-cpl-2026-10-30.csv": "b5e712d28de3b47c874ecc7724e302f560bcaddef60a04dc352a9a14fa30dffa"
+    },
+    "manufacturingWarningCount": 238,
+    "hardwareQualified": false,
+    "fabricationReady": false
+  },
+  "localReview": "dist/atx-c477841-replacement-2026-10-30/review.html",
+  "externalReview": {
+    "status": "User declined external review; local review only",
+    "filesUploaded": false,
+    "supplierContacted": false
+  },
+  "existingBoardFindings": [
+    "VDD transient margin remains open",
+    "Power cycling does not guarantee a bridge reset",
+    "Rapid 12 V return exceeds the modeled pulse envelope",
+    "The 3.3 V switch baseline needs graph-boundary interpretation",
+    "Cooling must cover the accepted power allowance",
+    "Signal integrity still needs complete channel models",
+    "VCCL retains the separate 3 A conductor finding",
+    "Buck-inductor qualification remains incomplete"
+  ]
+}

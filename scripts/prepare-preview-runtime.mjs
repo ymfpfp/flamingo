@@ -36,6 +36,29 @@ export function patchFileLoading(source) {
   return source.replace(serialFileLoader, parallelFileLoader);
 }
 
+// Comlink sends progress callbacks and the render result over separate ports.
+// A delayed callback can arrive after completion and restore the busy indicator.
+export function patchRenderCompletion(source) {
+  const replacements = [
+    ['qe.on("asyncEffect:start",Xe=>{const Gt=',
+      'qe.on("asyncEffect:start",Xe=>{if(Ge.completed||!Te())return;const Gt='],
+    ['qe.on("asyncEffect:end",Xe=>{const Gt=',
+      'qe.on("asyncEffect:end",Xe=>{if(Ge.completed||!Te())return;const Gt='],
+    ['qe.on("board:renderPhaseStarted",Xe=>{Ge.lastRenderEvent=',
+      'qe.on("board:renderPhaseStarted",Xe=>{if(Ge.completed||!Te())return;Ge.lastRenderEvent='],
+    ['Ge.progress=1,Ne||Y({...Ge}),I(!1)',
+      'Ge.completed=!0,Ge.progress=1,Ne||Y({...Ge}),I(!1)'],
+  ];
+  for (const [before, after] of replacements) {
+    if (source.includes(after)) continue;
+    if (source.split(before).length !== 2) {
+      throw new Error("The preview runtime changed; review the render-completion patch.");
+    }
+    source = source.replace(before, after);
+  }
+  return source;
+}
+
 const copperConnectivityReplacements = [
   ['Twt=(t,e)=>{if(Array.isArray(e)){',
     'Twt=(t,e,batch)=>{if(Array.isArray(e)){'],
@@ -131,9 +154,9 @@ if (import.meta.main) {
   const source = readFileSync(require.resolve("tscircuit/browser"), "utf8");
   mkdirSync(".tscircuit", {recursive: true});
   const output = resolve(".tscircuit/preview-runtime.min.js");
-  const patched = patchEmbeddedCircuitWorker(
+  const patched = patchRenderCompletion(patchEmbeddedCircuitWorker(
     patchCopperPourObstacleFiltering(patchCopperPourConnectivity(patchFileLoading(patchCameraRestore(source)))),
-  );
+  ));
   writeFileSync(output, patched);
-  console.log("Prepared preview runtime with camera, file-loading, and copper-fill fixes.");
+  console.log("Prepared preview runtime with camera, file-loading, copper-fill, and render-completion fixes.");
 }

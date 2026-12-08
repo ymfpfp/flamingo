@@ -20,7 +20,11 @@ import {usbGuardBands, usbShieldFences} from "lib/usb-shielding";
 import {pcieConnectorRules, preparePcieConnectorRouting} from "lib/pcie-connector-routing";
 import {usb4Rules, usb4TraceRules} from "lib/high-speed-rules";
 import {configureSilkscreenFont} from "lib/silkscreen-font";
+import {addCapacitorPolarityMarkings} from "lib/capacitor-polarity";
+import {addRailProbeArrows} from "lib/rail-probe-markings";
 import {BoardArtwork} from "components/BoardArtwork";
+import {VoltageRailLabels} from "components/VoltageRailLabels";
+import {PowerCircuitLabels} from "components/PowerCircuitLabels";
 import {PsuStatusAccess,PsuStatusAccessRouting} from "components/PsuStatusAccess";
 import {ControlRouting, controlNetProperties, type ControlAutorouting} from "components/ControlRouting";
 import {ControlSupportRoutes} from "components/ControlSupportRoutes";
@@ -42,7 +46,7 @@ import {Usb4Lanes, usb4Signals} from "components/Usb4Lanes";
 import {UsbVbusSense} from "components/UsbVbusSense";
 import {A_0402WGF0000TCE} from "imports/A_0402WGF0000TCE";
 import {RT0402BRD0710KL} from "imports/RT0402BRD0710KL";
-import {A_39301240} from "imports/A_39301240";
+import {ATX_5557R_2X12P} from "imports/ATX_5557R_2X12P";
 import {CL10B104KB8NNNC} from "imports/CL10B104KB8NNNC";
 import {CL05B224KO5NNNC} from "imports/CL05B224KO5NNNC";
 import ASM2464PDX from "imports/ASM2464PDX";
@@ -195,6 +199,9 @@ function bottomLeftGroupLayout(controlRoutingEnabled = false, preview = true) {
         if (element.type === "pcb_silkscreen_rect") db.pcb_silkscreen_rect.delete(element.pcb_silkscreen_rect_id);
         if (element.type === "pcb_silkscreen_line") db.pcb_silkscreen_line.delete(element.pcb_silkscreen_line_id);
       }
+      // Add filled marks at the final part positions, after outline removal.
+      addCapacitorPolarityMarkings(board);
+      addRailProbeArrows(board);
     };
   };
   return {addPart, nativeGroups, looseOffsets, attachBoard, controlRoutingEnabled,
@@ -349,6 +356,8 @@ export default function Board({controlAutorouting, omitControlNets=[], preview=t
       schLayout={{ layoutMode: "none" }}
     >
       <BoardArtwork/>
+      <VoltageRailLabels/>
+      <PowerCircuitLabels/>
       <net name="GND"/>
       <PowerDistributionSurfaceCopper/>
       <SlotPowerSurfaceCopper/>
@@ -356,7 +365,7 @@ export default function Board({controlAutorouting, omitControlNets=[], preview=t
           L2 uses a 0.204 mm cutout margin to support the CC2 connector escape. */}
       <copperpour name="GND_L2" connectsTo="net.GND" layer="inner1" clearance="0.2mm" padMargin={.16} cutoutMargin={.204} boardEdgeMargin="0.2mm"/>
       <copperpour name="GND_L5" connectsTo="net.GND" layer="inner4" clearance="0.2mm" padMargin={.16} cutoutMargin={.215} boardEdgeMargin="0.2mm"/>
-      {/* Preserve the larger circular-hole margin at the two ATX locating pegs.
+      {/* Preserve the larger margin at the two legacy, now unused ATX holes.
           Their polygon approximation needs more allowance than the USB cutout. */}
       {[2.9248994,49.1249594].map(x=><Fragment key={`atx-l2-hole-${x}`}>
         <keepout shape="circle" layer="inner1" pcbX={x} pcbY={6.769926}
@@ -958,7 +967,7 @@ export default function Board({controlAutorouting, omitControlNets=[], preview=t
       </schematicsheet>
       <schematicsheet name="power" sheetIndex={3} sheetSize="ANSI_B">
         <schematicsection name="ATX_START" displayName="ATX Input and Automatic Start"/>
-        <A_39301240
+        <ATX_5557R_2X12P
           name="ATX"
           // Right-angle connector faces the bottom edge, opposite the bracket.
           schSectionName="ATX_START"

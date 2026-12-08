@@ -1,0 +1,93 @@
+FOLLOW-UP: The November10 physical review supersedes the initial lost:67 and BGA-mask concerns below. Read followup-2026-11-10/review.txt before using this document.
+
+JLCPCB production-file review — Flamingo Y12
+Review date: November 9, 2026
+
+Decision: Hold confirmation pending supplier clarification.
+
+The final supplier comparison reports no opens or shorts. It also reports
+67 lost features. The BGA mask has changed. These results need an explanation
+before this revision receives approval. They do not prove an electrical fault.
+
+Verified against the final October 30 C477841 fabrication export:
+
+- All 15 files inside the supplier's YG original ZIP match the release byte-for-byte.
+- The board remains 52.50 x 123.62 mm. Two 9 mm rails make a 70.50 mm panel.
+- The USB connector recess remains present.
+- All 685 vias remain at their original centres, with unchanged diameters.
+- The sk layer selects all 685 vias for filling and excludes the 45 open plated holes.
+- All 45 plated component holes and four NPTH centres remain.
+- All eight USB connector shell slots remain. Hole artwork includes machining
+  allowances: approximately +0.15 mm for component holes and +0.05 mm for NPTH.
+- All 805 nonpolygon top SMT pad centres remain in copper and mask.
+  These include all 273 ASM2464PDX BGA pad centres.
+- CAM metadata specifies six layers, nominal 1.6 mm, ENIG, green mask,
+  NP-155F material, 1 oz outer copper and 0.5 oz inner copper.
+- The physical dielectric recipe matches the selected stackup.
+  The factory core Dk is 4.41; the local record uses 4.6.
+- Both outer differential profiles retain 85 ohms +/-10%, with a factory
+  calculation of 85.29 ohms. Width and gap remain 4.85 and 3.94 mil.
+
+Items that need supplier clarification:
+
+1. BGA mask changes and warnings
+
+   57 round openings change from 0.250 mm to 0.198984 mm. Two other openings,
+   Y15 and AA15, change from 0.300 mm to 0.224993 mm. Other openings have
+   irregular clipping. See bga-mask-comparison.png and bga-mask-measurements.json.
+
+   At 12:59:08 on November 4, the CAM script warns about mask openings and
+   finished BGA pads below 0.20 mm. It also calls for a via-to-pad offset check.
+   The artwork includes 0.05 mm copper etch compensation. Threshold rounding
+   can contribute to the warning, so the warning alone does not prove a defect.
+   Obtain acceptance of the actual finished pad and mask geometry for assembly.
+
+2. Final comparison result
+
+   At 13:06:28 on November 4, the final orig-to-edit comparison records:
+   break: 0; short: 0; extra: 0; lost: 67. Solder mask affects this comparison.
+
+   Ask the engineer to identify the lost features and provide either a clean
+   result or an explanation for each accepted difference. Do not interpret
+   lost: 67 as 67 missing nets or 67 open connections.
+
+3. Via-in-pad construction
+
+   Resin plugging is explicit. Copper capping and planarization are not explicit
+   in the supplied metadata. The local BGA process requires epoxy-filled and
+   copper-capped vias. Obtain confirmation of the required finished construction.
+
+4. Single-ended trace width changes
+
+   The CAM metadata recommends changing 50 ohm control traces from 5.0 mil
+   to 5.9 mil finished width, approximately 0.127 mm to 0.150 mm.
+   A separate etch allowance makes the artwork wider again.
+   This affects general control traces, rather than the 85 ohm differential pairs.
+   Ask the engineer to document this adjustment and confirm clearance checks.
+
+Assembly scope:
+
+The matching local CPL has 157 positions, all on top. This supplier archive has
+no BOM or CPL, so it cannot verify JLCPCB's final part placement or orientation.
+This review does not replace the existing prototype qualification work.
+
+Evidence and method:
+
+The review used ZIP member comparison, Gerber parsing, drill and pad-centre
+matching, mask geometry measurements, and job-specific CAM log excerpts.
+The sanitized excerpt excludes unrelated jobs present in the internal archive.
+No design files were changed. No approval or supplier message was submitted.
+
+Source archive SHA-256:
+749816eff3bf1ce60e7907f9d9f35e4e1771f81edaf092294468e0be7c468a76
+
+Original release ZIP SHA-256:
+ec75df902cccdc84714719d58e2d62ef9f7f5bc1c6abdc757144644183a08e1a
+
+Manufacturer references:
+https://jlcpcb.com/help/article/how-to-confirm-the-production-file
+https://jlcpcb.com/help/article/pcb-via-covering
+
+JLCPCB identifies ok as the processed files and YG as the uploaded original.
+Its sk layer identifies holes selected for filling; that layer alone does not
+specify the full finished via construction.

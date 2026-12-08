@@ -1,0 +1,34 @@
+I2026-11-04 13:06:27.939059     [5744] rect from：127.0.0.1,port:53795, buf:{
+	"app_call_time" : 46,
+	"param_check_time" : 0,
+	"result" : true,
+	"success" : true,
+	"time" : 46
+}
+ 
+I2026-11-04 13:06:27.939059     [5744] m_socket:2508,send to：127.0.0.1,port:53795, name:script_step_net_compare,arg:{
+	"affect_soldermask" : true,
+	"comparestep" : "edit",
+	"forbidden_ui" : true,
+	"inner_resize" : 0.0,
+	"refstep" : "orig",
+	"resize" : 0.0
+}
+
+I2026-11-04 13:06:28.766312     [5744] rect from：127.0.0.1,port:53795, buf:{
+	"app_call_time" : 829,
+	"param_check_time" : 0,
+	"result" : 
+	{
+		"break" : 0,
+		"extra" : 0,
+		"lost" : 67,
+		"short" : 0
+	},
+	"success" : true,
+	"time" : 829
+}
+ 
+
+Final BGA opening warning from job-local script log:
+2026-11-04 12:59:08  bga开窗制作:ts 存在小于0.20mm尺寸的开窗超制程能力，自行确认是否需问客处理<br>存在成品bga小于0.20mm,超制成能力，自行问客<br>盘中孔与bga pad偏位,请仔细检查<br>

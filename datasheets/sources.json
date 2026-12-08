@@ -182,10 +182,8 @@
       "manufacturer_part_number": "39301240",
       "manufacturer": "Molex",
       "component_file": "imports/A_39301240.tsx",
-      "placed_on_board": true,
-      "board_references": [
-        "ATX"
-      ],
+      "placed_on_board": false,
+      "board_references": [],
       "documents": [
         {
           "file": "39301240.pdf",
@@ -204,6 +202,56 @@
           "notes": "Manufacturer sales drawing 55690002-SD, revision A, released 2018-02-22; includes 39-30-1240 in the variant table."
         }
       ]
+    },
+    {
+      "manufacturer_part_number": "W-5557R24P-B000",
+      "manufacturer": "Ckmtw (Shenzhen Cankemeng)",
+      "component_file": "imports/W_5557R24P_B000.tsx",
+      "placed_on_board": false,
+      "board_references": [],
+      "documents": [
+        {
+          "file": "W-5557R24P-B000.pdf",
+          "source_url": "https://datasheet.lcsc.com/datasheet/pdf/55b28209bf54becb3a3f37b3fb874a00.pdf?productCode=C55061743",
+          "pages": 1,
+          "sha256": "89a9ea6b4a3bf1516854000fb6853ab089de7c59e7b0a1950bc5c064c1183583",
+          "notes": "Manufacturer 5557R drawing, 2024-04-07. Lists 24-pin W-5557R24P-B000, 4.2 mm pitch, 5.5 mm row spacing and recommended 1.8 mm holes."
+        }
+      ],
+      "footprint_review": {
+        "reviewed_on": "2026-10-30",
+        "jlcpcb": "C55061743",
+        "status": "Pin pattern, numbering and ATX keyed pattern match; physical, thermal and assembly qualification remains pending.",
+        "notes": "Existing validated copper, holes, placement, assembly outline and courtyard retained. Two unused legacy NPTH holes retained. No old Molex CAD model retained.",
+        "review_file": "../manufacturing/atx-replacement-2026-10-30.json"
+      },
+      "replacement_note": "Replaced by C477841 / 5557R-2*12P on 2026-10-30 to use an existing assembly footprint and model."
+    },
+    {
+      "manufacturer_part_number": "5557R-2*12P",
+      "manufacturer": "Ckmtw (Shenzhen Cankemeng)",
+      "component_file": "imports/ATX_5557R_2X12P.tsx",
+      "placed_on_board": true,
+      "board_references": [
+        "ATX"
+      ],
+      "documents": [
+        {
+          "file": "5557R-2x12P.pdf",
+          "source_url": "https://datasheet.lcsc.com/datasheet/pdf/0784eeb8baaa7d6b47cf0bd7963b4e59.pdf?productCode=C477841",
+          "origin": "downloaded",
+          "pages": 1,
+          "sha256": "0b80779f12ad1aaf085fc0073c39d12c42a80de446b2ec8440b6c8a43b22e0ba",
+          "notes": "Manufacturer Ckmtw-5557-0011 rev A, 2008-04-07; family drawing 2\u201324 positions. 4.2 mm pitch, 5.5 mm PCB row spacing, 7 A, -25 to +85 C, initial 10 milliohm and post-environment 20 milliohm maximum. Recommends 1.55 +/-0.05 mm holes; existing routed 1.8 mm holes retained."
+        }
+      ],
+      "footprint_review": {
+        "reviewed_on": "2026-10-30",
+        "jlcpcb": "C477841",
+        "notes": "Preserve explicit ATX numbering and routed copper/holes; catalog pad numbering is interleaved. Real existing assembly footprint and model verified through public renderer lookup. Two unused NPTH holes retained.",
+        "review_file": "../manufacturing/atx-c477841-replacement-2026-10-30.json",
+        "status": "Passed local source, 24-pin mapping, CAD lead alignment and export verification. Physical assembly and lifetime qualification remain open."
+      }
     },
     {
       "manufacturer_part_number": "XL-1608SURC-06",

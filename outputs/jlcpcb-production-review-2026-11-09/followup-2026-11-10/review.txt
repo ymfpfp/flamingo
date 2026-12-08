@@ -1,0 +1,127 @@
+Flamingo JLCPCB CAM follow-up — November 10, 2026
+
+Conclusion
+
+I would not reject the CAM geometry because of the lost:67 count or the BGA
+mask edits. The physical comparison finds no missing component pad or changed
+pad connectivity. The mask edits retain essentially all ordinary nominal lands.
+This revises the initial assessment, which treated those findings as unresolved holds.
+
+What the 67 count does and does not mean
+
+The CAM log saves only four totals: break 0, short 0, extra 0, lost 67.
+It does not save the 67 extracted point records or their coordinates.
+The exact 67 proprietary CAM records therefore cannot be enumerated from this ZIP.
+
+JLC's documentation distinguishes lost extracted network points from opens.
+Different extraction algorithms and redundant via points can cause such differences.
+This supports an extraction-point explanation; it does not identify the 67 records.
+
+I rebuilt the physical connectivity from the ODB++ copper and drill geometry,
+including sequential clear/dark operations and holes in filled regions:
+
+- All 851 component pad positions remain: 806 SMT lands and 45 plated holes.
+- Checking plated holes on both sides gives 896 pad-side checks.
+- All 231 original exposed copper groups map one-to-one to the 231 final groups.
+- No sampled component pad is missing. No original group splits or final group merges.
+- This establishes unchanged component-pad connectivity in the supplied artwork.
+
+The physical exposed-island check finds one completely covered item, not 67:
+a 0.000983 mm2 fringe of a ground via beside ASM2464PDX H18/GND.
+Its centroid is (26.229945, 96.214946) mm. The via is PDN_BGA_H17 at
+(26.21, 96.3300074) mm. The neighboring mask previously exposed that fringe.
+It is not a component solder land, and covering it is benign.
+
+Top exposed islands change 850 to 849; bottom exposed islands remain 43.
+All other original exposed islands retain physical overlap with final exposure.
+The audit does not support describing the 67 as deleted pads, removed mask
+openings, missing nets, or the 57 smaller BGA apertures plus ten other features.
+
+BGA mask assessment
+
+The 57 round openings change from 0.250 mm to 0.198984 mm. The ordinary intended
+copper land is 0.200 mm. Thus the initial 36.65% mask-area reduction is not a
+36.65% reduction in the intended solder-land area.
+
+Measured against the source footprint:
+
+- All 195 ordinary circular lands retain 98.68–100% of their nominal core area.
+- All 76 oblong lands remain 100% unmasked.
+- The minimum mask web is 0.15745 mm, above the 0.10 mm project requirement.
+- All 273 BGA pad centres remain. No BGA mask openings merge.
+
+Most irregular clipping removes the mask-clearance fringe around a nominal
+land. The sub-0.20 mm opening warning corresponds to about 1 micrometre of
+diameter difference for the 57 openings; it is not proof of an assembly defect.
+JLC documents 1:1 mask openings for multilayer LDI production.
+
+Y15/PTXP3 and AA15/PTXN3 are a separate case. Their special 0.25 mm copper
+lands had 0.30 mm mask openings. Both final openings are 0.224993 mm.
+That exposes approximately 81% of the special land area, while retaining all
+of a normal 0.20 mm core. The two openings are equal and remain larger than
+ordinary lands. This is reasonable geometry for the nominal 0.23 mm balls.
+I found no ASMedia circular-land requirement that this contradicts.
+
+Copper artwork includes process compensation. Circular BGA and oblong pads
+use different allowances. Uniformly eroding every final copper edge would
+produce misleading finished-pad loss estimates. The raw per-pad JSON includes
+such estimates for investigation; they are not measured finished-pad dimensions.
+
+Previous Codex correspondence
+
+The search covered local Flamingo Codex chats dated October 30 through November 5.
+It found these relevant discussions:
+
+November 2 — Explain how to fill the JLCPCB form
+Thread 01a18f28-4c2e-7431-92c3-7e4a64031583
+
+The factory proposed 5 to 5.9 mil control-trace widening, retaining the 85 ohm
+differential geometry and stackup JLC06161H-3313. The assistant recommended
+accepting the change on the 17 identified control nets, subject to clearance
+checks and retained pad/BGA neckdowns. It drafted a reply.
+This control-width change was already reviewed; it should not be presented
+as a new unexplained change. No user message confirms the reply was sent.
+
+November 2 — Clarify JLCPCB stencil requirements
+Thread 01a19d5a-353b-7a93-8bb5-07fa51b2a357
+
+Grace asked which component needed the proposed 0.06 mm stepped stencil.
+The assistant drafted an ASM2464PDX-only answer and asked for confirmation
+of the complete land/mask/paste/filled-capped-via process. That email asks
+for clarification; it is not the factory's acceptance of the process.
+
+November 5 — Check SMT component polarity
+Thread 01a1aecf-d697-7463-b2e2-eaf83789f44a
+
+XCLK's orientation was verified, and the assistant drafted approval for
+XCLK as shown. This does not approve BGA mask edits or all production files.
+
+No recorded approval of the 0.199 mm BGA mask changes or final 67-point result
+was found in these chats. The chats contain suggested email replies, with no
+message confirming that they were sent. A mailbox was not inspected.
+
+What remains open
+
+The physical CAM checks substantially resolve the two concerns investigated
+here. They do not recover the 67 internal matcher records or establish an
+email confirmation that is absent from chat history. Final factory acceptance
+of the combined BGA stencil and filled/capped process remains unrecorded in
+the reviewed correspondence. No production approval or email was submitted.
+
+Evidence files
+
+physical-connectivity-audit.json — group and pad comparison totals
+all-pad-connectivity.csv — all 896 pad-side checks with component/pin identities
+copper-group-map.json — one-to-one connected-group correspondence
+bga-pad-assessment.json — per-land nominal-core mask coverage
+codex-chat-evidence.json — scoped correspondence findings
+codex-user-email-excerpts.json — relevant user-pasted emails
+codex-reply-drafts.json — assistant drafts, explicitly not sent-message evidence
+factory-impedance-proposal-2026-11-02.png — original factory proposal image
+
+Primary manufacturer references
+
+https://www.jlc.com/portal/server_guide_59772.html
+https://jlcpcb.com/blog/basic-design-of-solder-mask
+https://jlcpcb.com/help/article/how-to-order-boards-with-solder-mask-defined-pads
+Local: datasheets/ASM2464PDX_DataSheet_R0_3.pdf, pages 21 and 23.

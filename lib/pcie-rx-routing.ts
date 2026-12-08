@@ -6,7 +6,7 @@ import {traceWidthsMm} from "./trace-width-rules";
 type Point = {x: number; y: number};
 const width = traceWidthsMm.surfaceDifferential85, gap = stackup.impedanceProfiles[0].calculatedPairGapMm;
 const hp = (width + gap) / 2, k = Math.SQRT2 - 1, q = 2 - Math.SQRT2;
-export const pcieRxNeckWidth = 0.0762;
+export const pcieRxNeckWidth = traceWidthsMm.usb4BgaNeck;
 export const pcieRxContacts = [
   {lane: 0, positive: "N21", negative: "N20", slot: ["A16", "A17"]},
   {lane: 1, positive: "W21", negative: "W20", slot: ["A21", "A22"]},
@@ -80,7 +80,7 @@ export function createPcieRxRoutes(position: (selector: string) => Point): Fanou
       const endFlare = [{x: ends[i].x + 1.2, y: ends[i].y}, ends[i]];
       let route: FanoutTracePath["route"];
       if (lane === 3) {
-        // Keep equal narrow arclengths without widening beside the BGA pads.
+        // Keep the reviewed centerlines and equal local BGA neck arclengths.
         const matchedNeckLength = top[0].slice(1).reduce((length, p, j) =>
           length + Math.hypot(p.x - top[0][j].x, p.y - top[0][j].y), 0);
         const nDogboneLength = Math.hypot(top[1][1].x - top[1][0].x, top[1][1].y - top[1][0].y);

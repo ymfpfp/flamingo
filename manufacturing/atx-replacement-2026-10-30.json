@@ -1,0 +1,371 @@
+{
+  "dateLocal": "2026-10-30",
+  "reference": "ATX",
+  "reason": "Original Molex C492347 is out of stock; user requested the lower-cost substitute.",
+  "previous": {
+    "manufacturerPartNumber": "39301240",
+    "jlcpcb": "C492347"
+  },
+  "replacement": {
+    "manufacturer": "Ckmtw",
+    "manufacturerPartNumber": "W-5557R24P-B000",
+    "jlcpcb": "C55061743"
+  },
+  "availability": {
+    "observedOn": "2026-10-30",
+    "stock": 50,
+    "unitPriceUSD": 0.7096,
+    "quantityTier": 1,
+    "source": "https://jlcpcb.com/partdetail/C55061743",
+    "assembly": "Wave soldering; Economic and Standard"
+  },
+  "authorization": "User: ok pls confirm everything is fine and then replace the thing.",
+  "pinPatternPassed": true,
+  "matingKeyPattern": {
+    "passed": true,
+    "method": "Visual comparison of Ckmtw 24-pin mating-face drawing with Molex PS-5556-004-001 page 17 section 12.2, latch uppermost.",
+    "headerTopPins24To13": [
+      "chamfered",
+      "square",
+      "square",
+      "chamfered",
+      "chamfered",
+      "square",
+      "square",
+      "chamfered",
+      "chamfered",
+      "square",
+      "square",
+      "chamfered"
+    ],
+    "headerBottomPins12To1": [
+      "square",
+      "chamfered",
+      "chamfered",
+      "square",
+      "square",
+      "chamfered",
+      "chamfered",
+      "square",
+      "square",
+      "chamfered",
+      "chamfered",
+      "square"
+    ],
+    "molexSource": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/555/5556/PS-5556-004-001.pdf?inline=#page=17",
+    "candidateSource": "https://datasheet.lcsc.com/datasheet/pdf/55b28209bf54becb3a3f37b3fb874a00.pdf?productCode=C55061743",
+    "evidence": [
+      "molex-standard-keying.png",
+      "../atx-stock-fix-2026-10-30/ckmtw-24-cavities.png"
+    ],
+    "limitation": "Matching key pattern does not establish dimensional tolerances, latch engagement or insertion/withdrawal force."
+  },
+  "padPattern": {
+    "passed": true,
+    "pins": 24,
+    "maximumCentreErrorMm": 0.00022215926720184118,
+    "holeDiameterMm": 1.8,
+    "maximumSquarePinDiagonalMm": 1.6829141392239833,
+    "fabThroughHoleToleranceMm": {
+      "minus": 0.08,
+      "plus": 0.13
+    },
+    "minimumFinishedHoleMm": 1.72,
+    "maximumPinToMinimumFinishedHoleDiameterMarginMm": 0.03708586077601672,
+    "toleranceSource": "https://jlcpcb.com/capabilities/pcb-capabilities",
+    "limitation": "Only the pin cross-section is checked here. Hole-position tolerance, lead-position tolerance, corner radii and 24-pin insertion force still need assembly review.",
+    "samePortNumberingAsCatalogFootprint": true
+  },
+  "bodyWidthReview": {
+    "boardMinX": 0.0,
+    "boardMaxX": 52.5,
+    "nominalBodySpanX": [
+      0.12492939999990682,
+      51.924929399999904
+    ],
+    "maximumBodySpanX": [
+      -0.12507060000009318,
+      52.174929399999904
+    ],
+    "nominalLeftClearanceMm": 0.12492939999990682,
+    "maximumToleranceLeftOverhangMm": 0.12507060000009318,
+    "assumption": "The housing is centred on the pin array. This width screen does not include body-to-pin position tolerance or PCB outline tolerance.",
+    "status": "Nominal width fits. Worst-case width can extend past the left board edge; assembly/enclosure clearance needs acceptance."
+  },
+  "electricalScreen": {
+    "rails": [
+      {
+        "rail": "12V",
+        "totalA": 5.5,
+        "pins": [
+          10,
+          11
+        ],
+        "equalShareA": 2.75,
+        "listedRatingA": 7,
+        "nominalUtilizationPercent": 39.285714285714285,
+        "contactLossAt20mOhmW": 0.3025
+      },
+      {
+        "rail": "5V",
+        "totalA": 4.0,
+        "pins": [
+          4,
+          6,
+          21,
+          22,
+          23
+        ],
+        "equalShareA": 0.8,
+        "listedRatingA": 7,
+        "nominalUtilizationPercent": 11.428571428571429,
+        "contactLossAt20mOhmW": 0.06400000000000002
+      },
+      {
+        "rail": "3V3",
+        "totalA": 3.129990037490747,
+        "pins": [
+          1,
+          2,
+          12,
+          13
+        ],
+        "equalShareA": 0.7824975093726867,
+        "listedRatingA": 7,
+        "nominalUtilizationPercent": 11.17853584818124,
+        "contactLossAt20mOhmW": 0.04898418817395664
+      },
+      {
+        "rail": "GND",
+        "totalA": 12.629990037490746,
+        "pins": [
+          3,
+          5,
+          7,
+          15,
+          17,
+          18,
+          19,
+          24
+        ],
+        "equalShareA": 1.5787487546863432,
+        "listedRatingA": 7,
+        "nominalUtilizationPercent": 22.553553638376332,
+        "contactLossAt20mOhmW": 0.3987916208677888
+      }
+    ],
+    "maximumEqualShareCurrentA": 2.75,
+    "totalContactLossAt20mOhmW": 0.8142758090417455,
+    "status": "Below listed 7 A/contact at nominal equal sharing. No manufacturer temperature/current-derating curve or thermal test; this is not a qualified thermal result.",
+    "loadSources": [
+      "manufacturing/slot-power-routing/requirements.json",
+      "manufacturing/atx5v-routing/requirements.json",
+      "simulations/power-dynamics/provisional-loads.json",
+      "reliability/3v3-dc.json"
+    ],
+    "limitations": [
+      "Equal current sharing is an assumption.",
+      "5 V 4 A input screen is conservative and is not measured consumption.",
+      "No contact/cable/board temperature-rise model.",
+      "No source voltage or cable-drop acceptance inferred."
+    ]
+  },
+  "openChecks": [
+    "Mating cavity/latch dimensional tolerances and physical sample fit; keyed pattern matches",
+    "Retention and solder-joint strain without the two locating pegs",
+    "Acceptance of worst-case body overhang and assembly support/fixture cost",
+    "Contact current derating at actual connector temperature",
+    "24-pin insertion with only about 0.037 mm diametral pin-to-hole margin at published size limits",
+    "Manufacturer PCB-thickness recommendation ends at 1.6 mm; ordinary 1.6 mm PCB tolerance can reach 1.76 mm"
+  ],
+  "geometryPolicy": "Retain validated copper, pin centres, 1.8 mm holes, unused locating holes, silkscreen and courtyard. Remove old Molex CAD model.",
+  "qualificationStatus": "Prototype substitution; physical fit, retention, temperature-rise and manufacturer assembly acceptance remain unqualified.",
+  "boardHardwareQualified": false,
+  "existingBoardFindings": [
+    "Buck-inductor 10% inductance-drop data unknown",
+    "Short interruptions do not guarantee reset in model",
+    "Slot-switch restart pulse/SOA findings",
+    "VDD transient margin and cooling need measurement",
+    "Complete SI channel qualification remains open"
+  ],
+  "supplierContacted": false,
+  "orderPlaced": false,
+  "verification": {
+    "status": "software and export checks passed; physical qualification remains open",
+    "sourceBoardSha256": "95c3ae970fbd75c63894dbd822b93f7240dbd48b4ad726c7c8dfac465cc4fbcb",
+    "regression": {
+      "passed": 195,
+      "skipped": 0,
+      "failed": 0,
+      "files": 45,
+      "log": "dist/atx-replacement-2026-10-30/tests.log"
+    },
+    "typecheckPassed": true,
+    "netlistPassed": true,
+    "nativeConnectivityPassed": true,
+    "routedDrcPassed": true,
+    "schematicPlacementPassed": true,
+    "atxPlacementPassed": true,
+    "gerberShortsPassed": true,
+    "pcbStylePassed": true,
+    "allPcbElementsUnchanged": true,
+    "electricalConnectivityUnchanged": true,
+    "allComponentsTop": true,
+    "nativeUiExport": true,
+    "exportVerificationPassed": true,
+    "manufacturingWarningCount": 238,
+    "fabricationReady": false,
+    "schematicAudit": {
+      "passed": false,
+      "connectivityFindings": 0,
+      "datasheetHashes": 49,
+      "partGroupsChecked": 40,
+      "reason": "Existing missing 10% inductance-drop qualification data for both buck inductors; no new part-document failures."
+    },
+    "previousSimulation": "dist/atx-validation-2026-10-30/reliability/summary.json",
+    "previousSimulationApplies": "Unchanged electrical model and PCB geometry; connector contact/thermal/physical behavior remains outside model.",
+    "exportFiles": {
+      "flamingo-gerbers-2026-10-30.zip": "2b790a5dc635617249a0bfafc48085d7b881f30eb1b30cc19e09504fa415bd58",
+      "flamingo-bom-2026-10-30.csv": "f34ddf0dbff7008e3332577879e4b5cf29006eddc55023c6edb7f092b2f5b2c1",
+      "flamingo-cpl-2026-10-30.csv": "b6aa8b200ab0e3141567d997d31cf2eefc8c53db13ed736ec470153204e716a6"
+    },
+    "fullCampaign": {
+      "sourceBoardSha256": "95c3ae970fbd75c63894dbd822b93f7240dbd48b4ad726c7c8dfac465cc4fbcb",
+      "stages": 25,
+      "completed": 24,
+      "failedStages": [
+        "schematic"
+      ],
+      "boardUnchanged": true,
+      "report": "dist/full-verification-2026-10-30/campaign/report.html",
+      "execution": "dist/full-verification-2026-10-30/campaign/execution.json",
+      "regression": {
+        "passed": 195,
+        "skipped": 0,
+        "failed": 0
+      },
+      "qualificationPassed": false,
+      "scope": "Fresh current-board model checks; command completion does not establish electrical or physical qualification."
+    },
+    "slot3v3Interpretation": {
+      "rawFlaggedCases": 4,
+      "inconclusiveOhmicBoundaryCases": 4,
+      "nonOhmicFlaggedCases": 0,
+      "maximumForwardCurrentA": 47.467379632033314,
+      "pulseCurrentCeilingA": 80,
+      "pulseCeilingExceeded": false,
+      "hardwareQualified": false
+    },
+    "additionalIndependentChecks": [
+      "dist/full-verification-2026-10-30/independent-review.json",
+      "dist/full-verification-2026-10-30/slot3v3-independent-assessment.json",
+      "dist/full-verification-2026-10-30/report-classification-controls.json"
+    ]
+  },
+  "externalReview": {
+    "status": "Declined by user; local review only",
+    "filesUploaded": false,
+    "supplierContacted": false
+  },
+  "comparison": {
+    "old": {
+      "manufacturer": "Molex",
+      "mpn": "39301240",
+      "supplier": "C492347",
+      "nominalHousingWidthMm": 51.6,
+      "nominalHousingDepthMm": 12.8,
+      "PCBRetentionPegs": 2,
+      "PCBPinWidthReferenceMm": 1.07,
+      "nominalTailLengthMm": 3.6,
+      "operatingTemperatureC": [
+        -40,
+        105
+      ],
+      "advertisedMaximumContactCurrentA": 13,
+      "currentRatingConditions": "13 A requires a mate loaded with 45750 Mini-Fit Plus HCS terminals and 16 AWG wire; the ordinary system rating is application dependent.",
+      "initialContactResistanceMaxOhm": 0.01,
+      "contactMaterial": "Brass",
+      "contactPlating": "Matte tin, 2.54 um minimum; nickel underplate"
+    },
+    "new": {
+      "manufacturer": "Ckmtw",
+      "mpn": "W-5557R24P-B000",
+      "supplier": "C55061743",
+      "nominalHousingWidthMm": 51.8,
+      "maximumHousingWidthMm": 52.3,
+      "nominalHousingDepthMm": 13,
+      "PCBRetentionPegs": 0,
+      "PCBPinWidthMm": 1.14,
+      "PCBPinWidthToleranceMm": 0.05,
+      "nominalTailLengthMm": 3.5,
+      "tailLengthToleranceMm": 0.25,
+      "operatingTemperatureC": [
+        -25,
+        85
+      ],
+      "listedContactCurrentA": 7,
+      "initialContactResistanceMaxOhm": 0.01,
+      "contactResistanceAfterEnvironmentalTestsMaxOhm": 0.02,
+      "contactMaterial": "Brass",
+      "contactPlating": "Tin; thickness not stated in the drawing"
+    },
+    "common": {
+      "circuits": 24,
+      "rightAngle": true,
+      "pinPitchMm": 4.2,
+      "PCBRowSpacingMm": 5.5,
+      "recommendedHoleDiameterMm": 1.8,
+      "ATXKeyPatternMatches": true,
+      "PCBContactsAndRoutingUnchanged": true,
+      "note": "Matching pin pattern and keying are drawing checks, not a measured latch/mating-force test."
+    },
+    "boardLoadScreen": {
+      "maximumPlanned12VCurrentA": 5.5,
+      "12VPins": [
+        10,
+        11
+      ],
+      "equalShare12VContactCurrentA": 2.75,
+      "newListedRatingUtilizationPercent": 39.285714285714285,
+      "entire12VRailCurrentBelowSingleContactListedRating": true,
+      "contactDropAt10mOhmAnd2p75A_V": 0.0275,
+      "assumptions": "Steady project load and equal sharing for the per-contact example; temperature, mating quality and current derating still apply."
+    },
+    "dimensionalImpact": {
+      "nominalWidthIncreaseMm": 0.2,
+      "nominalDepthIncreaseMm": 0.2,
+      "newWorstCaseLeftOverhangMm": 0.1250706,
+      "pinClearance": "The new PCB tails are nominally thicker. Both manufacturers recommend 1.8 mm holes; minimum-size finished-hole versus maximum new square pin leaves about 0.037 mm diametral margin before positional tolerances.",
+      "mechanicalImpact": "Without pegs, mating/unmating and cable loads are carried by the soldered pins and PCB. Support the socket during insertion/removal."
+    },
+    "assessment": {
+      "normalElectricalFunction": "At the planned steady loads and ordinary ambient temperatures, no material change to intended electrical function is expected from this substitution. This is an engineering inference from matching geometry, pin mapping and published electrical ratings.",
+      "reliability": "Electrical function is expected to be comparable; mechanical retention and temperature range have less margin. Datasheets do not establish equal statistical defect rate or long-term reliability.",
+      "wholeBoard": "Existing reset, rapid-restart, thermal and SI qualifications were already present with the Molex connector. The connector swap neither creates nor resolves those issues.",
+      "prototypeRecommendation": "Reasonable lower-cost prototype substitution on paper; use mechanical support during cable insertion/removal."
+    },
+    "sources": [
+      {
+        "file": "datasheets/39301240.pdf",
+        "sha256": "54a068fb99260b9283cae6076b5e474bb57c32ec162fcd671844cf36ff09abb5"
+      },
+      {
+        "file": "datasheets/39301240-drawing.pdf",
+        "sha256": "136a01651c758f92500c4a9148d995a3f212bdcfcbe8e501736aac7e145695fa"
+      },
+      {
+        "file": "datasheets/W-5557R24P-B000.pdf",
+        "sha256": "89a9ea6b4a3bf1516854000fb6853ab089de7c59e7b0a1950bc5c064c1183583"
+      },
+      {
+        "url": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/555/5556/PS-5556-001-001.pdf",
+        "reference": "Section 7.1.1, 10 milliohm maximum initial contact resistance; section 4.3, application-dependent current ratings."
+      }
+    ]
+  },
+  "supersededBy": {
+    "jlcpcb": "C477841",
+    "record": "manufacturing/atx-c477841-replacement-2026-10-30.json",
+    "reason": "User requested an existing assembly footprint and model."
+  }
+}

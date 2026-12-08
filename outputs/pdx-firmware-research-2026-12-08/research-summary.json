@@ -1,0 +1,15 @@
+{
+  "source_page": "https://www.adt.link/product/UT3G.html",
+  "download_url": "https://www.adtlink.cn/download/ADT_UT3G_ASM246xMPTool.zip",
+  "archive_sha256": "4691d066a508a80958b9f58a05683234608192e9a96c4aa4940aa7fdef682bab",
+  "firmware_count": 18,
+  "all_wrapper_checks_passed": true,
+  "explicitly_pdx_labelled_member": "AS_USB4_240129_00_00_00  PDX.bin",
+  "newer_same_series_candidate": "AS_USB4_260410_00_00_00.bin",
+  "pdx_identity_evidence": "The vendor ZIP explicitly labels the 240129 file PDX and the matching 85_00_00 file pd. Newer 00_00_00 files are same-series candidates; no global naming rule is assumed.",
+  "default_ini_warning": "The newer bundled INI selects AS_USB4_250123_85_00_00.bin (PD family), not the explicitly PDX-labelled binary. Default configuration is not validated for Flamingo.",
+  "hardware_compatibility_verified": false,
+  "bank_mapping_verified": false,
+  "analysis_files": "analysis/",
+  "full_flash_image": false
+}

@@ -1,0 +1,26 @@
+FOLLOW-UP: The November10 physical review supersedes the initial lost:67 and BGA-mask concerns below. Read followup-2026-11-10/review.txt before using this document.
+
+Please clarify the following items before I confirm production file 13814171A_Y12:
+
+1. The final CAM net comparison at 2026-11-04 13:06:28 reports break=0,
+   short=0, extra=0 and lost=67, with solder mask included. Please identify
+   the 67 lost features and confirm that every difference is intentional.
+   Please provide a final comparison result with explanations for accepted differences.
+
+2. For ASM2464PDX, 57 round solder-mask openings changed from 0.250 mm to
+   approximately 0.199 mm. Y15 and AA15 changed from 0.300 mm to 0.225 mm.
+   Other openings have clipping. The CAM log at 12:59:08 also flags BGA mask
+   openings and finished pads below 0.20 mm, plus a via-to-pad offset check.
+   Please confirm the intended finished copper and mask dimensions, including
+   etch compensation, and confirm that fabrication and assembly accept them.
+
+3. Please confirm that the BGA via-in-pad holes will be epoxy-filled,
+   planarized and copper-capped, with a solderable finished surface.
+   The returned metadata states resin plugging but does not explicitly state capping.
+
+4. Please confirm that the 5.0 to 5.9 mil finished-width change on the 50 ohm
+   single-ended control traces is intentional and passes clearance checks.
+   Please retain the 85 ohm differential profiles on L1/L2 and L6/L5.
+
+Please return any revised production files for review. This note does not
+authorize production or approve the current files.

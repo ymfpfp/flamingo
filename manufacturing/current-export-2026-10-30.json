@@ -1,0 +1,118 @@
+{
+  "dateLocal": "2026-10-30",
+  "revision": "ATX C477841 with existing assembly footprint and model",
+  "sourceBoardSha256": "b7a96d5c2819b15b17ab51171a3788d69375f29b1a7dcc916d4f812d752696b5",
+  "projectCopy": "dist/atx-c477841-replacement-2026-10-30",
+  "nativeUiExport": true,
+  "exportVerificationPassed": true,
+  "positionsPerBoard": 157,
+  "uniquePartNumbers": 40,
+  "allTop": true,
+  "viaCount": 685,
+  "openPlatedHoleCount": 45,
+  "npthCount": 4,
+  "ATX": {
+    "manufacturer": "Ckmtw",
+    "manufacturerPartNumber": "5557R-2*12P",
+    "jlcpcb": "C477841",
+    "libraryFootprintAndModelPresent": true
+  },
+  "regression": {
+    "passed": 195,
+    "skipped": 0,
+    "failed": 0,
+    "files": 45,
+    "expects": 326,
+    "log": "dist/atx-c477841-replacement-2026-10-30/campaign/logs/regression.log"
+  },
+  "downloads": {
+    "flamingo-gerbers-2026-10-30.zip": "/Users/jc/Downloads/flamingo-gerbers-2026-10-30.zip",
+    "flamingo-bom-2026-10-30.csv": "/Users/jc/Downloads/flamingo-bom-2026-10-30.csv",
+    "flamingo-cpl-2026-10-30.csv": "/Users/jc/Downloads/flamingo-cpl-2026-10-30.csv"
+  },
+  "fileSha256": {
+    "flamingo-gerbers-2026-10-30.zip": "ec75df902cccdc84714719d58e2d62ef9f7f5bc1c6abdc757144644183a08e1a",
+    "flamingo-bom-2026-10-30.csv": "c8105bbba684629d50f704e7ca2fbe34ebc419601e728e27b827d8da66ea5631",
+    "flamingo-cpl-2026-10-30.csv": "b5e712d28de3b47c874ecc7724e302f560bcaddef60a04dc352a9a14fa30dffa"
+  },
+  "cplOriginCorrection": {
+    "nativeXYmm": [
+      26.025,
+      13.07
+    ],
+    "jlcLibraryXYmm": [
+      26.025,
+      16.82
+    ],
+    "rotation": 0,
+    "pinsChecked": 24,
+    "maximumPadToHoleCentreErrorMm": 0.00027760785291511064,
+    "atxPinToCatalogPad": {
+      "1": 2,
+      "2": 4,
+      "3": 6,
+      "4": 8,
+      "5": 10,
+      "6": 12,
+      "7": 14,
+      "8": 16,
+      "9": 18,
+      "10": 20,
+      "11": 22,
+      "12": 24,
+      "13": 1,
+      "14": 3,
+      "15": 5,
+      "16": 7,
+      "17": 9,
+      "18": 11,
+      "19": 13,
+      "20": 15,
+      "21": 17,
+      "22": 19,
+      "23": 21,
+      "24": 23
+    },
+    "reason": "Translate the retained board-footprint origin to JLC assembly-library origin; board geometry is unchanged."
+  },
+  "retainedSupplierOverrides": {
+    "ASM2464PDX": "C9900153838",
+    "C_VDD_RESERVE_A": "C696807",
+    "C_VDD_RESERVE_B": "C696807"
+  },
+  "fullCampaign": {
+    "stagesRun": 25,
+    "completedSuccessfully": 24,
+    "failedStages": [
+      "schematic"
+    ],
+    "reason": "Same pre-existing buck-inductor 10%-drop qualification criterion; old and new results identical.",
+    "inputChanges": [],
+    "boardUnchanged": true,
+    "report": "dist/atx-c477841-replacement-2026-10-30/campaign/report.html",
+    "execution": "dist/atx-c477841-replacement-2026-10-30/campaign/execution.json"
+  },
+  "connectorReview": "manufacturing/atx-c477841-replacement-2026-10-30.json",
+  "simulationNumericAndBooleanFieldsUnchanged": 117213,
+  "hardwareQualified": false,
+  "fabricationReady": false,
+  "manufacturingAcceptancePending": true,
+  "remainingQualification": [
+    "Physical connector mating/retention, solder fill in the retained 1.8 mm holes, and actual-temperature derating have not been measured.",
+    "New family drawing does not specify contact metal, finish or plating thickness; field-life equivalence is not established.",
+    "Both connector drawings recommend a maximum nominal 1.6 mm PCB; finished-board thickness tolerance remains to be accepted.",
+    "VDD transient margin remains open",
+    "Power cycling does not guarantee a bridge reset",
+    "Rapid 12 V return exceeds the modeled pulse envelope",
+    "The 3.3 V switch baseline needs graph-boundary interpretation",
+    "Cooling must cover the accepted power allowance",
+    "Signal integrity still needs complete channel models",
+    "VCCL retains the separate 3 A conductor finding",
+    "Buck-inductor qualification remains incomplete"
+  ],
+  "orderChanged": false,
+  "orderPlaced": false,
+  "supplierContacted": false,
+  "externalFilesUploaded": false,
+  "localReview": "dist/atx-c477841-replacement-2026-10-30/review.html"
+}

@@ -43,7 +43,7 @@ const py=(name,script,argv=[],options={})=>run(name,python,[script,...argv],opti
 await run('typecheck','bun',['run','typecheck']);
 await run('regression','bun',['test','./tests','--timeout','120000'],{env:{BOARD_TEST_FIXTURE:board}});
 await stage('board','scripts/validate-board.mjs',[board,'--require-routed'],{env:{PCIE_SI_PYTHON:python},artifacts:[['dist/validation/board.json','validation.json'],['dist/power-distribution/dc-audit.json','pdn-dc.json'],['dist/slot-power-routing/dc-audit.json','slot-dc.json'],['dist/atx5v-routing/dc-audit.json','atx5v-dc.json']]});
-await stage('schematic','scripts/audit-schematic.mjs',[board],{artifacts:[['dist/schematic-review/connectivity.json','schematic.json'],['dist/schematic-review/margins.json','margins.json'],['dist/schematic-review/datasheet-check.json','datasheets.json']]});
+await stage('schematic','scripts/audit-schematic.mjs',[board],{artifacts:[['dist/schematic-review/connectivity.json','schematic.json'],['dist/schematic-review/margins.json','margins.json'],['dist/schematic-review/datasheet-check.json','datasheets.json'],['dist/schematic-review/buck-screening.json','buck-screening.json']]});
 await stage('reset','scripts/simulate-power-reset.jsx',[`--board=${board}`],{artifacts:[['dist/power-reset/report.json','reset.json']]});
 await stage('driver','scripts/simulate-slot-driver.jsx',[board],{artifacts:[['dist/slot-power/driver/report.json','driver.json']]});
 await stage('slot3v3-startup','simulations/slot-power/check-capacitor-startup.mjs',[board],{artifacts:[['dist/slot-power/capacitor-startup/report.json','slot3v3-startup.json']]});

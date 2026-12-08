@@ -9,6 +9,7 @@ import costReductionRework from "../../manufacturing/stackup/cost-reduction-rewo
 import stockRework from "../../manufacturing/stock-replacement-rework.json";
 import componentCostRework from "../../manufacturing/component-cost-rework-2026-10-28.json";
 import passiveCostRework from "../../manufacturing/passive-cost-rework-2026-10-28.json";
+import bgaWidthRework from "../../manufacturing/bga-neck-widening-rework-2026-10-29.json";
 import {checkAssemblyRework} from "../../lib/assembly-rework.mjs";
 import {assembledPlacements, layoutDigest, routeDigest, traceConnections} from "../../lib/layout-geometry.mjs";
 import {checkTracesAreContiguous} from "@tscircuit/checks";
@@ -37,7 +38,9 @@ export function auditLayoutPreservation(json) {
     const componentCostRevision = componentCostRework.authorized && componentCostRework.traceChanges.find(change => change.name === connection && change.before === beforeComponentCost);
     const beforePassiveCost = componentCostRevision?.after ?? beforeComponentCost;
     const passiveCostRevision = passiveCostRework.authorized && passiveCostRework.traceChanges.find(change => change.name === connection && change.before === beforePassiveCost);
-    const expected = passiveCostRevision?.after ?? beforePassiveCost;
+    const beforeBgaWidth = passiveCostRevision?.after ?? beforePassiveCost;
+    const bgaWidthRevision = bgaWidthRework.authorized && bgaWidthRework.traceChanges.find(change => change.name === connection && change.before === beforeBgaWidth);
+    const expected = bgaWidthRevision?.after ?? beforeBgaWidth;
     const removal = componentCostRework.authorized && componentCostRework.traceRemovals?.find(change => change.name === connection && change.before === expected);
     if (removal) {
       if ([...actual.keys()].some(key => key.startsWith(`${connection}:`))) failures.push(`Removed route still has copper: ${connection}`);

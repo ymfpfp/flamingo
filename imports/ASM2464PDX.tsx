@@ -485,7 +485,8 @@ export const Footprint = () => {
           pcbY={y} 
           portHints={[pin, ball]} 
           layer="top" 
-          solderMaskMargin={isOblong
+          solderMaskMargin={bridgeProcess.footprint.localNeckMask.balls.includes(ball)
+            ? bridgeProcess.footprint.localNeckMask.marginMm : isOblong
             ? bridgeProcess.footprint.oblongSolderMaskMarginMm
             : bridgeProcess.footprint.circularSolderMaskMarginMm}
           solderPasteMargin={bridgeProcess.footprint.solderPasteMarginMm}

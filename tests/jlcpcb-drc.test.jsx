@@ -51,6 +51,34 @@ test("native clearance checks distinguish a close trace, a legal trace, and anot
   }
 });
 
+test("the local BGA clearance allowance is limited by pad, trace, region and 0.09 mm minimum", async () => {
+  const fixture = () => [
+    {...board, width:100, height:300}, source,
+    {...component, center:{x:34,y:100.8}},
+    {...pad("neighbor",34.0589),y:100.75,port_hints:["V1"]},
+    {type:"source_trace",source_trace_id:"launch-source",name:"USB4_TX2_P_PHY_A",connected_source_port_ids:[],connected_source_net_ids:[]},
+    {type:"pcb_trace",pcb_trace_id:"launch",source_trace_id:"launch-source",route:[
+      {route_type:"wire",x:34.3,y:100.7,width:.095,layer:"top"},
+      {route_type:"wire",x:34.3,y:100.9,width:.1,layer:"top"},
+    ]},
+  ];
+  const hasClearanceError = async j => (await runJlcpcbDrc(j)).findings.some(f=>f.rule==="pcb_pad_trace_clearance_error");
+  assert.equal(await hasClearanceError(fixture()),false);
+  for (const mutation of ["pad","component","trace","region","minimum"]) {
+    const j=fixture(),p=j.find(e=>e.type==="pcb_smtpad"),t=j.find(e=>e.type==="pcb_trace");
+    if(mutation==="pad")p.port_hints=["V2"];
+    if(mutation==="component")j.find(e=>e.type==="source_component").name="UNRELATED";
+    if(mutation==="trace")j.find(e=>e.type==="source_trace").name="UNRELATED";
+    if(mutation==="region"){for(const q of t.route)q.y-=4;p.y-=4;}
+    if(mutation==="minimum")for(const q of t.route)q.x-=.006;
+    assert.equal(await hasClearanceError(j),true,mutation);
+  }
+  const ordinary=fixture(),p=ordinary.find(e=>e.type==="pcb_smtpad"),t=ordinary.find(e=>e.type==="pcb_trace");
+  p.y=100.95;
+  t.route=[t.route[0],{...t.route[1],y:100.8},{...t.route[1],y:100.99}];
+  assert.equal(await hasClearanceError(ordinary),true,"ordinary part of the same route retains 0.10 mm");
+});
+
 test("trace spacing checks catch different-net copper without reporting other layers", async () => {
   const first = trace(0.1);
   for (const layer of ["top", "bottom"]) {

@@ -10,7 +10,7 @@ type Point={x:number;y:number};
 type Route=FanoutTracePath["route"];
 const width=traceWidthsMm.surfaceDifferential85,gap=stackup.impedanceProfiles[0].calculatedPairGapMm;
 const hp=(width+gap)/2,k=Math.SQRT2-1;
-export const bridgeClockRules={width,gap,neckWidth:.0762,crystalMaxLength:12.7,
+export const bridgeClockRules={width,gap,neckWidth:traceWidthsMm.usb4BgaNeck,crystalMaxLength:12.7,
   refclkMaxLength:177.8,refclkMaxSkew:.127,viaDiameter:.3,viaHole:.2} as const;
 export const bridgeClockConnections=[
   {name:"CLOCK_XI_BRIDGE",from:"ASM2464PDX.XI",to:"C1.pin2"},
@@ -73,8 +73,8 @@ export function prepareBridgeClockRouting(board:Board,phase:AutoroutingPhase){
   const xiStart=offsetPairCenterline(incoming,-hp)[0];
   const xoNeck={x:xo.x-.23,y:102.35};
   const xiTop=[w(xi),w({x:xiStart.x,y:xi.y+Math.abs(xiStart.x-xi.x)})];
-  const xoTop=[w(xo,"top",.0762),w({x:xo.x-.23,y:xo.y+.23},"top",.0762),
-    w(xoNeck,"top",.0762),w(xoNeck)];
+  const xoTop=[w(xo,"top",bridgeClockRules.neckWidth),w({x:xo.x-.23,y:xo.y+.23},"top",bridgeClockRules.neckWidth),
+    w(xoNeck,"top",bridgeClockRules.neckWidth),w(xoNeck)];
   for(const i of [0,1]){
     const cap=i===0?ci:co,pair=offsetPairCenterline(incoming,i===0?-hp:hp),last=pair[pair.length-1];
     add(i===0?"ASM2464PDX.XI":"ASM2464PDX.XO",[...(i===0?xiTop:xoTop),...pair.map(p=>w(p)),
@@ -114,7 +114,7 @@ export function prepareBridgeClockRouting(board:Board,phase:AutoroutingPhase){
     const top=i===0?[w(p),w({x:p.x,y:102.4}),
       ...(extraP>0?[w({x:p.x+extraP,y:102.4+extraP})]:[]),
       w({x:p.x+extraP,y:103.3-extraP}),w({x:bv.x,y:103.3+p.x-bv.x}),w(bv)]
-      :[w(p,"top",.0762),w({x:neckX,y:p.y+.23},"top",.0762),w(neck,"top",.0762),w(neck),
+      :[w(p,"top",bridgeClockRules.neckWidth),w({x:neckX,y:p.y+.23},"top",bridgeClockRules.neckWidth),w(neck,"top",bridgeClockRules.neckWidth),w(neck),
         w({x:neckX,y:102.4}),w({x:bv.x,y:102.4+neckX-bv.x}),w(bv)];
     return [...top,v(bv,"top","bottom"),w(bv,"bottom"),
       w({x:bv.x,y:start.y-Math.abs(start.x-bv.x)},"bottom"),...pair.map(p=>w(p,"bottom")),

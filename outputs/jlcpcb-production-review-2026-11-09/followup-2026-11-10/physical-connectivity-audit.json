@@ -1,0 +1,36 @@
+{
+  "method": "Sequential ODB++ copper operations with explicit contour holes; connected copper polygons joined through drill centers; all component pad centers sampled; one-to-one original/final group correspondence.",
+  "componentPadPositions": 851,
+  "positionsTestedAcrossSides": 896,
+  "originalExposedCopperGroups": 231,
+  "productionExposedCopperGroups": 231,
+  "oneToOneMappedGroups": 231,
+  "missingPadPositions": 0,
+  "splitOriginalGroups": 0,
+  "mergedProductionGroups": 0,
+  "originalTopExposedIslands": 850,
+  "productionTopExposedIslands": 849,
+  "originalBottomExposedIslands": 43,
+  "productionBottomExposedIslands": 43,
+  "entirelyHiddenOriginalExposedIsland": {
+    "areaMm2": 0.00098323539251159,
+    "centroidMm": [
+      26.229945,
+      96.214946
+    ],
+    "sourceViaMm": [
+      26.21,
+      96.3300074
+    ],
+    "sourceViaPurpose": "PDN_BGA_H17 connectivity; GND",
+    "adjacentComponentPad": "ASM2464PDX H18 GND",
+    "interpretation": "Small fringe of an adjacent ground via previously exposed through H18 soldermask aperture; not a component land."
+  },
+  "camComparisonCounts": {
+    "break_": 0,
+    "extra": 0,
+    "lost": 67,
+    "short": 0
+  },
+  "camPointIdentityLimitation": "Archive stores comparison counts but no extracted net-point list or per-point report. Independent physical matches cannot establish the exact 67 proprietary CAM point records."
+}

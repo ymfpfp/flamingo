@@ -1,7 +1,7 @@
 {
-  "revision": "1.0.43",
+  "revision": "1.0.44",
   "source": "https://jlcpcb.com/capabilities/pcb-capabilities",
-  "reviewedOn": "2026-10-27",
+  "reviewedOn": "2026-10-29",
   "process": {
     "surfaceFinish": "ENIG",
     "assembly": "standard",
@@ -41,10 +41,47 @@
     "ASM2464PDX"
   ],
   "bgaFanoutReferenceMm": {
-    "traceWidth": 0.0762,
-    "padToTrace": 0.1,
-    "status": "scoped_matched_top_escapes",
-    "note": "USB4 RX1/TX2 PHY_A traces use matched 0.0762 mm necks within x=33.5..34.7 mm, y=98.1..101 mm. PCIe RX3 uses scoped top escapes in isPcieRxNeckSegment. CLOCK_XO_BRIDGE and CLOCK_REFCLK_N_PHY use scoped top necks in isClockNeckSegment within y=101.5..102.35001 mm. All copper clearances retain the global limits, including 0.10 mm pad-to-trace. Vendor process acceptance remains required."
+    "traceWidth": 0.095,
+    "padToTrace": 0.09,
+    "status": "scoped_widened_top_escapes",
+    "note": "Eight reviewed top BGA necks use 0.095 mm width with a 0.09 mm pad-to-trace allowance only at the listed trace/ball pairs. All other pad-to-trace clearances retain 0.10 mm. Ten neighboring oblong lands use standard 1:1 mask openings. Copper lands, centerlines and vias are preserved. Manufacturer acceptance remains pending.",
+    "localPadTracePairs": [
+      {
+        "traceName": "USB4_TX2_P_PHY_A",
+        "neighborBalls": [
+          "V1",
+          "W1"
+        ]
+      },
+      {
+        "traceName": "USB4_RX1_N_PHY_A",
+        "neighborBalls": [
+          "P1",
+          "R1"
+        ]
+      },
+      {
+        "bridgePortName": "PRXN3",
+        "neighborBalls": [
+          "AA13",
+          "AA14"
+        ]
+      },
+      {
+        "traceName": "CLOCK_XO_BRIDGE",
+        "neighborBalls": [
+          "AA4",
+          "AA5"
+        ]
+      },
+      {
+        "traceName": "CLOCK_REFCLK_N_PHY",
+        "neighborBalls": [
+          "AA8",
+          "AA9"
+        ]
+      }
+    ]
   },
   "note": "The original trace and pad minima are retained for the selected 0.5 oz inner-copper construction. Motor-power-to-pad 0.15 mm and via-to-pad 0.125 mm are board targets above the general 0.10 mm copper spacing. No power-pad clearance exceptions are permitted."
 }

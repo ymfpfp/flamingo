@@ -1,0 +1,130 @@
+[
+  {
+    "id": "pcb_plated_hole_10",
+    "original_center": [
+      48.240061,
+      104.68975099999992
+    ],
+    "cam_center": [
+      48.240043,
+      104.6898846
+    ],
+    "error_mm": 0.00013480712155581953,
+    "original_min_width": 0.5999988,
+    "cam_tool_mm": 0.7510017999999999,
+    "original_length": 1.8499836,
+    "cam_length": 2.001088216514955
+  },
+  {
+    "id": "pcb_plated_hole_11",
+    "original_center": [
+      48.240061,
+      93.0499469999999
+    ],
+    "cam_center": [
+      48.240043,
+      93.04992820000001
+    ],
+    "error_mm": 2.602767749665442e-05,
+    "original_min_width": 0.5999988,
+    "cam_tool_mm": 0.7510017999999999,
+    "original_length": 1.8499836,
+    "cam_length": 2.001088204128739
+  },
+  {
+    "id": "pcb_plated_hole_12",
+    "original_center": [
+      45.600238999999995,
+      94.5498169999999
+    ],
+    "cam_center": [
+      45.6001067,
+      94.5498871
+    ],
+    "error_mm": 0.00014972407960467241,
+    "original_min_width": 0.5999988,
+    "cam_tool_mm": 0.7510017999999999,
+    "original_length": 1.8999962,
+    "cam_length": 2.051202412156912
+  },
+  {
+    "id": "pcb_plated_hole_13",
+    "original_center": [
+      45.600238999999995,
+      103.18988099999991
+    ],
+    "cam_center": [
+      45.6001067,
+      103.1899384
+    ],
+    "error_mm": 0.00014421529048387166,
+    "original_min_width": 0.5999988,
+    "cam_tool_mm": 0.7510017999999999,
+    "original_length": 1.8999962,
+    "cam_length": 2.0512024039696066
+  },
+  {
+    "id": "pcb_plated_hole_14",
+    "original_center": [
+      46.100111,
+      94.86985699999991
+    ],
+    "cam_center": [
+      46.100042200000004,
+      94.869889
+    ],
+    "error_mm": 7.587779652121916e-05,
+    "original_min_width": 0.700024,
+    "cam_tool_mm": 0.8510015999999999,
+    "original_length": 1.2999974,
+    "cam_length": 1.4507972086050578
+  },
+  {
+    "id": "pcb_plated_hole_15",
+    "original_center": [
+      46.100111,
+      102.86984099999991
+    ],
+    "cam_center": [
+      46.100042200000004,
+      102.8698857
+    ],
+    "error_mm": 8.204590183015431e-05,
+    "original_min_width": 0.700024,
+    "cam_tool_mm": 0.8510015999999999,
+    "original_length": 1.2999974,
+    "cam_length": 1.450822608604706
+  },
+  {
+    "id": "pcb_plated_hole_16",
+    "original_center": [
+      51.140232999999995,
+      105.28995299999991
+    ],
+    "cam_center": [
+      51.140100700000005,
+      105.289985
+    ],
+    "error_mm": 0.00013611498816475906,
+    "original_min_width": 0.5999988,
+    "cam_tool_mm": 0.7510017999999999,
+    "original_length": 1.8499836,
+    "cam_length": 2.0012152
+  },
+  {
+    "id": "pcb_plated_hole_17",
+    "original_center": [
+      51.140232999999995,
+      92.4499989999999
+    ],
+    "cam_center": [
+      51.140100700000005,
+      92.4499802
+    ],
+    "error_mm": 0.00013362907615431123,
+    "original_min_width": 0.5999988,
+    "cam_tool_mm": 0.7510017999999999,
+    "original_length": 1.8499836,
+    "cam_length": 2.0012152
+  }
+]
