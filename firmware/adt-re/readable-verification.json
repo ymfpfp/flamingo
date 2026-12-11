@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "scope": "Readable C and bounded original-instruction comparisons; unresolved callee bodies remain outside the oracles",
+  "checks": {
+    "syntax": {
+      "passed": true,
+      "files": [
+        "board.c",
+        "configuration.c",
+        "connection.c",
+        "flash.c",
+        "gpio.c",
+        "main.c",
+        "memory.c",
+        "startup.c"
+      ]
+    },
+    "flash_gpio": {
+      "passed": true,
+      "chunk_scenarios": 2570,
+      "additional_paths": "selectors, addresses, GPIO masks/arguments, SPI opcodes, wrap, timeout, zero-length"
+    },
+    "memory": {
+      "passed": true,
+      "original_instruction_cases": 6144,
+      "scope": "All pointer tags, address-space choices, SFR93 values and access/reset ordering"
+    },
+    "startup": {
+      "passed": true,
+      "source_windows": 4,
+      "initialization_records": 23,
+      "actual_xdata_writes": 1158,
+      "behavior_cases": 278,
+      "scope": "Original initializer records versus named C data and exact stream decoder; CPU call-stack temporaries excluded"
+    },
+    "configuration": {
+      "passed": true,
+      "source_windows": 10,
+      "loader_cases": 408,
+      "candidate_reader_cases": 36,
+      "option_values": 256,
+      "comparison": "All XDATA bytes plus ordered writes and SPI/feature calls against original 8051 bytes",
+      "opaque_calls": [
+        "SPI engine BD0B",
+        "feature setup DB30",
+        "feature setup bank1 ECD9"
+      ]
+    },
+    "application": {
+      "passed": true,
+      "behavior_cases": 3600,
+      "source_windows": 8,
+      "seeded_scenarios": 600,
+      "application_instruction_entries": 286,
+      "unvisited_application_instruction_entries": [],
+      "scope": "Known application/GPIO control flow with identical non-mutating callee traps on both sides; board/connection bodies and CPU temporaries/call-stack writes excluded"
+    },
+    "board": {
+      "passed": true,
+      "source_windows": 5,
+      "behavior_cases": 4096,
+      "original_instruction_sites": 85,
+      "initial_register_values": 256,
+      "readiness_delay_pairs": 16,
+      "compared": [
+        "full XDATA",
+        "ordered MMIO reads/writes",
+        "stage/configuration call order",
+        "state at each boundary"
+      ],
+      "scope": "Complete board initialization plus system-enable and timer helpers versus original 8051 bytes. Configuration load and ten unresolved stages are matching non-mutating call boundaries. Hardware readiness is simulated; compiler register and IDATA scratch are outside the C interface."
+    },
+    "connection": {
+      "passed": true,
+      "source_windows": 10,
+      "recovery_cases": 3361,
+      "original_instruction_sites_executed": 387,
+      "core_instruction_sites": 313,
+      "core_instruction_sites_executed": 313,
+      "comparison": "Full XDATA, ordered writes/calls, and original R7 result versus original 8051 execution",
+      "scope": "Complete 8FFF..927A state machine; listed external operations modeled by identical hooks"
+    },
+    "reference": {
+      "passed": true,
+      "mode": "check",
+      "files": 39,
+      "function_count": 1690,
+      "name_status_counts": {
+        "exact_instruction_pattern": 75,
+        "reviewed_alias": 65,
+        "unresolved": 1359,
+        "unresolved_caller_role": 35,
+        "verified_bank_trampoline": 156
+      },
+      "global_symbols": 1241,
+      "readable_local_snapshots": 46
+    }
+  }
+}

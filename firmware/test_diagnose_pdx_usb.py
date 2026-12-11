@@ -1,4 +1,4 @@
-"""Check read-only USB BOT diagnostics without PyUSB or physical hardware."""
+"""Check fixed USB BOT diagnostics without PyUSB or physical hardware."""
 
 from array import array
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
@@ -267,6 +267,32 @@ class ReadSpecificationTests(unittest.TestCase):
                 with self.assertRaises((ValueError, diagnostic.SetupError)):
                     diagnostic.build_e4_cdb(spec)
 
+    def test_e0_reads_are_limited_to_the_two_primary_configuration_tables(self):
+        for index in (0, 1):
+            self.assertEqual(diagnostic.build_e0_cdb(index), bytes((0xE0, 0x50, index, 0, 0, 0)))
+        for index in (-1, 2, True, "0"):
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                diagnostic.build_e0_cdb(index)
+
+    def test_primary_config_marker_checksum_and_excluded_header_bytes(self):
+        table = bytearray(b"\xff" * 4 + b"\x01" + bytes(120) + b"\x80\x5a\xdb")
+        checks = diagnostic.validate_config_table(table)
+        self.assertTrue(checks["valid"])
+        self.assertEqual(checks["calculated_checksum"], 0xDB)
+        table[:4] = bytes(4)
+        self.assertTrue(diagnostic.validate_config_table(table)["valid"])
+        table[127] = 0
+        self.assertFalse(diagnostic.validate_config_table(table)["checksum_valid"])
+        table[126], table[127] = 0xA5, 0x26
+        checks = diagnostic.validate_config_table(table)
+        self.assertFalse(checks["valid"])
+        self.assertFalse(checks["marker_valid"])
+        self.assertTrue(checks["checksum_valid"])
+        self.assertFalse(diagnostic.validate_config_table(b"\xff" * 128)["valid"])
+        for length in (0, 127, 129):
+            with self.subTest(length=length), self.assertRaises(ValueError):
+                diagnostic.validate_config_table(bytes(length))
+
 
 class DeviceSelectionTests(unittest.TestCase):
     def device(self, *, bus=1, address=2, vid=None, pid=None):
@@ -412,6 +438,100 @@ class DiagnosticCommandTests(unittest.TestCase):
         self.assertEqual([count for cdb, count in result.commands if cdb[0] == 0], [0])
         self.assertEqual([count for cdb, count in result.commands if cdb[0] == 0x25], [8])
         self.assertTrue(set(opcodes) <= {0x12, 0xE4, 0xE0, 0x00, 0x25})
+        self.assertIn("Capacity=2097152 bytes; 4096 blocks of 512 bytes", result.out)
+
+    def test_not_ready_requests_sense_once_skips_capacity_and_rereads_control(self):
+        device = DiagnosticDevice()
+        write = device.write
+
+        def failed_readiness(endpoint, data, timeout):
+            device.status = 1 if bytes(data)[15] in (0, 3) else 0
+            return write(endpoint, data, timeout)
+
+        with patch.object(device, "write", side_effect=failed_readiness):
+            result = self.run_commands(device, probe_media=True)
+        self.assertEqual(result.code, 1)
+        opcodes = [cdb[0] for cdb, _ in result.commands]
+        self.assertEqual(opcodes.count(0), 1)
+        self.assertEqual(opcodes.count(3), 1)
+        self.assertNotIn(0x25, opcodes)
+        self.assertEqual(opcodes[-1], 0xE4)
+        self.assertIn("no recursive sense request", result.out)
+
+    def test_readiness_phase_error_stops_without_a_control_reread(self):
+        device = DiagnosticDevice()
+        write = device.write
+
+        def phase_error(endpoint, data, timeout):
+            device.status = 2 if bytes(data)[15] == 0 else 0
+            return write(endpoint, data, timeout)
+
+        with patch.object(device, "write", side_effect=phase_error), self.assertRaises(diagnostic.TransportError):
+            self.run_commands(device, probe_media=True)
+        self.assertEqual(device.writes[-1][1][15], 0)
+
+    def test_capacity_zero_block_size_and_rc10_limit_are_not_invented_capacities(self):
+        for last_lba, block_size, code, text in (
+            (4095, 0, 1, "zero block size; no capacity is inferred"),
+            (0xFFFFFFFF, 512, 0, "READ CAPACITY(10) limit reached"),
+        ):
+            device = DiagnosticDevice()
+            device.payload = lambda cdb, count: (
+                struct.pack(">II", last_lba, block_size) if cdb[0] == 0x25
+                else DiagnosticDevice.response(device, cdb, count)
+            )
+            with self.subTest(last_lba=last_lba, block_size=block_size):
+                result = self.run_commands(device, probe_media=True)
+                self.assertEqual(result.code, code, result.out)
+                self.assertIn(text, result.out)
+                self.assertNotIn("  Capacity=", result.out)
+                self.assertNotIn(0x9E, [cdb[0] for cdb, _ in result.commands])
+
+
+class DarwinCaptureGuardTests(unittest.TestCase):
+    def target_tree(self):
+        return [{
+            "IOObjectClass": "IOUSBHostDevice", "USB Address": 2,
+            "idVendor": diagnostic.TARGET_VID, "idProduct": diagnostic.TARGET_PID,
+            "IORegistryEntryChildren": [{
+                "IOObjectClass": "IOUSBHostInterface",
+                "idVendor": diagnostic.TARGET_VID, "idProduct": diagnostic.TARGET_PID,
+                "IORegistryEntryChildren": [{
+                    "IOObjectClass": "IOUSBMassStorageInterfaceNub",
+                    "idVendor": diagnostic.TARGET_VID, "idProduct": diagnostic.TARGET_PID,
+                    "IORegistryEntryChildren": [],
+                }],
+            }],
+        }]
+
+    def test_nested_interface_and_storage_nub_ids_do_not_create_false_ambiguity(self):
+        diagnostic.validate_detach_registry(self.target_tree(), DiagnosticDevice())
+
+    def test_media_or_bsd_descendant_prevents_capture(self):
+        for descendant in (
+            {"IOObjectClass": "IOMedia"},
+            {"IOObjectClass": "AppleAPFSMedia"},
+            {"IOObjectClass": "DiskObject", "BSD Name": "disk9"},
+        ):
+            tree = self.target_tree()
+            tree[0]["IORegistryEntryChildren"][0]["IORegistryEntryChildren"][0]["IORegistryEntryChildren"].append(descendant)
+            with self.subTest(descendant=descendant), self.assertRaises(diagnostic.SetupError):
+                diagnostic.validate_detach_registry(tree, DiagnosticDevice())
+
+    def test_multiple_physical_targets_or_mismatched_address_prevents_capture(self):
+        duplicate = self.target_tree() + self.target_tree()
+        wrong_address = self.target_tree()
+        wrong_address[0]["USB Address"] = 99
+        for tree in (duplicate, wrong_address, []):
+            with self.subTest(tree=tree), self.assertRaises(diagnostic.SetupError):
+                diagnostic.validate_detach_registry(tree, DiagnosticDevice())
+
+    def test_missing_class_or_malformed_children_fail_closed(self):
+        for descendant in ({"IORegistryEntryName": "unknown child"}, {"IOObjectClass": "Known", "IORegistryEntryChildren": "bad"}):
+            tree = self.target_tree()
+            tree[0]["IORegistryEntryChildren"].append(descendant)
+            with self.subTest(descendant=descendant), self.assertRaises(diagnostic.SetupError):
+                diagnostic.validate_detach_registry(tree, DiagnosticDevice())
 
 
 class CommandLineTests(unittest.TestCase):

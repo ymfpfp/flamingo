@@ -1,0 +1,21 @@
+{
+  "pdx_selector_bits_window_dbc8": "update_decode_selector",
+  "pdx_payload_address": "update_payload_address",
+  "pdx_config_address": "configuration_flash_address",
+  "pdx_program_image_db6a": "update_program_image",
+  "pdx_program_length_forwarder_e6b6": "update_program_transfer",
+  "pdx_config_program_d3a1": "configuration_program_table",
+  "pdx_spi_program_setup_window_b186": "spi_prepare_page_program",
+  "pdx_spi_clear_command_scratch_b7ac": "spi_clear_command_parameters",
+  "pdx_spi_command_bd0b": "spi_execute_command",
+  "pdx_timer_stop_e824": "flash_timer_stop",
+  "pdx_timer_start_e457": "flash_timer_start",
+  "pdx_flash_wait_ready_de8e": "flash_wait_ready",
+  "pdx_page_program_b168": "flash_program_pages",
+  "pdx_mmio_read": "register_read",
+  "pdx_mmio_write": "register_write",
+  "load_xdata_be32": "ram_read_u32",
+  "store_xdata_be32": "ram_write_u32",
+  "load_xdata_be16": "ram_read_u16",
+  "store_xdata_be16": "ram_write_u16"
+}

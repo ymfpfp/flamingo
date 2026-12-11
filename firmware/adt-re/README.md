@@ -1,15 +1,24 @@
 # ADT PDX firmware reconstruction
 
-This directory reconstructs `AS_USB4_240129_00_00_00  PDX.bin` as readable C and traceable decompiler output.
+This directory analyzes `AS_USB4_240129_00_00_00  PDX.bin` and reconstructs its recovered behavior as readable C.
 ADT explicitly labels this image PDX. The other archived images remain outside the decompilation scope.
+
+**Start with [src/main.c](src/main.c), at `firmware_main()`.**
+The [readable source guide](src/README.md) traces reset, initialization, the polling loop, configuration, connection recovery, and flash programming.
+These reviewed modules use named functions and fields, with explicit interfaces for unresolved device operations.
+The full decompiler export is supporting evidence; it is not a completed human-readable reconstruction of every function.
 
 Source SHA-256: `8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982`.
 The [package provenance](../adt-ut3g-package.provenance.json) identifies the original archive and download.
 
 ## Read the C
 
-The manually reviewed modules express observed behavior with named functions and fixed-width types.
-Comments distinguish complete routines, instruction fragments, combined expressions, and unknown calls.
+The [src/ directory](src/README.md) contains the readable reconstruction, including complete application and subsystem control-flow routines.
+The [subsystem reference](src/reference/index.md) organizes all 1,690 discovered functions and labels unresolved bodies explicitly.
+Renaming or regrouping those bodies does not establish their semantics.
+
+The earlier `annotated/` modules remain as source evidence and independent verification fixtures.
+They include fragments that the newer application and configuration modules now recover in full.
 
 | File | Recovered behavior |
 | --- | --- |
@@ -96,6 +105,7 @@ python3 firmware/adt-re/tools/check_dependencies.py
 python3 firmware/adt-re/tools/verify.py --report firmware/adt-re/verification.json
 python3 firmware/adt-re/annotated/verify.py
 python3 firmware/adt-re/annotated/verify_memory.py
+python3 firmware/adt-re/tools/verify_readable.py
 ```
 
 For a different Ghidra installation, supply its installation directory:

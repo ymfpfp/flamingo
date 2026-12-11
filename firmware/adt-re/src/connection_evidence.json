@@ -1,0 +1,206 @@
+{
+  "source": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "wrapper_body_offset": 4,
+  "body_length": 98006,
+  "bank1_body_start": 65387,
+  "bank1_cpu_base": 32768,
+  "scope": "Complete recovery caller and helper effects over XDATA; unresolved device operations preserve typed call edges. Register/IDATA scratch excluded.",
+  "routines": [
+    {
+      "c_function": "connection_poll_recovery",
+      "windows": [
+        {
+          "bank": 0,
+          "cpu_start": 36863,
+          "body_start": 36863,
+          "body_end_exclusive": 37499,
+          "file_start": 36867,
+          "raw_hex": "90 0b 8a e0 04 f0 90 0b 8c e0 60 0a e4 f0 90 0b 8b 04 f0 12 e4 fb 90 0b 8b e0 60 1e 90 0b 8a e0 b4 15 06 12 e7 25 7f 00 22 90 0b 8a e0 d3 94 17 40 05 e4 a3 f0 80 03 7f 00 22 90 08 72 e0 b4 10 24 7d 2b 7c 01 7f 04 12 e7 36 12 a8 e2 7f 01 12 cd 24 7f 01 12 e8 05 e4 90 08 72 f0 7d e7 7c 03 7f 04 12 e7 36 12 e2 55 ef 70 26 90 0b 8a e0 24 f6 60 09 24 05 70 0b 12 92 83 80 06 90 0b 8c 74 01 f0 90 0b 8a e0 d3 94 1c 40 03 02 92 4e 7f 00 22 90 09 a3 e0 70 65 12 c4 92 90 0b 36 e0 30 e3 09 90 ca 06 e0 54 ef 44 10 f0 e4 fd 7f 01 12 a1 65 ef 70 42 90 09 a3 e0 70 02 80 33 12 c7 08 ef 70 05 12 c5 67 80 35 90 0b 8d e0 c3 94 03 50 16 e0 04 f0 90 0b 8a 74 0a f0 90 0b 8c 74 01 f0 e4 90 09 a3 f0 80 16 e4 90 09 a6 f0 90 09 a3 f0 90 0b 62 04 f0 ff 22 90 0b 62 02 92 73 90 09 a3 e0 70 03 02 92 56 e4 f5 21 12 ca 27 40 03 02 92 2c 74 66 25 21 12 ca 14 12 c9 d3 e0 f5 23 12 c9 dd e0 64 0f 70 03 02 92 27 e5 23 b4 02 16 12 e1 9d 8f 24 e5 24 f4 70 03 02 92 27 12 c9 cf e5 24 f0 02 92 27 e5 23 b4 13 11 12 92 7b 60 03 02 92 27 12 c9 cf 74 12 f0 02 92 27 e5 23 64 05 70 1d 12 92 7b 60 03 02 92 27 7f 01 12 d9 88 12 39 a2 12 c9 cf 74 03 12 c9 dc e4 f0 02 92 27 e5 23 b4 12 18 12 aa a5 ef 70 09 12 c9 cf 74 03 f0 02 92 27 12 c9 dd 74 0f f0 02 92 27 e5 23 64 03 60 03 02 92 27 12 e5 d7 8f 24 e5 24 64 01 70 73 12 c9 dd 74 01 f0 af 21 12 03 a4 ef 90 08 64 70 0d 12 c9 d2 74 01 12 c9 dc 74 0f f0 80 06 12 c9 d2 74 04 f0 90 09 a3 e0 14 65 21 70 4e 90 09 a6 f0 f5 22 90 09 a3 e0 ff e5 22 c3 9f 50 1f e5 22 12 c9 df e0 b4 01 16 74 66 25 22 f5 82 e4 34 08 f5 83 12 c9 d2 e0 b4 04 04 05 22 80 d6 e5 22 b5 07 19 90 09 a3 e0 90 05 b5 f0 12 e6 a3 12 37 7a 7f 01 22 e5 24 b4 ff 03 12 92 83 05 21 02 91 07 e4 f5 22 f5 21 12 ca 27 50 13 12 c9 dd e0 fe 64 0f 60 04 ee b4 01 02 05 22 05 21 80 e8 e5 22 b5 07 08 e4 90 09 a6 f0 7f 01 22 90 00 02 e0 24 ee 60 12 24 12 70 16 90 0b 8a e0 d3 94 14 40 0d 90 05 b6 80 03 90 05 b6 74 01 f0 ff 22 7f 00 22",
+          "sha256": "a17037aaba84bcbc8e6f5ebc6a6f08d05cad8944cba154e2eabe01d620397e46"
+        },
+        {
+          "bank": 0,
+          "cpu_start": 37499,
+          "body_start": 37499,
+          "body_end_exclusive": 37507,
+          "file_start": 37503,
+          "raw_hex": "12 e5 d7 8f 24 e5 24 22",
+          "sha256": "18a075da6d137d2db624fe7f62954d2e181c4f954e1b26a79a17875389b378b6"
+        },
+        {
+          "bank": 0,
+          "cpu_start": 37507,
+          "body_start": 37507,
+          "body_end_exclusive": 37517,
+          "file_start": 37511,
+          "raw_hex": "90 09 a4 74 01 f0 12 c7 6f 22",
+          "sha256": "16ce9bfaacfbd5d9d91afaf7ca4f46191675e1f8ab8c8bed347d9475cdead70d"
+        },
+        {
+          "bank": 0,
+          "cpu_start": 57941,
+          "body_start": 57941,
+          "body_end_exclusive": 57976,
+          "file_start": 57945,
+          "raw_hex": "90 0b 62 e0 60 03 7f 00 22 90 b4 32 e0 54 07 ff bf 07 0d 90 e7 65 e0 54 02 c3 13 60 03 7f 01 22 7f 00 22",
+          "sha256": "fe18fc4d3351330ef334dfd04156c8bf57d5c752da98d81935e63a39988ac9de"
+        },
+        {
+          "bank": 0,
+          "cpu_start": 59397,
+          "body_start": 59397,
+          "body_end_exclusive": 59408,
+          "file_start": 59401,
+          "raw_hex": "ef 30 e0 06 90 c6 59 12 cc 45 22",
+          "sha256": "dbff9b3f05ed3f1506de987915c11699f3ec6ed4e1e6308c19bc6a2c1f630dac"
+        },
+        {
+          "bank": 0,
+          "cpu_start": 52293,
+          "body_start": 52293,
+          "body_end_exclusive": 52300,
+          "file_start": 52297,
+          "raw_hex": "e0 54 fe 44 01 f0 22",
+          "sha256": "854045559ab0f06834585d5bbe3d786af6c274f96a477d6f50475b9211ab6f8a"
+        },
+        {
+          "bank": 0,
+          "cpu_start": 51663,
+          "body_start": 51663,
+          "body_end_exclusive": 51693,
+          "file_start": 51667,
+          "raw_hex": "90 08 64 e0 90 08 72 75 f0 22 02 0e 14 f0 e5 21 75 f0 09 a4 24 e9 f5 82 e4 34 06 f5 83 22",
+          "sha256": "2fa81c6e291b4e46af715562a17188340c4ac42f4ef1417fd4aac0a91ebf7eb8"
+        },
+        {
+          "bank": 0,
+          "cpu_start": 51732,
+          "body_start": 51732,
+          "body_end_exclusive": 51745,
+          "file_start": 51736,
+          "raw_hex": "f5 82 e4 34 08 f5 83 e0 90 08 64 f0 22",
+          "sha256": "424514bb948d7643f4252b72907dfabb5f446307cfb22130bbddcbb4c11118cd"
+        },
+        {
+          "bank": 0,
+          "cpu_start": 51751,
+          "body_start": 51751,
+          "body_end_exclusive": 51761,
+          "file_start": 51755,
+          "raw_hex": "90 09 a3 e0 ff e5 21 c3 9f 22",
+          "sha256": "524b9fe23fc262860004b7be5d8fc6144ede9fe05aa1340bb7595ff8912c1ff1"
+        },
+        {
+          "bank": 0,
+          "cpu_start": 3604,
+          "body_start": 3604,
+          "body_end_exclusive": 3616,
+          "file_start": 3608,
+          "raw_hex": "a4 25 82 f5 82 e5 f0 35 83 f5 83 22",
+          "sha256": "5ae73a763515fd252bef899128e6d453b45d853ddc8d1f84751db497b4d532c1"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "Main result uses R7, not decompiler inferred accumulator return.",
+    "Work-state address is06E9+((logical_index*9)&FF), preserving discarded multiply highbyte.",
+    "Port map0866+logical_index yields physical port. Phase address0872+physical_port*22.",
+    "GPIO cooldown returnszero; all-terminal work and unavailablecontroller tick>=29 returnone.",
+    "Ticks are byte-sized invocation counts, not established physical durations."
+  ],
+  "unresolved_calls": [
+    {
+      "bank": 0,
+      "cpu_address": 59173,
+      "callback": "set_gpio_enabled(true)"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 58619,
+      "callback": "set_gpio_enabled(false)"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 59190,
+      "callback": "delay_timer"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 43234,
+      "callback": "reset_connection_engine"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 52516,
+      "callback": "set_discovery_mode"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 50322,
+      "callback": "prepare_discovery"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 41317,
+      "callback": "enumerate_connections"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 50952,
+      "callback": "probe_discovery_status"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 50535,
+      "callback": "finish_discovery"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 51055,
+      "callback": "cleanup_connections"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 57757,
+      "callback": "poll_probe_phase"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 58839,
+      "callback": "poll_ready_flag"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 55688,
+      "callback": "begin_port_transition"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 14754,
+      "callback": "apply_port_transition"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 43685,
+      "callback": "poll_check_phase"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 59043,
+      "callback": "complete_connection_group"
+    },
+    {
+      "bank": 0,
+      "cpu_address": 14202,
+      "callback": "publish_connection_group"
+    },
+    {
+      "bank": 1,
+      "cpu_address": 35291,
+      "bank_stub_cpu_address": 932,
+      "callback": "initialize_endpoint"
+    }
+  ]
+}

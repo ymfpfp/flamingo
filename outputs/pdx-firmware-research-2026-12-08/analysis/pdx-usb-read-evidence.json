@@ -136,5 +136,61 @@
       "CPU_start": "0x4cb0",
       "hex": "90 07 f0 74 24 f0 a3 74 01 f0 a3 74 29 f0 a3 e4 f0 a3 f0 a3 f0"
     }
-  ]
+  ],
+  "normal_readiness_trial": {
+    "cdb": "00 00 00 00 00 00",
+    "finding": "TEST UNIT READY can conditionally reach 04DA, the HDDPC enable wrapper. It does not guarantee physical slot power.",
+    "call_chain": [
+      "3922",
+      "51D0",
+      "4011",
+      "404F",
+      "4732",
+      "475B",
+      "04DA"
+    ],
+    "gates": [
+      "B480 bit0",
+      "XDATA 0B62",
+      "XDATA 0B3B",
+      "XDATA 0B8C"
+    ],
+    "windows": [
+      {
+        "name": "tur_dispatch_entry",
+        "body_start": "0x38d3",
+        "body_end_exclusive": "0x38d6",
+        "file_start": "0x38d7",
+        "hex": "39 22 00"
+      },
+      {
+        "name": "tur_dispatch_call",
+        "body_start": "0x3922",
+        "body_end_exclusive": "0x3928",
+        "file_start": "0x3926",
+        "hex": "12 51 d0 80 76 12"
+      },
+      {
+        "name": "tur_wrapper",
+        "body_start": "0x51d0",
+        "body_end_exclusive": "0x51da",
+        "file_start": "0x51d4",
+        "hex": "e4 90 0b 3c f0 12 40 11 8f 3b"
+      },
+      {
+        "name": "readiness_call",
+        "body_start": "0x4031",
+        "body_end_exclusive": "0x4055",
+        "file_start": "0x4035",
+        "hex": "80 f0 80 14 90 b4 80 e0 20 e0 03 7f 05 22 12 1c c9 30 e7 04 7b 02 80 51 90 0b 3b e0 70 09 12 47 32 ef 60 03"
+      },
+      {
+        "name": "readiness_enable",
+        "body_start": "0x4732",
+        "body_end_exclusive": "0x4761",
+        "file_start": "0x4736",
+        "hex": "90 0b 62 e0 60 03 7f 00 22 90 08 66 e0 90 08 64 f0 12 15 c0 e0 90 0a be f0 90 0b 8c e0 60 03 7f 01 22 90 c6 56 e0 20 e5 06 12 04 da 7f 01 22"
+      }
+    ]
+  }
 }

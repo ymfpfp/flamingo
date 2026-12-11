@@ -1,0 +1,94 @@
+{
+  "source": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "scope": "Known application/GPIO control flow with identical non-mutating callee traps on both sides; board/connection bodies and CPU temporaries/call-stack writes excluded",
+  "trapped_recovered_callees": [
+    {
+      "c_function": "board_initialize",
+      "bank": 0,
+      "cpu_address": 19326
+    },
+    {
+      "c_function": "connection_poll_recovery",
+      "bank": 0,
+      "cpu_address": 36863
+    }
+  ],
+  "windows": [
+    {
+      "name": "application",
+      "bank": 0,
+      "cpu_start": 8167,
+      "body_start": 8167,
+      "body_end_exclusive": 8753,
+      "raw_hex": "e4 90 0a 89 f0 12 52 56 12 04 cb 12 51 96 12 04 ad 12 4b 7e 90 e7 95 e0 30 e1 09 12 52 60 74 05 f0 12 04 df 12 03 27 90 0a 29 e0 ff 54 83 60 11 ef 54 81 60 03 12 04 8f 12 05 f2 12 05 75 12 05 11 c2 b8 c2 ba d2 a8 d2 aa d2 af c2 af 90 0b 27 e0 70 03 02 20 c5 90 0a 89 e0 70 2a 90 0b 2d e0 70 08 90 0a 2a e0 64 04 60 08 90 0a 89 74 02 f0 80 14 90 0a 89 74 01 f0 e4 90 0b 8a f0 90 00 02 74 ff f0 12 04 da 90 0a 89 e0 64 01 70 26 90 cc 5d e0 20 e0 1f e0 20 e1 08 74 04 f0 74 01 f0 80 13 12 22 23 60 0e 90 0a 89 74 02 f0 90 09 a4 14 f0 12 04 5d 90 0a 89 e0 64 02 70 22 90 92 c2 e0 54 40 ff c4 13 13 54 03 60 14 90 91 c0 e0 54 02 ff c3 13 60 09 12 52 60 74 05 f0 12 03 22 d2 af 12 04 f8 90 0a 29 e0 54 83 60 16 90 07 0d e0 60 10 c2 af 12 06 06 90 07 db e0 60 03 12 05 ed d2 af 90 0a e3 e0 60 07 c2 af 12 05 16 d2 af 90 92 f7 e0 54 f0 c4 54 0f ff bf 0a 0d c2 af 12 52 6e 64 0a 60 f9 d2 af 80 21 12 52 6e 64 0b 70 1a c2 af 90 92 c2 e0 54 bf 44 40 f0 90 92 e1 74 10 f0 12 52 6e 64 0b 60 f9 d2 af c2 af 12 48 d3 d2 af 90 0b 92 e0 60 53 90 cc 17 e0 30 e1 4c c2 af 74 02 f0 12 52 42 70 2f 90 09 a9 e0 ff 60 28 90 b4 80 e0 30 e0 21 ef 30 e1 11 90 0b 36 e0 30 e3 0a 90 05 d8 74 01 f0 ff 12 04 30 90 b4 80 e0 54 fe f0 e4 90 0b 3d f0 12 52 42 70 0c 90 0b 2a e0 70 06 90 92 c4 12 52 59 d2 af 90 0b 2e e0 64 0f 60 07 c2 af 12 04 d5 d2 af 78 6a e6 64 0b 60 03 02 20 32 c2 af 90 0a 8a f0 90 0b 3d e0 60 02 80 43 90 cc 1d e0 20 e0 24 e0 20 e1 10 12 04 3a 90 cc 1d 74 01 f0 e4 90 0b 8a f0 80 2e 90 05 b5 e0 70 05 90 05 b6 04 f0 12 04 2b 80 18 90 cc 5d e0 20 e0 17 e0 20 e1 08 74 04 f0 74 01 f0 80 0b 12 22 23 60 06 90 0a 8a 74 01 f0 90 0a 8a e0 60 18 e4 78 6a f6 90 90 00 e0 30 e0 07 e4 ff 12 18 46 80 03 12 34 f2 12 04 3a d2 af 02 20 32 90 cc 5d 74 04 f0 74 02 f0 12 04 2b ef 22"
+    },
+    {
+      "name": "shared_helpers",
+      "bank": 0,
+      "cpu_start": 21058,
+      "body_start": 21058,
+      "body_end_exclusive": 21113,
+      "raw_hex": "90 91 01 e0 54 40 c4 13 13 54 03 ff 90 90 91 e0 54 01 4f 22 90 cc 32 e0 54 fe 44 01 f0 22 90 0b 62 74 01 f0 90 0b 12 f0 90 0b 13 22 90 92 f7 e0 54 f0 ff c4 54 0f 22"
+    },
+    {
+      "name": "gpio_initialize",
+      "bank": 0,
+      "cpu_start": 20886,
+      "body_start": 20886,
+      "body_end_exclusive": 20944,
+      "raw_hex": "90 c6 5b e0 54 f7 44 08 f0 90 c6 56 e0 54 df f0 90 c6 5b e0 54 df 44 20 f0 90 c6 2d e0 54 e0 44 07 f0 90 c6 57 e0 54 fb f0 90 c6 5c e0 54 fb 44 04 f0 90 c6 32 e0 54 e0 f0 22"
+    },
+    {
+      "name": "gpio_enable",
+      "bank": 0,
+      "cpu_start": 57390,
+      "body_start": 57390,
+      "body_end_exclusive": 57432,
+      "raw_hex": "90 c6 56 e0 20 e5 12 90 09 a4 74 01 f0 90 c6 56 12 bc b7 90 c6 5b 12 bc b7 90 c6 57 e0 20 e2 09 12 bc be 90 c6 5c 12 bc be 22"
+    },
+    {
+      "name": "gpio_start",
+      "bank": 0,
+      "cpu_start": 59173,
+      "body_start": 59173,
+      "body_end_exclusive": 59190,
+      "raw_hex": "e4 90 08 66 f0 a3 f0 90 0b 80 f0 12 e0 2e 02 c7 6f"
+    },
+    {
+      "name": "gpio_disable",
+      "bank": 0,
+      "cpu_start": 58619,
+      "body_start": 58619,
+      "body_end_exclusive": 58645,
+      "raw_hex": "90 c6 56 e0 54 df f0 a3 e0 54 fb f0 7f 0f 12 e4 c7 90 09 a4 74 01 f0 02 c7 6f"
+    },
+    {
+      "name": "gpio_bit_helpers",
+      "bank": 0,
+      "cpu_start": 48311,
+      "body_start": 48311,
+      "body_end_exclusive": 48325,
+      "raw_hex": "e0 54 df 44 20 f0 22 e0 54 fb 44 04 f0 22"
+    },
+    {
+      "name": "stop_recovery_timers",
+      "bank": 0,
+      "cpu_start": 58791,
+      "body_start": 58791,
+      "body_end_exclusive": 58815,
+      "raw_hex": "e4 90 05 b6 f0 90 cc 1d 74 04 f0 74 02 f0 90 cc 5d 74 04 f0 74 02 f0 22"
+    }
+  ],
+  "behavior_cases": 3600,
+  "verified_functions": [
+    "firmware_initialize",
+    "firmware_poll_once",
+    "gpio_initialize",
+    "gpio_enable_outputs",
+    "gpio_start_connection",
+    "gpio_disable_outputs"
+  ],
+  "application_instruction_entries": 286,
+  "unvisited_application_instruction_entries": []
+}

@@ -396,7 +396,8 @@ The tool then reads the HDDPC control again.
 Omit `--probe-media` to omit the readiness and capacity requests.
 
 If a USB transfer or response frame fails, the tool stops the session.
-The output records command bytes, response bytes, status, and transfer lengths.
+The normal output shows diagnostic results and compact state values.
+Add `--verbose` to show command bytes, response bytes, USB status, and transfer lengths.
 No live-device result is implied by the hardware-free protocol tests.
 
 The firmware version reports runtime initialization, not a complete firmware hash.

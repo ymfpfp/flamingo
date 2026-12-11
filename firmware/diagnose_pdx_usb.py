@@ -390,14 +390,25 @@ def run_media_probe(transport: BotTransport) -> int:
     return 1 if failures else 0
 
 
-def run_diagnostics(transport: BotTransport, probe_media: bool = False) -> int:
+def run_diagnostics(transport: BotTransport, probe_media: bool = False,
+                    verbose: bool = False) -> int:
     """Issue only the fixed read commands; return 1 for command/short-read failures."""
     commands = [("standard_inquiry", INQUIRY_CDB, 36)]
     commands.extend((spec.name, build_e4_cdb(spec), spec.length) for spec in READ_SPECS)
     commands.extend((f"primary_config_{index}", build_e0_cdb(index), 128) for index in (0, 1))
+    labels = {
+        "standard_inquiry": "USB storage identity",
+        "firmware_version": "Firmware version",
+        "hddpc_control": "Slot-power control (HDDPC)",
+        "state_0a89": "Firmware state at 0x0A89",
+        "state_0a2a": "Firmware state at 0x0A2A",
+        "state_0b27_0b2d": "Firmware state at 0x0B27 through 0x0B2D",
+        "primary_config_0": "Primary configuration table 0",
+        "primary_config_1": "Primary configuration table 1",
+    }
     failures = 0
     for name, cdb, length in commands:
-        print(f"\n{name}", flush=True)
+        print(f"\n{labels[name]}", flush=True)
         result = transport.read(cdb, length)
         if result.status == 1:
             failures += 1
@@ -414,11 +425,19 @@ def run_diagnostics(transport: BotTransport, probe_media: bool = False) -> int:
             print(f"  INQUIRY vendor={vendor!r} product={product!r} revision={revision!r}", flush=True)
         elif name == "firmware_version":
             matches = result.data == EXPECTED_VERSION
-            print(f"  Runtime version {'MATCH' if matches else 'MISMATCH'}: expected {hex_bytes(EXPECTED_VERSION)}.", flush=True)
-            print("  A matching version is not proof of the complete flashed image's hash.", flush=True)
+            reported_version = result.data[:3].hex().upper() + "_" + "_".join(f"{value:02X}" for value in result.data[3:])
+            if matches:
+                print(f"  PASS: Controller reports expected firmware version {reported_version}.", flush=True)
+            else:
+                print(f"  MISMATCH: Controller reports firmware version {reported_version}; expected 240129_00_00_00.", flush=True)
+            if verbose:
+                print("  Detail: This check covers the six-byte reported version only.", flush=True)
         elif name == "hddpc_control":
             print(f"  C656=0x{result.data[0]:02X}; bit 5 is {'SET' if result.data[0] & 0x20 else 'CLEAR'}.", flush=True)
-            print("  This reads the control register; it does not measure the HDDPC pin or slot voltage.", flush=True)
+            if verbose:
+                print("  This reads the control register; it does not measure the HDDPC pin or slot voltage.", flush=True)
+        elif name.startswith("state_"):
+            print(f"  Value: {hex_bytes(result.data)}", flush=True)
         elif name == "primary_config_0":
             checks = validate_config_table(result.data)
             print(f"  Marker {'VALID' if checks['marker_valid'] else 'INVALID'}; checksum {'VALID' if checks['checksum_valid'] else 'INVALID'} (stored=0x{checks['stored_checksum']:02X}, calculated=0x{checks['calculated_checksum']:02X}).", flush=True)
@@ -454,6 +473,7 @@ def main(argv=None) -> int:
     parser.add_argument("--list", action="store_true", help="List matching USB descriptor identities without claiming an interface")
     parser.add_argument("--print-python", action="store_true", help="Print this environment's Python path and exit before USB imports or enumeration")
     parser.add_argument("--probe-media", action="store_true", help="Also send one normal TEST UNIT READY, read capacity if ready, and reread HDDPC; firmware may wake the downstream device")
+    parser.add_argument("--verbose", action="store_true", help="Show raw command bytes, response bytes, USB status, and diagnostic details")
     parser.add_argument("--bus", type=positive_int, help="Select the USB bus reported by --list")
     parser.add_argument("--address", type=positive_int, help="Select the USB address reported by --list")
     parser.add_argument("--timeout-ms", type=timeout_ms, default=2000, help="Per-transfer timeout in milliseconds (default: 2000)")
@@ -482,7 +502,8 @@ def main(argv=None) -> int:
         device = select_device(devices, args.bus, args.address)
         print(f"Selected bus={device.bus} address={device.address} VID:PID=174c:2461", flush=True)
         print("SPI remains disconnected; bridge reset is released. Only fixed diagnostic CDBs are sent.", flush=True)
-        print("The firmware's E4 read handler may change runtime timer controls. No E5 register-write or flash-program commands are sent.", flush=True)
+        if args.verbose:
+            print("The firmware's E4 read handler may change runtime timer controls. No E5 register-write or flash-program commands are sent.", flush=True)
         # Read the existing configuration only. Never call set_configuration or set_interface_altsetting.
         try:
             configuration = device.get_active_configuration()
@@ -496,13 +517,15 @@ def main(argv=None) -> int:
             except Exception as cleanup_error:
                 print(f"USB setup cleanup: {cleanup_error}", file=sys.stderr, flush=True)
             raise
-        print(f"Active interface={interface.bInterfaceNumber} alt={interface.bAlternateSetting} bulk-OUT=0x{out_endpoint:02X} bulk-IN=0x{in_endpoint:02X}", flush=True)
+        if args.verbose:
+            print(f"Active interface={interface.bInterfaceNumber} alt={interface.bAlternateSetting} bulk-OUT=0x{out_endpoint:02X} bulk-IN=0x{in_endpoint:02X}", flush=True)
         with claim_interface(device, detach_kernel_driver=args.detach_kernel_driver):
             verify_alternate_zero(device, timeout_ms=args.timeout_ms)
             transport = BotTransport(device, out_endpoint, in_endpoint,
                                      timeout_ms=args.timeout_ms,
-                                     trace=lambda message: print(message, flush=True))
-            return run_diagnostics(transport, probe_media=args.probe_media)
+                                     trace=(lambda message: print(message, flush=True)) if args.verbose else None)
+            return run_diagnostics(transport, probe_media=args.probe_media,
+                                   verbose=args.verbose)
     except ImportError as error:
         print(f"Missing dependency: {error}. Run this script with uv run.", file=sys.stderr)
         return 2

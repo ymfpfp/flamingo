@@ -1,0 +1,78 @@
+{
+  "source": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "scope": "Complete board initialization plus system-enable and timer helpers versus original 8051 bytes. Configuration load and ten unresolved stages are matching non-mutating call boundaries. Hardware readiness is simulated; compiler register and IDATA scratch are outside the C interface.",
+  "c_file": "src/board.c",
+  "entry_cpu_address": 19326,
+  "windows": [
+    {
+      "name": "board_initialize",
+      "bank": 0,
+      "cpu_start": 19326,
+      "body_start": 19326,
+      "body_end_exclusive": 19428,
+      "file_start": 19330,
+      "sha256": "12cca1700c0dfc467b9db2ade7fb64bd7cc0d05e9d7a932773883825819f566d",
+      "raw_hex": "12 54 61 12 04 b2 12 04 b7 12 4c b0 12 03 2c 12 05 25 12 04 e9 12 06 24 12 52 56 90 c8 01 e0 54 df 44 20 f0 90 cc 33 74 04 f0 a3 e0 54 fb f0 90 e7 fa e0 44 0f f0 7d 63 7c 00 7f 05 12 05 07 90 e7 fa e0 54 f0 f0 90 c6 b3 e0 54 30 60 f8 90 cc 33 74 04 f0 74 02 f0 12 04 62 90 09 a4 74 01 f0 12 04 35 02 03 40"
+    },
+    {
+      "name": "set_system_enable_bit",
+      "bank": 0,
+      "cpu_start": 21078,
+      "body_start": 21078,
+      "body_end_exclusive": 21088,
+      "file_start": 21082,
+      "sha256": "ae4c06a0e27626916655139156329e7091bdc593b938e3937421c55427263b6c",
+      "raw_hex": "90 cc 32 e0 54 fe 44 01 f0 22"
+    },
+    {
+      "name": "start_flash_timer",
+      "bank": 0,
+      "cpu_start": 58455,
+      "body_start": 58455,
+      "body_end_exclusive": 58483,
+      "file_start": 58459,
+      "sha256": "c3ef112dc1c984bb8a92470c35266d6776e192b5e801897d0d871572891834a1",
+      "raw_hex": "12 e8 24 90 cc 10 e0 54 f8 4f f0 af 05 90 cc 12 ec f0 a3 ef f0 90 cc 11 74 01 f0 22"
+    },
+    {
+      "name": "wait_and_acknowledge_timer",
+      "bank": 0,
+      "cpu_start": 59190,
+      "body_start": 59190,
+      "body_end_exclusive": 59207,
+      "file_start": 59194,
+      "sha256": "1dbb4da439a9a8fbf94945746b8a922d4f98bf27420afbae4547a6f5c3803daa",
+      "raw_hex": "12 e4 57 90 cc 11 e0 30 e1 f9 90 cc 11 74 02 f0 22"
+    },
+    {
+      "name": "stop_flash_timer",
+      "bank": 0,
+      "cpu_start": 59428,
+      "body_start": 59428,
+      "body_end_exclusive": 59438,
+      "file_start": 59432,
+      "sha256": "f258017cb2b185d51aeac02d186ad3b603e6f20525e7f415ac1e1c7bb9725988",
+      "raw_hex": "90 cc 11 74 04 f0 74 02 f0 22"
+    }
+  ],
+  "stage_services": [
+    "SERVICE_BEFORE_CONFIGURATION_STAGE0",
+    "SERVICE_BEFORE_CONFIGURATION_STAGE1",
+    "SERVICE_BEFORE_CONFIGURATION_STAGE2",
+    "SERVICE_BEFORE_CONFIGURATION_STAGE3",
+    "SERVICE_AFTER_CONFIGURATION_STAGE0",
+    "SERVICE_AFTER_CONFIGURATION_STAGE1",
+    "SERVICE_AFTER_CONFIGURATION_STAGE2",
+    "SERVICE_BOARD_FINISH_STAGE0",
+    "SERVICE_BOARD_FINISH_STAGE1",
+    "SERVICE_BOARD_FINISH_STAGE2"
+  ],
+  "configuration_boundary": {
+    "bank": 0,
+    "cpu_address": 37517,
+    "name": "configuration_load",
+    "separate_verifier": "tools/verify_configuration.py"
+  },
+  "verify": "python3 firmware/adt-re/tools/verify_board.py"
+}

@@ -1,0 +1,309 @@
+{
+  "scope": "Explicit unresolved boundaries used by reviewed source. These callbacks are not added vendor firmware calls.",
+  "services": [
+    {
+      "service": "SERVICE_EARLY_CONTROLLER_SETUP",
+      "index": 0,
+      "bank": 0,
+      "cpu_address": 52695,
+      "body_offset": 52695,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_BOARD_INITIALIZATION",
+      "index": 1,
+      "bank": 0,
+      "cpu_address": 19326,
+      "body_offset": 19326,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_INITIAL_CONNECTION_SETUP",
+      "index": 2,
+      "bank": 0,
+      "cpu_address": 46167,
+      "body_offset": 46167,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_OPTIONAL_MODE_SETUP",
+      "index": 3,
+      "bank": 1,
+      "cpu_address": 58738,
+      "body_offset": 91357,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_OPTIONAL_AUXILIARY_SETUP",
+      "index": 4,
+      "bank": 1,
+      "cpu_address": 45306,
+      "body_offset": 77925,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_OPTIONAL_PRIMARY_SETUP",
+      "index": 5,
+      "bank": 0,
+      "cpu_address": 53864,
+      "body_offset": 53864,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_OPTIONAL_FINAL_SETUP",
+      "index": 6,
+      "bank": 0,
+      "cpu_address": 47963,
+      "body_offset": 47963,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_CONNECTION_CLEANUP",
+      "index": 7,
+      "bank": 0,
+      "cpu_address": 51055,
+      "body_offset": 51055,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_LINK_POLL",
+      "index": 8,
+      "bank": 0,
+      "cpu_address": 50745,
+      "body_offset": 50745,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_LINK_EVENT",
+      "index": 9,
+      "bank": 0,
+      "cpu_address": 52051,
+      "body_offset": 52051,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_AUXILIARY_POLL",
+      "index": 10,
+      "bank": 1,
+      "cpu_address": 52000,
+      "body_offset": 84619,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_AUXILIARY_FOLLOWUP",
+      "index": 11,
+      "bank": 1,
+      "cpu_address": 61065,
+      "body_offset": 93684,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_HOST_TRANSFER",
+      "index": 12,
+      "bank": 0,
+      "cpu_address": 57677,
+      "body_offset": 57677,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_CONTROLLER_EVENTS",
+      "index": 13,
+      "bank": 0,
+      "cpu_address": 18643,
+      "body_offset": 18643,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_DEFERRED_CONNECTION_EVENT",
+      "index": 14,
+      "bank": 0,
+      "cpu_address": 51858,
+      "body_offset": 51858,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_CONNECTION_STATE",
+      "index": 15,
+      "bank": 0,
+      "cpu_address": 58011,
+      "body_offset": 58011,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_RECOVERY_POLL",
+      "index": 16,
+      "bank": 0,
+      "cpu_address": 36863,
+      "body_offset": 36863,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_CONTROLLER_MODE0_EVENT",
+      "index": 17,
+      "bank": 0,
+      "cpu_address": 13554,
+      "body_offset": 13554,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_CONTROLLER_MODE1_EVENT",
+      "index": 18,
+      "bank": 0,
+      "cpu_address": 6214,
+      "body_offset": 6214,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_OUTPUT_SETTLE_DELAY",
+      "index": 19,
+      "bank": 0,
+      "cpu_address": 58567,
+      "body_offset": 58567,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_GPIO_COMMAND_ALLOWED",
+      "index": 20,
+      "bank": 1,
+      "cpu_address": 54145,
+      "body_offset": 86764,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_GPIO_COMMAND_DISABLE",
+      "index": 21,
+      "bank": 0,
+      "cpu_address": 58567,
+      "body_offset": 58567,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_GPIO_COMMAND_ENABLE",
+      "index": 22,
+      "bank": 0,
+      "cpu_address": 52516,
+      "body_offset": 52516,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_GPIO_COMMAND_FOLLOWUP",
+      "index": 23,
+      "bank": 1,
+      "cpu_address": 61159,
+      "body_offset": 93778,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_PREPARE_CONFIGURATION_PROGRAM",
+      "index": 24,
+      "bank": 0,
+      "cpu_address": 58113,
+      "body_offset": 58113,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_CONFIGURATION_PROGRAM_GATE",
+      "index": 25,
+      "bank": 0,
+      "cpu_address": 50640,
+      "body_offset": 50640,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_BEFORE_CONFIGURATION_STAGE0",
+      "index": 26,
+      "bank": 0,
+      "cpu_address": 21601,
+      "body_offset": 21601,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_BEFORE_CONFIGURATION_STAGE1",
+      "index": 27,
+      "bank": 0,
+      "cpu_address": 58593,
+      "body_offset": 58593,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_BEFORE_CONFIGURATION_STAGE2",
+      "index": 28,
+      "bank": 0,
+      "cpu_address": 57348,
+      "body_offset": 57348,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_BEFORE_CONFIGURATION_STAGE3",
+      "index": 29,
+      "bank": 0,
+      "cpu_address": 19632,
+      "body_offset": 19632,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_AFTER_CONFIGURATION_STAGE0",
+      "index": 30,
+      "bank": 0,
+      "cpu_address": 36194,
+      "body_offset": 36194,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_AFTER_CONFIGURATION_STAGE1",
+      "index": 31,
+      "bank": 0,
+      "cpu_address": 56769,
+      "body_offset": 56769,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_AFTER_CONFIGURATION_STAGE2",
+      "index": 32,
+      "bank": 1,
+      "cpu_address": 61149,
+      "body_offset": 93768,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_BOARD_FINISH_STAGE0",
+      "index": 33,
+      "bank": 0,
+      "cpu_address": 52426,
+      "body_offset": 52426,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_BOARD_FINISH_STAGE1",
+      "index": 34,
+      "bank": 0,
+      "cpu_address": 53294,
+      "body_offset": 53294,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_BOARD_FINISH_STAGE2",
+      "index": 35,
+      "bank": 0,
+      "cpu_address": 48664,
+      "body_offset": 48664,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_CONFIGURATION_FEATURE_ZERO",
+      "index": 36,
+      "bank": 0,
+      "cpu_address": 56112,
+      "body_offset": 56112,
+      "status": "unresolved callee; label describes observed caller role"
+    },
+    {
+      "service": "SERVICE_CONFIGURATION_FEATURE_TWO",
+      "index": 37,
+      "bank": 1,
+      "cpu_address": 60633,
+      "body_offset": 93252,
+      "status": "unresolved callee; label describes observed caller role"
+    }
+  ]
+}
