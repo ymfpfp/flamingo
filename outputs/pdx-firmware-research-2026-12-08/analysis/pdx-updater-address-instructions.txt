@@ -1,0 +1,363 @@
+
+bank0_call_dispatch
+body[0x00300:0x00322] file[0x00304:0x00326] bank0 CPU0300
+030D writes SFR96=00; RET transfers to the DPTR target placed on the stack.
+body00300 file00304 CPU0300 c0 08     push  direct
+body00302 file00306 CPU0302 74 03     mov   A,#data
+body00304 file00308 CPU0304 c0 e0     push  direct
+body00306 file0030A CPU0306 c0 82     push  direct
+body00308 file0030C CPU0308 c0 83     push  direct
+body0030A file0030E CPU030A 75 08 0a  mov   direct,#data
+body0030D file00311 CPU030D 75 96 00  mov   direct,#data
+body00310 file00314 CPU0310 22        ret   
+body00311 file00315 CPU0311 c0 08     push  direct
+body00313 file00317 CPU0313 74 03     mov   A,#data
+body00315 file00319 CPU0315 c0 e0     push  direct
+body00317 file0031B CPU0317 c0 82     push  direct
+body00319 file0031D CPU0319 c0 83     push  direct
+body0031B file0031F CPU031B 75 08 1b  mov   direct,#data
+body0031E file00322 CPU031E 75 96 01  mov   direct,#data
+body00321 file00325 CPU0321 22        ret   
+
+program_call_stub
+body[0x004a3:0x004a8] file[0x004a7:0x004ac] bank0 CPU04A3
+MOV DPTR,E6B6 then AJMP0300.
+body004A3 file004A7 CPU04A3 90 e6 b6  mov   $E6B6
+body004A6 file004AA CPU04A6 61 00     ajmp  addr11
+
+long_add_helper
+body[0x00ce1:0x00cee] file[0x00ce5:0x00cf2] bank0 CPU0CE1
+32-bit addition of R0:R1:R2:R3 into R4:R5:R6:R7.
+body00CE1 file00CE5 CPU0CE1 ef        mov   A,R7
+body00CE2 file00CE6 CPU0CE2 2b        add   A,R3
+body00CE3 file00CE7 CPU0CE3 ff        mov   R7,A
+body00CE4 file00CE8 CPU0CE4 ee        mov   A,R6
+body00CE5 file00CE9 CPU0CE5 3a        addc  A,R2
+body00CE6 file00CEA CPU0CE6 fe        mov   R6,A
+body00CE7 file00CEB CPU0CE7 ed        mov   A,R5
+body00CE8 file00CEC CPU0CE8 39        addc  A,R1
+body00CE9 file00CED CPU0CE9 fd        mov   R5,A
+body00CEA file00CEE CPU0CEA ec        mov   A,R4
+body00CEB file00CEF CPU0CEB 38        addc  A,R0
+body00CEC file00CF0 CPU0CEC fc        mov   R4,A
+body00CED file00CF1 CPU0CED 22        ret   
+
+idata_long_load_helper
+body[0x00dd3:0x00de0] file[0x00dd7:0x00de4] bank0 CPU0DD3
+Loads four-byte long addressed by R0 into R0:R1:R2:R3.
+body00DD3 file00DD7 CPU0DD3 e6        mov   A,@R0
+body00DD4 file00DD8 CPU0DD4 fb        mov   R3,A
+body00DD5 file00DD9 CPU0DD5 08        inc   R0
+body00DD6 file00DDA CPU0DD6 e6        mov   A,@R0
+body00DD7 file00DDB CPU0DD7 f9        mov   R1,A
+body00DD8 file00DDC CPU0DD8 08        inc   R0
+body00DD9 file00DDD CPU0DD9 e6        mov   A,@R0
+body00DDA file00DDE CPU0DDA fa        mov   R2,A
+body00DDB file00DDF CPU0DDB 08        inc   R0
+body00DDC file00DE0 CPU0DDC e6        mov   A,@R0
+body00DDD file00DE1 CPU0DDD cb        xch   A,R3
+body00DDE file00DE2 CPU0DDE f8        mov   R0,A
+body00DDF file00DE3 CPU0DDF 22        ret   
+
+segment_base_and_program_call
+body[0x0343c:0x0346d] file[0x03440:0x03471] bank0 CPU343C
+0005=0 loads 00000100; nonzero loads 00010000, adds per-segment offset, then calls04A3.
+body0343C file03440 CPU343C 12 33 59  lcall $3359
+body0343F file03443 CPU343F 90 00 05  mov   $0005
+body03442 file03446 CPU3442 e0        movx  A,@DPTR
+body03443 file03447 CPU3443 60 08     jz    rel -> $344D
+body03445 file03449 CPU3445 e4        clr   A
+body03446 file0344A CPU3446 ff        mov   R7,A
+body03447 file0344B CPU3447 fe        mov   R6,A
+body03448 file0344C CPU3448 7d 01     mov   R5,#data
+body0344A file0344E CPU344A fc        mov   R4,A
+body0344B file0344F CPU344B 80 06     sjmp  rel -> $3453
+body0344D file03451 CPU344D e4        clr   A
+body0344E file03452 CPU344E ff        mov   R7,A
+body0344F file03453 CPU344F 7e 01     mov   R6,#data
+body03451 file03455 CPU3451 fd        mov   R5,A
+body03452 file03456 CPU3452 fc        mov   R4,A
+body03453 file03457 CPU3453 78 6f     mov   R0,#data
+body03455 file03459 CPU3455 12 0d d3  lcall $0DD3
+body03458 file0345C CPU3458 12 0c e1  lcall $0CE1
+body0345B file0345F CPU345B 90 91 0d  mov   $910D
+body0345E file03462 CPU345E e0        movx  A,@DPTR
+body0345F file03463 CPU345F fb        mov   R3,A
+body03460 file03464 CPU3460 a3        inc   DPTR
+body03461 file03465 CPU3461 e0        movx  A,@DPTR
+body03462 file03466 CPU3462 90 0a b1  mov   $0AB1
+body03465 file03469 CPU3465 cb        xch   A,R3
+body03466 file0346A CPU3466 f0        movx  @DPTR,A
+body03467 file0346B CPU3467 a3        inc   DPTR
+body03468 file0346C CPU3468 eb        mov   A,R3
+body03469 file0346D CPU3469 f0        movx  @DPTR,A
+body0346A file0346E CPU346A 12 04 a3  lcall $04A3
+
+page_program_driver
+body[0x0b168:0x0b1a8] file[0x0b16c:0x0b1ac] bank0 CPUB168
+Stores raw address into0AD4 then writes its low/middle/high bytes to C8A1/C8A2/C8AB with opcode02.
+body0B168 file0B16C CPUB168 90 0a d4  mov   $0AD4
+body0B16B file0B16F CPUB16B 12 0e 08  lcall $0E08
+body0B16E file0B172 CPUB16E e4        clr   A
+body0B16F file0B173 CPUB16F f5 51     mov   direct,A
+body0B171 file0B175 CPUB171 f5 52     mov   direct,A
+body0B173 file0B177 CPUB173 12 b7 ac  lcall $B7AC
+body0B176 file0B17A CPUB176 fd        mov   R5,A
+body0B177 file0B17B CPUB177 7f 06     mov   R7,#data
+body0B179 file0B17D CPUB179 12 bd 0b  lcall $BD0B
+body0B17C file0B180 CPUB17C 12 b8 3a  lcall $B83A
+body0B17F file0B183 CPUB17F e5 51     mov   A,direct
+body0B181 file0B185 CPUB181 f0        movx  @DPTR,A
+body0B182 file0B186 CPUB182 a3        inc   DPTR
+body0B183 file0B187 CPUB183 e5 52     mov   A,direct
+body0B185 file0B189 CPUB185 f0        movx  @DPTR,A
+body0B186 file0B18A CPUB186 90 c8 aa  mov   $C8AA
+body0B189 file0B18D CPUB189 74 02     mov   A,#data
+body0B18B file0B18F CPUB18B 12 b7 d4  lcall $B7D4
+body0B18E file0B192 CPUB18E 44 03     orl   A,#data
+body0B190 file0B194 CPUB190 f0        movx  @DPTR,A
+body0B191 file0B195 CPUB191 90 0a d4  mov   $0AD4
+body0B194 file0B198 CPUB194 12 0d c7  lcall $0DC7
+body0B197 file0B19B CPUB197 90 c8 a1  mov   $C8A1
+body0B19A file0B19E CPUB19A ef        mov   A,R7
+body0B19B file0B19F CPUB19B f0        movx  @DPTR,A
+body0B19C file0B1A0 CPUB19C 90 0a d4  mov   $0AD4
+body0B19F file0B1A3 CPUB19F 12 b7 f1  lcall $B7F1
+body0B1A2 file0B1A6 CPUB1A2 90 0a d4  mov   $0AD4
+body0B1A5 file0B1A9 CPUB1A5 12 b7 ff  lcall $B7FF
+
+page_program_trigger
+body[0x0b208:0x0b22f] file[0x0b20c:0x0b233] bank0 CPUB208
+Triggers C8A9=01 and polls controller completion.
+body0B208 file0B20C CPUB208 90 c8 a9  mov   $C8A9
+body0B20B file0B20F CPUB20B 74 01     mov   A,#data
+body0B20D file0B211 CPUB20D f0        movx  @DPTR,A
+body0B20E file0B212 CPUB20E 90 c8 a9  mov   $C8A9
+body0B211 file0B215 CPUB211 e0        movx  A,@DPTR
+body0B212 file0B216 CPUB212 20 e0 f9  jb    bit,rel -> $B20E
+body0B215 file0B219 CPUB215 7f 01     mov   R7,#data
+body0B217 file0B21B CPUB217 12 de 8e  lcall $DE8E
+body0B21A file0B21E CPUB21A ef        mov   A,R7
+body0B21B file0B21F CPUB21B 70 02     jnz   rel -> $B21F
+body0B21D file0B221 CPUB21D ff        mov   R7,A
+body0B21E file0B222 CPUB21E 22        ret   
+body0B21F file0B223 CPUB21F 90 0a d8  mov   $0AD8
+body0B222 file0B226 CPUB222 e0        movx  A,@DPTR
+body0B223 file0B227 CPUB223 70 02     jnz   rel -> $B227
+body0B225 file0B229 CPUB225 a3        inc   DPTR
+body0B226 file0B22A CPUB226 e0        movx  A,@DPTR
+body0B227 file0B22B CPUB227 60 03     jz    rel -> $B22C
+body0B229 file0B22D CPUB229 02 b1 73  ljmp  $B173
+body0B22C file0B230 CPUB22C 7f 01     mov   R7,#data
+body0B22E file0B232 CPUB22E 22        ret   
+
+raw_address_middle_high_helpers
+body[0x0b7f1:0x0b80d] file[0x0b7f5:0x0b811] bank0 CPUB7F1
+Shifts address by8 and16 to write C8A2 and C8AB.
+body0B7F1 file0B7F5 CPUB7F1 12 0d c7  lcall $0DC7
+body0B7F4 file0B7F8 CPUB7F4 78 08     mov   R0,#data
+body0B7F6 file0B7FA CPUB7F6 12 0d 76  lcall $0D76
+body0B7F9 file0B7FD CPUB7F9 90 c8 a2  mov   $C8A2
+body0B7FC file0B800 CPUB7FC ef        mov   A,R7
+body0B7FD file0B801 CPUB7FD f0        movx  @DPTR,A
+body0B7FE file0B802 CPUB7FE 22        ret   
+body0B7FF file0B803 CPUB7FF 12 0d c7  lcall $0DC7
+body0B802 file0B806 CPUB802 78 10     mov   R0,#data
+body0B804 file0B808 CPUB804 12 0d 76  lcall $0D76
+body0B807 file0B80B CPUB807 90 c8 ab  mov   $C8AB
+body0B80A file0B80E CPUB80A ef        mov   A,R7
+body0B80B file0B80F CPUB80B f0        movx  @DPTR,A
+body0B80C file0B810 CPUB80C 22        ret   
+
+config_second_image_base_helper
+body[0x0b82e:0x0b83a] file[0x0b832:0x0b83e] bank0 CPUB82E
+Adds00020000 to byte offset in accumulator; returns32-bit raw address.
+body0B82E file0B832 CPUB82E ff        mov   R7,A
+body0B82F file0B833 CPUB82F e4        clr   A
+body0B830 file0B834 CPUB830 33        rlc   A
+body0B831 file0B835 CPUB831 fe        mov   R6,A
+body0B832 file0B836 CPUB832 e4        clr   A
+body0B833 file0B837 CPUB833 34 02     addc  A,#data
+body0B835 file0B839 CPUB835 fd        mov   R5,A
+body0B836 file0B83A CPUB836 e4        clr   A
+body0B837 file0B83B CPUB837 33        rlc   A
+body0B838 file0B83C CPUB838 fc        mov   R4,A
+body0B839 file0B83D CPUB839 22        ret   
+
+config_program_addresses
+body[0x0d3a1:0x0d3ec] file[0x0d3a5:0x0d3f0] bank0 CPUD3A1
+0213 selects00 or80; 0004 selects base0 or20000; size0080 then callsB168.
+body0D3A1 file0D3A5 CPUD3A1 12 e3 01  lcall $E301
+body0D3A4 file0D3A8 CPUD3A4 90 02 13  mov   $0213
+body0D3A7 file0D3AB CPUD3A7 e0        movx  A,@DPTR
+body0D3A8 file0D3AC CPUD3A8 ff        mov   R7,A
+body0D3A9 file0D3AD CPUD3A9 70 04     jnz   rel -> $D3AF
+body0D3AB file0D3AF CPUD3AB f5 4d     mov   direct,A
+body0D3AD file0D3B1 CPUD3AD 80 0c     sjmp  rel -> $D3BB
+body0D3AF file0D3B3 CPUD3AF ef        mov   A,R7
+body0D3B0 file0D3B4 CPUD3B0 b4 01 05  cjne  A,#data,rel -> $D3B8
+body0D3B3 file0D3B7 CPUD3B3 75 4d 80  mov   direct,#data
+body0D3B6 file0D3BA CPUD3B6 80 03     sjmp  rel -> $D3BB
+body0D3B8 file0D3BC CPUD3B8 7f 00     mov   R7,#data
+body0D3BA file0D3BE CPUD3BA 22        ret   
+body0D3BB file0D3BF CPUD3BB 90 02 13  mov   $0213
+body0D3BE file0D3C2 CPUD3BE e0        movx  A,@DPTR
+body0D3BF file0D3C3 CPUD3BF 70 08     jnz   rel -> $D3C9
+body0D3C1 file0D3C5 CPUD3C1 12 c5 d0  lcall $C5D0
+body0D3C4 file0D3C8 CPUD3C4 ef        mov   A,R7
+body0D3C5 file0D3C9 CPUD3C5 70 02     jnz   rel -> $D3C9
+body0D3C7 file0D3CB CPUD3C7 ff        mov   R7,A
+body0D3C8 file0D3CC CPUD3C8 22        ret   
+body0D3C9 file0D3CD CPUD3C9 90 00 04  mov   $0004
+body0D3CC file0D3D0 CPUD3CC e0        movx  A,@DPTR
+body0D3CD file0D3D1 CPUD3CD 60 08     jz    rel -> $D3D7
+body0D3CF file0D3D3 CPUD3CF e4        clr   A
+body0D3D0 file0D3D4 CPUD3D0 25 4d     add   A,direct
+body0D3D2 file0D3D6 CPUD3D2 12 b8 2e  lcall $B82E
+body0D3D5 file0D3D9 CPUD3D5 80 07     sjmp  rel -> $D3DE
+body0D3D7 file0D3DB CPUD3D7 af 4d     mov   R7,direct
+body0D3D9 file0D3DD CPUD3D9 7e 00     mov   R6,#data
+body0D3DB file0D3DF CPUD3DB e4        clr   A
+body0D3DC file0D3E0 CPUD3DC fc        mov   R4,A
+body0D3DD file0D3E1 CPUD3DD fd        mov   R5,A
+body0D3DE file0D3E2 CPUD3DE 90 0a d8  mov   $0AD8
+body0D3E1 file0D3E5 CPUD3E1 e4        clr   A
+body0D3E2 file0D3E6 CPUD3E2 f0        movx  @DPTR,A
+body0D3E3 file0D3E7 CPUD3E3 74 80     mov   A,#data
+body0D3E5 file0D3E9 CPUD3E5 12 b7 dc  lcall $B7DC
+body0D3E8 file0D3EC CPUD3E8 12 b1 68  lcall $B168
+body0D3EB file0D3EF CPUD3EB 22        ret   
+
+program_image_base
+body[0x0db6a:0x0dba2] file[0x0db6e:0x0dba6] bank0 CPUDB6A
+Adds00020000 when0004 nonzero, loads length and callsB168.
+body0DB6A file0DB6E CPUDB6A 90 0a cd  mov   $0ACD
+body0DB6D file0DB71 CPUDB6D 12 0e 08  lcall $0E08
+body0DB70 file0DB74 CPUDB70 90 00 04  mov   $0004
+body0DB73 file0DB77 CPUDB73 e0        movx  A,@DPTR
+body0DB74 file0DB78 CPUDB74 90 0a cd  mov   $0ACD
+body0DB77 file0DB7B CPUDB77 60 12     jz    rel -> $DB8B
+body0DB79 file0DB7D CPUDB79 12 0d c7  lcall $0DC7
+body0DB7C file0DB80 CPUDB7C e4        clr   A
+body0DB7D file0DB81 CPUDB7D 2f        add   A,R7
+body0DB7E file0DB82 CPUDB7E ff        mov   R7,A
+body0DB7F file0DB83 CPUDB7F e4        clr   A
+body0DB80 file0DB84 CPUDB80 3e        addc  A,R6
+body0DB81 file0DB85 CPUDB81 fe        mov   R6,A
+body0DB82 file0DB86 CPUDB82 ed        mov   A,R5
+body0DB83 file0DB87 CPUDB83 34 02     addc  A,#data
+body0DB85 file0DB89 CPUDB85 fd        mov   R5,A
+body0DB86 file0DB8A CPUDB86 e4        clr   A
+body0DB87 file0DB8B CPUDB87 3c        addc  A,R4
+body0DB88 file0DB8C CPUDB88 fc        mov   R4,A
+body0DB89 file0DB8D CPUDB89 80 03     sjmp  rel -> $DB8E
+body0DB8B file0DB8F CPUDB8B 12 0d c7  lcall $0DC7
+body0DB8E file0DB92 CPUDB8E 90 0a d1  mov   $0AD1
+body0DB91 file0DB95 CPUDB91 e0        movx  A,@DPTR
+body0DB92 file0DB96 CPUDB92 fb        mov   R3,A
+body0DB93 file0DB97 CPUDB93 a3        inc   DPTR
+body0DB94 file0DB98 CPUDB94 e0        movx  A,@DPTR
+body0DB95 file0DB99 CPUDB95 90 0a d8  mov   $0AD8
+body0DB98 file0DB9C CPUDB98 cb        xch   A,R3
+body0DB99 file0DB9D CPUDB99 f0        movx  @DPTR,A
+body0DB9A file0DB9E CPUDB9A eb        mov   A,R3
+body0DB9B file0DB9F CPUDB9B 12 b7 dc  lcall $B7DC
+body0DB9E file0DBA2 CPUDB9E 12 b1 68  lcall $B168
+body0DBA1 file0DBA5 CPUDBA1 22        ret   
+
+program_length_forwarder
+body[0x0e6b6:0x0e6c9] file[0x0e6ba:0x0e6cd] bank0 CPUE6B6
+Copies length0AB1 to0AD1 and callsDB6A; forwards address registers unchanged.
+body0E6B6 file0E6BA CPUE6B6 90 0a b1  mov   $0AB1
+body0E6B9 file0E6BD CPUE6B9 e0        movx  A,@DPTR
+body0E6BA file0E6BE CPUE6BA fb        mov   R3,A
+body0E6BB file0E6BF CPUE6BB a3        inc   DPTR
+body0E6BC file0E6C0 CPUE6BC e0        movx  A,@DPTR
+body0E6BD file0E6C1 CPUE6BD 90 0a d1  mov   $0AD1
+body0E6C0 file0E6C4 CPUE6C0 cb        xch   A,R3
+body0E6C1 file0E6C5 CPUE6C1 f0        movx  @DPTR,A
+body0E6C2 file0E6C6 CPUE6C2 a3        inc   DPTR
+body0E6C3 file0E6C7 CPUE6C3 eb        mov   A,R3
+body0E6C4 file0E6C8 CPUE6C4 f0        movx  @DPTR,A
+body0E6C5 file0E6C9 CPUE6C5 12 db 6a  lcall $DB6A
+body0E6C8 file0E6CC CPUE6C8 22        ret   
+
+selector_source_helper
+body[0x12951:0x12961] file[0x12955:0x12965] bank1 CPUA9E6
+CPU A9E6: obtains a byte through pointer atXDATA0007 plus10; exact caller packet origin not independently proven here.
+body12951 file12955 CPUA9E6 90 00 07  mov   $0007
+body12954 file12958 CPUA9E9 12 0e 20  lcall $0E20
+body12957 file1295B CPUA9EC e9        mov   A,R1
+body12958 file1295C CPUA9ED 24 10     add   A,#data
+body1295A file1295E CPUA9EF f9        mov   R1,A
+body1295B file1295F CPUA9F0 e4        clr   A
+body1295C file12960 CPUA9F1 3a        addc  A,R2
+body1295D file12961 CPUA9F2 fa        mov   R2,A
+body1295E file12962 CPUA9F3 02 0c 0b  ljmp  $0C0B
+
+selector_high_bit_helper
+body[0x12ac4:0x12ad2] file[0x12ac8:0x12ad6] bank1 CPUAB59
+CPU AB59: extracts selector bit7 into XDATA0005.
+body12AC4 file12AC8 CPUAB59 54 80     anl   A,#data
+body12AC6 file12ACA CPUAB5B ff        mov   R7,A
+body12AC7 file12ACB CPUAB5C c4        swap  A
+body12AC8 file12ACC CPUAB5D 13        rrc   A
+body12AC9 file12ACD CPUAB5E 13        rrc   A
+body12ACA file12ACE CPUAB5F 13        rrc   A
+body12ACB file12ACF CPUAB60 54 01     anl   A,#data
+body12ACD file12AD1 CPUAB62 90 00 05  mov   $0005
+body12AD0 file12AD4 CPUAB65 f0        movx  @DPTR,A
+body12AD1 file12AD5 CPUAB66 22        ret   
+
+selector_validation_and_bit0
+body[0x15b33:0x15b9a] file[0x15b37:0x15b9e] bank1 CPUDBC8
+Masks7F; accepts50/51, hence50/51/D0/D1; stores bit0 into0004 and highbit into0005.
+body15B33 file15B37 CPUDBC8 12 a9 e6  lcall $A9E6
+body15B36 file15B3A CPUDBCB 54 7f     anl   A,#data
+body15B38 file15B3C CPUDBCD ff        mov   R7,A
+body15B39 file15B3D CPUDBCE 64 50     xrl   A,#data
+body15B3B file15B3F CPUDBD0 60 07     jz    rel -> $DBD9
+body15B3D file15B41 CPUDBD2 ef        mov   A,R7
+body15B3E file15B42 CPUDBD3 64 51     xrl   A,#data
+body15B40 file15B44 CPUDBD5 60 02     jz    rel -> $DBD9
+body15B42 file15B46 CPUDBD7 80 47     sjmp  rel -> $DC20
+body15B44 file15B48 CPUDBD9 12 a9 e6  lcall $A9E6
+body15B47 file15B4B CPUDBDC fe        mov   R6,A
+body15B48 file15B4C CPUDBDD 54 01     anl   A,#data
+body15B4A file15B4E CPUDBDF 90 00 04  mov   $0004
+body15B4D file15B51 CPUDBE2 f0        movx  @DPTR,A
+body15B4E file15B52 CPUDBE3 ee        mov   A,R6
+body15B4F file15B53 CPUDBE4 12 ab 59  lcall $AB59
+body15B52 file15B56 CPUDBE7 90 90 00  mov   $9000
+body15B55 file15B59 CPUDBEA e0        movx  A,@DPTR
+body15B56 file15B5A CPUDBEB 30 e0 17  jnb   bit,rel -> $DC05
+body15B59 file15B5D CPUDBEE 12 aa 24  lcall $AA24
+body15B5C file15B60 CPUDBF1 12 aa 98  lcall $AA98
+body15B5F file15B63 CPUDBF4 12 0d c7  lcall $0DC7
+body15B62 file15B66 CPUDBF7 78 6b     mov   R0,#data
+body15B64 file15B68 CPUDBF9 12 0d fc  lcall $0DFC
+body15B67 file15B6B CPUDBFC e4        clr   A
+body15B68 file15B6C CPUDBFD 12 ab a6  lcall $ABA6
+body15B6B file15B6F CPUDC00 90 d8 0c  mov   $D80C
+body15B6E file15B72 CPUDC03 e4        clr   A
+body15B6F file15B73 CPUDC04 f0        movx  @DPTR,A
+body15B70 file15B74 CPUDC05 90 00 05  mov   $0005
+body15B73 file15B77 CPUDC08 e0        movx  A,@DPTR
+body15B74 file15B78 CPUDC09 70 09     jnz   rel -> $DC14
+body15B76 file15B7A CPUDC0B ff        mov   R7,A
+body15B77 file15B7B CPUDC0C 7e ff     mov   R6,#data
+body15B79 file15B7D CPUDC0E fd        mov   R5,A
+body15B7A file15B7E CPUDC0F 12 aa c2  lcall $AAC2
+body15B7D file15B81 CPUDC12 50 0c     jnc   rel -> $DC20
+body15B7F file15B83 CPUDC14 90 00 05  mov   $0005
+body15B82 file15B86 CPUDC17 e0        movx  A,@DPTR
+body15B83 file15B87 CPUDC18 b4 01 0e  cjne  A,#data,rel -> $DC29
+body15B86 file15B8A CPUDC1B 12 aa bd  lcall $AABD
+body15B89 file15B8D CPUDC1E 40 09     jc    rel -> $DC29
+body15B8B file15B8F CPUDC20 12 ab 14  lcall $AB14
+body15B8E file15B92 CPUDC23 12 53 da  lcall $53DA
+body15B91 file15B95 CPUDC26 7f 05     mov   R7,#data
+body15B93 file15B97 CPUDC28 22        ret   
+body15B94 file15B98 CPUDC29 12 ab 27  lcall $AB27
+body15B97 file15B9B CPUDC2C 7f 02     mov   R7,#data
+body15B99 file15B9D CPUDC2E 22        ret   

@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "checks": 294022,
+  "source_images": 18,
+  "images": [
+    {
+      "image": "as_usb4_240129_00_00_00_pdx",
+      "source": "AS_USB4_240129_00_00_00  PDX.bin",
+      "views": {
+        "bank0": {
+          "functions": 1103,
+          "decompiled": 1103,
+          "decompile_failures": [],
+          "analysis_warning_count": 30,
+          "functions_with_analysis_warnings": 17,
+          "instruction_count": 23905,
+          "instruction_bytes": 45103
+        },
+        "bank1": {
+          "functions": 587,
+          "decompiled": 587,
+          "decompile_failures": [],
+          "analysis_warning_count": 11,
+          "functions_with_analysis_warnings": 6,
+          "instruction_count": 14304,
+          "instruction_bytes": 28204
+        }
+      },
+      "unclassified_bytes": 24699,
+      "accounted_body_bytes": 98006
+    }
+  ],
+  "annotated_c": {
+    "compiler": "/usr/bin/clang",
+    "files": [
+      {
+        "file": "pdx_config.c",
+        "passed": true
+      },
+      {
+        "file": "pdx_gpio.c",
+        "passed": true
+      },
+      {
+        "file": "pdx_memory.c",
+        "passed": true
+      },
+      {
+        "file": "pdx_updater.c",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "annotated_evidence": {
+    "source": "AS_USB4_240129_00_00_00  PDX.bin",
+    "routines": 25,
+    "windows": 46
+  },
+  "annotated_memory_evidence": {
+    "source": "AS_USB4_240129_00_00_00  PDX.bin",
+    "routines": 4,
+    "windows": 4
+  },
+  "annotated_memory_behavior": {
+    "passed": true,
+    "source_windows": 4,
+    "helpers": 4,
+    "tag_values_per_helper": 256,
+    "initial_pages": 2,
+    "addresses": 3,
+    "instruction_oracle_cases": 6144,
+    "scope": "C callbacks versus original 8051 bytes; no hardware or physical paging inference"
+  },
+  "errors": []
+}

@@ -1,0 +1,652 @@
+[
+  {
+    "body_offset": 1610,
+    "file_offset": 1614,
+    "text": "]000000000000"
+  },
+  {
+    "body_offset": 1635,
+    "file_offset": 1639,
+    "text": "rAsmedia"
+  },
+  {
+    "body_offset": 1677,
+    "file_offset": 1681,
+    "text": "AS2462"
+  },
+  {
+    "body_offset": 1714,
+    "file_offset": 1718,
+    "text": "https://support.microsoft.com/en-us/windows/fix-usb-c-problems-in-windows-f4e0e529-74f5-cdae-3194-43743f30eed2"
+  },
+  {
+    "body_offset": 1828,
+    "file_offset": 1832,
+    "text": "'USB4 or Thunderbolt device functionality might be limited"
+  },
+  {
+    "body_offset": 1890,
+    "file_offset": 1894,
+    "text": "ahttps://www.asmedia.com.tw/zh-Hant/contactus"
+  },
+  {
+    "body_offset": 1940,
+    "file_offset": 1944,
+    "text": "Firmware does not support this chipset"
+  },
+  {
+    "body_offset": 1995,
+    "file_offset": 1999,
+    "text": "ASMT    2462 NVME       0   "
+  },
+  {
+    "body_offset": 2095,
+    "file_offset": 2099,
+    "text": ",ASMT"
+  },
+  {
+    "body_offset": 2160,
+    "file_offset": 2164,
+    "text": "000000L"
+  },
+  {
+    "body_offset": 2168,
+    "file_offset": 2172,
+    "text": "d$d$L"
+  },
+  {
+    "body_offset": 8761,
+    "file_offset": 8765,
+    "text": "[SB Init]"
+  },
+  {
+    "body_offset": 8773,
+    "file_offset": 8777,
+    "text": "Chg2 10G"
+  },
+  {
+    "body_offset": 8784,
+    "file_offset": 8788,
+    "text": "Chg2 20G"
+  },
+  {
+    "body_offset": 8795,
+    "file_offset": 8799,
+    "text": "[RstRxpll...]"
+  },
+  {
+    "body_offset": 8809,
+    "file_offset": 8813,
+    "text": "[Done]"
+  },
+  {
+    "body_offset": 8816,
+    "file_offset": 8820,
+    "text": "CLSE Err, drop"
+  },
+  {
+    "body_offset": 8833,
+    "file_offset": 8837,
+    "text": "[SB P"
+  },
+  {
+    "body_offset": 8839,
+    "file_offset": 8843,
+    "text": "[ConnRout]"
+  },
+  {
+    "body_offset": 8850,
+    "file_offset": 8854,
+    "text": "[ConnRtmr]"
+  },
+  {
+    "body_offset": 8861,
+    "file_offset": 8865,
+    "text": "[L0 OS1]"
+  },
+  {
+    "body_offset": 8870,
+    "file_offset": 8874,
+    "text": "[L1 OS1]"
+  },
+  {
+    "body_offset": 8879,
+    "file_offset": 8883,
+    "text": "[Trig]"
+  },
+  {
+    "body_offset": 8888,
+    "file_offset": 8892,
+    "text": "[Pend Int]"
+  },
+  {
+    "body_offset": 8899,
+    "file_offset": 8903,
+    "text": "[WrCmdErr]"
+  },
+  {
+    "body_offset": 8910,
+    "file_offset": 8914,
+    "text": "[RdCmdErr]"
+  },
+  {
+    "body_offset": 8923,
+    "file_offset": 8927,
+    "text": "[===SB Con===]"
+  },
+  {
+    "body_offset": 8942,
+    "file_offset": 8946,
+    "text": "[===SB Dis===]"
+  },
+  {
+    "body_offset": 8961,
+    "file_offset": 8965,
+    "text": "Lane Bonded"
+  },
+  {
+    "body_offset": 8975,
+    "file_offset": 8979,
+    "text": "L0:CL0 "
+  },
+  {
+    "body_offset": 8985,
+    "file_offset": 8989,
+    "text": "L1:CL0 "
+  },
+  {
+    "body_offset": 8995,
+    "file_offset": 8999,
+    "text": "L0:Abr2"
+  },
+  {
+    "body_offset": 9005,
+    "file_offset": 9009,
+    "text": "L1:Abr2"
+  },
+  {
+    "body_offset": 9015,
+    "file_offset": 9019,
+    "text": "L0:Bnd Fail"
+  },
+  {
+    "body_offset": 9029,
+    "file_offset": 9033,
+    "text": "L1:Bnd Fail"
+  },
+  {
+    "body_offset": 9043,
+    "file_offset": 9047,
+    "text": "L0:Disable"
+  },
+  {
+    "body_offset": 9056,
+    "file_offset": 9060,
+    "text": "L1:Disable"
+  },
+  {
+    "body_offset": 9069,
+    "file_offset": 9073,
+    "text": "L0:Training"
+  },
+  {
+    "body_offset": 9083,
+    "file_offset": 9087,
+    "text": "L1:Training"
+  },
+  {
+    "body_offset": 9097,
+    "file_offset": 9101,
+    "text": "L0 Sts: "
+  },
+  {
+    "body_offset": 9108,
+    "file_offset": 9112,
+    "text": "L1 Sts: "
+  },
+  {
+    "body_offset": 9119,
+    "file_offset": 9123,
+    "text": "[Abrt 1]"
+  },
+  {
+    "body_offset": 9144,
+    "file_offset": 9148,
+    "text": "(((*("
+  },
+  {
+    "body_offset": 9160,
+    "file_offset": 9164,
+    "text": "APP EM  "
+  },
+  {
+    "body_offset": 9319,
+    "file_offset": 9323,
+    "text": "[InternalPD_StateInit]"
+  },
+  {
+    "body_offset": 9342,
+    "file_offset": 9346,
+    "text": "[Data_Reset_TX]"
+  },
+  {
+    "body_offset": 9358,
+    "file_offset": 9362,
+    "text": "[RemoveRd to enable term]"
+  },
+  {
+    "body_offset": 9384,
+    "file_offset": 9388,
+    "text": "[HardReset to enable term]"
+  },
+  {
+    "body_offset": 9411,
+    "file_offset": 9415,
+    "text": "[Soft_Rst_Int]"
+  },
+  {
+    "body_offset": 9426,
+    "file_offset": 9430,
+    "text": "[Soft_Rst]"
+  },
+  {
+    "body_offset": 9437,
+    "file_offset": 9441,
+    "text": "[Hard_Rst_Int]"
+  },
+  {
+    "body_offset": 9452,
+    "file_offset": 9456,
+    "text": "[CC_state="
+  },
+  {
+    "body_offset": 9463,
+    "file_offset": 9467,
+    "text": "][Drive_HardRst]"
+  },
+  {
+    "body_offset": 9480,
+    "file_offset": 9484,
+    "text": "][CCOpen_neednt_HardRst]"
+  },
+  {
+    "body_offset": 9505,
+    "file_offset": 9509,
+    "text": "[Enter_USB 4]"
+  },
+  {
+    "body_offset": 9519,
+    "file_offset": 9523,
+    "text": "[Enter_USB 3.2]"
+  },
+  {
+    "body_offset": 9535,
+    "file_offset": 9539,
+    "text": "[Enter_USB 2.0]"
+  },
+  {
+    "body_offset": 9551,
+    "file_offset": 9555,
+    "text": "[Enter_USB - reserved]"
+  },
+  {
+    "body_offset": 9574,
+    "file_offset": 9578,
+    "text": "[Connect_U4]"
+  },
+  {
+    "body_offset": 9587,
+    "file_offset": 9591,
+    "text": "[Enter_Mode_Suc]"
+  },
+  {
+    "body_offset": 9604,
+    "file_offset": 9608,
+    "text": "[Discover_ID]"
+  },
+  {
+    "body_offset": 9618,
+    "file_offset": 9622,
+    "text": "[Discover_SIDs]"
+  },
+  {
+    "body_offset": 9634,
+    "file_offset": 9638,
+    "text": "[Discover_Modes]"
+  },
+  {
+    "body_offset": 9651,
+    "file_offset": 9655,
+    "text": "[Enter_Mode]"
+  },
+  {
+    "body_offset": 9664,
+    "file_offset": 9668,
+    "text": "[Connect TBT]"
+  },
+  {
+    "body_offset": 9678,
+    "file_offset": 9682,
+    "text": "[Error_Recovery]"
+  },
+  {
+    "body_offset": 9695,
+    "file_offset": 9699,
+    "text": "[Error_Recovery_end]"
+  },
+  {
+    "body_offset": 9716,
+    "file_offset": 9720,
+    "text": "[VDM]"
+  },
+  {
+    "body_offset": 9722,
+    "file_offset": 9726,
+    "text": "[Source_Cap]"
+  },
+  {
+    "body_offset": 9735,
+    "file_offset": 9739,
+    "text": "[Enter_USB]"
+  },
+  {
+    "body_offset": 9747,
+    "file_offset": 9751,
+    "text": "[Accept]"
+  },
+  {
+    "body_offset": 9756,
+    "file_offset": 9760,
+    "text": "[PS_RDY]"
+  },
+  {
+    "body_offset": 9765,
+    "file_offset": 9769,
+    "text": "[5V3A]"
+  },
+  {
+    "body_offset": 9772,
+    "file_offset": 9776,
+    "text": "[5V1.5A]"
+  },
+  {
+    "body_offset": 9781,
+    "file_offset": 9785,
+    "text": "[Reject]"
+  },
+  {
+    "body_offset": 9790,
+    "file_offset": 9794,
+    "text": "[Data_Reset]"
+  },
+  {
+    "body_offset": 9803,
+    "file_offset": 9807,
+    "text": "[Data_Reset_Complete]"
+  },
+  {
+    "body_offset": 9825,
+    "file_offset": 9829,
+    "text": "[Not_Supported]"
+  },
+  {
+    "body_offset": 9841,
+    "file_offset": 9845,
+    "text": "[PD_int:"
+  },
+  {
+    "body_offset": 14574,
+    "file_offset": 14578,
+    "text": "9Y%9h59mB9;Z9h"
+  },
+  {
+    "body_offset": 15014,
+    "file_offset": 15018,
+    "text": "[PcieTunnel-"
+  },
+  {
+    "body_offset": 15027,
+    "file_offset": 15031,
+    "text": "DisPath]"
+  },
+  {
+    "body_offset": 15036,
+    "file_offset": 15040,
+    "text": "UPS_Rst_Deassert]"
+  },
+  {
+    "body_offset": 15054,
+    "file_offset": 15058,
+    "text": "UPS_Rst_Assert]"
+  },
+  {
+    "body_offset": 15070,
+    "file_offset": 15074,
+    "text": "Deassert]"
+  },
+  {
+    "body_offset": 15080,
+    "file_offset": 15084,
+    "text": "Enable]"
+  },
+  {
+    "body_offset": 15088,
+    "file_offset": 15092,
+    "text": "UPS_NotLinkUp]"
+  },
+  {
+    "body_offset": 15103,
+    "file_offset": 15107,
+    "text": "NoRw]"
+  },
+  {
+    "body_offset": 15109,
+    "file_offset": 15113,
+    "text": "PwrOn]"
+  },
+  {
+    "body_offset": 15116,
+    "file_offset": 15120,
+    "text": "Pwroff]"
+  },
+  {
+    "body_offset": 15124,
+    "file_offset": 15128,
+    "text": "Sleep]"
+  },
+  {
+    "body_offset": 15138,
+    "file_offset": 15142,
+    "text": " TBT3"
+  },
+  {
+    "body_offset": 15144,
+    "file_offset": 15148,
+    "text": " USB4"
+  },
+  {
+    "body_offset": 15167,
+    "file_offset": 15171,
+    "text": " ***]"
+  },
+  {
+    "body_offset": 15175,
+    "file_offset": 15179,
+    "text": "[*** PCIE Gen"
+  },
+  {
+    "body_offset": 15192,
+    "file_offset": 15196,
+    "text": "[*** PCIE LinkDn ***]"
+  },
+  {
+    "body_offset": 15216,
+    "file_offset": 15220,
+    "text": "[*** DSP 0 Bus#: "
+  },
+  {
+    "body_offset": 15234,
+    "file_offset": 15238,
+    "text": "PcieLinkUp]"
+  },
+  {
+    "body_offset": 15246,
+    "file_offset": 15250,
+    "text": "PcieLinkDn]"
+  },
+  {
+    "body_offset": 19996,
+    "file_offset": 20000,
+    "text": "[Sus_"
+  },
+  {
+    "body_offset": 20027,
+    "file_offset": 20031,
+    "text": "[L_S]"
+  },
+  {
+    "body_offset": 20033,
+    "file_offset": 20037,
+    "text": "[S_clk]"
+  },
+  {
+    "body_offset": 20041,
+    "file_offset": 20045,
+    "text": "[L_E]"
+  },
+  {
+    "body_offset": 20047,
+    "file_offset": 20051,
+    "text": "[Sus_E]"
+  },
+  {
+    "body_offset": 20070,
+    "file_offset": 20074,
+    "text": " 8@T`p"
+  },
+  {
+    "body_offset": 20718,
+    "file_offset": 20722,
+    "text": "[Enable WoP]"
+  },
+  {
+    "body_offset": 20733,
+    "file_offset": 20737,
+    "text": "[Disable WoP]"
+  },
+  {
+    "body_offset": 20749,
+    "file_offset": 20753,
+    "text": "[Fallback legacy]"
+  },
+  {
+    "body_offset": 21219,
+    "file_offset": 21223,
+    "text": "[Trig]"
+  },
+  {
+    "body_offset": 21266,
+    "file_offset": 21270,
+    "text": "[PCIe_FwUpdate] CpuRst Invalid parameters"
+  },
+  {
+    "body_offset": 21842,
+    "file_offset": 21846,
+    "text": ")\"[1 sec time out]"
+  },
+  {
+    "body_offset": 21892,
+    "file_offset": 21896,
+    "text": "[CDRV ok]"
+  },
+  {
+    "body_offset": 22061,
+    "file_offset": 22065,
+    "text": "&xHNM"
+  },
+  {
+    "body_offset": 22205,
+    "file_offset": 22209,
+    "text": "@mKR+"
+  },
+  {
+    "body_offset": 22271,
+    "file_offset": 22275,
+    "text": "$Bu)'"
+  },
+  {
+    "body_offset": 22737,
+    "file_offset": 22741,
+    "text": "GB/IT~"
+  },
+  {
+    "body_offset": 23210,
+    "file_offset": 23214,
+    "text": "10000000"
+  },
+  {
+    "body_offset": 86586,
+    "file_offset": 86590,
+    "text": ",BBER"
+  },
+  {
+    "body_offset": 86592,
+    "file_offset": 86596,
+    "text": ")EBER"
+  },
+  {
+    "body_offset": 86598,
+    "file_offset": 86602,
+    "text": "/EEIT"
+  },
+  {
+    "body_offset": 86604,
+    "file_offset": 86608,
+    "text": "5ENUM"
+  },
+  {
+    "body_offset": 86610,
+    "file_offset": 86614,
+    "text": "2LSEN"
+  },
+  {
+    "body_offset": 86616,
+    "file_offset": 86620,
+    "text": ",RBER"
+  },
+  {
+    "body_offset": 86622,
+    "file_offset": 86626,
+    "text": "8RDCP"
+  },
+  {
+    "body_offset": 86628,
+    "file_offset": 86632,
+    "text": "ARDSW"
+  },
+  {
+    "body_offset": 86634,
+    "file_offset": 86638,
+    "text": ";RHMG"
+  },
+  {
+    "body_offset": 86640,
+    "file_offset": 86644,
+    "text": ">RSMG"
+  },
+  {
+    "body_offset": 86646,
+    "file_offset": 86650,
+    "text": "#RXCM"
+  },
+  {
+    "body_offset": 86652,
+    "file_offset": 86656,
+    "text": "&SBER"
+  },
+  {
+    "body_offset": 86658,
+    "file_offset": 86662,
+    "text": " TXCM"
+  }
+]

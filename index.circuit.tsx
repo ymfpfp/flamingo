@@ -393,7 +393,6 @@ export default function Board({controlAutorouting, omitControlNets=[], preview=t
       <VcchRouting/>
       <Atx5vRouting/>
       <SlotPowerRouting/>
-      <SlotPowerCostRouting/>
       <PsuStatusAccessRouting/>
       <VbusRouting/>
       <GroundReturns/>
@@ -929,11 +928,13 @@ export default function Board({controlAutorouting, omitControlNets=[], preview=t
         <netlabel inline net="ASM_PRESENT_N" connection="R_PCIE_PRESENT.pin1"/>
         <netlabel inline net="PCIE_PRESENT_N" connection="R_PCIE_PRESENT.pin2"/>
         {/* Include the switch block's local subcircuit in the page bounds without a visible frame. */}
-        <schematicrect schX={8.7} schY={-2.7} width={14.4} height={18.2} strokeWidth={0} color="transparent"/>
+        <schematicrect schX={9.9} schY={-2.7} width={16.8} height={18.2} strokeWidth={0} color="transparent"/>
 
         <SlotDecoupling/>
         <SlotPower/>
       </schematicsheet>
+      {/* Register local gate traces first so added PCB branches share their schematic wires. */}
+      <SlotPowerCostRouting/>
 
       <schematicsheet name="usb" sheetIndex={4}>
         <schematicsection name="USB" displayName="USB4 Receptacle"/>

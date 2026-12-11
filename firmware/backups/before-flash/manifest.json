@@ -1,0 +1,80 @@
+{
+  "created_utc": "2026-12-11T01:17:14.534262+00:00",
+  "state": "verified",
+  "verified": true,
+  "settings": {
+    "port": "/dev/cu.usbmodem101",
+    "cs": 0,
+    "mode": 0,
+    "speed_hz": 100000,
+    "flash_size_bytes": 4194304,
+    "expected_jedec_id": "EF 40 16",
+    "spi_adapter_version": "0.0.6",
+    "max_read_chunk_bytes": 252
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "final_file": "read-1.bin",
+      "partial_file": "read-1.bin.partial",
+      "byte_count": 4194304,
+      "complete": true,
+      "before": {
+        "time_utc": "2026-12-11T01:17:14.578497+00:00",
+        "statuses": {
+          "SR1": 28,
+          "SR2": 2,
+          "SR3": 96
+        },
+        "jedec_id": "EF 40 16",
+        "valid": true
+      },
+      "after": {
+        "time_utc": "2026-12-11T01:23:10.829773+00:00",
+        "statuses": {
+          "SR1": 28,
+          "SR2": 2,
+          "SR3": 96
+        },
+        "jedec_id": "EF 40 16",
+        "valid": true
+      },
+      "file": "read-1.bin",
+      "sha256": "cd3517473707d59c3d915b52a3e16213cadce80d9ffb2b4371958fb7acb51a08",
+      "classification": "all-FF"
+    },
+    {
+      "pass": 2,
+      "final_file": "read-2.bin",
+      "partial_file": "read-2.bin.partial",
+      "byte_count": 4194304,
+      "complete": true,
+      "before": {
+        "time_utc": "2026-12-11T01:23:10.836322+00:00",
+        "statuses": {
+          "SR1": 28,
+          "SR2": 2,
+          "SR3": 96
+        },
+        "jedec_id": "EF 40 16",
+        "valid": true
+      },
+      "after": {
+        "time_utc": "2026-12-11T01:29:05.028806+00:00",
+        "statuses": {
+          "SR1": 28,
+          "SR2": 2,
+          "SR3": 96
+        },
+        "jedec_id": "EF 40 16",
+        "valid": true
+      },
+      "file": "read-2.bin",
+      "sha256": "cd3517473707d59c3d915b52a3e16213cadce80d9ffb2b4371958fb7acb51a08",
+      "classification": "all-FF"
+    }
+  ],
+  "updated_utc": "2026-12-11T01:29:05.062267+00:00",
+  "byte_for_byte_match": true,
+  "sha256_match": true
+}

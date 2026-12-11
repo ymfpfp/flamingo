@@ -64,7 +64,7 @@ export function SlotPower() {
       {/* Match the sheet's fixed dividers so each function has its own area. */}
       {[-0.2, -7.2].map(y => (
         <Fragment key={y}>
-          <schematicline x1={-1.7} y1={y} x2={12.75} y2={y}
+          <schematicline x1={-1.7} y1={y} x2={15.1} y2={y}
             strokeWidth={0.02} color="#000000" isDashed/>
         </Fragment>
       ))}
@@ -86,8 +86,8 @@ export function SlotPower() {
           ...slotPowerPlacement(power),
           name: power,
           schSectionName: section,
-          schX: 8,
-          schY: y,
+          schX: 10.8,
+          schY: y + 1.4,
           symbol: <PowerMosfetSymbol/>,
           // Keep the other package terminals out of the schematic fallback box.
           // internallyConnectedPins still retains every physical source/drain pad.
@@ -107,21 +107,27 @@ export function SlotPower() {
             ) : (
               <SI4497DY_T1_GE3 {...commonPowerProps} internallyConnectedPins={[["pin1", "pin2", "pin3"], ["pin5", "pin6", "pin7", "pin8"]]}/>
             )}
-            <NX3008NBK_215 {...slotPowerPlacement(driver)} name={driver} schSectionName={section} schX={1} schY={y - 2.8}
+            {/* Left-to-right power flow, with the source/gate RC branches below the input. */}
+            <NX3008NBK_215 {...slotPowerPlacement(driver)} name={driver} schSectionName={section} schX={4} schY={y - 2.9}
               connections={{G: "net.ASM_HDDPC", S: "net.GND"}}/>
-            <SeriesResistor {...slotPowerPlacement(series)} name={series} footprint={gateResistorFootprint} schSectionName={section} schX={3.5} schY={y - 2.8}/>
-            <OffResistor {...slotPowerPlacement(off)} name={off} footprint={gateResistorFootprint} schSectionName={section} schX={3.5} schY={y - 1.4} schOrientation="vertical"/>
+            <SeriesResistor {...slotPowerPlacement(series)} name={series} displayName={series.replace("SLOT_", "")}
+              footprint={gateResistorFootprint} schSectionName={section} schX={7} schY={y - 2.4}/>
+            <OffResistor {...slotPowerPlacement(off)} name={off} displayName={off.replace("SLOT_", "")}
+              footprint={gateResistorFootprint} schSectionName={section} schX={2.9}
+              schY={y + (suffix === "3V3" ? .3 : -.1)} schOrientation="vertical"/>
             {suffix === "3V3" && <>
               <A_0402WGF1001TCE {...slotPowerPlacement("R_SLOT_GATE_3V3_B")} name="R_SLOT_GATE_3V3_B"
-                footprint={gateResistorFootprint} schSectionName={section} schX={3.5} schY={y-3.6}/>
+                displayName="R_GATE_3V3_B" footprint={gateResistorFootprint} schSectionName={section} schX={7} schY={y-3.5}/>
               <RT0402BRD0710KL {...slotPowerPlacement("R_SLOT_OFF_3V3_B")} name="R_SLOT_OFF_3V3_B"
-                footprint={gateResistorFootprint} schSectionName={section} schX={3.5} schY={y+.3} schOrientation="vertical"/>
+                displayName="R_OFF_3V3_B" footprint={gateResistorFootprint} schSectionName={section} schX={2.9} schY={y-1} schOrientation="vertical"/>
               <CL05B224KO5NNNC {...slotPowerPlacement("C_SLOT_GATE_3V3_B")} name="C_SLOT_GATE_3V3_B"
-                schSectionName={section} schX={8} schY={y-1.4} schOrientation="vertical"/>
+                displayName="C_GATE_3V3_B" schSectionName={section} schX={8.6} schY={y-.1} schOrientation="vertical"/>
             </>}
             {/* Reference nominal value; verify startup current and MOSFET SOA with the card load. */}
-            <CL31B106KAHNNNE {...slotPowerPlacement(cap)} name={cap} schSectionName={section} schX={6} schY={y - 1.4} schOrientation="vertical"/>
-            <RC1206FR_071KL {...slotPowerPlacement(discharge)} name={discharge} schSectionName={section} schX={9.8} schY={y - 1.4} schOrientation="vertical"/>
+            <CL31B106KAHNNNE {...slotPowerPlacement(cap)} name={cap} displayName={cap.replace("SLOT_", "")}
+              schSectionName={section} schX={6} schY={y-.1} schOrientation="vertical"/>
+            <RC1206FR_071KL {...slotPowerPlacement(discharge)} name={discharge} displayName={discharge.replace("SLOT_", "")}
+              schSectionName={section} schX={12.6} schY={y-.1} schOrientation="vertical"/>
             <trace from={`.${power} > .pin1`} to={`.${off} > .pin1`}/>
             <trace from={`.${power} > .pin1`} to={`.${cap} > .pin1`}/>
             <trace name={`SP_${suffix}_GATE_OFF`} schDisplayLabel="" from={suffix === "3V3" ? "R_SLOT_OFF_3V3_B.pin2" : `.${off} > .pin2`}
@@ -157,15 +163,15 @@ export function SlotPower() {
 
 // Board-frame contacts stay outside the rotated SLOT_POWER subcircuit.
 export function SlotPowerCostRouting(){return <>
-              <FixedTrace name="SP_3V3_PARALLEL_DRIVE" from="R_SLOT_GATE_3V3_B.pin1" to="R_SLOT_GATE_3V3.pin1"
+              <FixedTrace name="SP_3V3_PARALLEL_DRIVE" schDisplayLabel="" from="R_SLOT_GATE_3V3_B.pin1" to="R_SLOT_GATE_3V3.pin1"
                 width={.15} points={[]}/>
-              <FixedTrace name="SP_3V3_PARALLEL_GATE" from="R_SLOT_GATE_3V3_B.pin2" to="R_SLOT_GATE_3V3.pin2"
+              <FixedTrace name="SP_3V3_PARALLEL_GATE" schDisplayLabel="" from="R_SLOT_GATE_3V3_B.pin2" to="R_SLOT_GATE_3V3.pin2"
                 width={.15} points={[]}/>
-              <FixedTrace name="SP_3V3_OFF_SERIES" from="R_SLOT_OFF_3V3.pin2" to="R_SLOT_OFF_3V3_B.pin1"
+              <FixedTrace name="SP_3V3_OFF_SERIES" schDisplayLabel="" from="R_SLOT_OFF_3V3.pin2" to="R_SLOT_OFF_3V3_B.pin1"
                 width={.15} points={[[27.3,64.44155],[27.3,64.8],[25.4328,64.8]]}/>
-              <FixedTrace name="SP_3V3_EXTRA_CAP_SOURCE" from="C_SLOT_GATE_3V3.pin1" to="C_SLOT_GATE_3V3_B.pin1"
+              <FixedTrace name="SP_3V3_EXTRA_CAP_SOURCE" schDisplayLabel="" from="C_SLOT_GATE_3V3.pin1" to="C_SLOT_GATE_3V3_B.pin1"
                 width={.25} points={[[25.03585,68.6328]]}/>
-              <FixedTrace name="SP_3V3_EXTRA_CAP_GATE" from="C_SLOT_GATE_3V3.pin2" to="C_SLOT_GATE_3V3_B.pin2"
+              <FixedTrace name="SP_3V3_EXTRA_CAP_GATE" schDisplayLabel="" from="C_SLOT_GATE_3V3.pin2" to="C_SLOT_GATE_3V3_B.pin2"
                 width={.15} points={[[24.91585,67.7672]]}/>
 
 </>}

@@ -9,7 +9,7 @@ import {RYHV25V470UF10_10} from "imports/RYHV25V470UF10_10";
  */
 export function SlotDecoupling() {
   return (
-    <group name="SLOT_DECOUPLING" schX={19} schY={1}>
+    <group name="SLOT_DECOUPLING" schX={22.4} schY={1}>
       {/* Draw this section explicitly so the automatic dividers do not close its bottom edge. */}
       <schematictext text="Slot supply decoupling" schX={-2.85} schY={5.3625}
         fontSize={0.18} anchor="top_left"/>

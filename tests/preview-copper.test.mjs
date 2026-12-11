@@ -8,7 +8,7 @@ import {resolvePourConnectivityKey} from "../node_modules/@tscircuit/copper-pour
 import {initializeManifoldGeometry} from "@tscircuit/copper-pour-solver";
 import {subtractBlockersFromPour} from "../node_modules/@tscircuit/copper-pour-solver/lib/solvers/copper-pour/manifold-geometry-adapter";
 import {filterCopperObstacles, patchCopperPourConnectivity, patchCopperPourObstacleFiltering,
-  patchCopperPourWorker, patchEmbeddedCircuitWorker} from "../scripts/prepare-preview-runtime.mjs";
+  patchCopperPourWorker, patchEmbeddedCircuitWorker, patchSchematicTraceLabels} from "../scripts/prepare-preview-runtime.mjs";
 
 const source = readFileSync(createRequire(import.meta.url).resolve("tscircuit/browser"), "utf8");
 const workerPattern = /q4n=URL\.createObjectURL\(new Blob\(\[atob\("([A-Za-z0-9+/=]+)"\)/;
@@ -139,7 +139,7 @@ test("obstacle filtering retains geometry errors and is installed in the actual 
 test("the served bundle embeds the optimized circuit worker", () => {
   const patched = patchEmbeddedCircuitWorker(source);
   const decoded = Buffer.from(patched.match(workerPattern)[1], "base64").toString("utf8");
-  assert.equal(decoded, patchCopperPourWorker(worker));
+  assert.equal(decoded, patchSchematicTraceLabels(patchCopperPourWorker(worker), {isWorker: true}));
   const counts = {global: 0, scoped: 0}, {json, options} = fixture();
   assert.deepEqual(getConverter(decoded, counts, true)(json, options), getConverter(worker, undefined, true)(json, options));
   assert.deepEqual(counts, {global: 1, scoped: 1});

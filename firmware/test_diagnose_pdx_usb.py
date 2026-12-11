@@ -1,0 +1,496 @@
+"""Check read-only USB BOT diagnostics without PyUSB or physical hardware."""
+
+from array import array
+from contextlib import contextmanager, redirect_stderr, redirect_stdout
+import io
+import struct
+import sys
+from types import ModuleType, SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+import diagnose_pdx_usb as diagnostic
+
+
+INQUIRY = bytes.fromhex("12 00 00 00 24 00")
+
+
+class BotDevice:
+    """Supply BOT data/CSW packets and reject control or recovery operations."""
+
+    def __init__(self, *, payload=None, status=0, residue=None, signature=b"USBS", tag_offset=0, csw_size=13):
+        self.payload = payload
+        self.status = status
+        self.residue = residue
+        self.signature = signature
+        self.tag_offset = tag_offset
+        self.csw_size = csw_size
+        self.writes = []
+        self.reads = []
+        self.queue = []
+        self.reported_write_size = 31
+        self.read_error = None
+
+    def write(self, endpoint, data, timeout):
+        data = bytes(data)
+        self.writes.append((endpoint, data, timeout))
+        assert len(data) == 31, "BOT CBW must contain exactly 31 bytes"
+        signature, tag, count, flags, lun, cdb_size, cdb = struct.unpack("<4sIIBBB16s", data)
+        assert signature == b"USBC"
+        assert flags == 0x80 and lun == 0
+        assert cdb_size in (6, 10, 12, 16)
+        assert cdb[cdb_size:] == bytes(16 - cdb_size)
+        payload = self.payload(cdb[:cdb_size], count) if callable(self.payload) else (
+            bytes(index % 251 for index in range(count)) if self.payload is None else self.payload
+        )
+        residue = count - len(payload) if self.residue is None else self.residue
+        csw = struct.pack("<4sIIB", self.signature, tag + self.tag_offset, residue, self.status)
+        csw = csw[:self.csw_size] if self.csw_size <= 13 else csw + bytes(self.csw_size - 13)
+        self.queue.extend((payload, csw) if count else (csw,))
+        return self.reported_write_size
+
+    def read(self, endpoint, count, timeout):
+        self.reads.append((endpoint, count, timeout))
+        if self.read_error is not None:
+            raise self.read_error
+        return array("B", self.queue.pop(0))
+
+    def reset(self):
+        raise AssertionError("A read-only diagnostic must not reset the device")
+
+    def set_configuration(self, *args, **kwargs):
+        raise AssertionError("A read-only diagnostic must not change the active configuration")
+
+    def clear_halt(self, *args, **kwargs):
+        raise AssertionError("Transport errors must not trigger automatic endpoint recovery")
+
+
+class InterfaceDevice:
+    def __init__(self, *, kernel_active=False):
+        self.kernel_active = kernel_active
+        self.detached = []
+        self.attached = []
+
+    def is_kernel_driver_active(self, interface):
+        return self.kernel_active
+
+    def detach_kernel_driver(self, interface):
+        self.detached.append(interface)
+        self.kernel_active = False
+
+    def attach_kernel_driver(self, interface):
+        self.attached.append(interface)
+        self.kernel_active = True
+
+    def reset(self):
+        raise AssertionError("No USB reset is permitted")
+
+    def set_configuration(self, *args, **kwargs):
+        raise AssertionError("No USB configuration change is permitted")
+
+
+class Interface:
+    def __init__(self, *, number=0, alternate=0, kind=8, subclass=6, protocol=0x50, endpoints=None):
+        self.bInterfaceNumber = number
+        self.bAlternateSetting = alternate
+        self.bInterfaceClass = kind
+        self.bInterfaceSubClass = subclass
+        self.bInterfaceProtocol = protocol
+        self.endpoints = endpoints if endpoints is not None else [
+            SimpleNamespace(bEndpointAddress=0x02, bmAttributes=2),
+            SimpleNamespace(bEndpointAddress=0x81, bmAttributes=2),
+        ]
+
+    def __iter__(self):
+        return iter(self.endpoints)
+
+
+class Configuration:
+    def __init__(self, interface=None):
+        self.interface = Interface() if interface is None else interface
+
+    def __getitem__(self, key):
+        if key != (self.interface.bInterfaceNumber, self.interface.bAlternateSetting):
+            raise KeyError(key)
+        return self.interface
+
+
+class DiagnosticDevice(BotDevice, InterfaceDevice):
+    def __init__(self):
+        BotDevice.__init__(self, payload=self.response)
+        InterfaceDevice.__init__(self)
+        self.idVendor, self.idProduct = diagnostic.TARGET_VID, diagnostic.TARGET_PID
+        self.bus, self.address = 1, 2
+        self.bcdUSB, self.bcdDevice = 0x0200, 0x0100
+        self.configuration_reads = 0
+        self.control_reads = []
+        self.alternate = b"\x00"
+
+    def get_active_configuration(self):
+        self.configuration_reads += 1
+        return Configuration()
+
+    def ctrl_transfer(self, request_type, request, value, index, length, timeout):
+        packet = (request_type, request, value, index, length, timeout)
+        self.control_reads.append(packet)
+        assert packet[:5] == (0x81, 0x0A, 0, 0, 1), "Only GET_INTERFACE is permitted"
+        return self.alternate
+
+    def set_interface_altsetting(self, *args, **kwargs):
+        raise AssertionError("The diagnostic must not change the alternate setting")
+
+    def response(self, cdb, count):
+        if cdb[0] == 0xE0:
+            data = bytearray(128)
+            data[126] = 0x5A if cdb[2] == 0 else 0xA5
+            data[127] = sum(data[4:127]) & 255
+            return bytes(data)
+        if cdb[0] == 0x25:
+            return struct.pack(">II", 4095, 512)
+        return bytes(count)
+
+
+@contextmanager
+def fake_usb_util():
+    package = ModuleType("usb")
+    package.__path__ = []
+    utility = ModuleType("usb.util")
+    utility.claim_interface = Mock()
+    utility.release_interface = Mock()
+    utility.dispose_resources = Mock()
+    package.util = utility
+    with patch.dict(sys.modules, {"usb": package, "usb.util": utility}), redirect_stderr(io.StringIO()):
+        yield utility
+
+
+class BotTransportTests(unittest.TestCase):
+    def transport(self, device):
+        return diagnostic.BotTransport(device, out_endpoint=0x02, in_endpoint=0x81, timeout_ms=765)
+
+    def test_exact_31_byte_cbw_frame_and_separate_data_and_csw_reads(self):
+        device = BotDevice()
+        transport = self.transport(device)
+        result = transport.read(INQUIRY, 36)
+        expected = struct.pack("<4sIIBBB16s", b"USBC", 1, 36, 0x80, 0, 6, INQUIRY.ljust(16, b"\x00"))
+        self.assertEqual(device.writes, [(0x02, expected, 765)])
+        self.assertEqual(device.reads, [(0x81, 36, 765), (0x81, 13, 765)])
+        self.assertEqual(result.cdb, INQUIRY)
+        self.assertEqual(result.data, bytes(range(36)))
+        self.assertEqual((result.status, result.residue, result.tag), (0, 0, 1))
+        self.assertFalse(transport.desynchronized)
+
+    def test_each_transaction_uses_a_new_tag(self):
+        device = BotDevice()
+        transport = self.transport(device)
+        first = transport.read(INQUIRY, 36)
+        second = transport.read(INQUIRY, 36)
+        self.assertEqual((first.tag, second.tag), (1, 2))
+        self.assertEqual([struct.unpack_from("<I", data, 4)[0] for _, data, _ in device.writes], [1, 2])
+
+    def test_short_data_is_accepted_only_with_matching_residue(self):
+        transport = self.transport(BotDevice(payload=b"abcd", residue=32))
+        result = transport.read(INQUIRY, 36)
+        self.assertEqual((result.data, result.residue, result.status), (b"abcd", 32, 0))
+        self.assertFalse(transport.desynchronized)
+
+    def test_command_failure_is_returned_to_the_caller_for_request_sense(self):
+        transport = self.transport(BotDevice(payload=b"", residue=36, status=1))
+        result = transport.read(INQUIRY, 36)
+        self.assertEqual((result.data, result.residue, result.status), (b"", 36, 1))
+        self.assertFalse(transport.desynchronized)
+
+    def test_zero_data_tur_skips_the_data_stage_and_reads_only_the_csw(self):
+        device = BotDevice()
+        transport = self.transport(device)
+        result = transport.read(bytes(6), 0)
+        expected = struct.pack("<4sIIBBB16s", b"USBC", 1, 0, 0x80, 0, 6, bytes(16))
+        self.assertEqual(device.writes, [(0x02, expected, 765)])
+        self.assertEqual(device.reads, [(0x81, 13, 765)])
+        self.assertEqual((result.data, result.status, result.residue), (b"", 0, 0))
+        self.assertFalse(transport.desynchronized)
+
+    def test_bad_csw_or_data_count_desynchronizes_and_blocks_retry(self):
+        for settings in (
+            {"signature": b"FAIL"}, {"tag_offset": 1}, {"csw_size": 12}, {"csw_size": 14},
+            {"status": 2}, {"status": 3}, {"payload": b"a", "residue": 0},
+            {"payload": b"a" * 37, "residue": 0}, {"payload": b"", "residue": 37},
+        ):
+            with self.subTest(settings=settings):
+                device = BotDevice(**settings)
+                transport = self.transport(device)
+                with self.assertRaises(diagnostic.TransportError):
+                    transport.read(INQUIRY, 36)
+                self.assertTrue(transport.desynchronized)
+                count = len(device.writes)
+                with self.assertRaises(diagnostic.TransportError):
+                    transport.read(INQUIRY, 36)
+                self.assertEqual(len(device.writes), count)
+
+    def test_short_cbw_write_stops_before_any_data_read(self):
+        device = BotDevice()
+        device.reported_write_size = 30
+        transport = self.transport(device)
+        with self.assertRaises(diagnostic.TransportError):
+            transport.read(INQUIRY, 36)
+        self.assertTrue(transport.desynchronized)
+        self.assertEqual(device.reads, [])
+
+    def test_usb_read_error_stops_without_reset_or_endpoint_recovery(self):
+        device = BotDevice()
+        device.read_error = OSError("simulated USB read failure")
+        transport = self.transport(device)
+        with self.assertRaises(diagnostic.TransportError):
+            transport.read(INQUIRY, 36)
+        self.assertTrue(transport.desynchronized)
+        self.assertEqual(len(device.writes), 1)
+
+
+class ReadSpecificationTests(unittest.TestCase):
+    def test_fixed_e4_specs_use_the_read_selector_and_exact_six_byte_cdb(self):
+        expected = {(0x07F0, 6), (0xC656, 1), (0x0A89, 1), (0x0A2A, 1), (0x0B27, 7)}
+        self.assertEqual({(spec.address, spec.length) for spec in diagnostic.READ_SPECS}, expected)
+        for spec in diagnostic.READ_SPECS:
+            with self.subTest(name=spec.name):
+                cdb = diagnostic.build_e4_cdb(spec)
+                self.assertEqual(cdb, bytes((0xE4, spec.length, 0x50, spec.address >> 8, spec.address & 255, 0)))
+                device = BotDevice()
+                result = diagnostic.BotTransport(device, 0x02, 0x81).read(cdb, spec.length)
+                self.assertEqual(len(result.data), spec.length)
+                self.assertEqual(device.writes[0][1][15], 0xE4)
+                self.assertEqual(device.writes[0][1][17], 0x50)
+
+    def test_unlisted_register_addresses_and_lengths_are_rejected(self):
+        original = diagnostic.READ_SPECS[0]
+        for address, length in ((0, original.length), (original.address, original.length + 1), (0xFFFF, 255)):
+            with self.subTest(address=address, length=length):
+                spec = diagnostic.ReadSpec(original.name, address, length)
+                with self.assertRaises((ValueError, diagnostic.SetupError)):
+                    diagnostic.build_e4_cdb(spec)
+
+
+class DeviceSelectionTests(unittest.TestCase):
+    def device(self, *, bus=1, address=2, vid=None, pid=None):
+        return SimpleNamespace(
+            idVendor=diagnostic.TARGET_VID if vid is None else vid,
+            idProduct=diagnostic.TARGET_PID if pid is None else pid,
+            bus=bus, address=address,
+        )
+
+    def test_single_target_is_selected_and_unrelated_devices_are_ignored(self):
+        wanted = self.device()
+        unrelated = self.device(vid=0x1234)
+        self.assertIs(diagnostic.select_device([unrelated, wanted]), wanted)
+
+    def test_ambiguous_targets_require_explicit_bus_or_address(self):
+        first, second = self.device(), self.device(bus=3, address=4)
+        with self.assertRaises(diagnostic.SetupError):
+            diagnostic.select_device([first, second])
+        self.assertIs(diagnostic.select_device([first, second], bus=3, address=4), second)
+
+    def test_missing_target_is_refused(self):
+        with self.assertRaises(diagnostic.SetupError):
+            diagnostic.select_device([])
+
+
+class InterfaceOwnershipTests(unittest.TestCase):
+    def test_default_never_detaches_and_releases_after_a_body_error(self):
+        device = InterfaceDevice()
+        with fake_usb_util() as utility:
+            with self.assertRaisesRegex(RuntimeError, "body failure"):
+                with diagnostic.claim_interface(device):
+                    raise RuntimeError("body failure")
+            utility.claim_interface.assert_called_once_with(device, 0)
+            utility.release_interface.assert_called_once_with(device, 0)
+        self.assertEqual(device.detached, [])
+        self.assertEqual(device.attached, [])
+
+    def test_kernel_detach_requires_the_explicit_option_and_is_reversed(self):
+        device = InterfaceDevice(kernel_active=True)
+        with fake_usb_util() as utility:
+            with self.assertRaisesRegex(RuntimeError, "body failure"):
+                with diagnostic.claim_interface(device, detach_kernel_driver=True):
+                    raise RuntimeError("body failure")
+            utility.claim_interface.assert_called_once_with(device, 0)
+            utility.release_interface.assert_called_once_with(device, 0)
+        self.assertEqual(device.detached, [0])
+        self.assertEqual(device.attached, [0])
+
+    def test_default_does_not_detach_an_active_kernel_driver(self):
+        device = InterfaceDevice(kernel_active=True)
+        with fake_usb_util():
+            try:
+                with diagnostic.claim_interface(device):
+                    pass
+            except diagnostic.SetupError:
+                pass
+        self.assertEqual(device.detached, [])
+        self.assertEqual(device.attached, [])
+
+    def test_failed_claim_reattaches_a_deliberately_detached_driver(self):
+        device = InterfaceDevice(kernel_active=True)
+        with fake_usb_util() as utility:
+            utility.claim_interface.side_effect = OSError("claim failed")
+            with self.assertRaises((OSError, diagnostic.SetupError)):
+                with diagnostic.claim_interface(device, detach_kernel_driver=True):
+                    self.fail("A failed claim must not enter the context")
+            utility.release_interface.assert_not_called()
+            utility.dispose_resources.assert_called_once_with(device)
+        self.assertEqual(device.detached, [0])
+        self.assertEqual(device.attached, [0])
+
+    def test_failed_release_still_reattaches_and_disposes(self):
+        device = InterfaceDevice(kernel_active=True)
+        with fake_usb_util() as utility:
+            utility.release_interface.side_effect = OSError("release failed")
+            with self.assertRaises(diagnostic.SetupError):
+                with diagnostic.claim_interface(device, detach_kernel_driver=True):
+                    pass
+            utility.dispose_resources.assert_called_once_with(device)
+        self.assertEqual(device.attached, [0])
+
+
+class InterfaceDescriptorTests(unittest.TestCase):
+    def test_existing_bot_interface_and_endpoint_directions_are_used(self):
+        interface = Interface()
+        result = diagnostic.validate_interface(Configuration(interface))
+        self.assertIs(result[0], interface)
+        self.assertEqual(result[1:], (0x02, 0x81))
+
+    def test_wrong_class_subclass_protocol_and_alternate_are_refused(self):
+        for settings in ({"kind": 0xFF}, {"subclass": 1}, {"protocol": 0x62}, {"alternate": 1}, {"number": 1}):
+            with self.subTest(settings=settings):
+                with self.assertRaises(diagnostic.SetupError):
+                    diagnostic.validate_interface(Configuration(Interface(**settings)))
+
+    def test_extra_nonbulk_zero_and_duplicate_direction_endpoints_are_refused(self):
+        endpoint = lambda address, kind=2: SimpleNamespace(bEndpointAddress=address, bmAttributes=kind)
+        for endpoints in (
+            [endpoint(0x02)],
+            [endpoint(0x02), endpoint(0x81), endpoint(0x83)],
+            [endpoint(0x02), endpoint(0x81, 3)],
+            [endpoint(0), endpoint(0x81)],
+            [endpoint(0x02), endpoint(0x80)],
+            [endpoint(0x81), endpoint(0x83)],
+            [endpoint(0x02), endpoint(0x04)],
+        ):
+            with self.subTest(endpoints=endpoints):
+                with self.assertRaises(diagnostic.SetupError):
+                    diagnostic.validate_interface(Configuration(Interface(endpoints=endpoints)))
+
+
+class DiagnosticCommandTests(unittest.TestCase):
+    def run_commands(self, device, *, probe_media=False):
+        output = io.StringIO()
+        transport = diagnostic.BotTransport(device, 0x02, 0x81)
+        with redirect_stdout(output):
+            code = diagnostic.run_diagnostics(transport, probe_media=probe_media)
+        commands = [(packet[15:15 + packet[14]], struct.unpack_from("<I", packet, 8)[0])
+                    for _, packet, _ in device.writes]
+        return SimpleNamespace(code=code, out=output.getvalue(), commands=commands, transport=transport)
+
+    def test_default_diagnostic_sequence_contains_only_fixed_read_commands(self):
+        device = DiagnosticDevice()
+        result = self.run_commands(device)
+        self.assertEqual(result.code, 0, result.out)
+        allowed = {(INQUIRY, 36)}
+        allowed.update((diagnostic.build_e4_cdb(spec), spec.length) for spec in diagnostic.READ_SPECS)
+        if hasattr(diagnostic, "build_e0_cdb"):
+            allowed.update((diagnostic.build_e0_cdb(index), 128) for index in (0, 1))
+        self.assertEqual(set(result.commands), allowed)
+        self.assertEqual(len(result.commands), len(allowed))
+        self.assertNotIn(0x00, [cdb[0] for cdb, _ in result.commands])
+        self.assertNotIn(0x25, [cdb[0] for cdb, _ in result.commands])
+
+    def test_optional_media_probe_runs_one_tur_capacity_and_final_hddpc_read(self):
+        result = self.run_commands(DiagnosticDevice(), probe_media=True)
+        self.assertEqual(result.code, 0, result.out)
+        opcodes = [cdb[0] for cdb, _ in result.commands]
+        self.assertEqual(opcodes.count(0), 1)
+        self.assertEqual(opcodes.count(0x25), 1)
+        hddpc = next(spec for spec in diagnostic.READ_SPECS if spec.address == 0xC656)
+        self.assertEqual(result.commands[-1], (diagnostic.build_e4_cdb(hddpc), 1))
+        self.assertEqual([count for cdb, count in result.commands if cdb[0] == 0], [0])
+        self.assertEqual([count for cdb, count in result.commands if cdb[0] == 0x25], [8])
+        self.assertTrue(set(opcodes) <= {0x12, 0xE4, 0xE0, 0x00, 0x25})
+
+
+class CommandLineTests(unittest.TestCase):
+    def run_main(self, devices, args):
+        output, errors = io.StringIO(), io.StringIO()
+        with fake_usb_util() as utility:
+            usb = sys.modules["usb"]
+            core = ModuleType("usb.core")
+            core.find = Mock(return_value=devices)
+            usb.core = core
+            library = ModuleType("libusb_package")
+            library.get_libusb1_backend = Mock(return_value=object())
+            with (
+                patch.dict(sys.modules, {"usb.core": core, "libusb_package": library}),
+                patch.object(diagnostic.sys, "platform", "linux"),
+                redirect_stdout(output), redirect_stderr(errors),
+            ):
+                try:
+                    code = diagnostic.main(args)
+                except SystemExit as error:
+                    code = error.code
+            return SimpleNamespace(code=code, out=output.getvalue(), err=errors.getvalue(), utility=utility)
+
+    def test_list_never_claims_detaches_or_sends_a_bulk_command(self):
+        device = DiagnosticDevice()
+        result = self.run_main([device], ["--list"])
+        self.assertEqual(result.code, 0, result.err)
+        result.utility.claim_interface.assert_not_called()
+        self.assertEqual(device.configuration_reads, 0)
+        self.assertEqual(device.writes, [])
+        self.assertEqual(device.detached, [])
+
+    def test_default_cli_uses_existing_configuration_without_detach_and_releases(self):
+        device = DiagnosticDevice()
+        result = self.run_main([device], [])
+        self.assertEqual(result.code, 0, result.err)
+        self.assertEqual(device.configuration_reads, 1)
+        self.assertEqual(device.control_reads, [(0x81, 0x0A, 0, 0, 1, 2000)])
+        self.assertEqual(device.detached, [])
+        result.utility.claim_interface.assert_called_once_with(device, 0)
+        result.utility.release_interface.assert_called_once_with(device, 0)
+        result.utility.dispose_resources.assert_called_once_with(device)
+
+    def test_cli_refuses_an_active_uas_or_unknown_alternate_before_bot(self):
+        for alternate in (b"\x01", b"", b"\x00\x00"):
+            device = DiagnosticDevice()
+            device.alternate = alternate
+            with self.subTest(alternate=alternate):
+                result = self.run_main([device], [])
+                self.assertEqual(result.code, 2, result.err)
+                self.assertEqual(device.writes, [])
+                result.utility.release_interface.assert_called_once_with(device, 0)
+                result.utility.dispose_resources.assert_called_once_with(device)
+
+    def test_print_python_exits_before_usb_dependencies_or_enumeration(self):
+        output = io.StringIO()
+        with patch.dict(sys.modules, {"usb": None, "libusb_package": None}), redirect_stdout(output):
+            code = diagnostic.main(["--print-python"])
+        self.assertEqual(code, 0)
+        self.assertEqual(output.getvalue().strip(), sys.executable)
+
+    def test_ambiguous_cli_targets_are_refused_before_claim_or_bulk_io(self):
+        first, second = DiagnosticDevice(), DiagnosticDevice()
+        second.bus, second.address = 3, 4
+        result = self.run_main([first, second], [])
+        self.assertEqual(result.code, 2, result.err)
+        result.utility.claim_interface.assert_not_called()
+        self.assertEqual(first.writes + second.writes, [])
+
+    def test_transport_failure_still_releases_the_claimed_interface(self):
+        device = DiagnosticDevice()
+        device.signature = b"FAIL"
+        result = self.run_main([device], [])
+        self.assertEqual(result.code, 2, result.err)
+        self.assertEqual(len(device.writes), 1)
+        result.utility.release_interface.assert_called_once_with(device, 0)
+        result.utility.dispose_resources.assert_called_once_with(device)
+        self.assertEqual(device.detached, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

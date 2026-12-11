@@ -1,0 +1,864 @@
+[
+  {
+    "view": "bank0",
+    "call_cpu_address": 264,
+    "call_body_offset": 264,
+    "helper_cpu_address": 3634,
+    "kind": "u8",
+    "table_cpu_start": 267,
+    "table_cpu_end_exclusive": 292,
+    "table_length": 25,
+    "table_body_start": 267,
+    "table_body_end_exclusive": 292,
+    "entries": [
+      {
+        "value": 1,
+        "target_cpu_address": 292
+      },
+      {
+        "value": 2,
+        "target_cpu_address": 294
+      },
+      {
+        "value": 3,
+        "target_cpu_address": 300
+      },
+      {
+        "value": 4,
+        "target_cpu_address": 333
+      },
+      {
+        "value": 5,
+        "target_cpu_address": 338
+      },
+      {
+        "value": 6,
+        "target_cpu_address": 389
+      },
+      {
+        "value": 7,
+        "target_cpu_address": 409
+      }
+    ],
+    "default_target_cpu_address": 422,
+    "target_cpu_addresses": [
+      292,
+      294,
+      300,
+      333,
+      338,
+      389,
+      409,
+      422
+    ],
+    "targets": [
+      292,
+      294,
+      300,
+      333,
+      338,
+      389,
+      409,
+      422
+    ],
+    "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+  },
+  {
+    "view": "bank0",
+    "call_cpu_address": 14544,
+    "call_body_offset": 14544,
+    "helper_cpu_address": 3634,
+    "kind": "u8",
+    "table_cpu_start": 14547,
+    "table_cpu_end_exclusive": 14626,
+    "table_length": 79,
+    "table_body_start": 14547,
+    "table_body_end_exclusive": 14626,
+    "entries": [
+      {
+        "value": 0,
+        "target_cpu_address": 14626
+      },
+      {
+        "value": 3,
+        "target_cpu_address": 14631
+      },
+      {
+        "value": 4,
+        "target_cpu_address": 14691
+      },
+      {
+        "value": 18,
+        "target_cpu_address": 14636
+      },
+      {
+        "value": 21,
+        "target_cpu_address": 14646
+      },
+      {
+        "value": 26,
+        "target_cpu_address": 14641
+      },
+      {
+        "value": 27,
+        "target_cpu_address": 14676
+      },
+      {
+        "value": 29,
+        "target_cpu_address": 14671
+      },
+      {
+        "value": 30,
+        "target_cpu_address": 14656
+      },
+      {
+        "value": 37,
+        "target_cpu_address": 14681
+      },
+      {
+        "value": 53,
+        "target_cpu_address": 14696
+      },
+      {
+        "value": 66,
+        "target_cpu_address": 14701
+      },
+      {
+        "value": 90,
+        "target_cpu_address": 14651
+      },
+      {
+        "value": 145,
+        "target_cpu_address": 14696
+      },
+      {
+        "value": 158,
+        "target_cpu_address": 14686
+      },
+      {
+        "value": 160,
+        "target_cpu_address": 14666
+      },
+      {
+        "value": 163,
+        "target_cpu_address": 14661
+      },
+      {
+        "value": 224,
+        "target_cpu_address": 14711
+      },
+      {
+        "value": 225,
+        "target_cpu_address": 14716
+      },
+      {
+        "value": 226,
+        "target_cpu_address": 14721
+      },
+      {
+        "value": 227,
+        "target_cpu_address": 14726
+      },
+      {
+        "value": 228,
+        "target_cpu_address": 14731
+      },
+      {
+        "value": 229,
+        "target_cpu_address": 14736
+      },
+      {
+        "value": 230,
+        "target_cpu_address": 14706
+      },
+      {
+        "value": 232,
+        "target_cpu_address": 14741
+      }
+    ],
+    "default_target_cpu_address": 14746,
+    "target_cpu_addresses": [
+      14626,
+      14631,
+      14636,
+      14641,
+      14646,
+      14651,
+      14656,
+      14661,
+      14666,
+      14671,
+      14676,
+      14681,
+      14686,
+      14691,
+      14696,
+      14701,
+      14706,
+      14711,
+      14716,
+      14721,
+      14726,
+      14731,
+      14736,
+      14741,
+      14746
+    ],
+    "targets": [
+      14626,
+      14631,
+      14636,
+      14641,
+      14646,
+      14651,
+      14656,
+      14661,
+      14666,
+      14671,
+      14676,
+      14681,
+      14686,
+      14691,
+      14696,
+      14701,
+      14706,
+      14711,
+      14716,
+      14721,
+      14726,
+      14731,
+      14736,
+      14741,
+      14746
+    ],
+    "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+  },
+  {
+    "view": "bank0",
+    "call_cpu_address": 17040,
+    "call_body_offset": 17040,
+    "helper_cpu_address": 3634,
+    "kind": "u8",
+    "table_cpu_start": 17043,
+    "table_cpu_end_exclusive": 17074,
+    "table_length": 31,
+    "table_body_start": 17043,
+    "table_body_end_exclusive": 17074,
+    "entries": [
+      {
+        "value": 1,
+        "target_cpu_address": 17177
+      },
+      {
+        "value": 2,
+        "target_cpu_address": 17177
+      },
+      {
+        "value": 4,
+        "target_cpu_address": 17177
+      },
+      {
+        "value": 8,
+        "target_cpu_address": 17074
+      },
+      {
+        "value": 16,
+        "target_cpu_address": 17084
+      },
+      {
+        "value": 64,
+        "target_cpu_address": 17177
+      },
+      {
+        "value": 128,
+        "target_cpu_address": 17094
+      },
+      {
+        "value": 129,
+        "target_cpu_address": 17157
+      },
+      {
+        "value": 130,
+        "target_cpu_address": 17177
+      }
+    ],
+    "default_target_cpu_address": 17171,
+    "target_cpu_addresses": [
+      17074,
+      17084,
+      17094,
+      17157,
+      17171,
+      17177
+    ],
+    "targets": [
+      17074,
+      17084,
+      17094,
+      17157,
+      17171,
+      17177
+    ],
+    "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+  },
+  {
+    "view": "bank0",
+    "call_cpu_address": 34047,
+    "call_body_offset": 34047,
+    "helper_cpu_address": 3634,
+    "kind": "u8",
+    "table_cpu_start": 34050,
+    "table_cpu_end_exclusive": 34120,
+    "table_length": 70,
+    "table_body_start": 34050,
+    "table_body_end_exclusive": 34120,
+    "entries": [
+      {
+        "value": 1,
+        "target_cpu_address": 34563
+      },
+      {
+        "value": 2,
+        "target_cpu_address": 34558
+      },
+      {
+        "value": 3,
+        "target_cpu_address": 34120
+      },
+      {
+        "value": 4,
+        "target_cpu_address": 34361
+      },
+      {
+        "value": 5,
+        "target_cpu_address": 34443
+      },
+      {
+        "value": 6,
+        "target_cpu_address": 34185
+      },
+      {
+        "value": 7,
+        "target_cpu_address": 34558
+      },
+      {
+        "value": 8,
+        "target_cpu_address": 34430
+      },
+      {
+        "value": 9,
+        "target_cpu_address": 34539
+      },
+      {
+        "value": 10,
+        "target_cpu_address": 34558
+      },
+      {
+        "value": 11,
+        "target_cpu_address": 34558
+      },
+      {
+        "value": 12,
+        "target_cpu_address": 34310
+      },
+      {
+        "value": 14,
+        "target_cpu_address": 34450
+      },
+      {
+        "value": 15,
+        "target_cpu_address": 34466
+      },
+      {
+        "value": 16,
+        "target_cpu_address": 34486
+      },
+      {
+        "value": 17,
+        "target_cpu_address": 34558
+      },
+      {
+        "value": 18,
+        "target_cpu_address": 34558
+      },
+      {
+        "value": 19,
+        "target_cpu_address": 34558
+      },
+      {
+        "value": 20,
+        "target_cpu_address": 34558
+      },
+      {
+        "value": 21,
+        "target_cpu_address": 34558
+      },
+      {
+        "value": 22,
+        "target_cpu_address": 34529
+      },
+      {
+        "value": 24,
+        "target_cpu_address": 34548
+      }
+    ],
+    "default_target_cpu_address": 34578,
+    "target_cpu_addresses": [
+      34120,
+      34185,
+      34310,
+      34361,
+      34430,
+      34443,
+      34450,
+      34466,
+      34486,
+      34529,
+      34539,
+      34548,
+      34558,
+      34563,
+      34578
+    ],
+    "targets": [
+      34120,
+      34185,
+      34310,
+      34361,
+      34430,
+      34443,
+      34450,
+      34466,
+      34486,
+      34529,
+      34539,
+      34548,
+      34558,
+      34563,
+      34578
+    ],
+    "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+  },
+  {
+    "view": "bank0",
+    "call_cpu_address": 42347,
+    "call_body_offset": 42347,
+    "helper_cpu_address": 3634,
+    "kind": "u8",
+    "table_cpu_start": 42350,
+    "table_cpu_end_exclusive": 42396,
+    "table_length": 46,
+    "table_body_start": 42350,
+    "table_body_end_exclusive": 42396,
+    "entries": [
+      {
+        "value": 0,
+        "target_cpu_address": 42396
+      },
+      {
+        "value": 1,
+        "target_cpu_address": 42401
+      },
+      {
+        "value": 3,
+        "target_cpu_address": 42406
+      },
+      {
+        "value": 5,
+        "target_cpu_address": 42411
+      },
+      {
+        "value": 6,
+        "target_cpu_address": 42416
+      },
+      {
+        "value": 8,
+        "target_cpu_address": 42421
+      },
+      {
+        "value": 9,
+        "target_cpu_address": 42426
+      },
+      {
+        "value": 10,
+        "target_cpu_address": 42431
+      },
+      {
+        "value": 11,
+        "target_cpu_address": 42436
+      },
+      {
+        "value": 48,
+        "target_cpu_address": 42451
+      },
+      {
+        "value": 49,
+        "target_cpu_address": 42456
+      },
+      {
+        "value": 85,
+        "target_cpu_address": 42461
+      },
+      {
+        "value": 254,
+        "target_cpu_address": 42474
+      },
+      {
+        "value": 255,
+        "target_cpu_address": 42479
+      }
+    ],
+    "default_target_cpu_address": 42488,
+    "target_cpu_addresses": [
+      42396,
+      42401,
+      42406,
+      42411,
+      42416,
+      42421,
+      42426,
+      42431,
+      42436,
+      42451,
+      42456,
+      42461,
+      42474,
+      42479,
+      42488
+    ],
+    "targets": [
+      42396,
+      42401,
+      42406,
+      42411,
+      42416,
+      42421,
+      42426,
+      42431,
+      42436,
+      42451,
+      42456,
+      42461,
+      42474,
+      42479,
+      42488
+    ],
+    "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+  },
+  {
+    "view": "bank0",
+    "call_cpu_address": 45631,
+    "call_body_offset": 45631,
+    "helper_cpu_address": 3634,
+    "kind": "u8",
+    "table_cpu_start": 45634,
+    "table_cpu_end_exclusive": 45677,
+    "table_length": 43,
+    "table_body_start": 45634,
+    "table_body_end_exclusive": 45677,
+    "entries": [
+      {
+        "value": 0,
+        "target_cpu_address": 45697
+      },
+      {
+        "value": 1,
+        "target_cpu_address": 45677
+      },
+      {
+        "value": 3,
+        "target_cpu_address": 45677
+      },
+      {
+        "value": 5,
+        "target_cpu_address": 45677
+      },
+      {
+        "value": 6,
+        "target_cpu_address": 45718
+      },
+      {
+        "value": 8,
+        "target_cpu_address": 45697
+      },
+      {
+        "value": 9,
+        "target_cpu_address": 45677
+      },
+      {
+        "value": 10,
+        "target_cpu_address": 45697
+      },
+      {
+        "value": 11,
+        "target_cpu_address": 45677
+      },
+      {
+        "value": 49,
+        "target_cpu_address": 45677
+      },
+      {
+        "value": 85,
+        "target_cpu_address": 45718
+      },
+      {
+        "value": 254,
+        "target_cpu_address": 45697
+      },
+      {
+        "value": 255,
+        "target_cpu_address": 45677
+      }
+    ],
+    "default_target_cpu_address": 45794,
+    "target_cpu_addresses": [
+      45677,
+      45697,
+      45718,
+      45794
+    ],
+    "targets": [
+      45677,
+      45697,
+      45718,
+      45794
+    ],
+    "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+  },
+  {
+    "view": "bank0",
+    "call_cpu_address": 50443,
+    "call_body_offset": 50443,
+    "helper_cpu_address": 3634,
+    "kind": "u8",
+    "table_cpu_start": 50446,
+    "table_cpu_end_exclusive": 50471,
+    "table_length": 25,
+    "table_body_start": 50446,
+    "table_body_end_exclusive": 50471,
+    "entries": [
+      {
+        "value": 1,
+        "target_cpu_address": 50506
+      },
+      {
+        "value": 2,
+        "target_cpu_address": 50489
+      },
+      {
+        "value": 4,
+        "target_cpu_address": 50471
+      },
+      {
+        "value": 8,
+        "target_cpu_address": 50506
+      },
+      {
+        "value": 32,
+        "target_cpu_address": 50506
+      },
+      {
+        "value": 64,
+        "target_cpu_address": 50506
+      },
+      {
+        "value": 128,
+        "target_cpu_address": 50489
+      }
+    ],
+    "default_target_cpu_address": 50439,
+    "target_cpu_addresses": [
+      50439,
+      50471,
+      50489,
+      50506
+    ],
+    "targets": [
+      50439,
+      50471,
+      50489,
+      50506
+    ],
+    "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+  },
+  {
+    "view": "bank0",
+    "call_cpu_address": 53639,
+    "call_body_offset": 53639,
+    "helper_cpu_address": 3634,
+    "kind": "u8",
+    "table_cpu_start": 53642,
+    "table_cpu_end_exclusive": 53667,
+    "table_length": 25,
+    "table_body_start": 53642,
+    "table_body_end_exclusive": 53667,
+    "entries": [
+      {
+        "value": 0,
+        "target_cpu_address": 53667
+      },
+      {
+        "value": 6,
+        "target_cpu_address": 53667
+      },
+      {
+        "value": 8,
+        "target_cpu_address": 53667
+      },
+      {
+        "value": 10,
+        "target_cpu_address": 53667
+      },
+      {
+        "value": 48,
+        "target_cpu_address": 53680
+      },
+      {
+        "value": 85,
+        "target_cpu_address": 53667
+      },
+      {
+        "value": 254,
+        "target_cpu_address": 53667
+      }
+    ],
+    "default_target_cpu_address": 53697,
+    "target_cpu_addresses": [
+      53667,
+      53680,
+      53697
+    ],
+    "targets": [
+      53667,
+      53680,
+      53697
+    ],
+    "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+  },
+  {
+    "view": "bank0",
+    "call_cpu_address": 56928,
+    "call_body_offset": 56928,
+    "helper_cpu_address": 3634,
+    "kind": "u8",
+    "table_cpu_start": 56931,
+    "table_cpu_end_exclusive": 56956,
+    "table_length": 25,
+    "table_body_start": 56931,
+    "table_body_end_exclusive": 56956,
+    "entries": [
+      {
+        "value": 0,
+        "target_cpu_address": 56956
+      },
+      {
+        "value": 6,
+        "target_cpu_address": 56956
+      },
+      {
+        "value": 8,
+        "target_cpu_address": 56956
+      },
+      {
+        "value": 10,
+        "target_cpu_address": 56956
+      },
+      {
+        "value": 48,
+        "target_cpu_address": 56956
+      },
+      {
+        "value": 85,
+        "target_cpu_address": 56956
+      },
+      {
+        "value": 254,
+        "target_cpu_address": 56956
+      }
+    ],
+    "default_target_cpu_address": 56970,
+    "target_cpu_addresses": [
+      56956,
+      56970
+    ],
+    "targets": [
+      56956,
+      56970
+    ],
+    "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+  },
+  {
+    "view": "bank0",
+    "call_cpu_address": 34828,
+    "call_body_offset": 34828,
+    "helper_cpu_address": 3634,
+    "kind": "u8",
+    "table_cpu_start": 34831,
+    "table_cpu_end_exclusive": 34862,
+    "table_length": 31,
+    "table_body_start": 34831,
+    "table_body_end_exclusive": 34862,
+    "entries": [
+      {
+        "value": 0,
+        "target_cpu_address": 34862
+      },
+      {
+        "value": 1,
+        "target_cpu_address": 34877
+      },
+      {
+        "value": 2,
+        "target_cpu_address": 34888
+      },
+      {
+        "value": 3,
+        "target_cpu_address": 34899
+      },
+      {
+        "value": 16,
+        "target_cpu_address": 34911
+      },
+      {
+        "value": 17,
+        "target_cpu_address": 34939
+      },
+      {
+        "value": 18,
+        "target_cpu_address": 34939
+      },
+      {
+        "value": 238,
+        "target_cpu_address": 34970
+      },
+      {
+        "value": 255,
+        "target_cpu_address": 35004
+      }
+    ],
+    "default_target_cpu_address": 35042,
+    "target_cpu_addresses": [
+      34862,
+      34877,
+      34888,
+      34899,
+      34911,
+      34939,
+      34970,
+      35004,
+      35042
+    ],
+    "targets": [
+      34862,
+      34877,
+      34888,
+      34899,
+      34911,
+      34939,
+      34970,
+      35004,
+      35042
+    ],
+    "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+  }
+]

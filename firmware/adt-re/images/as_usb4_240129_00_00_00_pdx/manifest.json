@@ -1,0 +1,3804 @@
+{
+  "source_file": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "source_sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "source_size": 98016,
+  "body_sha256": "696520d9b8145d7589a947657f6a1437c83e153310296e8f976c0fa2e8b6b73e",
+  "body_length": 98006,
+  "body_file_offset": 4,
+  "scope": "explicitly vendor-labelled PDX image only",
+  "language": "8051:BE:16:default",
+  "compiler_spec": "default",
+  "tool": "Ghidra headless",
+  "layout": {
+    "bank0_length": 65387,
+    "bank1_body_offset": 65387,
+    "bank1_cpu_base": 32768,
+    "bank1_length": 32619,
+    "shared_cpu_start": 0,
+    "shared_length": 32768,
+    "seeds_by_view": {
+      "bank0": [
+        0,
+        3,
+        19,
+        768,
+        785,
+        802,
+        807,
+        812,
+        817,
+        822,
+        827,
+        832,
+        837,
+        842,
+        847,
+        852,
+        857,
+        862,
+        867,
+        872,
+        877,
+        882,
+        887,
+        892,
+        897,
+        902,
+        907,
+        912,
+        917,
+        922,
+        927,
+        932,
+        937,
+        942,
+        947,
+        952,
+        957,
+        962,
+        967,
+        972,
+        977,
+        982,
+        987,
+        992,
+        997,
+        1002,
+        1007,
+        1012,
+        1017,
+        1022,
+        1027,
+        1032,
+        1037,
+        1042,
+        1047,
+        1052,
+        1057,
+        1062,
+        1067,
+        1072,
+        1077,
+        1082,
+        1087,
+        1092,
+        1097,
+        1102,
+        1107,
+        1112,
+        1117,
+        1122,
+        1127,
+        1132,
+        1137,
+        1142,
+        1147,
+        1152,
+        1157,
+        1162,
+        1167,
+        1172,
+        1177,
+        1182,
+        1187,
+        1192,
+        1197,
+        1202,
+        1207,
+        1212,
+        1217,
+        1222,
+        1227,
+        1232,
+        1237,
+        1242,
+        1247,
+        1252,
+        1257,
+        1262,
+        1267,
+        1272,
+        1277,
+        1282,
+        1287,
+        1292,
+        1297,
+        1302,
+        1307,
+        1312,
+        1317,
+        1322,
+        1327,
+        1332,
+        1337,
+        1342,
+        1347,
+        1352,
+        1357,
+        1362,
+        1367,
+        1372,
+        1377,
+        1382,
+        1387,
+        1392,
+        1397,
+        1402,
+        1407,
+        1412,
+        1417,
+        1422,
+        1427,
+        1432,
+        1437,
+        1442,
+        1447,
+        1452,
+        1457,
+        1462,
+        1467,
+        1472,
+        1477,
+        1482,
+        1487,
+        1492,
+        1497,
+        1502,
+        1507,
+        1512,
+        1517,
+        1522,
+        1527,
+        1532,
+        1537,
+        1542,
+        1547,
+        1552,
+        1557,
+        1562,
+        1567,
+        1572,
+        1577,
+        3634,
+        3672,
+        3742,
+        17377,
+        17741,
+        35445,
+        36194,
+        36863,
+        37517,
+        39580,
+        42992,
+        43234,
+        44994,
+        45205,
+        46167,
+        47963,
+        48395,
+        48664,
+        48794,
+        49172,
+        49294,
+        49883,
+        49995,
+        50107,
+        50429,
+        50745,
+        51055,
+        51363,
+        51761,
+        51858,
+        52051,
+        52426,
+        52516,
+        52695,
+        52870,
+        53294,
+        53459,
+        53541,
+        53864,
+        54615,
+        54898,
+        55105,
+        55172,
+        55434,
+        55498,
+        55812,
+        56053,
+        56170,
+        56503,
+        56611,
+        56769,
+        57348,
+        57474,
+        57516,
+        57637,
+        57677,
+        57717,
+        57905,
+        57941,
+        58011,
+        58426,
+        58455,
+        58511,
+        58539,
+        58567,
+        58593,
+        58619,
+        58695,
+        58719,
+        58743,
+        58767,
+        58791,
+        58861,
+        58985,
+        59005,
+        59029,
+        59062,
+        59081,
+        59100,
+        59158,
+        59173,
+        59190,
+        59257,
+        59272,
+        59324,
+        59349,
+        59397,
+        59408,
+        59418,
+        59428,
+        59457,
+        59484,
+        59506,
+        59512,
+        59518,
+        59523,
+        59528,
+        59532,
+        59546,
+        59549,
+        59552,
+        59553,
+        59554
+      ],
+      "bank1": [
+        0,
+        3,
+        19,
+        768,
+        785,
+        802,
+        807,
+        812,
+        817,
+        822,
+        827,
+        832,
+        837,
+        842,
+        847,
+        852,
+        857,
+        862,
+        867,
+        872,
+        877,
+        882,
+        887,
+        892,
+        897,
+        902,
+        907,
+        912,
+        917,
+        922,
+        927,
+        932,
+        937,
+        942,
+        947,
+        952,
+        957,
+        962,
+        967,
+        972,
+        977,
+        982,
+        987,
+        992,
+        997,
+        1002,
+        1007,
+        1012,
+        1017,
+        1022,
+        1027,
+        1032,
+        1037,
+        1042,
+        1047,
+        1052,
+        1057,
+        1062,
+        1067,
+        1072,
+        1077,
+        1082,
+        1087,
+        1092,
+        1097,
+        1102,
+        1107,
+        1112,
+        1117,
+        1122,
+        1127,
+        1132,
+        1137,
+        1142,
+        1147,
+        1152,
+        1157,
+        1162,
+        1167,
+        1172,
+        1177,
+        1182,
+        1187,
+        1192,
+        1197,
+        1202,
+        1207,
+        1212,
+        1217,
+        1222,
+        1227,
+        1232,
+        1237,
+        1242,
+        1247,
+        1252,
+        1257,
+        1262,
+        1267,
+        1272,
+        1277,
+        1282,
+        1287,
+        1292,
+        1297,
+        1302,
+        1307,
+        1312,
+        1317,
+        1322,
+        1327,
+        1332,
+        1337,
+        1342,
+        1347,
+        1352,
+        1357,
+        1362,
+        1367,
+        1372,
+        1377,
+        1382,
+        1387,
+        1392,
+        1397,
+        1402,
+        1407,
+        1412,
+        1417,
+        1422,
+        1427,
+        1432,
+        1437,
+        1442,
+        1447,
+        1452,
+        1457,
+        1462,
+        1467,
+        1472,
+        1477,
+        1482,
+        1487,
+        1492,
+        1497,
+        1502,
+        1507,
+        1512,
+        1517,
+        1522,
+        1527,
+        1532,
+        1537,
+        1542,
+        1547,
+        1552,
+        1557,
+        1562,
+        1567,
+        1572,
+        1577,
+        3634,
+        3672,
+        3742,
+        17377,
+        17741,
+        32768,
+        35291,
+        40350,
+        41076,
+        41781,
+        45306,
+        47377,
+        47981,
+        48276,
+        48556,
+        48830,
+        49371,
+        50617,
+        50831,
+        51227,
+        51425,
+        51622,
+        51812,
+        52000,
+        52374,
+        54535,
+        54813,
+        55935,
+        56264,
+        56469,
+        56571,
+        56671,
+        56770,
+        56868,
+        57443,
+        57537,
+        57708,
+        58738,
+        58803,
+        58933,
+        59489,
+        59548,
+        59607,
+        59663,
+        59826,
+        60120,
+        60563,
+        60633,
+        60666,
+        60822,
+        60850,
+        60958,
+        61047,
+        61065,
+        61099,
+        61126,
+        61149,
+        61159,
+        61186,
+        61192,
+        61218,
+        61222,
+        61226,
+        61232
+      ]
+    },
+    "stubs": [
+      {
+        "cpu_address": 802,
+        "body_offset": 802,
+        "target_bank": 0,
+        "target_cpu_address": 52051,
+        "target_body_offset": 52051,
+        "bytes_hex": "90 cb 53 61 00"
+      },
+      {
+        "cpu_address": 807,
+        "body_offset": 807,
+        "target_bank": 0,
+        "target_cpu_address": 46167,
+        "target_body_offset": 46167,
+        "bytes_hex": "90 b4 57 61 00"
+      },
+      {
+        "cpu_address": 812,
+        "body_offset": 812,
+        "target_bank": 0,
+        "target_cpu_address": 37517,
+        "target_body_offset": 37517,
+        "bytes_hex": "90 92 8d 61 00"
+      },
+      {
+        "cpu_address": 817,
+        "body_offset": 817,
+        "target_bank": 0,
+        "target_cpu_address": 49883,
+        "target_body_offset": 49883,
+        "bytes_hex": "90 c2 db 61 00"
+      },
+      {
+        "cpu_address": 822,
+        "body_offset": 822,
+        "target_bank": 0,
+        "target_cpu_address": 48794,
+        "target_body_offset": 48794,
+        "bytes_hex": "90 be 9a 61 00"
+      },
+      {
+        "cpu_address": 827,
+        "body_offset": 827,
+        "target_bank": 0,
+        "target_cpu_address": 52870,
+        "target_body_offset": 52870,
+        "bytes_hex": "90 ce 86 61 00"
+      },
+      {
+        "cpu_address": 832,
+        "body_offset": 832,
+        "target_bank": 0,
+        "target_cpu_address": 48664,
+        "target_body_offset": 48664,
+        "bytes_hex": "90 be 18 61 00"
+      },
+      {
+        "cpu_address": 837,
+        "body_offset": 837,
+        "target_bank": 0,
+        "target_cpu_address": 39580,
+        "target_body_offset": 39580,
+        "bytes_hex": "90 9a 9c 61 00"
+      },
+      {
+        "cpu_address": 842,
+        "body_offset": 842,
+        "target_bank": 0,
+        "target_cpu_address": 50429,
+        "target_body_offset": 50429,
+        "bytes_hex": "90 c4 fd 61 00"
+      },
+      {
+        "cpu_address": 847,
+        "body_offset": 847,
+        "target_bank": 0,
+        "target_cpu_address": 59518,
+        "target_body_offset": 59518,
+        "bytes_hex": "90 e8 7e 61 00"
+      },
+      {
+        "cpu_address": 852,
+        "body_offset": 852,
+        "target_bank": 0,
+        "target_cpu_address": 59408,
+        "target_body_offset": 59408,
+        "bytes_hex": "90 e8 10 61 00"
+      },
+      {
+        "cpu_address": 857,
+        "body_offset": 857,
+        "target_bank": 0,
+        "target_cpu_address": 58861,
+        "target_body_offset": 58861,
+        "bytes_hex": "90 e5 ed 61 00"
+      },
+      {
+        "cpu_address": 862,
+        "body_offset": 862,
+        "target_bank": 0,
+        "target_cpu_address": 59546,
+        "target_body_offset": 59546,
+        "bytes_hex": "90 e8 9a 61 00"
+      },
+      {
+        "cpu_address": 867,
+        "body_offset": 867,
+        "target_bank": 0,
+        "target_cpu_address": 56503,
+        "target_body_offset": 56503,
+        "bytes_hex": "90 dc b7 61 00"
+      },
+      {
+        "cpu_address": 872,
+        "body_offset": 872,
+        "target_bank": 0,
+        "target_cpu_address": 59552,
+        "target_body_offset": 59552,
+        "bytes_hex": "90 e8 a0 61 00"
+      },
+      {
+        "cpu_address": 877,
+        "body_offset": 877,
+        "target_bank": 0,
+        "target_cpu_address": 59553,
+        "target_body_offset": 59553,
+        "bytes_hex": "90 e8 a1 61 00"
+      },
+      {
+        "cpu_address": 882,
+        "body_offset": 882,
+        "target_bank": 0,
+        "target_cpu_address": 59523,
+        "target_body_offset": 59523,
+        "bytes_hex": "90 e8 83 61 00"
+      },
+      {
+        "cpu_address": 887,
+        "body_offset": 887,
+        "target_bank": 0,
+        "target_cpu_address": 59506,
+        "target_body_offset": 59506,
+        "bytes_hex": "90 e8 72 61 00"
+      },
+      {
+        "cpu_address": 892,
+        "body_offset": 892,
+        "target_bank": 0,
+        "target_cpu_address": 59512,
+        "target_body_offset": 59512,
+        "bytes_hex": "90 e8 78 61 00"
+      },
+      {
+        "cpu_address": 897,
+        "body_offset": 897,
+        "target_bank": 0,
+        "target_cpu_address": 59418,
+        "target_body_offset": 59418,
+        "bytes_hex": "90 e8 1a 61 00"
+      },
+      {
+        "cpu_address": 902,
+        "body_offset": 902,
+        "target_bank": 0,
+        "target_cpu_address": 55434,
+        "target_body_offset": 55434,
+        "bytes_hex": "90 d8 8a 61 00"
+      },
+      {
+        "cpu_address": 907,
+        "body_offset": 907,
+        "target_bank": 0,
+        "target_cpu_address": 51363,
+        "target_body_offset": 51363,
+        "bytes_hex": "90 c8 a3 61 00"
+      },
+      {
+        "cpu_address": 912,
+        "body_offset": 912,
+        "target_bank": 0,
+        "target_cpu_address": 55812,
+        "target_body_offset": 55812,
+        "bytes_hex": "90 da 04 61 00"
+      },
+      {
+        "cpu_address": 917,
+        "body_offset": 917,
+        "target_bank": 0,
+        "target_cpu_address": 55172,
+        "target_body_offset": 55172,
+        "bytes_hex": "90 d7 84 61 00"
+      },
+      {
+        "cpu_address": 922,
+        "body_offset": 922,
+        "target_bank": 0,
+        "target_cpu_address": 55498,
+        "target_body_offset": 55498,
+        "bytes_hex": "90 d8 ca 61 00"
+      },
+      {
+        "cpu_address": 927,
+        "body_offset": 927,
+        "target_bank": 0,
+        "target_cpu_address": 51761,
+        "target_body_offset": 51761,
+        "bytes_hex": "90 ca 31 61 00"
+      },
+      {
+        "cpu_address": 932,
+        "body_offset": 932,
+        "target_bank": 1,
+        "target_cpu_address": 35291,
+        "target_body_offset": 67910,
+        "bytes_hex": "90 89 db 61 11"
+      },
+      {
+        "cpu_address": 937,
+        "body_offset": 937,
+        "target_bank": 1,
+        "target_cpu_address": 61218,
+        "target_body_offset": 93837,
+        "bytes_hex": "90 ef 22 61 11"
+      },
+      {
+        "cpu_address": 942,
+        "body_offset": 942,
+        "target_bank": 1,
+        "target_cpu_address": 41781,
+        "target_body_offset": 74400,
+        "bytes_hex": "90 a3 35 61 11"
+      },
+      {
+        "cpu_address": 947,
+        "body_offset": 947,
+        "target_bank": 1,
+        "target_cpu_address": 48556,
+        "target_body_offset": 81175,
+        "bytes_hex": "90 bd ac 61 11"
+      },
+      {
+        "cpu_address": 952,
+        "body_offset": 952,
+        "target_bank": 1,
+        "target_cpu_address": 56868,
+        "target_body_offset": 89487,
+        "bytes_hex": "90 de 24 61 11"
+      },
+      {
+        "cpu_address": 957,
+        "body_offset": 957,
+        "target_bank": 1,
+        "target_cpu_address": 57708,
+        "target_body_offset": 90327,
+        "bytes_hex": "90 e1 6c 61 11"
+      },
+      {
+        "cpu_address": 962,
+        "body_offset": 962,
+        "target_bank": 1,
+        "target_cpu_address": 61222,
+        "target_body_offset": 93841,
+        "bytes_hex": "90 ef 26 61 11"
+      },
+      {
+        "cpu_address": 967,
+        "body_offset": 967,
+        "target_bank": 1,
+        "target_cpu_address": 58933,
+        "target_body_offset": 91552,
+        "bytes_hex": "90 e6 35 61 11"
+      },
+      {
+        "cpu_address": 972,
+        "body_offset": 972,
+        "target_bank": 1,
+        "target_cpu_address": 54535,
+        "target_body_offset": 87154,
+        "bytes_hex": "90 d5 07 61 11"
+      },
+      {
+        "cpu_address": 977,
+        "body_offset": 977,
+        "target_bank": 1,
+        "target_cpu_address": 50617,
+        "target_body_offset": 83236,
+        "bytes_hex": "90 c5 b9 61 11"
+      },
+      {
+        "cpu_address": 982,
+        "body_offset": 982,
+        "target_bank": 1,
+        "target_cpu_address": 61226,
+        "target_body_offset": 93845,
+        "bytes_hex": "90 ef 2a 61 11"
+      },
+      {
+        "cpu_address": 987,
+        "body_offset": 987,
+        "target_bank": 1,
+        "target_cpu_address": 57443,
+        "target_body_offset": 90062,
+        "bytes_hex": "90 e0 63 61 11"
+      },
+      {
+        "cpu_address": 992,
+        "body_offset": 992,
+        "target_bank": 1,
+        "target_cpu_address": 51622,
+        "target_body_offset": 84241,
+        "bytes_hex": "90 c9 a6 61 11"
+      },
+      {
+        "cpu_address": 997,
+        "body_offset": 997,
+        "target_bank": 1,
+        "target_cpu_address": 60563,
+        "target_body_offset": 93182,
+        "bytes_hex": "90 ec 93 61 11"
+      },
+      {
+        "cpu_address": 1002,
+        "body_offset": 1002,
+        "target_bank": 1,
+        "target_cpu_address": 51425,
+        "target_body_offset": 84044,
+        "bytes_hex": "90 c8 e1 61 11"
+      },
+      {
+        "cpu_address": 1007,
+        "body_offset": 1007,
+        "target_bank": 1,
+        "target_cpu_address": 56571,
+        "target_body_offset": 89190,
+        "bytes_hex": "90 dc fb 61 11"
+      },
+      {
+        "cpu_address": 1012,
+        "body_offset": 1012,
+        "target_bank": 1,
+        "target_cpu_address": 56770,
+        "target_body_offset": 89389,
+        "bytes_hex": "90 dd c2 61 11"
+      },
+      {
+        "cpu_address": 1017,
+        "body_offset": 1017,
+        "target_bank": 1,
+        "target_cpu_address": 55935,
+        "target_body_offset": 88554,
+        "bytes_hex": "90 da 7f 61 11"
+      },
+      {
+        "cpu_address": 1022,
+        "body_offset": 1022,
+        "target_bank": 1,
+        "target_cpu_address": 48276,
+        "target_body_offset": 80895,
+        "bytes_hex": "90 bc 94 61 11"
+      },
+      {
+        "cpu_address": 1027,
+        "body_offset": 1027,
+        "target_bank": 1,
+        "target_cpu_address": 59489,
+        "target_body_offset": 92108,
+        "bytes_hex": "90 e8 61 61 11"
+      },
+      {
+        "cpu_address": 1032,
+        "body_offset": 1032,
+        "target_bank": 1,
+        "target_cpu_address": 56264,
+        "target_body_offset": 88883,
+        "bytes_hex": "90 db c8 61 11"
+      },
+      {
+        "cpu_address": 1037,
+        "body_offset": 1037,
+        "target_bank": 0,
+        "target_cpu_address": 58695,
+        "target_body_offset": 58695,
+        "bytes_hex": "90 e5 47 61 00"
+      },
+      {
+        "cpu_address": 1042,
+        "body_offset": 1042,
+        "target_bank": 0,
+        "target_cpu_address": 58719,
+        "target_body_offset": 58719,
+        "bytes_hex": "90 e5 5f 61 00"
+      },
+      {
+        "cpu_address": 1047,
+        "body_offset": 1047,
+        "target_bank": 0,
+        "target_cpu_address": 58743,
+        "target_body_offset": 58743,
+        "bytes_hex": "90 e5 77 61 00"
+      },
+      {
+        "cpu_address": 1052,
+        "body_offset": 1052,
+        "target_bank": 0,
+        "target_cpu_address": 58767,
+        "target_body_offset": 58767,
+        "bytes_hex": "90 e5 8f 61 00"
+      },
+      {
+        "cpu_address": 1057,
+        "body_offset": 1057,
+        "target_bank": 0,
+        "target_cpu_address": 59005,
+        "target_body_offset": 59005,
+        "bytes_hex": "90 e6 7d 61 00"
+      },
+      {
+        "cpu_address": 1062,
+        "body_offset": 1062,
+        "target_bank": 0,
+        "target_cpu_address": 58426,
+        "target_body_offset": 58426,
+        "bytes_hex": "90 e4 3a 61 00"
+      },
+      {
+        "cpu_address": 1067,
+        "body_offset": 1067,
+        "target_bank": 0,
+        "target_cpu_address": 36863,
+        "target_body_offset": 36863,
+        "bytes_hex": "90 8f ff 61 00"
+      },
+      {
+        "cpu_address": 1072,
+        "body_offset": 1072,
+        "target_bank": 0,
+        "target_cpu_address": 51858,
+        "target_body_offset": 51858,
+        "bytes_hex": "90 ca 92 61 00"
+      },
+      {
+        "cpu_address": 1077,
+        "body_offset": 1077,
+        "target_bank": 0,
+        "target_cpu_address": 53294,
+        "target_body_offset": 53294,
+        "bytes_hex": "90 d0 2e 61 00"
+      },
+      {
+        "cpu_address": 1082,
+        "body_offset": 1082,
+        "target_bank": 0,
+        "target_cpu_address": 58791,
+        "target_body_offset": 58791,
+        "bytes_hex": "90 e5 a7 61 00"
+      },
+      {
+        "cpu_address": 1087,
+        "body_offset": 1087,
+        "target_bank": 0,
+        "target_cpu_address": 57941,
+        "target_body_offset": 57941,
+        "bytes_hex": "90 e2 55 61 00"
+      },
+      {
+        "cpu_address": 1092,
+        "body_offset": 1092,
+        "target_bank": 0,
+        "target_cpu_address": 43234,
+        "target_body_offset": 43234,
+        "bytes_hex": "90 a8 e2 61 00"
+      },
+      {
+        "cpu_address": 1097,
+        "body_offset": 1097,
+        "target_bank": 0,
+        "target_cpu_address": 56611,
+        "target_body_offset": 56611,
+        "bytes_hex": "90 dd 23 61 00"
+      },
+      {
+        "cpu_address": 1102,
+        "body_offset": 1102,
+        "target_bank": 0,
+        "target_cpu_address": 59484,
+        "target_body_offset": 59484,
+        "bytes_hex": "90 e8 5c 61 00"
+      },
+      {
+        "cpu_address": 1107,
+        "body_offset": 1107,
+        "target_bank": 0,
+        "target_cpu_address": 59457,
+        "target_body_offset": 59457,
+        "bytes_hex": "90 e8 41 61 00"
+      },
+      {
+        "cpu_address": 1112,
+        "body_offset": 1112,
+        "target_bank": 0,
+        "target_cpu_address": 59029,
+        "target_body_offset": 59029,
+        "bytes_hex": "90 e6 95 61 00"
+      },
+      {
+        "cpu_address": 1117,
+        "body_offset": 1117,
+        "target_bank": 0,
+        "target_cpu_address": 51055,
+        "target_body_offset": 51055,
+        "bytes_hex": "90 c7 6f 61 00"
+      },
+      {
+        "cpu_address": 1122,
+        "body_offset": 1122,
+        "target_bank": 0,
+        "target_cpu_address": 52426,
+        "target_body_offset": 52426,
+        "bytes_hex": "90 cc ca 61 00"
+      },
+      {
+        "cpu_address": 1127,
+        "body_offset": 1127,
+        "target_bank": 0,
+        "target_cpu_address": 58567,
+        "target_body_offset": 58567,
+        "bytes_hex": "90 e4 c7 61 00"
+      },
+      {
+        "cpu_address": 1132,
+        "body_offset": 1132,
+        "target_bank": 0,
+        "target_cpu_address": 52516,
+        "target_body_offset": 52516,
+        "bytes_hex": "90 cd 24 61 00"
+      },
+      {
+        "cpu_address": 1137,
+        "body_offset": 1137,
+        "target_bank": 0,
+        "target_cpu_address": 59349,
+        "target_body_offset": 59349,
+        "bytes_hex": "90 e7 d5 61 00"
+      },
+      {
+        "cpu_address": 1142,
+        "body_offset": 1142,
+        "target_bank": 0,
+        "target_cpu_address": 59397,
+        "target_body_offset": 59397,
+        "bytes_hex": "90 e8 05 61 00"
+      },
+      {
+        "cpu_address": 1147,
+        "body_offset": 1147,
+        "target_bank": 0,
+        "target_cpu_address": 59257,
+        "target_body_offset": 59257,
+        "bytes_hex": "90 e7 79 61 00"
+      },
+      {
+        "cpu_address": 1152,
+        "body_offset": 1152,
+        "target_bank": 0,
+        "target_cpu_address": 59272,
+        "target_body_offset": 59272,
+        "bytes_hex": "90 e7 88 61 00"
+      },
+      {
+        "cpu_address": 1157,
+        "body_offset": 1157,
+        "target_bank": 1,
+        "target_cpu_address": 60633,
+        "target_body_offset": 93252,
+        "bytes_hex": "90 ec d9 61 11"
+      },
+      {
+        "cpu_address": 1162,
+        "body_offset": 1162,
+        "target_bank": 1,
+        "target_cpu_address": 61186,
+        "target_body_offset": 93805,
+        "bytes_hex": "90 ef 02 61 11"
+      },
+      {
+        "cpu_address": 1167,
+        "body_offset": 1167,
+        "target_bank": 1,
+        "target_cpu_address": 58738,
+        "target_body_offset": 91357,
+        "bytes_hex": "90 e5 72 61 11"
+      },
+      {
+        "cpu_address": 1172,
+        "body_offset": 1172,
+        "target_bank": 1,
+        "target_cpu_address": 49371,
+        "target_body_offset": 81990,
+        "bytes_hex": "90 c0 db 61 11"
+      },
+      {
+        "cpu_address": 1177,
+        "body_offset": 1177,
+        "target_bank": 0,
+        "target_cpu_address": 59528,
+        "target_body_offset": 59528,
+        "bytes_hex": "90 e8 88 61 00"
+      },
+      {
+        "cpu_address": 1182,
+        "body_offset": 1182,
+        "target_bank": 0,
+        "target_cpu_address": 59532,
+        "target_body_offset": 59532,
+        "bytes_hex": "90 e8 8c 61 00"
+      },
+      {
+        "cpu_address": 1187,
+        "body_offset": 1187,
+        "target_bank": 0,
+        "target_cpu_address": 59062,
+        "target_body_offset": 59062,
+        "bytes_hex": "90 e6 b6 61 00"
+      },
+      {
+        "cpu_address": 1192,
+        "body_offset": 1192,
+        "target_bank": 0,
+        "target_cpu_address": 59081,
+        "target_body_offset": 59081,
+        "bytes_hex": "90 e6 c9 61 00"
+      },
+      {
+        "cpu_address": 1197,
+        "body_offset": 1197,
+        "target_bank": 0,
+        "target_cpu_address": 59554,
+        "target_body_offset": 59554,
+        "bytes_hex": "90 e8 a2 61 00"
+      },
+      {
+        "cpu_address": 1202,
+        "body_offset": 1202,
+        "target_bank": 0,
+        "target_cpu_address": 58593,
+        "target_body_offset": 58593,
+        "bytes_hex": "90 e4 e1 61 00"
+      },
+      {
+        "cpu_address": 1207,
+        "body_offset": 1207,
+        "target_bank": 0,
+        "target_cpu_address": 57348,
+        "target_body_offset": 57348,
+        "bytes_hex": "90 e0 04 61 00"
+      },
+      {
+        "cpu_address": 1212,
+        "body_offset": 1212,
+        "target_bank": 0,
+        "target_cpu_address": 48395,
+        "target_body_offset": 48395,
+        "bytes_hex": "90 bd 0b 61 00"
+      },
+      {
+        "cpu_address": 1217,
+        "body_offset": 1217,
+        "target_bank": 0,
+        "target_cpu_address": 56170,
+        "target_body_offset": 56170,
+        "bytes_hex": "90 db 6a 61 00"
+      },
+      {
+        "cpu_address": 1222,
+        "body_offset": 1222,
+        "target_bank": 0,
+        "target_cpu_address": 59100,
+        "target_body_offset": 59100,
+        "bytes_hex": "90 e6 dc 61 00"
+      },
+      {
+        "cpu_address": 1227,
+        "body_offset": 1227,
+        "target_bank": 0,
+        "target_cpu_address": 52695,
+        "target_body_offset": 52695,
+        "bytes_hex": "90 cd d7 61 00"
+      },
+      {
+        "cpu_address": 1232,
+        "body_offset": 1232,
+        "target_bank": 0,
+        "target_cpu_address": 57637,
+        "target_body_offset": 57637,
+        "bytes_hex": "90 e1 25 61 00"
+      },
+      {
+        "cpu_address": 1237,
+        "body_offset": 1237,
+        "target_bank": 0,
+        "target_cpu_address": 58011,
+        "target_body_offset": 58011,
+        "bytes_hex": "90 e2 9b 61 00"
+      },
+      {
+        "cpu_address": 1242,
+        "body_offset": 1242,
+        "target_bank": 0,
+        "target_cpu_address": 59173,
+        "target_body_offset": 59173,
+        "bytes_hex": "90 e7 25 61 00"
+      },
+      {
+        "cpu_address": 1247,
+        "body_offset": 1247,
+        "target_bank": 0,
+        "target_cpu_address": 58619,
+        "target_body_offset": 58619,
+        "bytes_hex": "90 e4 fb 61 00"
+      },
+      {
+        "cpu_address": 1252,
+        "body_offset": 1252,
+        "target_bank": 0,
+        "target_cpu_address": 35445,
+        "target_body_offset": 35445,
+        "bytes_hex": "90 8a 75 61 00"
+      },
+      {
+        "cpu_address": 1257,
+        "body_offset": 1257,
+        "target_bank": 0,
+        "target_cpu_address": 56769,
+        "target_body_offset": 56769,
+        "bytes_hex": "90 dd c1 61 00"
+      },
+      {
+        "cpu_address": 1262,
+        "body_offset": 1262,
+        "target_bank": 0,
+        "target_cpu_address": 59549,
+        "target_body_offset": 59549,
+        "bytes_hex": "90 e8 9d 61 00"
+      },
+      {
+        "cpu_address": 1267,
+        "body_offset": 1267,
+        "target_bank": 0,
+        "target_cpu_address": 55105,
+        "target_body_offset": 55105,
+        "bytes_hex": "90 d7 41 61 00"
+      },
+      {
+        "cpu_address": 1272,
+        "body_offset": 1272,
+        "target_bank": 0,
+        "target_cpu_address": 50745,
+        "target_body_offset": 50745,
+        "bytes_hex": "90 c6 39 61 00"
+      },
+      {
+        "cpu_address": 1277,
+        "body_offset": 1277,
+        "target_bank": 0,
+        "target_cpu_address": 59428,
+        "target_body_offset": 59428,
+        "bytes_hex": "90 e8 24 61 00"
+      },
+      {
+        "cpu_address": 1282,
+        "body_offset": 1282,
+        "target_bank": 0,
+        "target_cpu_address": 58455,
+        "target_body_offset": 58455,
+        "bytes_hex": "90 e4 57 61 00"
+      },
+      {
+        "cpu_address": 1287,
+        "body_offset": 1287,
+        "target_bank": 0,
+        "target_cpu_address": 59190,
+        "target_body_offset": 59190,
+        "bytes_hex": "90 e7 36 61 00"
+      },
+      {
+        "cpu_address": 1292,
+        "body_offset": 1292,
+        "target_bank": 0,
+        "target_cpu_address": 42992,
+        "target_body_offset": 42992,
+        "bytes_hex": "90 a7 f0 61 00"
+      },
+      {
+        "cpu_address": 1297,
+        "body_offset": 1297,
+        "target_bank": 0,
+        "target_cpu_address": 47963,
+        "target_body_offset": 47963,
+        "bytes_hex": "90 bb 5b 61 00"
+      },
+      {
+        "cpu_address": 1302,
+        "body_offset": 1302,
+        "target_bank": 0,
+        "target_cpu_address": 57677,
+        "target_body_offset": 57677,
+        "bytes_hex": "90 e1 4d 61 00"
+      },
+      {
+        "cpu_address": 1307,
+        "body_offset": 1307,
+        "target_bank": 0,
+        "target_cpu_address": 44994,
+        "target_body_offset": 44994,
+        "bytes_hex": "90 af c2 61 00"
+      },
+      {
+        "cpu_address": 1312,
+        "body_offset": 1312,
+        "target_bank": 0,
+        "target_cpu_address": 54898,
+        "target_body_offset": 54898,
+        "bytes_hex": "90 d6 72 61 00"
+      },
+      {
+        "cpu_address": 1317,
+        "body_offset": 1317,
+        "target_bank": 0,
+        "target_cpu_address": 36194,
+        "target_body_offset": 36194,
+        "bytes_hex": "90 8d 62 61 00"
+      },
+      {
+        "cpu_address": 1322,
+        "body_offset": 1322,
+        "target_bank": 1,
+        "target_cpu_address": 61159,
+        "target_body_offset": 93778,
+        "bytes_hex": "90 ee e7 61 11"
+      },
+      {
+        "cpu_address": 1327,
+        "body_offset": 1327,
+        "target_bank": 1,
+        "target_cpu_address": 59663,
+        "target_body_offset": 92282,
+        "bytes_hex": "90 e9 0f 61 11"
+      },
+      {
+        "cpu_address": 1332,
+        "body_offset": 1332,
+        "target_bank": 1,
+        "target_cpu_address": 51812,
+        "target_body_offset": 84431,
+        "bytes_hex": "90 ca 64 61 11"
+      },
+      {
+        "cpu_address": 1337,
+        "body_offset": 1337,
+        "target_bank": 1,
+        "target_cpu_address": 61099,
+        "target_body_offset": 93718,
+        "bytes_hex": "90 ee ab 61 11"
+      },
+      {
+        "cpu_address": 1342,
+        "body_offset": 1342,
+        "target_bank": 1,
+        "target_cpu_address": 60822,
+        "target_body_offset": 93441,
+        "bytes_hex": "90 ed 96 61 11"
+      },
+      {
+        "cpu_address": 1347,
+        "body_offset": 1347,
+        "target_bank": 1,
+        "target_cpu_address": 61047,
+        "target_body_offset": 93666,
+        "bytes_hex": "90 ee 77 61 11"
+      },
+      {
+        "cpu_address": 1352,
+        "body_offset": 1352,
+        "target_bank": 1,
+        "target_cpu_address": 50831,
+        "target_body_offset": 83450,
+        "bytes_hex": "90 c6 8f 61 11"
+      },
+      {
+        "cpu_address": 1357,
+        "body_offset": 1357,
+        "target_bank": 1,
+        "target_cpu_address": 60958,
+        "target_body_offset": 93577,
+        "bytes_hex": "90 ee 1e 61 11"
+      },
+      {
+        "cpu_address": 1362,
+        "body_offset": 1362,
+        "target_bank": 1,
+        "target_cpu_address": 56671,
+        "target_body_offset": 89290,
+        "bytes_hex": "90 dd 5f 61 11"
+      },
+      {
+        "cpu_address": 1367,
+        "body_offset": 1367,
+        "target_bank": 1,
+        "target_cpu_address": 59826,
+        "target_body_offset": 92445,
+        "bytes_hex": "90 e9 b2 61 11"
+      },
+      {
+        "cpu_address": 1372,
+        "body_offset": 1372,
+        "target_bank": 1,
+        "target_cpu_address": 59607,
+        "target_body_offset": 92226,
+        "bytes_hex": "90 e8 d7 61 11"
+      },
+      {
+        "cpu_address": 1377,
+        "body_offset": 1377,
+        "target_bank": 1,
+        "target_cpu_address": 60850,
+        "target_body_offset": 93469,
+        "bytes_hex": "90 ed b2 61 11"
+      },
+      {
+        "cpu_address": 1382,
+        "body_offset": 1382,
+        "target_bank": 1,
+        "target_cpu_address": 57537,
+        "target_body_offset": 90156,
+        "bytes_hex": "90 e0 c1 61 11"
+      },
+      {
+        "cpu_address": 1387,
+        "body_offset": 1387,
+        "target_bank": 1,
+        "target_cpu_address": 47377,
+        "target_body_offset": 79996,
+        "bytes_hex": "90 b9 11 61 11"
+      },
+      {
+        "cpu_address": 1392,
+        "body_offset": 1392,
+        "target_bank": 1,
+        "target_cpu_address": 61192,
+        "target_body_offset": 93811,
+        "bytes_hex": "90 ef 08 61 11"
+      },
+      {
+        "cpu_address": 1397,
+        "body_offset": 1397,
+        "target_bank": 0,
+        "target_cpu_address": 53864,
+        "target_body_offset": 53864,
+        "bytes_hex": "90 d2 68 61 00"
+      },
+      {
+        "cpu_address": 1402,
+        "body_offset": 1402,
+        "target_bank": 0,
+        "target_cpu_address": 57717,
+        "target_body_offset": 57717,
+        "bytes_hex": "90 e1 75 61 00"
+      },
+      {
+        "cpu_address": 1407,
+        "body_offset": 1407,
+        "target_bank": 0,
+        "target_cpu_address": 49172,
+        "target_body_offset": 49172,
+        "bytes_hex": "90 c0 14 61 00"
+      },
+      {
+        "cpu_address": 1412,
+        "body_offset": 1412,
+        "target_bank": 0,
+        "target_cpu_address": 57474,
+        "target_body_offset": 57474,
+        "bytes_hex": "90 e0 82 61 00"
+      },
+      {
+        "cpu_address": 1417,
+        "body_offset": 1417,
+        "target_bank": 0,
+        "target_cpu_address": 58511,
+        "target_body_offset": 58511,
+        "bytes_hex": "90 e4 8f 61 00"
+      },
+      {
+        "cpu_address": 1422,
+        "body_offset": 1422,
+        "target_bank": 0,
+        "target_cpu_address": 49995,
+        "target_body_offset": 49995,
+        "bytes_hex": "90 c3 4b 61 00"
+      },
+      {
+        "cpu_address": 1427,
+        "body_offset": 1427,
+        "target_bank": 0,
+        "target_cpu_address": 53459,
+        "target_body_offset": 53459,
+        "bytes_hex": "90 d0 d3 61 00"
+      },
+      {
+        "cpu_address": 1432,
+        "body_offset": 1432,
+        "target_bank": 0,
+        "target_cpu_address": 58985,
+        "target_body_offset": 58985,
+        "bytes_hex": "90 e6 69 61 00"
+      },
+      {
+        "cpu_address": 1437,
+        "body_offset": 1437,
+        "target_bank": 0,
+        "target_cpu_address": 53541,
+        "target_body_offset": 53541,
+        "bytes_hex": "90 d1 25 61 00"
+      },
+      {
+        "cpu_address": 1442,
+        "body_offset": 1442,
+        "target_bank": 0,
+        "target_cpu_address": 58539,
+        "target_body_offset": 58539,
+        "bytes_hex": "90 e4 ab 61 00"
+      },
+      {
+        "cpu_address": 1447,
+        "body_offset": 1447,
+        "target_bank": 0,
+        "target_cpu_address": 54615,
+        "target_body_offset": 54615,
+        "bytes_hex": "90 d5 57 61 00"
+      },
+      {
+        "cpu_address": 1452,
+        "body_offset": 1452,
+        "target_bank": 0,
+        "target_cpu_address": 50107,
+        "target_body_offset": 50107,
+        "bytes_hex": "90 c3 bb 61 00"
+      },
+      {
+        "cpu_address": 1457,
+        "body_offset": 1457,
+        "target_bank": 0,
+        "target_cpu_address": 59158,
+        "target_body_offset": 59158,
+        "bytes_hex": "90 e7 16 61 00"
+      },
+      {
+        "cpu_address": 1462,
+        "body_offset": 1462,
+        "target_bank": 0,
+        "target_cpu_address": 59324,
+        "target_body_offset": 59324,
+        "bytes_hex": "90 e7 bc 61 00"
+      },
+      {
+        "cpu_address": 1467,
+        "body_offset": 1467,
+        "target_bank": 0,
+        "target_cpu_address": 49294,
+        "target_body_offset": 49294,
+        "bytes_hex": "90 c0 8e 61 00"
+      },
+      {
+        "cpu_address": 1472,
+        "body_offset": 1472,
+        "target_bank": 0,
+        "target_cpu_address": 45205,
+        "target_body_offset": 45205,
+        "bytes_hex": "90 b0 95 61 00"
+      },
+      {
+        "cpu_address": 1477,
+        "body_offset": 1477,
+        "target_bank": 0,
+        "target_cpu_address": 57516,
+        "target_body_offset": 57516,
+        "bytes_hex": "90 e0 ac 61 00"
+      },
+      {
+        "cpu_address": 1482,
+        "body_offset": 1482,
+        "target_bank": 0,
+        "target_cpu_address": 57905,
+        "target_body_offset": 57905,
+        "bytes_hex": "90 e2 31 61 00"
+      },
+      {
+        "cpu_address": 1487,
+        "body_offset": 1487,
+        "target_bank": 0,
+        "target_cpu_address": 56053,
+        "target_body_offset": 56053,
+        "bytes_hex": "90 da f5 61 00"
+      },
+      {
+        "cpu_address": 1492,
+        "body_offset": 1492,
+        "target_bank": 1,
+        "target_cpu_address": 40350,
+        "target_body_offset": 72969,
+        "bytes_hex": "90 9d 9e 61 11"
+      },
+      {
+        "cpu_address": 1497,
+        "body_offset": 1497,
+        "target_bank": 1,
+        "target_cpu_address": 54813,
+        "target_body_offset": 87432,
+        "bytes_hex": "90 d6 1d 61 11"
+      },
+      {
+        "cpu_address": 1502,
+        "body_offset": 1502,
+        "target_bank": 1,
+        "target_cpu_address": 56469,
+        "target_body_offset": 89088,
+        "bytes_hex": "90 dc 95 61 11"
+      },
+      {
+        "cpu_address": 1507,
+        "body_offset": 1507,
+        "target_bank": 1,
+        "target_cpu_address": 52374,
+        "target_body_offset": 84993,
+        "bytes_hex": "90 cc 96 61 11"
+      },
+      {
+        "cpu_address": 1512,
+        "body_offset": 1512,
+        "target_bank": 1,
+        "target_cpu_address": 48830,
+        "target_body_offset": 81449,
+        "bytes_hex": "90 be be 61 11"
+      },
+      {
+        "cpu_address": 1517,
+        "body_offset": 1517,
+        "target_bank": 1,
+        "target_cpu_address": 61065,
+        "target_body_offset": 93684,
+        "bytes_hex": "90 ee 89 61 11"
+      },
+      {
+        "cpu_address": 1522,
+        "body_offset": 1522,
+        "target_bank": 1,
+        "target_cpu_address": 45306,
+        "target_body_offset": 77925,
+        "bytes_hex": "90 b0 fa 61 11"
+      },
+      {
+        "cpu_address": 1527,
+        "body_offset": 1527,
+        "target_bank": 1,
+        "target_cpu_address": 47981,
+        "target_body_offset": 80600,
+        "bytes_hex": "90 bb 6d 61 11"
+      },
+      {
+        "cpu_address": 1532,
+        "body_offset": 1532,
+        "target_bank": 1,
+        "target_cpu_address": 60666,
+        "target_body_offset": 93285,
+        "bytes_hex": "90 ec fa 61 11"
+      },
+      {
+        "cpu_address": 1537,
+        "body_offset": 1537,
+        "target_bank": 1,
+        "target_cpu_address": 41076,
+        "target_body_offset": 73695,
+        "bytes_hex": "90 a0 74 61 11"
+      },
+      {
+        "cpu_address": 1542,
+        "body_offset": 1542,
+        "target_bank": 1,
+        "target_cpu_address": 52000,
+        "target_body_offset": 84619,
+        "bytes_hex": "90 cb 20 61 11"
+      },
+      {
+        "cpu_address": 1547,
+        "body_offset": 1547,
+        "target_bank": 1,
+        "target_cpu_address": 58803,
+        "target_body_offset": 91422,
+        "bytes_hex": "90 e5 b3 61 11"
+      },
+      {
+        "cpu_address": 1552,
+        "body_offset": 1552,
+        "target_bank": 1,
+        "target_cpu_address": 59548,
+        "target_body_offset": 92167,
+        "bytes_hex": "90 e8 9c 61 11"
+      },
+      {
+        "cpu_address": 1557,
+        "body_offset": 1557,
+        "target_bank": 1,
+        "target_cpu_address": 61126,
+        "target_body_offset": 93745,
+        "bytes_hex": "90 ee c6 61 11"
+      },
+      {
+        "cpu_address": 1562,
+        "body_offset": 1562,
+        "target_bank": 1,
+        "target_cpu_address": 51227,
+        "target_body_offset": 83846,
+        "bytes_hex": "90 c8 1b 61 11"
+      },
+      {
+        "cpu_address": 1567,
+        "body_offset": 1567,
+        "target_bank": 1,
+        "target_cpu_address": 60120,
+        "target_body_offset": 92739,
+        "bytes_hex": "90 ea d8 61 11"
+      },
+      {
+        "cpu_address": 1572,
+        "body_offset": 1572,
+        "target_bank": 1,
+        "target_cpu_address": 61149,
+        "target_body_offset": 93768,
+        "bytes_hex": "90 ee dd 61 11"
+      },
+      {
+        "cpu_address": 1577,
+        "body_offset": 1577,
+        "target_bank": 1,
+        "target_cpu_address": 61232,
+        "target_body_offset": 93851,
+        "bytes_hex": "90 ef 30 61 11"
+      }
+    ],
+    "case_dispatch_helpers": [
+      {
+        "kind": "u8",
+        "cpu_address": 3634,
+        "body_offset": 3634,
+        "entry_stride": 3,
+        "bytes_hex": "d0 83 d0 82 f8 e4 93 70 12 74 01 93 70 0d a3 a3 93 f8 74 01 93 f5 82 88 83 e4 73 74 02 93 68 60 ef a3 a3 a3 80 df",
+        "entry_encoding": "big-endian target16, then big-endian case value",
+        "termination": "00 00 target_hi target_lo (default target)",
+        "call_semantics": "no code fallthrough; table begins after LCALL operand"
+      },
+      {
+        "kind": "u32",
+        "cpu_address": 3672,
+        "body_offset": 3672,
+        "entry_stride": 6,
+        "bytes_hex": "d0 83 d0 82 e4 93 70 12 74 01 93 70 0d a3 a3 93 f8 74 01 93 f5 82 88 83 e4 73 74 02 93 6c 70 12 74 03 93 6d 70 0c 74 04 93 6e 70 06 74 05 93 6f 60 dd a3 a3 a3 a3 a3 a3 80 ca",
+        "entry_encoding": "big-endian target16, then big-endian case value",
+        "termination": "00 00 target_hi target_lo (default target)",
+        "call_semantics": "no code fallthrough; table begins after LCALL operand"
+      }
+    ],
+    "switch_helpers": [
+      {
+        "kind": "u8",
+        "cpu_address": 3634,
+        "body_offset": 3634,
+        "entry_stride": 3,
+        "bytes_hex": "d0 83 d0 82 f8 e4 93 70 12 74 01 93 70 0d a3 a3 93 f8 74 01 93 f5 82 88 83 e4 73 74 02 93 68 60 ef a3 a3 a3 80 df",
+        "entry_encoding": "big-endian target16, then big-endian case value",
+        "termination": "00 00 target_hi target_lo (default target)",
+        "call_semantics": "no code fallthrough; table begins after LCALL operand"
+      },
+      {
+        "kind": "u32",
+        "cpu_address": 3672,
+        "body_offset": 3672,
+        "entry_stride": 6,
+        "bytes_hex": "d0 83 d0 82 e4 93 70 12 74 01 93 70 0d a3 a3 93 f8 74 01 93 f5 82 88 83 e4 73 74 02 93 6c 70 12 74 03 93 6d 70 0c 74 04 93 6e 70 06 74 05 93 6f 60 dd a3 a3 a3 a3 a3 a3 80 ca",
+        "entry_encoding": "big-endian target16, then big-endian case value",
+        "termination": "00 00 target_hi target_lo (default target)",
+        "call_semantics": "no code fallthrough; table begins after LCALL operand"
+      }
+    ],
+    "switch_tables": [
+      {
+        "view": "bank0",
+        "call_cpu_address": 264,
+        "call_body_offset": 264,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 267,
+        "table_cpu_end_exclusive": 292,
+        "table_length": 25,
+        "table_body_start": 267,
+        "table_body_end_exclusive": 292,
+        "entries": [
+          {
+            "value": 1,
+            "target_cpu_address": 292
+          },
+          {
+            "value": 2,
+            "target_cpu_address": 294
+          },
+          {
+            "value": 3,
+            "target_cpu_address": 300
+          },
+          {
+            "value": 4,
+            "target_cpu_address": 333
+          },
+          {
+            "value": 5,
+            "target_cpu_address": 338
+          },
+          {
+            "value": 6,
+            "target_cpu_address": 389
+          },
+          {
+            "value": 7,
+            "target_cpu_address": 409
+          }
+        ],
+        "default_target_cpu_address": 422,
+        "target_cpu_addresses": [
+          292,
+          294,
+          300,
+          333,
+          338,
+          389,
+          409,
+          422
+        ],
+        "targets": [
+          292,
+          294,
+          300,
+          333,
+          338,
+          389,
+          409,
+          422
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank0",
+        "call_cpu_address": 14544,
+        "call_body_offset": 14544,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 14547,
+        "table_cpu_end_exclusive": 14626,
+        "table_length": 79,
+        "table_body_start": 14547,
+        "table_body_end_exclusive": 14626,
+        "entries": [
+          {
+            "value": 0,
+            "target_cpu_address": 14626
+          },
+          {
+            "value": 3,
+            "target_cpu_address": 14631
+          },
+          {
+            "value": 4,
+            "target_cpu_address": 14691
+          },
+          {
+            "value": 18,
+            "target_cpu_address": 14636
+          },
+          {
+            "value": 21,
+            "target_cpu_address": 14646
+          },
+          {
+            "value": 26,
+            "target_cpu_address": 14641
+          },
+          {
+            "value": 27,
+            "target_cpu_address": 14676
+          },
+          {
+            "value": 29,
+            "target_cpu_address": 14671
+          },
+          {
+            "value": 30,
+            "target_cpu_address": 14656
+          },
+          {
+            "value": 37,
+            "target_cpu_address": 14681
+          },
+          {
+            "value": 53,
+            "target_cpu_address": 14696
+          },
+          {
+            "value": 66,
+            "target_cpu_address": 14701
+          },
+          {
+            "value": 90,
+            "target_cpu_address": 14651
+          },
+          {
+            "value": 145,
+            "target_cpu_address": 14696
+          },
+          {
+            "value": 158,
+            "target_cpu_address": 14686
+          },
+          {
+            "value": 160,
+            "target_cpu_address": 14666
+          },
+          {
+            "value": 163,
+            "target_cpu_address": 14661
+          },
+          {
+            "value": 224,
+            "target_cpu_address": 14711
+          },
+          {
+            "value": 225,
+            "target_cpu_address": 14716
+          },
+          {
+            "value": 226,
+            "target_cpu_address": 14721
+          },
+          {
+            "value": 227,
+            "target_cpu_address": 14726
+          },
+          {
+            "value": 228,
+            "target_cpu_address": 14731
+          },
+          {
+            "value": 229,
+            "target_cpu_address": 14736
+          },
+          {
+            "value": 230,
+            "target_cpu_address": 14706
+          },
+          {
+            "value": 232,
+            "target_cpu_address": 14741
+          }
+        ],
+        "default_target_cpu_address": 14746,
+        "target_cpu_addresses": [
+          14626,
+          14631,
+          14636,
+          14641,
+          14646,
+          14651,
+          14656,
+          14661,
+          14666,
+          14671,
+          14676,
+          14681,
+          14686,
+          14691,
+          14696,
+          14701,
+          14706,
+          14711,
+          14716,
+          14721,
+          14726,
+          14731,
+          14736,
+          14741,
+          14746
+        ],
+        "targets": [
+          14626,
+          14631,
+          14636,
+          14641,
+          14646,
+          14651,
+          14656,
+          14661,
+          14666,
+          14671,
+          14676,
+          14681,
+          14686,
+          14691,
+          14696,
+          14701,
+          14706,
+          14711,
+          14716,
+          14721,
+          14726,
+          14731,
+          14736,
+          14741,
+          14746
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank0",
+        "call_cpu_address": 17040,
+        "call_body_offset": 17040,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 17043,
+        "table_cpu_end_exclusive": 17074,
+        "table_length": 31,
+        "table_body_start": 17043,
+        "table_body_end_exclusive": 17074,
+        "entries": [
+          {
+            "value": 1,
+            "target_cpu_address": 17177
+          },
+          {
+            "value": 2,
+            "target_cpu_address": 17177
+          },
+          {
+            "value": 4,
+            "target_cpu_address": 17177
+          },
+          {
+            "value": 8,
+            "target_cpu_address": 17074
+          },
+          {
+            "value": 16,
+            "target_cpu_address": 17084
+          },
+          {
+            "value": 64,
+            "target_cpu_address": 17177
+          },
+          {
+            "value": 128,
+            "target_cpu_address": 17094
+          },
+          {
+            "value": 129,
+            "target_cpu_address": 17157
+          },
+          {
+            "value": 130,
+            "target_cpu_address": 17177
+          }
+        ],
+        "default_target_cpu_address": 17171,
+        "target_cpu_addresses": [
+          17074,
+          17084,
+          17094,
+          17157,
+          17171,
+          17177
+        ],
+        "targets": [
+          17074,
+          17084,
+          17094,
+          17157,
+          17171,
+          17177
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank0",
+        "call_cpu_address": 34047,
+        "call_body_offset": 34047,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 34050,
+        "table_cpu_end_exclusive": 34120,
+        "table_length": 70,
+        "table_body_start": 34050,
+        "table_body_end_exclusive": 34120,
+        "entries": [
+          {
+            "value": 1,
+            "target_cpu_address": 34563
+          },
+          {
+            "value": 2,
+            "target_cpu_address": 34558
+          },
+          {
+            "value": 3,
+            "target_cpu_address": 34120
+          },
+          {
+            "value": 4,
+            "target_cpu_address": 34361
+          },
+          {
+            "value": 5,
+            "target_cpu_address": 34443
+          },
+          {
+            "value": 6,
+            "target_cpu_address": 34185
+          },
+          {
+            "value": 7,
+            "target_cpu_address": 34558
+          },
+          {
+            "value": 8,
+            "target_cpu_address": 34430
+          },
+          {
+            "value": 9,
+            "target_cpu_address": 34539
+          },
+          {
+            "value": 10,
+            "target_cpu_address": 34558
+          },
+          {
+            "value": 11,
+            "target_cpu_address": 34558
+          },
+          {
+            "value": 12,
+            "target_cpu_address": 34310
+          },
+          {
+            "value": 14,
+            "target_cpu_address": 34450
+          },
+          {
+            "value": 15,
+            "target_cpu_address": 34466
+          },
+          {
+            "value": 16,
+            "target_cpu_address": 34486
+          },
+          {
+            "value": 17,
+            "target_cpu_address": 34558
+          },
+          {
+            "value": 18,
+            "target_cpu_address": 34558
+          },
+          {
+            "value": 19,
+            "target_cpu_address": 34558
+          },
+          {
+            "value": 20,
+            "target_cpu_address": 34558
+          },
+          {
+            "value": 21,
+            "target_cpu_address": 34558
+          },
+          {
+            "value": 22,
+            "target_cpu_address": 34529
+          },
+          {
+            "value": 24,
+            "target_cpu_address": 34548
+          }
+        ],
+        "default_target_cpu_address": 34578,
+        "target_cpu_addresses": [
+          34120,
+          34185,
+          34310,
+          34361,
+          34430,
+          34443,
+          34450,
+          34466,
+          34486,
+          34529,
+          34539,
+          34548,
+          34558,
+          34563,
+          34578
+        ],
+        "targets": [
+          34120,
+          34185,
+          34310,
+          34361,
+          34430,
+          34443,
+          34450,
+          34466,
+          34486,
+          34529,
+          34539,
+          34548,
+          34558,
+          34563,
+          34578
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank0",
+        "call_cpu_address": 34828,
+        "call_body_offset": 34828,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 34831,
+        "table_cpu_end_exclusive": 34862,
+        "table_length": 31,
+        "table_body_start": 34831,
+        "table_body_end_exclusive": 34862,
+        "entries": [
+          {
+            "value": 0,
+            "target_cpu_address": 34862
+          },
+          {
+            "value": 1,
+            "target_cpu_address": 34877
+          },
+          {
+            "value": 2,
+            "target_cpu_address": 34888
+          },
+          {
+            "value": 3,
+            "target_cpu_address": 34899
+          },
+          {
+            "value": 16,
+            "target_cpu_address": 34911
+          },
+          {
+            "value": 17,
+            "target_cpu_address": 34939
+          },
+          {
+            "value": 18,
+            "target_cpu_address": 34939
+          },
+          {
+            "value": 238,
+            "target_cpu_address": 34970
+          },
+          {
+            "value": 255,
+            "target_cpu_address": 35004
+          }
+        ],
+        "default_target_cpu_address": 35042,
+        "target_cpu_addresses": [
+          34862,
+          34877,
+          34888,
+          34899,
+          34911,
+          34939,
+          34970,
+          35004,
+          35042
+        ],
+        "targets": [
+          34862,
+          34877,
+          34888,
+          34899,
+          34911,
+          34939,
+          34970,
+          35004,
+          35042
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank0",
+        "call_cpu_address": 42347,
+        "call_body_offset": 42347,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 42350,
+        "table_cpu_end_exclusive": 42396,
+        "table_length": 46,
+        "table_body_start": 42350,
+        "table_body_end_exclusive": 42396,
+        "entries": [
+          {
+            "value": 0,
+            "target_cpu_address": 42396
+          },
+          {
+            "value": 1,
+            "target_cpu_address": 42401
+          },
+          {
+            "value": 3,
+            "target_cpu_address": 42406
+          },
+          {
+            "value": 5,
+            "target_cpu_address": 42411
+          },
+          {
+            "value": 6,
+            "target_cpu_address": 42416
+          },
+          {
+            "value": 8,
+            "target_cpu_address": 42421
+          },
+          {
+            "value": 9,
+            "target_cpu_address": 42426
+          },
+          {
+            "value": 10,
+            "target_cpu_address": 42431
+          },
+          {
+            "value": 11,
+            "target_cpu_address": 42436
+          },
+          {
+            "value": 48,
+            "target_cpu_address": 42451
+          },
+          {
+            "value": 49,
+            "target_cpu_address": 42456
+          },
+          {
+            "value": 85,
+            "target_cpu_address": 42461
+          },
+          {
+            "value": 254,
+            "target_cpu_address": 42474
+          },
+          {
+            "value": 255,
+            "target_cpu_address": 42479
+          }
+        ],
+        "default_target_cpu_address": 42488,
+        "target_cpu_addresses": [
+          42396,
+          42401,
+          42406,
+          42411,
+          42416,
+          42421,
+          42426,
+          42431,
+          42436,
+          42451,
+          42456,
+          42461,
+          42474,
+          42479,
+          42488
+        ],
+        "targets": [
+          42396,
+          42401,
+          42406,
+          42411,
+          42416,
+          42421,
+          42426,
+          42431,
+          42436,
+          42451,
+          42456,
+          42461,
+          42474,
+          42479,
+          42488
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank0",
+        "call_cpu_address": 45631,
+        "call_body_offset": 45631,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 45634,
+        "table_cpu_end_exclusive": 45677,
+        "table_length": 43,
+        "table_body_start": 45634,
+        "table_body_end_exclusive": 45677,
+        "entries": [
+          {
+            "value": 0,
+            "target_cpu_address": 45697
+          },
+          {
+            "value": 1,
+            "target_cpu_address": 45677
+          },
+          {
+            "value": 3,
+            "target_cpu_address": 45677
+          },
+          {
+            "value": 5,
+            "target_cpu_address": 45677
+          },
+          {
+            "value": 6,
+            "target_cpu_address": 45718
+          },
+          {
+            "value": 8,
+            "target_cpu_address": 45697
+          },
+          {
+            "value": 9,
+            "target_cpu_address": 45677
+          },
+          {
+            "value": 10,
+            "target_cpu_address": 45697
+          },
+          {
+            "value": 11,
+            "target_cpu_address": 45677
+          },
+          {
+            "value": 49,
+            "target_cpu_address": 45677
+          },
+          {
+            "value": 85,
+            "target_cpu_address": 45718
+          },
+          {
+            "value": 254,
+            "target_cpu_address": 45697
+          },
+          {
+            "value": 255,
+            "target_cpu_address": 45677
+          }
+        ],
+        "default_target_cpu_address": 45794,
+        "target_cpu_addresses": [
+          45677,
+          45697,
+          45718,
+          45794
+        ],
+        "targets": [
+          45677,
+          45697,
+          45718,
+          45794
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank0",
+        "call_cpu_address": 50443,
+        "call_body_offset": 50443,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 50446,
+        "table_cpu_end_exclusive": 50471,
+        "table_length": 25,
+        "table_body_start": 50446,
+        "table_body_end_exclusive": 50471,
+        "entries": [
+          {
+            "value": 1,
+            "target_cpu_address": 50506
+          },
+          {
+            "value": 2,
+            "target_cpu_address": 50489
+          },
+          {
+            "value": 4,
+            "target_cpu_address": 50471
+          },
+          {
+            "value": 8,
+            "target_cpu_address": 50506
+          },
+          {
+            "value": 32,
+            "target_cpu_address": 50506
+          },
+          {
+            "value": 64,
+            "target_cpu_address": 50506
+          },
+          {
+            "value": 128,
+            "target_cpu_address": 50489
+          }
+        ],
+        "default_target_cpu_address": 50439,
+        "target_cpu_addresses": [
+          50439,
+          50471,
+          50489,
+          50506
+        ],
+        "targets": [
+          50439,
+          50471,
+          50489,
+          50506
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank0",
+        "call_cpu_address": 53639,
+        "call_body_offset": 53639,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 53642,
+        "table_cpu_end_exclusive": 53667,
+        "table_length": 25,
+        "table_body_start": 53642,
+        "table_body_end_exclusive": 53667,
+        "entries": [
+          {
+            "value": 0,
+            "target_cpu_address": 53667
+          },
+          {
+            "value": 6,
+            "target_cpu_address": 53667
+          },
+          {
+            "value": 8,
+            "target_cpu_address": 53667
+          },
+          {
+            "value": 10,
+            "target_cpu_address": 53667
+          },
+          {
+            "value": 48,
+            "target_cpu_address": 53680
+          },
+          {
+            "value": 85,
+            "target_cpu_address": 53667
+          },
+          {
+            "value": 254,
+            "target_cpu_address": 53667
+          }
+        ],
+        "default_target_cpu_address": 53697,
+        "target_cpu_addresses": [
+          53667,
+          53680,
+          53697
+        ],
+        "targets": [
+          53667,
+          53680,
+          53697
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank0",
+        "call_cpu_address": 56928,
+        "call_body_offset": 56928,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 56931,
+        "table_cpu_end_exclusive": 56956,
+        "table_length": 25,
+        "table_body_start": 56931,
+        "table_body_end_exclusive": 56956,
+        "entries": [
+          {
+            "value": 0,
+            "target_cpu_address": 56956
+          },
+          {
+            "value": 6,
+            "target_cpu_address": 56956
+          },
+          {
+            "value": 8,
+            "target_cpu_address": 56956
+          },
+          {
+            "value": 10,
+            "target_cpu_address": 56956
+          },
+          {
+            "value": 48,
+            "target_cpu_address": 56956
+          },
+          {
+            "value": 85,
+            "target_cpu_address": 56956
+          },
+          {
+            "value": 254,
+            "target_cpu_address": 56956
+          }
+        ],
+        "default_target_cpu_address": 56970,
+        "target_cpu_addresses": [
+          56956,
+          56970
+        ],
+        "targets": [
+          56956,
+          56970
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank1",
+        "call_cpu_address": 264,
+        "call_body_offset": 264,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 267,
+        "table_cpu_end_exclusive": 292,
+        "table_length": 25,
+        "table_body_start": 267,
+        "table_body_end_exclusive": 292,
+        "entries": [
+          {
+            "value": 1,
+            "target_cpu_address": 292
+          },
+          {
+            "value": 2,
+            "target_cpu_address": 294
+          },
+          {
+            "value": 3,
+            "target_cpu_address": 300
+          },
+          {
+            "value": 4,
+            "target_cpu_address": 333
+          },
+          {
+            "value": 5,
+            "target_cpu_address": 338
+          },
+          {
+            "value": 6,
+            "target_cpu_address": 389
+          },
+          {
+            "value": 7,
+            "target_cpu_address": 409
+          }
+        ],
+        "default_target_cpu_address": 422,
+        "target_cpu_addresses": [
+          292,
+          294,
+          300,
+          333,
+          338,
+          389,
+          409,
+          422
+        ],
+        "targets": [
+          292,
+          294,
+          300,
+          333,
+          338,
+          389,
+          409,
+          422
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank1",
+        "call_cpu_address": 14544,
+        "call_body_offset": 14544,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 14547,
+        "table_cpu_end_exclusive": 14626,
+        "table_length": 79,
+        "table_body_start": 14547,
+        "table_body_end_exclusive": 14626,
+        "entries": [
+          {
+            "value": 0,
+            "target_cpu_address": 14626
+          },
+          {
+            "value": 3,
+            "target_cpu_address": 14631
+          },
+          {
+            "value": 4,
+            "target_cpu_address": 14691
+          },
+          {
+            "value": 18,
+            "target_cpu_address": 14636
+          },
+          {
+            "value": 21,
+            "target_cpu_address": 14646
+          },
+          {
+            "value": 26,
+            "target_cpu_address": 14641
+          },
+          {
+            "value": 27,
+            "target_cpu_address": 14676
+          },
+          {
+            "value": 29,
+            "target_cpu_address": 14671
+          },
+          {
+            "value": 30,
+            "target_cpu_address": 14656
+          },
+          {
+            "value": 37,
+            "target_cpu_address": 14681
+          },
+          {
+            "value": 53,
+            "target_cpu_address": 14696
+          },
+          {
+            "value": 66,
+            "target_cpu_address": 14701
+          },
+          {
+            "value": 90,
+            "target_cpu_address": 14651
+          },
+          {
+            "value": 145,
+            "target_cpu_address": 14696
+          },
+          {
+            "value": 158,
+            "target_cpu_address": 14686
+          },
+          {
+            "value": 160,
+            "target_cpu_address": 14666
+          },
+          {
+            "value": 163,
+            "target_cpu_address": 14661
+          },
+          {
+            "value": 224,
+            "target_cpu_address": 14711
+          },
+          {
+            "value": 225,
+            "target_cpu_address": 14716
+          },
+          {
+            "value": 226,
+            "target_cpu_address": 14721
+          },
+          {
+            "value": 227,
+            "target_cpu_address": 14726
+          },
+          {
+            "value": 228,
+            "target_cpu_address": 14731
+          },
+          {
+            "value": 229,
+            "target_cpu_address": 14736
+          },
+          {
+            "value": 230,
+            "target_cpu_address": 14706
+          },
+          {
+            "value": 232,
+            "target_cpu_address": 14741
+          }
+        ],
+        "default_target_cpu_address": 14746,
+        "target_cpu_addresses": [
+          14626,
+          14631,
+          14636,
+          14641,
+          14646,
+          14651,
+          14656,
+          14661,
+          14666,
+          14671,
+          14676,
+          14681,
+          14686,
+          14691,
+          14696,
+          14701,
+          14706,
+          14711,
+          14716,
+          14721,
+          14726,
+          14731,
+          14736,
+          14741,
+          14746
+        ],
+        "targets": [
+          14626,
+          14631,
+          14636,
+          14641,
+          14646,
+          14651,
+          14656,
+          14661,
+          14666,
+          14671,
+          14676,
+          14681,
+          14686,
+          14691,
+          14696,
+          14701,
+          14706,
+          14711,
+          14716,
+          14721,
+          14726,
+          14731,
+          14736,
+          14741,
+          14746
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank1",
+        "call_cpu_address": 17040,
+        "call_body_offset": 17040,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 17043,
+        "table_cpu_end_exclusive": 17074,
+        "table_length": 31,
+        "table_body_start": 17043,
+        "table_body_end_exclusive": 17074,
+        "entries": [
+          {
+            "value": 1,
+            "target_cpu_address": 17177
+          },
+          {
+            "value": 2,
+            "target_cpu_address": 17177
+          },
+          {
+            "value": 4,
+            "target_cpu_address": 17177
+          },
+          {
+            "value": 8,
+            "target_cpu_address": 17074
+          },
+          {
+            "value": 16,
+            "target_cpu_address": 17084
+          },
+          {
+            "value": 64,
+            "target_cpu_address": 17177
+          },
+          {
+            "value": 128,
+            "target_cpu_address": 17094
+          },
+          {
+            "value": 129,
+            "target_cpu_address": 17157
+          },
+          {
+            "value": 130,
+            "target_cpu_address": 17177
+          }
+        ],
+        "default_target_cpu_address": 17171,
+        "target_cpu_addresses": [
+          17074,
+          17084,
+          17094,
+          17157,
+          17171,
+          17177
+        ],
+        "targets": [
+          17074,
+          17084,
+          17094,
+          17157,
+          17171,
+          17177
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank1",
+        "call_cpu_address": 32807,
+        "call_body_offset": 65426,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 32810,
+        "table_cpu_end_exclusive": 32847,
+        "table_length": 37,
+        "table_body_start": 65429,
+        "table_body_end_exclusive": 65466,
+        "entries": [
+          {
+            "value": 16,
+            "target_cpu_address": 32847
+          },
+          {
+            "value": 32,
+            "target_cpu_address": 32873
+          },
+          {
+            "value": 48,
+            "target_cpu_address": 32890
+          },
+          {
+            "value": 64,
+            "target_cpu_address": 32970
+          },
+          {
+            "value": 80,
+            "target_cpu_address": 32983
+          },
+          {
+            "value": 96,
+            "target_cpu_address": 33361
+          },
+          {
+            "value": 112,
+            "target_cpu_address": 33378
+          },
+          {
+            "value": 128,
+            "target_cpu_address": 33493
+          },
+          {
+            "value": 144,
+            "target_cpu_address": 33530
+          },
+          {
+            "value": 160,
+            "target_cpu_address": 33562
+          },
+          {
+            "value": 161,
+            "target_cpu_address": 33575
+          }
+        ],
+        "default_target_cpu_address": 33621,
+        "target_cpu_addresses": [
+          32847,
+          32873,
+          32890,
+          32970,
+          32983,
+          33361,
+          33378,
+          33493,
+          33530,
+          33562,
+          33575,
+          33621
+        ],
+        "targets": [
+          32847,
+          32873,
+          32890,
+          32970,
+          32983,
+          33361,
+          33378,
+          33493,
+          33530,
+          33562,
+          33575,
+          33621
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank1",
+        "call_cpu_address": 34093,
+        "call_body_offset": 66712,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 34096,
+        "table_cpu_end_exclusive": 34136,
+        "table_length": 40,
+        "table_body_start": 66715,
+        "table_body_end_exclusive": 66755,
+        "entries": [
+          {
+            "value": 16,
+            "target_cpu_address": 34136
+          },
+          {
+            "value": 17,
+            "target_cpu_address": 34153
+          },
+          {
+            "value": 32,
+            "target_cpu_address": 34181
+          },
+          {
+            "value": 33,
+            "target_cpu_address": 34206
+          },
+          {
+            "value": 48,
+            "target_cpu_address": 34240
+          },
+          {
+            "value": 64,
+            "target_cpu_address": 34257
+          },
+          {
+            "value": 80,
+            "target_cpu_address": 34318
+          },
+          {
+            "value": 81,
+            "target_cpu_address": 34425
+          },
+          {
+            "value": 96,
+            "target_cpu_address": 34427
+          },
+          {
+            "value": 97,
+            "target_cpu_address": 34466
+          },
+          {
+            "value": 112,
+            "target_cpu_address": 34495
+          },
+          {
+            "value": 113,
+            "target_cpu_address": 34511
+          }
+        ],
+        "default_target_cpu_address": 34555,
+        "target_cpu_addresses": [
+          34136,
+          34153,
+          34181,
+          34206,
+          34240,
+          34257,
+          34318,
+          34425,
+          34427,
+          34466,
+          34495,
+          34511,
+          34555
+        ],
+        "targets": [
+          34136,
+          34153,
+          34181,
+          34206,
+          34240,
+          34257,
+          34318,
+          34425,
+          34427,
+          34466,
+          34495,
+          34511,
+          34555
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank1",
+        "call_cpu_address": 34654,
+        "call_body_offset": 67273,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 34657,
+        "table_cpu_end_exclusive": 34706,
+        "table_length": 49,
+        "table_body_start": 67276,
+        "table_body_end_exclusive": 67325,
+        "entries": [
+          {
+            "value": 16,
+            "target_cpu_address": 34706
+          },
+          {
+            "value": 32,
+            "target_cpu_address": 34746
+          },
+          {
+            "value": 33,
+            "target_cpu_address": 34766
+          },
+          {
+            "value": 48,
+            "target_cpu_address": 34833
+          },
+          {
+            "value": 64,
+            "target_cpu_address": 34860
+          },
+          {
+            "value": 80,
+            "target_cpu_address": 34890
+          },
+          {
+            "value": 81,
+            "target_cpu_address": 34918
+          },
+          {
+            "value": 82,
+            "target_cpu_address": 34943
+          },
+          {
+            "value": 96,
+            "target_cpu_address": 34984
+          },
+          {
+            "value": 112,
+            "target_cpu_address": 35005
+          },
+          {
+            "value": 128,
+            "target_cpu_address": 35042
+          },
+          {
+            "value": 144,
+            "target_cpu_address": 35092
+          },
+          {
+            "value": 160,
+            "target_cpu_address": 35094
+          },
+          {
+            "value": 161,
+            "target_cpu_address": 35122
+          },
+          {
+            "value": 176,
+            "target_cpu_address": 35160
+          }
+        ],
+        "default_target_cpu_address": 35184,
+        "target_cpu_addresses": [
+          34706,
+          34746,
+          34766,
+          34833,
+          34860,
+          34890,
+          34918,
+          34943,
+          34984,
+          35005,
+          35042,
+          35092,
+          35094,
+          35122,
+          35160,
+          35184
+        ],
+        "targets": [
+          34706,
+          34746,
+          34766,
+          34833,
+          34860,
+          34890,
+          34918,
+          34943,
+          34984,
+          35005,
+          35042,
+          35092,
+          35094,
+          35122,
+          35160,
+          35184
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank1",
+        "call_cpu_address": 49400,
+        "call_body_offset": 82019,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 49403,
+        "table_cpu_end_exclusive": 49428,
+        "table_length": 25,
+        "table_body_start": 82022,
+        "table_body_end_exclusive": 82047,
+        "entries": [
+          {
+            "value": 224,
+            "target_cpu_address": 49428
+          },
+          {
+            "value": 225,
+            "target_cpu_address": 49438
+          },
+          {
+            "value": 226,
+            "target_cpu_address": 49445
+          },
+          {
+            "value": 227,
+            "target_cpu_address": 49487
+          },
+          {
+            "value": 228,
+            "target_cpu_address": 49543
+          },
+          {
+            "value": 229,
+            "target_cpu_address": 49550
+          },
+          {
+            "value": 232,
+            "target_cpu_address": 49557
+          }
+        ],
+        "default_target_cpu_address": 49636,
+        "target_cpu_addresses": [
+          49428,
+          49438,
+          49445,
+          49487,
+          49543,
+          49550,
+          49557,
+          49636
+        ],
+        "targets": [
+          49428,
+          49438,
+          49445,
+          49487,
+          49543,
+          49550,
+          49557,
+          49636
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank1",
+        "call_cpu_address": 52439,
+        "call_body_offset": 85058,
+        "helper_cpu_address": 3634,
+        "kind": "u8",
+        "table_cpu_start": 52442,
+        "table_cpu_end_exclusive": 52470,
+        "table_length": 28,
+        "table_body_start": 85061,
+        "table_body_end_exclusive": 85089,
+        "entries": [
+          {
+            "value": 32,
+            "target_cpu_address": 52547
+          },
+          {
+            "value": 33,
+            "target_cpu_address": 52544
+          },
+          {
+            "value": 34,
+            "target_cpu_address": 52540
+          },
+          {
+            "value": 35,
+            "target_cpu_address": 52542
+          },
+          {
+            "value": 36,
+            "target_cpu_address": 52470
+          },
+          {
+            "value": 37,
+            "target_cpu_address": 52542
+          },
+          {
+            "value": 48,
+            "target_cpu_address": 52553
+          },
+          {
+            "value": 51,
+            "target_cpu_address": 52537
+          }
+        ],
+        "default_target_cpu_address": 52556,
+        "target_cpu_addresses": [
+          52470,
+          52537,
+          52540,
+          52542,
+          52544,
+          52547,
+          52553,
+          52556
+        ],
+        "targets": [
+          52470,
+          52537,
+          52540,
+          52542,
+          52544,
+          52547,
+          52553,
+          52556
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      },
+      {
+        "view": "bank1",
+        "call_cpu_address": 53963,
+        "call_body_offset": 86582,
+        "helper_cpu_address": 3672,
+        "kind": "u32",
+        "table_cpu_start": 53966,
+        "table_cpu_end_exclusive": 54048,
+        "table_length": 82,
+        "table_body_start": 86585,
+        "table_body_end_exclusive": 86667,
+        "entries": [
+          {
+            "value": 1111639378,
+            "target_cpu_address": 54060
+          },
+          {
+            "value": 1161971026,
+            "target_cpu_address": 54057
+          },
+          {
+            "value": 1162168660,
+            "target_cpu_address": 54063
+          },
+          {
+            "value": 1162761549,
+            "target_cpu_address": 54069
+          },
+          {
+            "value": 1280525646,
+            "target_cpu_address": 54066
+          },
+          {
+            "value": 1380074834,
+            "target_cpu_address": 54060
+          },
+          {
+            "value": 1380205392,
+            "target_cpu_address": 54072
+          },
+          {
+            "value": 1380209495,
+            "target_cpu_address": 54081
+          },
+          {
+            "value": 1380470087,
+            "target_cpu_address": 54075
+          },
+          {
+            "value": 1381190983,
+            "target_cpu_address": 54078
+          },
+          {
+            "value": 1381516109,
+            "target_cpu_address": 54051
+          },
+          {
+            "value": 1396852050,
+            "target_cpu_address": 54054
+          },
+          {
+            "value": 1415070541,
+            "target_cpu_address": 54048
+          }
+        ],
+        "default_target_cpu_address": 54084,
+        "target_cpu_addresses": [
+          54048,
+          54051,
+          54054,
+          54057,
+          54060,
+          54063,
+          54066,
+          54069,
+          54072,
+          54075,
+          54078,
+          54081,
+          54084
+        ],
+        "targets": [
+          54048,
+          54051,
+          54054,
+          54057,
+          54060,
+          54063,
+          54066,
+          54069,
+          54072,
+          54075,
+          54078,
+          54081,
+          54084
+        ],
+        "validation": "well-formed candidate; confirm actual LCALL instruction before use"
+      }
+    ],
+    "switch_seeds_by_view": {
+      "bank0": [
+        292,
+        294,
+        300,
+        333,
+        338,
+        389,
+        409,
+        422,
+        14626,
+        14631,
+        14636,
+        14641,
+        14646,
+        14651,
+        14656,
+        14661,
+        14666,
+        14671,
+        14676,
+        14681,
+        14686,
+        14691,
+        14696,
+        14701,
+        14706,
+        14711,
+        14716,
+        14721,
+        14726,
+        14731,
+        14736,
+        14741,
+        14746,
+        17074,
+        17084,
+        17094,
+        17157,
+        17171,
+        17177,
+        34120,
+        34185,
+        34310,
+        34361,
+        34430,
+        34443,
+        34450,
+        34466,
+        34486,
+        34529,
+        34539,
+        34548,
+        34558,
+        34563,
+        34578,
+        34862,
+        34877,
+        34888,
+        34899,
+        34911,
+        34939,
+        34970,
+        35004,
+        35042,
+        42396,
+        42401,
+        42406,
+        42411,
+        42416,
+        42421,
+        42426,
+        42431,
+        42436,
+        42451,
+        42456,
+        42461,
+        42474,
+        42479,
+        42488,
+        45677,
+        45697,
+        45718,
+        45794,
+        50439,
+        50471,
+        50489,
+        50506,
+        53667,
+        53680,
+        53697,
+        56956,
+        56970
+      ],
+      "bank1": [
+        292,
+        294,
+        300,
+        333,
+        338,
+        389,
+        409,
+        422,
+        14626,
+        14631,
+        14636,
+        14641,
+        14646,
+        14651,
+        14656,
+        14661,
+        14666,
+        14671,
+        14676,
+        14681,
+        14686,
+        14691,
+        14696,
+        14701,
+        14706,
+        14711,
+        14716,
+        14721,
+        14726,
+        14731,
+        14736,
+        14741,
+        14746,
+        17074,
+        17084,
+        17094,
+        17157,
+        17171,
+        17177,
+        32847,
+        32873,
+        32890,
+        32970,
+        32983,
+        33361,
+        33378,
+        33493,
+        33530,
+        33562,
+        33575,
+        33621,
+        34136,
+        34153,
+        34181,
+        34206,
+        34240,
+        34257,
+        34318,
+        34425,
+        34427,
+        34466,
+        34495,
+        34511,
+        34555,
+        34706,
+        34746,
+        34766,
+        34833,
+        34860,
+        34890,
+        34918,
+        34943,
+        34984,
+        35005,
+        35042,
+        35092,
+        35094,
+        35122,
+        35160,
+        35184,
+        49428,
+        49438,
+        49445,
+        49487,
+        49543,
+        49550,
+        49557,
+        49636,
+        52470,
+        52537,
+        52540,
+        52542,
+        52544,
+        52547,
+        52553,
+        52556,
+        54048,
+        54051,
+        54054,
+        54057,
+        54060,
+        54063,
+        54066,
+        54069,
+        54072,
+        54075,
+        54078,
+        54081,
+        54084
+      ]
+    },
+    "evidence": [
+      {
+        "kind": "bank_dispatcher",
+        "body_offset": 768,
+        "bytes_hex": "c0 08 74 03 c0 e0 c0 82 c0 83 75 08 0a 75 96 00 22 c0 08 74 03 c0 e0 c0 82 c0 83 75 08 1b 75 96 01 22",
+        "interpretation": "0300 and 0311 push the DPTR target as a return address, set direct byte 08 to 0a or 1b, write SFR 96 with 00 or 01, and RET into the selected target. The saved 03:08 return address restores the caller bank through 030a or 031b."
+      },
+      {
+        "kind": "contiguous_bank_thunks",
+        "body_start": 802,
+        "body_end_exclusive": 1582,
+        "count": 156,
+        "bank0_count": 98,
+        "bank1_count": 58,
+        "pattern": "90 target_hi target_lo 61 00|11 (MOV DPTR; AJMP 0300|0311)"
+      },
+      {
+        "kind": "explicit_ljmp_vectors",
+        "vectors": [
+          {
+            "cpu_address": 0,
+            "target_cpu_address": 17377
+          },
+          {
+            "cpu_address": 3,
+            "target_cpu_address": 3742
+          },
+          {
+            "cpu_address": 19,
+            "target_cpu_address": 17741
+          }
+        ]
+      },
+      {
+        "kind": "exact_keil_switch_helpers",
+        "helpers": [
+          {
+            "kind": "u8",
+            "cpu_address": 3634,
+            "body_offset": 3634,
+            "entry_stride": 3,
+            "bytes_hex": "d0 83 d0 82 f8 e4 93 70 12 74 01 93 70 0d a3 a3 93 f8 74 01 93 f5 82 88 83 e4 73 74 02 93 68 60 ef a3 a3 a3 80 df",
+            "entry_encoding": "big-endian target16, then big-endian case value",
+            "termination": "00 00 target_hi target_lo (default target)",
+            "call_semantics": "no code fallthrough; table begins after LCALL operand"
+          },
+          {
+            "kind": "u32",
+            "cpu_address": 3672,
+            "body_offset": 3672,
+            "entry_stride": 6,
+            "bytes_hex": "d0 83 d0 82 e4 93 70 12 74 01 93 70 0d a3 a3 93 f8 74 01 93 f5 82 88 83 e4 73 74 02 93 6c 70 12 74 03 93 6d 70 0c 74 04 93 6e 70 06 74 05 93 6f 60 dd a3 a3 a3 a3 a3 a3 80 ca",
+            "entry_encoding": "big-endian target16, then big-endian case value",
+            "termination": "00 00 target_hi target_lo (default target)",
+            "call_semantics": "no code fallthrough; table begins after LCALL operand"
+          }
+        ]
+      },
+      {
+        "kind": "bank1_start",
+        "body_offset": 65387,
+        "cpu_address": 32768,
+        "first_16_bytes_hex": "e4 f5 21 90 24 30 e4 93 12 96 c3 12 9a 2b 80 05",
+        "basis": "The FF6B split and CPU 8000 base are consistent across the 18 archived bodies, the bank thunks, and internal branch targets. This is static mapping evidence, not a boot-ROM capture."
+      }
+    ],
+    "mapping_status": "statically corroborated; hardware boot mapping unmeasured"
+  },
+  "views": {
+    "bank0": {
+      "mapped_sha256": "385d7ab3bf5ca7c56d4bc87c1081a764b875467d9e5e11a4a9234e8f6813cb11",
+      "mapped_length": 65387,
+      "function_count": 1103,
+      "decompiled_count": 1103,
+      "instruction_bytes": 45103,
+      "confirmed_switch_tables": 10,
+      "analysis_warning_count": 30,
+      "ghidra_version": "12.2"
+    },
+    "bank1": {
+      "mapped_sha256": "43cd418a456010fa231d05ef9cbbe2f26f62eef94feffe20b19e0e4fa1b711df",
+      "mapped_length": 65387,
+      "function_count": 587,
+      "decompiled_count": 587,
+      "instruction_bytes": 28204,
+      "confirmed_switch_tables": 9,
+      "analysis_warning_count": 11,
+      "ghidra_version": "12.2"
+    }
+  },
+  "limitations": [
+    "C output is analysis pseudocode, not a buildable firmware replacement.",
+    "Original identifiers, types and custom Keil ABI are not fully recoverable.",
+    "Synthetic bank calls retain explicit bank target metadata; no cross-image dependency is inferred.",
+    "Switch successors are restored from validated compiler tables; case values remain in switch_tables.json.",
+    "Undecoded bytes are preserved and can include additional undiscovered code.",
+    "Static mapping does not establish boot-ROM behavior or hardware compatibility."
+  ],
+  "unclassified_bytes": 24699,
+  "decoded_instruction_bytes": 73307
+}

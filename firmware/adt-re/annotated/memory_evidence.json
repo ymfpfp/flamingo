@@ -1,0 +1,69 @@
+{
+  "source": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "wrapper_body_offset": 4,
+  "body_length": 98006,
+  "bank1_body_start": 65387,
+  "bank1_cpu_base": 32768,
+  "scope": "Exact address-space and SFR93 behavior of four generic memory helpers. Physical paging, other register effects and the original C ABI remain outside this interface.",
+  "c_file": "pdx_memory.c",
+  "header": "pdx_memory.h",
+  "routines": [
+    {
+      "c_function": "pdx_paged_read_0b04",
+      "windows": [
+        {
+          "body_start": 2820,
+          "body_end_exclusive": 2847,
+          "file_start": 2824,
+          "cpu_start": 2820,
+          "bank": 0,
+          "raw_hex": "89 82 8a 83 8b 93 15 93 53 93 7f bb 80 00 50 05 e0 75 93 00 22 e4 93 75 93 00 22",
+          "sha256": "3fc7504ac4d3920d364b16bb7605be92bc343404ef8526be10829855fdc72b8d"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_paged_write_0b1f",
+      "windows": [
+        {
+          "body_start": 2847,
+          "body_end_exclusive": 2868,
+          "file_start": 2851,
+          "cpu_start": 2847,
+          "bank": 0,
+          "raw_hex": "89 82 8a 83 8b 93 15 93 53 93 7f bb 80 00 50 01 f0 75 93 00 22",
+          "sha256": "1736a67730a0db96303a1faead0aa06a5f67f2bd4e32c94a158c8582f84541b1"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_generic_read_0c0b",
+      "windows": [
+        {
+          "body_start": 3083,
+          "body_end_exclusive": 3113,
+          "file_start": 3087,
+          "cpu_start": 3083,
+          "bank": 0,
+          "raw_hex": "bb 01 06 89 82 8a 83 e0 22 50 02 e7 22 bb fe 02 e3 22 40 07 89 82 8a 83 e4 93 22 02 0b 04",
+          "sha256": "19c24e584a7d46c7d32d9b3242872234c363005fd43b111039305dbe1b88291d"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_generic_write_0c29",
+      "windows": [
+        {
+          "body_start": 3113,
+          "body_end_exclusive": 3136,
+          "file_start": 3117,
+          "cpu_start": 3113,
+          "bank": 0,
+          "raw_hex": "bb 01 06 89 82 8a 83 f0 22 50 02 f7 22 bb fe 02 f3 22 50 fd 02 0b 1f",
+          "sha256": "5745fbe79c1dc8c4cd3e1470de2c9695a854a5b4701baa4f872e76de2b5437f0"
+        }
+      ]
+    }
+  ]
+}

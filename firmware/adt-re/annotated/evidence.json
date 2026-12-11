@@ -1,0 +1,504 @@
+{
+  "source": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "wrapper_body_offset": 4,
+  "body_length": 98006,
+  "bank1_body_start": 65387,
+  "bank1_cpu_base": 32768,
+  "scope": "Selected semantic lifts, including complete page driver/helper routines, fragments and combined address expressions. Not complete replacement firmware. Remaining unknown callees are declared, not stubbed. MMIO read/write bindings model the external data bus, not additional firmware functions.",
+  "routines": [
+    {
+      "c_function": "pdx_gpio_initialize_5196",
+      "windows": [
+        {
+          "body_start": 20886,
+          "body_end_exclusive": 20944,
+          "file_start": 20890,
+          "cpu_start": 20886,
+          "bank": 0,
+          "raw_hex": "90 c6 5b e0 54 f7 44 08 f0 90 c6 56 e0 54 df f0 90 c6 5b e0 54 df 44 20 f0 90 c6 2d e0 54 e0 44 07 f0 90 c6 57 e0 54 fb f0 90 c6 5c e0 54 fb 44 04 f0 90 c6 32 e0 54 e0 f0 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_set_bit5_bcb7",
+      "windows": [
+        {
+          "body_start": 48311,
+          "body_end_exclusive": 48318,
+          "file_start": 48315,
+          "cpu_start": 48311,
+          "bank": 0,
+          "raw_hex": "e0 54 df 44 20 f0 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_set_bit2_bcbe",
+      "windows": [
+        {
+          "body_start": 48318,
+          "body_end_exclusive": 48325,
+          "file_start": 48322,
+          "cpu_start": 48318,
+          "bank": 0,
+          "raw_hex": "e0 54 fb 44 04 f0 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_gpio_enable_e02e",
+      "windows": [
+        {
+          "body_start": 57390,
+          "body_end_exclusive": 57432,
+          "file_start": 57394,
+          "cpu_start": 57390,
+          "bank": 0,
+          "raw_hex": "90 c6 56 e0 20 e5 12 90 09 a4 74 01 f0 90 c6 56 12 bc b7 90 c6 5b 12 bc b7 90 c6 57 e0 20 e2 09 12 bc be 90 c6 5c 12 bc be 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_enable_e725",
+      "windows": [
+        {
+          "body_start": 59173,
+          "body_end_exclusive": 59190,
+          "file_start": 59177,
+          "cpu_start": 59173,
+          "bank": 0,
+          "raw_hex": "e4 90 08 66 f0 a3 f0 90 0b 80 f0 12 e0 2e 02 c7 6f"
+        },
+        {
+          "body_start": 1242,
+          "body_end_exclusive": 1247,
+          "file_start": 1246,
+          "cpu_start": 1242,
+          "bank": 0,
+          "raw_hex": "90 e7 25 61 00"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_disable_e4fb",
+      "windows": [
+        {
+          "body_start": 58619,
+          "body_end_exclusive": 58645,
+          "file_start": 58623,
+          "cpu_start": 58619,
+          "bank": 0,
+          "raw_hex": "90 c6 56 e0 54 df f0 a3 e0 54 fb f0 7f 0f 12 e4 c7 90 09 a4 74 01 f0 02 c7 6f"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_main_enable_window_2032",
+      "windows": [
+        {
+          "body_start": 8242,
+          "body_end_exclusive": 8301,
+          "file_start": 8246,
+          "cpu_start": 8242,
+          "bank": 0,
+          "raw_hex": "c2 af 90 0b 27 e0 70 03 02 20 c5 90 0a 89 e0 70 2a 90 0b 2d e0 70 08 90 0a 2a e0 64 04 60 08 90 0a 89 74 02 f0 80 14 90 0a 89 74 01 f0 e4 90 0b 8a f0 90 00 02 74 ff f0 12 04 da"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_recovery_window_8fff",
+      "windows": [
+        {
+          "body_start": 36863,
+          "body_end_exclusive": 36921,
+          "file_start": 36867,
+          "cpu_start": 36863,
+          "bank": 0,
+          "raw_hex": "90 0b 8a e0 04 f0 90 0b 8c e0 60 0a e4 f0 90 0b 8b 04 f0 12 e4 fb 90 0b 8b e0 60 1e 90 0b 8a e0 b4 15 06 12 e7 25 7f 00 22 90 0b 8a e0 d3 94 17 40 05 e4 a3 f0 80 03 7f 00 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_argument_control_dd5f",
+      "windows": [
+        {
+          "body_start": 89290,
+          "body_end_exclusive": 89389,
+          "file_start": 89294,
+          "cpu_start": 56671,
+          "bank": 1,
+          "raw_hex": "90 0a d1 ef f0 a3 ed f0 12 d3 81 60 3c 90 0a d1 e0 b4 01 08 a3 e0 ff 12 04 6c 80 08 90 0a d2 e0 ff 12 04 67 90 0a d1 e0 b4 01 0d 25 e0 25 e0 ff 90 c6 57 e0 54 fb 4f f0 90 0a d1 e0 c4 33 54 e0 ff 90 c6 56 e0 54 df 4f f0 12 ee e7 90 0a d1 e0 7b ff b4 01 06 7a 3b 79 05 80 04 7a 3b 79 0c 12 54 e9 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_config_checksum_window_92da",
+      "windows": [
+        {
+          "body_start": 37594,
+          "body_end_exclusive": 37635,
+          "file_start": 37598,
+          "cpu_start": 37594,
+          "bank": 0,
+          "raw_hex": "90 70 7e e0 64 5a 60 03 02 94 84 ff 7e 04 e4 2e f5 82 e4 34 70 f5 83 e0 2f ff 0e ee b4 7f ef 90 70 7f e0 6f 60 03 02 94 84"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_config_bit7_window_9436",
+      "windows": [
+        {
+          "body_start": 37942,
+          "body_end_exclusive": 37956,
+          "file_start": 37946,
+          "cpu_start": 37942,
+          "bank": 0,
+          "raw_hex": "90 70 7d e0 c4 13 13 13 54 01 90 0b 2d f0"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_config_shared_exit_window_948d",
+      "windows": [
+        {
+          "body_start": 38029,
+          "body_end_exclusive": 38042,
+          "file_start": 38033,
+          "cpu_start": 38029,
+          "bank": 0,
+          "raw_hex": "90 0b 30 e0 44 01 f0 90 0b 2d 74 01 f0"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_selector_bits_window_dbc8",
+      "windows": [
+        {
+          "body_start": 88883,
+          "body_end_exclusive": 88914,
+          "file_start": 88887,
+          "cpu_start": 56264,
+          "bank": 1,
+          "raw_hex": "12 a9 e6 54 7f ff 64 50 60 07 ef 64 51 60 02 80 47 12 a9 e6 fe 54 01 90 00 04 f0 ee 12 ab 59"
+        },
+        {
+          "body_start": 76484,
+          "body_end_exclusive": 76498,
+          "file_start": 76488,
+          "cpu_start": 43865,
+          "bank": 1,
+          "raw_hex": "54 80 ff c4 13 13 13 54 01 90 00 05 f0 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_payload_address",
+      "windows": [
+        {
+          "body_start": 13375,
+          "body_end_exclusive": 13404,
+          "file_start": 13379,
+          "cpu_start": 13375,
+          "bank": 0,
+          "raw_hex": "90 00 05 e0 60 08 e4 ff fe 7d 01 fc 80 06 e4 ff 7e 01 fd fc 78 6f 12 0d d3 12 0c e1 90"
+        },
+        {
+          "body_start": 56176,
+          "body_end_exclusive": 56206,
+          "file_start": 56180,
+          "cpu_start": 56176,
+          "bank": 0,
+          "raw_hex": "90 00 04 e0 90 0a cd 60 12 12 0d c7 e4 2f ff e4 3e fe ed 34 02 fd e4 3c fc 80 03 12 0d c7"
+        },
+        {
+          "body_start": 3297,
+          "body_end_exclusive": 3310,
+          "file_start": 3301,
+          "cpu_start": 3297,
+          "bank": 0,
+          "raw_hex": "ef 2b ff ee 3a fe ed 39 fd ec 38 fc 22"
+        },
+        {
+          "body_start": 3539,
+          "body_end_exclusive": 3552,
+          "file_start": 3543,
+          "cpu_start": 3539,
+          "bank": 0,
+          "raw_hex": "e6 fb 08 e6 f9 08 e6 fa 08 e6 cb f8 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_config_address",
+      "windows": [
+        {
+          "body_start": 54180,
+          "body_end_exclusive": 54238,
+          "file_start": 54184,
+          "cpu_start": 54180,
+          "bank": 0,
+          "raw_hex": "90 02 13 e0 ff 70 04 f5 4d 80 0c ef b4 01 05 75 4d 80 80 03 7f 00 22 90 02 13 e0 70 08 12 c5 d0 ef 70 02 ff 22 90 00 04 e0 60 08 e4 25 4d 12 b8 2e 80 07 af 4d 7e 00 e4 fc fd"
+        },
+        {
+          "body_start": 47150,
+          "body_end_exclusive": 47162,
+          "file_start": 47154,
+          "cpu_start": 47150,
+          "bank": 0,
+          "raw_hex": "ff e4 33 fe e4 34 02 fd e4 33 fc 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_program_image_db6a",
+      "windows": [
+        {
+          "body_start": 56170,
+          "body_end_exclusive": 56226,
+          "file_start": 56174,
+          "cpu_start": 56170,
+          "bank": 0,
+          "raw_hex": "90 0a cd 12 0e 08 90 00 04 e0 90 0a cd 60 12 12 0d c7 e4 2f ff e4 3e fe ed 34 02 fd e4 3c fc 80 03 12 0d c7 90 0a d1 e0 fb a3 e0 90 0a d8 cb f0 eb 12 b7 dc 12 b1 68 22"
+        },
+        {
+          "body_start": 47068,
+          "body_end_exclusive": 47079,
+          "file_start": 47072,
+          "cpu_start": 47068,
+          "bank": 0,
+          "raw_hex": "a3 f0 90 0b 72 e0 90 0a da f0 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_program_length_forwarder_e6b6",
+      "windows": [
+        {
+          "body_start": 59062,
+          "body_end_exclusive": 59081,
+          "file_start": 59066,
+          "cpu_start": 59062,
+          "bank": 0,
+          "raw_hex": "90 0a b1 e0 fb a3 e0 90 0a d1 cb f0 a3 eb f0 12 db 6a 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_config_program_d3a1",
+      "windows": [
+        {
+          "body_start": 54177,
+          "body_end_exclusive": 54252,
+          "file_start": 54181,
+          "cpu_start": 54177,
+          "bank": 0,
+          "raw_hex": "12 e3 01 90 02 13 e0 ff 70 04 f5 4d 80 0c ef b4 01 05 75 4d 80 80 03 7f 00 22 90 02 13 e0 70 08 12 c5 d0 ef 70 02 ff 22 90 00 04 e0 60 08 e4 25 4d 12 b8 2e 80 07 af 4d 7e 00 e4 fc fd 90 0a d8 e4 f0 74 80 12 b7 dc 12 b1 68 22"
+        },
+        {
+          "body_start": 47068,
+          "body_end_exclusive": 47079,
+          "file_start": 47072,
+          "cpu_start": 47068,
+          "bank": 0,
+          "raw_hex": "a3 f0 90 0b 72 e0 90 0a da f0 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_spi_program_setup_window_b186",
+      "windows": [
+        {
+          "body_start": 45446,
+          "body_end_exclusive": 45480,
+          "file_start": 45450,
+          "cpu_start": 45446,
+          "bank": 0,
+          "raw_hex": "90 c8 aa 74 02 12 b7 d4 44 03 f0 90 0a d4 12 0d c7 90 c8 a1 ef f0 90 0a d4 12 b7 f1 90 0a d4 12 b7 ff"
+        },
+        {
+          "body_start": 47060,
+          "body_end_exclusive": 47068,
+          "file_start": 47064,
+          "cpu_start": 47060,
+          "bank": 0,
+          "raw_hex": "f0 90 c8 ac e0 54 fc 22"
+        },
+        {
+          "body_start": 47089,
+          "body_end_exclusive": 47117,
+          "file_start": 47093,
+          "cpu_start": 47089,
+          "bank": 0,
+          "raw_hex": "12 0d c7 78 08 12 0d 76 90 c8 a2 ef f0 22 12 0d c7 78 10 12 0d 76 90 c8 ab ef f0 22"
+        },
+        {
+          "body_start": 3527,
+          "body_end_exclusive": 3539,
+          "file_start": 3531,
+          "cpu_start": 3527,
+          "bank": 0,
+          "raw_hex": "e0 fc a3 e0 fd a3 e0 fe a3 e0 ff 22"
+        },
+        {
+          "body_start": 3592,
+          "body_end_exclusive": 3604,
+          "file_start": 3596,
+          "cpu_start": 3592,
+          "bank": 0,
+          "raw_hex": "ec f0 a3 ed f0 a3 ee f0 a3 ef f0 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_spi_clear_command_scratch_b7ac",
+      "windows": [
+        {
+          "body_start": 47020,
+          "body_end_exclusive": 47039,
+          "file_start": 47024,
+          "cpu_start": 47020,
+          "bank": 0,
+          "raw_hex": "e4 ff fe fd fc 90 0a dd 12 0e 08 e4 90 0a e1 f0 a3 f0 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_spi_command_bd0b",
+      "windows": [
+        {
+          "body_start": 48395,
+          "body_end_exclusive": 48532,
+          "file_start": 48399,
+          "cpu_start": 48395,
+          "bank": 0,
+          "raw_hex": "a9 07 e9 24 c5 60 0d 24 80 60 14 24 b0 70 2a 12 b7 e7 80 25 12 b7 e7 e0 54 df 44 20 f0 80 1a 12 b7 e7 e0 54 df 44 20 f0 e0 54 bf 44 40 f0 e0 54 7f 44 80 f0 90 c8 9f e4 f0 90 c8 ad e0 54 fe f0 a3 e4 f0 a3 f0 e9 12 b7 d1 4d f0 90 0a dd 12 0d c7 90 c8 a1 ef f0 90 0a dd 12 b7 f1 90 0a dd 12 b7 ff 90 0a e1 12 b8 14 90 c8 a9 74 01 f0 90 c8 a9 e0 20 e0 f9 90 c8 ad e0 54 ef f0 e0 54 df f0 e0 54 bf f0 e0 54 7f f0 22"
+        },
+        {
+          "body_start": 47057,
+          "body_end_exclusive": 47068,
+          "file_start": 47061,
+          "cpu_start": 47057,
+          "bank": 0,
+          "raw_hex": "90 c8 aa f0 90 c8 ac e0 54 fc 22"
+        },
+        {
+          "body_start": 47079,
+          "body_end_exclusive": 47089,
+          "file_start": 47083,
+          "cpu_start": 47079,
+          "bank": 0,
+          "raw_hex": "90 c8 ad e0 54 ef 44 10 f0 22"
+        },
+        {
+          "body_start": 47089,
+          "body_end_exclusive": 47117,
+          "file_start": 47093,
+          "cpu_start": 47089,
+          "bank": 0,
+          "raw_hex": "12 0d c7 78 08 12 0d 76 90 c8 a2 ef f0 22 12 0d c7 78 10 12 0d 76 90 c8 ab ef f0 22"
+        },
+        {
+          "body_start": 47124,
+          "body_end_exclusive": 47137,
+          "file_start": 47128,
+          "cpu_start": 47124,
+          "bank": 0,
+          "raw_hex": "e0 ff a3 e0 90 c8 a3 cf f0 a3 ef f0 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_timer_stop_e824",
+      "windows": [
+        {
+          "body_start": 59428,
+          "body_end_exclusive": 59438,
+          "file_start": 59432,
+          "cpu_start": 59428,
+          "bank": 0,
+          "raw_hex": "90 cc 11 74 04 f0 74 02 f0 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_timer_start_e457",
+      "windows": [
+        {
+          "body_start": 58455,
+          "body_end_exclusive": 58483,
+          "file_start": 58459,
+          "cpu_start": 58455,
+          "bank": 0,
+          "raw_hex": "12 e8 24 90 cc 10 e0 54 f8 4f f0 af 05 90 cc 12 ec f0 a3 ef f0 90 cc 11 74 01 f0 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_flash_wait_ready_de8e",
+      "windows": [
+        {
+          "body_start": 56974,
+          "body_end_exclusive": 57024,
+          "file_start": 56978,
+          "cpu_start": 56974,
+          "bank": 0,
+          "raw_hex": "ef 75 f0 5a a4 24 ff fd e5 f0 34 ff fc 7f 05 12 e4 57 12 b7 bf 12 b8 0d 12 bd 0b 90 70 00 e0 20 e0 06 12 e8 24 7f 01 22 90 cc 11 e0 30 e1 e3 7f 00 22"
+        },
+        {
+          "body_start": 47039,
+          "body_end_exclusive": 47057,
+          "file_start": 47043,
+          "cpu_start": 47039,
+          "bank": 0,
+          "raw_hex": "e4 ff fe fd fc 90 0a dd 12 0e 08 90 0a e1 e4 f0 a3 22"
+        },
+        {
+          "body_start": 47117,
+          "body_end_exclusive": 47124,
+          "file_start": 47121,
+          "cpu_start": 47117,
+          "bank": 0,
+          "raw_hex": "04 f0 e4 fd 7f 05 22"
+        }
+      ]
+    },
+    {
+      "c_function": "pdx_page_program_b168",
+      "windows": [
+        {
+          "body_start": 45416,
+          "body_end_exclusive": 45615,
+          "file_start": 45420,
+          "cpu_start": 45416,
+          "bank": 0,
+          "raw_hex": "90 0a d4 12 0e 08 e4 f5 51 f5 52 12 b7 ac fd 7f 06 12 bd 0b 12 b8 3a e5 51 f0 a3 e5 52 f0 90 c8 aa 74 02 12 b7 d4 44 03 f0 90 0a d4 12 0d c7 90 c8 a1 ef f0 90 0a d4 12 b7 f1 90 0a d4 12 b7 ff 90 0a da e0 fd 7c 00 d3 90 0a d9 e0 9d 90 0a d8 e0 9c 40 3f 90 0a da e0 ff 90 c8 a3 ec f0 a3 ed f0 90 0a d4 12 0d e0 e4 fd fe 12 0c e1 90 0a d4 12 0e 08 90 0a da e0 ff 7e 00 c3 90 0a d9 e0 9f f0 90 0a d8 e0 9e f0 ef 25 52 f5 52 ee 35 51 f5 51 80 0d 90 0a d8 12 b8 14 e4 90 0a d8 f0 a3 f0 90 c8 a9 74 01 f0 90 c8 a9 e0 20 e0 f9 7f 01 12 de 8e ef 70 02 ff 22 90 0a d8 e0 70 02 a3 e0 60 03 02 b1 73 7f 01 22"
+        },
+        {
+          "body_start": 47162,
+          "body_end_exclusive": 47173,
+          "file_start": 47166,
+          "cpu_start": 47162,
+          "bank": 0,
+          "raw_hex": "90 c8 ad e0 54 fe 44 01 f0 a3 22"
+        },
+        {
+          "body_start": 3552,
+          "body_end_exclusive": 3564,
+          "file_start": 3556,
+          "cpu_start": 3552,
+          "bank": 0,
+          "raw_hex": "e0 f8 a3 e0 f9 a3 e0 fa a3 e0 fb 22"
+        },
+        {
+          "body_start": 3297,
+          "body_end_exclusive": 3310,
+          "file_start": 3301,
+          "cpu_start": 3297,
+          "bank": 0,
+          "raw_hex": "ef 2b ff ee 3a fe ed 39 fd ec 38 fc 22"
+        }
+      ]
+    }
+  ]
+}

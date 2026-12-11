@@ -1,0 +1,2800 @@
+{
+  "schema_version": 1,
+  "reproduce": "python3 firmware/adt-re/tools/check_dependencies.py",
+  "scope": "Static checks for links between the 18 archived update payloads. These checks do not establish complete runtime self-containment.",
+  "source_provenance": "firmware/adt-ut3g-package.provenance.json",
+  "checked_archived_names": [
+    "AS_USB4_230525_85_00_00.bin",
+    "AS_USB4_231005_85_00_00.bin",
+    "AS_USB4_231204_00_00_00.bin",
+    "AS_USB4_240129_00_00_00  PDX.bin",
+    "AS_USB4_240129_85_00_00  pd.bin",
+    "AS_USB4_240229_00_00_00.bin",
+    "AS_USB4_240417_00_00_00.bin",
+    "AS_USB4_240417_85_00_00.bin",
+    "AS_USB4_240703_00_00_00.bin",
+    "AS_USB4_240703_85_00_00.bin",
+    "AS_USB4_241129_00_00_00.bin",
+    "AS_USB4_250123_85_00_00.bin",
+    "AS_USB4_250417_00_00_00.bin",
+    "AS_USB4_250417_85_00_00.bin",
+    "AS_USB4_250717_00_00_00.bin",
+    "AS_USB4_250717_85_00_00.bin",
+    "AS_USB4_251209_00_00_00.bin",
+    "AS_USB4_260410_00_00_00.bin"
+  ],
+  "facts": {
+    "image_count": 18,
+    "all_sources_match_provenance": true,
+    "all_sources_match_archive_members": true,
+    "all_wrappers_verified": true,
+    "archived_filename_matches_found": 0,
+    "bin_extension_markers_found": 0,
+    "pdx_thunk_targets_resolve_inside_same_body": true,
+    "pdx_thunk_targets_have_nonzero_first_bytes": true,
+    "all_packaged_usb_fw_configs_enable_one_main_file": true,
+    "all_packaged_usb_fw_configs_disable_extra_firmware": true
+  },
+  "images": [
+    {
+      "filename": "AS_USB4_230525_85_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_230525_85_00_00.bin",
+      "sha256": "deabdca88042d337995731ff53c9c4b91aad101d60a1b0fcb052222582f5b3db",
+      "provenance_sha256": "deabdca88042d337995731ff53c9c4b91aad101d60a1b0fcb052222582f5b3db",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "c4bc6e908bc0981c2faf72635557e77ae10bcc2511878be56a12f7471333fbe2",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "4b",
+        "computed_additive_checksum_hex": "4b",
+        "crc32_hex": "d43d90af",
+        "computed_crc32_hex": "d43d90af",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_230525_85_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_230525_85_00_00.bin"
+          ],
+          "filename": "AS_USB4_230525_85_00_00.bin",
+          "sha256": "deabdca88042d337995731ff53c9c4b91aad101d60a1b0fcb052222582f5b3db",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_231005_85_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_231005_85_00_00.bin",
+      "sha256": "b3515c638eb198b89c9ffa21ab04e3d7bdf922931264b8bb2418f571f6403f41",
+      "provenance_sha256": "b3515c638eb198b89c9ffa21ab04e3d7bdf922931264b8bb2418f571f6403f41",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "d8f6170d8d56e93f0447ae89478fc247a721a08db294671af86319dc537b85db",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "58",
+        "computed_additive_checksum_hex": "58",
+        "crc32_hex": "755466d7",
+        "computed_crc32_hex": "755466d7",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_231005_85_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_231005_85_00_00.bin"
+          ],
+          "filename": "AS_USB4_231005_85_00_00.bin",
+          "sha256": "b3515c638eb198b89c9ffa21ab04e3d7bdf922931264b8bb2418f571f6403f41",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_231204_00_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_231204_00_00_00.bin",
+      "sha256": "efe7638bcb7ff0b1657dcb8e67f30b3bb0799f3ecca3df87ebdc3884a13b75d4",
+      "provenance_sha256": "efe7638bcb7ff0b1657dcb8e67f30b3bb0799f3ecca3df87ebdc3884a13b75d4",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "e9297aa6105d50f58e5de29c9ff8db9697a2e060caaa74c371b2a3eb6268373c",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "71",
+        "computed_additive_checksum_hex": "71",
+        "crc32_hex": "8a644e41",
+        "computed_crc32_hex": "8a644e41",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_231204_00_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_231204_00_00_00.bin"
+          ],
+          "filename": "AS_USB4_231204_00_00_00.bin",
+          "sha256": "efe7638bcb7ff0b1657dcb8e67f30b3bb0799f3ecca3df87ebdc3884a13b75d4",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_240129_00_00_00  PDX.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+      "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+      "provenance_sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "696520d9b8145d7589a947657f6a1437c83e153310296e8f976c0fa2e8b6b73e",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "f2",
+        "computed_additive_checksum_hex": "f2",
+        "crc32_hex": "345c373b",
+        "computed_crc32_hex": "345c373b",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip!/20240223_ASM246xMPTool_v1.0.4.4/AS_USB4_240129_00_00_00  PDX.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip",
+            "20240223_ASM246xMPTool_v1.0.4.4/AS_USB4_240129_00_00_00  PDX.bin"
+          ],
+          "filename": "AS_USB4_240129_00_00_00  PDX.bin",
+          "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+          "size_bytes": 98016
+        },
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240129_00_00_00  PDX.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_240129_00_00_00  PDX.bin"
+          ],
+          "filename": "AS_USB4_240129_00_00_00  PDX.bin",
+          "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_240129_85_00_00  pd.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_85_00_00  pd.bin",
+      "sha256": "fcc8117ccadb8a98ef51edb13a2b8ccd2d2d2402e781fe7638f5c04827c8f781",
+      "provenance_sha256": "fcc8117ccadb8a98ef51edb13a2b8ccd2d2d2402e781fe7638f5c04827c8f781",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "8d045f5f19efdde51c837f86c3bffaed4471a1ab2b845d89cf9e1143beb93e86",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "61",
+        "computed_additive_checksum_hex": "61",
+        "crc32_hex": "117d1520",
+        "computed_crc32_hex": "117d1520",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip!/20240223_ASM246xMPTool_v1.0.4.4/AS_USB4_240129_85_00_00  pd.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip",
+            "20240223_ASM246xMPTool_v1.0.4.4/AS_USB4_240129_85_00_00  pd.bin"
+          ],
+          "filename": "AS_USB4_240129_85_00_00  pd.bin",
+          "sha256": "fcc8117ccadb8a98ef51edb13a2b8ccd2d2d2402e781fe7638f5c04827c8f781",
+          "size_bytes": 98016
+        },
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240129_85_00_00  pd.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_240129_85_00_00  pd.bin"
+          ],
+          "filename": "AS_USB4_240129_85_00_00  pd.bin",
+          "sha256": "fcc8117ccadb8a98ef51edb13a2b8ccd2d2d2402e781fe7638f5c04827c8f781",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_240229_00_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240229_00_00_00.bin",
+      "sha256": "34e1ef95679eaba82d7b6fe6d20871d9eaa65c73d7e68bd890ff4e58caff09ca",
+      "provenance_sha256": "34e1ef95679eaba82d7b6fe6d20871d9eaa65c73d7e68bd890ff4e58caff09ca",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "cd6a72182f7ec8e540a2c2b981c84157e5ca8b544e40e95463b87483ba729816",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "5e",
+        "computed_additive_checksum_hex": "5e",
+        "crc32_hex": "324de099",
+        "computed_crc32_hex": "324de099",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240229_00_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_240229_00_00_00.bin"
+          ],
+          "filename": "AS_USB4_240229_00_00_00.bin",
+          "sha256": "34e1ef95679eaba82d7b6fe6d20871d9eaa65c73d7e68bd890ff4e58caff09ca",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_240417_00_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240417_00_00_00.bin",
+      "sha256": "b78be1ef82510e6546cfd900f1e1e6874be50e067909991106d0147d1036779a",
+      "provenance_sha256": "b78be1ef82510e6546cfd900f1e1e6874be50e067909991106d0147d1036779a",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "56fec9c7e8d04f2fbf46b3967f59ee58919722f90276081c0f80950d930c0fe5",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "fb",
+        "computed_additive_checksum_hex": "fb",
+        "crc32_hex": "fda414ed",
+        "computed_crc32_hex": "fda414ed",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240417_00_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_240417_00_00_00.bin"
+          ],
+          "filename": "AS_USB4_240417_00_00_00.bin",
+          "sha256": "b78be1ef82510e6546cfd900f1e1e6874be50e067909991106d0147d1036779a",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_240417_85_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240417_85_00_00.bin",
+      "sha256": "0acfd7e0b6e3a5dec5abcf4af4ac03817dd463b7800ed4cf1f7c8a0778ab7b8b",
+      "provenance_sha256": "0acfd7e0b6e3a5dec5abcf4af4ac03817dd463b7800ed4cf1f7c8a0778ab7b8b",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "b5883d2a901fceeb3caa1321b6d4033ed8510c6e8d47236a1fa0d6ac861c29ab",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "69",
+        "computed_additive_checksum_hex": "69",
+        "crc32_hex": "c1b10d4a",
+        "computed_crc32_hex": "c1b10d4a",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240417_85_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_240417_85_00_00.bin"
+          ],
+          "filename": "AS_USB4_240417_85_00_00.bin",
+          "sha256": "0acfd7e0b6e3a5dec5abcf4af4ac03817dd463b7800ed4cf1f7c8a0778ab7b8b",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_240703_00_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240703_00_00_00.bin",
+      "sha256": "a442150b6fb956dae23f5943a71f6a7e64b348eff835062e7feb1299a9a86b73",
+      "provenance_sha256": "a442150b6fb956dae23f5943a71f6a7e64b348eff835062e7feb1299a9a86b73",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "6134582abac11d7ed8a1026051cfe2cd23739fe2b74edd266c9dff8d819ef907",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "20",
+        "computed_additive_checksum_hex": "20",
+        "crc32_hex": "28916683",
+        "computed_crc32_hex": "28916683",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240703_00_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_240703_00_00_00.bin"
+          ],
+          "filename": "AS_USB4_240703_00_00_00.bin",
+          "sha256": "a442150b6fb956dae23f5943a71f6a7e64b348eff835062e7feb1299a9a86b73",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_240703_85_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240703_85_00_00.bin",
+      "sha256": "f2164b7be62d264e7b6ce16450236b428b276d528af3d65ef3ad2139d992d52c",
+      "provenance_sha256": "f2164b7be62d264e7b6ce16450236b428b276d528af3d65ef3ad2139d992d52c",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "b77faf0d4b1d8b98eb47fcab4e2889adeb67347b9ada5d6458cfecc7c24c89a5",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "6b",
+        "computed_additive_checksum_hex": "6b",
+        "crc32_hex": "db4b3c37",
+        "computed_crc32_hex": "db4b3c37",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240703_85_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_240703_85_00_00.bin"
+          ],
+          "filename": "AS_USB4_240703_85_00_00.bin",
+          "sha256": "f2164b7be62d264e7b6ce16450236b428b276d528af3d65ef3ad2139d992d52c",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_241129_00_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_241129_00_00_00.bin",
+      "sha256": "961c2a2ae6a5284178917a5b54742fbb40e4ec710cd013e58400c8f3288308a3",
+      "provenance_sha256": "961c2a2ae6a5284178917a5b54742fbb40e4ec710cd013e58400c8f3288308a3",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "2378c89ca8e7c5a1c8ab3f342da879103083c84d38fdd0a51b4e9b2b55070734",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "7e",
+        "computed_additive_checksum_hex": "7e",
+        "crc32_hex": "3f1a85b9",
+        "computed_crc32_hex": "3f1a85b9",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_241129_00_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_241129_00_00_00.bin"
+          ],
+          "filename": "AS_USB4_241129_00_00_00.bin",
+          "sha256": "961c2a2ae6a5284178917a5b54742fbb40e4ec710cd013e58400c8f3288308a3",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_250123_85_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_250123_85_00_00.bin",
+      "sha256": "94ec563343a97ca1118dde785e9b3f12290978ff6ee06ce82c92b5cc568dee05",
+      "provenance_sha256": "94ec563343a97ca1118dde785e9b3f12290978ff6ee06ce82c92b5cc568dee05",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "63c0f62fbe2d9a441c95e40897fb83e8b33516f10889fc944ea04a796e968133",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "6b",
+        "computed_additive_checksum_hex": "6b",
+        "crc32_hex": "90873767",
+        "computed_crc32_hex": "90873767",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_250123_85_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_250123_85_00_00.bin"
+          ],
+          "filename": "AS_USB4_250123_85_00_00.bin",
+          "sha256": "94ec563343a97ca1118dde785e9b3f12290978ff6ee06ce82c92b5cc568dee05",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_250417_00_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_250417_00_00_00.bin",
+      "sha256": "e8c83df4aa92963363fad467681a2247581f1144117824caff1b788d96838aa0",
+      "provenance_sha256": "e8c83df4aa92963363fad467681a2247581f1144117824caff1b788d96838aa0",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "4b220231248357e71bbee586bb50e872b54c5416251d7b91954ecfd7bd56c59a",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "14",
+        "computed_additive_checksum_hex": "14",
+        "crc32_hex": "8adf3a0b",
+        "computed_crc32_hex": "8adf3a0b",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_250417_00_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_250417_00_00_00.bin"
+          ],
+          "filename": "AS_USB4_250417_00_00_00.bin",
+          "sha256": "e8c83df4aa92963363fad467681a2247581f1144117824caff1b788d96838aa0",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_250417_85_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_250417_85_00_00.bin",
+      "sha256": "ff853050d1fc95162ac651dabc2725b0cc4ba72b7aad2bdcc5dd4cc5f114dadb",
+      "provenance_sha256": "ff853050d1fc95162ac651dabc2725b0cc4ba72b7aad2bdcc5dd4cc5f114dadb",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "df322ed488c1c259091c5d58f1650df2ca95dcf6ece91dee9e6265228d17f5cf",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "70",
+        "computed_additive_checksum_hex": "70",
+        "crc32_hex": "7bec63ae",
+        "computed_crc32_hex": "7bec63ae",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_250417_85_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_250417_85_00_00.bin"
+          ],
+          "filename": "AS_USB4_250417_85_00_00.bin",
+          "sha256": "ff853050d1fc95162ac651dabc2725b0cc4ba72b7aad2bdcc5dd4cc5f114dadb",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_250717_00_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_250717_00_00_00.bin",
+      "sha256": "c2d41a663ad0f85579b4ea31ba33725ea1408ecde3ee7fa6a18df3c8d8147c7c",
+      "provenance_sha256": "c2d41a663ad0f85579b4ea31ba33725ea1408ecde3ee7fa6a18df3c8d8147c7c",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "f4ee80ae9316d3f8499cfd914926b4baac05366687f6f5f846610447294c6102",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "1a",
+        "computed_additive_checksum_hex": "1a",
+        "crc32_hex": "454be3b6",
+        "computed_crc32_hex": "454be3b6",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_250717_00_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_250717_00_00_00.bin"
+          ],
+          "filename": "AS_USB4_250717_00_00_00.bin",
+          "sha256": "c2d41a663ad0f85579b4ea31ba33725ea1408ecde3ee7fa6a18df3c8d8147c7c",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_250717_85_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_250717_85_00_00.bin",
+      "sha256": "ab37d77f61c6f7d288d6f924f31c8dc5b106c58997493f3c7b1bb1162c5ac405",
+      "provenance_sha256": "ab37d77f61c6f7d288d6f924f31c8dc5b106c58997493f3c7b1bb1162c5ac405",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "f069ce8c435eb3bb2649255a45d57a8b258589ee7555c99d5d3c3fff6a9c8cd0",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "65",
+        "computed_additive_checksum_hex": "65",
+        "crc32_hex": "13f7c7fc",
+        "computed_crc32_hex": "13f7c7fc",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_250717_85_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_250717_85_00_00.bin"
+          ],
+          "filename": "AS_USB4_250717_85_00_00.bin",
+          "sha256": "ab37d77f61c6f7d288d6f924f31c8dc5b106c58997493f3c7b1bb1162c5ac405",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_251209_00_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_251209_00_00_00.bin",
+      "sha256": "25cc38014b7921309771ed2986c392ba2779c36aa7150a1add4ffd4c9982078b",
+      "provenance_sha256": "25cc38014b7921309771ed2986c392ba2779c36aa7150a1add4ffd4c9982078b",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "66e4d7d106a674b3641174ad756cafc243bff8b9e6a1b4d218d74e06fd7789aa",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "08",
+        "computed_additive_checksum_hex": "08",
+        "crc32_hex": "f55b7939",
+        "computed_crc32_hex": "f55b7939",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_251209_00_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_251209_00_00_00.bin"
+          ],
+          "filename": "AS_USB4_251209_00_00_00.bin",
+          "sha256": "25cc38014b7921309771ed2986c392ba2779c36aa7150a1add4ffd4c9982078b",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    },
+    {
+      "filename": "AS_USB4_260410_00_00_00.bin",
+      "source_path": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_260410_00_00_00.bin",
+      "sha256": "43e772c54d79c41baf64303e3f246733535aec8b637023a0ff017b5823420469",
+      "provenance_sha256": "43e772c54d79c41baf64303e3f246733535aec8b637023a0ff017b5823420469",
+      "matches_provenance": true,
+      "container": {
+        "size_bytes": 98016,
+        "length_prefix": 98006,
+        "body_size_bytes": 98006,
+        "body_sha256": "f59d1f9db2453860da152144a29d145830d04b97ffba9680ff0be541467ab869",
+        "body_offset": 4,
+        "trailer_marker_hex": "a5",
+        "additive_checksum_hex": "c0",
+        "computed_additive_checksum_hex": "c0",
+        "crc32_hex": "73f255a9",
+        "computed_crc32_hex": "73f255a9",
+        "length_marker_sum_and_crc_verified": true
+      },
+      "archived_filename_scan": {
+        "scope": "Exact full archived filenames, in every byte position of this whole image",
+        "encodings": [
+          "ascii",
+          "utf-16le",
+          "utf-16be"
+        ],
+        "names_checked": 18,
+        "matches": []
+      },
+      "bin_extension_marker_offsets": {
+        "ascii": [],
+        "utf-16le": [],
+        "utf-16be": []
+      },
+      "ascii_bin_strings": [],
+      "archive_members": [
+        {
+          "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_260410_00_00_00.bin",
+          "member_path_parts": [
+            "ADT_UT3G_ASM246xMPTool/AS_USB4_260410_00_00_00.bin"
+          ],
+          "filename": "AS_USB4_260410_00_00_00.bin",
+          "sha256": "43e772c54d79c41baf64303e3f246733535aec8b637023a0ff017b5823420469",
+          "size_bytes": 98016
+        }
+      ],
+      "matches_archive_member": true
+    }
+  ],
+  "pdx_local_bank_thunks": {
+    "filename": "AS_USB4_240129_00_00_00  PDX.bin",
+    "mapping_status": "statically corroborated; hardware boot mapping unmeasured",
+    "bank0_length": 65387,
+    "bank1_body_offset": 65387,
+    "bank1_cpu_base": 32768,
+    "bank1_length": 32619,
+    "thunk_count": 156,
+    "counts_by_target_bank": {
+      "bank0": 98,
+      "bank1": 58
+    },
+    "all_thunk_targets_inside_this_body": true,
+    "all_first_target_bytes_nonzero": true,
+    "targets": [
+      {
+        "stub_cpu_address": 802,
+        "target_bank": 0,
+        "target_cpu_address": 52051,
+        "target_body_offset": 52051,
+        "target_file_offset": 52055,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 807,
+        "target_bank": 0,
+        "target_cpu_address": 46167,
+        "target_body_offset": 46167,
+        "target_file_offset": 46171,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 812,
+        "target_bank": 0,
+        "target_cpu_address": 37517,
+        "target_body_offset": 37517,
+        "target_file_offset": 37521,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 817,
+        "target_bank": 0,
+        "target_cpu_address": 49883,
+        "target_body_offset": 49883,
+        "target_file_offset": 49887,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 822,
+        "target_bank": 0,
+        "target_cpu_address": 48794,
+        "target_body_offset": 48794,
+        "target_file_offset": 48798,
+        "inside_this_body": true,
+        "first_target_byte_hex": "ad",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 827,
+        "target_bank": 0,
+        "target_cpu_address": 52870,
+        "target_body_offset": 52870,
+        "target_file_offset": 52874,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 832,
+        "target_bank": 0,
+        "target_cpu_address": 48664,
+        "target_body_offset": 48664,
+        "target_file_offset": 48668,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 837,
+        "target_bank": 0,
+        "target_cpu_address": 39580,
+        "target_body_offset": 39580,
+        "target_file_offset": 39584,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 842,
+        "target_bank": 0,
+        "target_cpu_address": 50429,
+        "target_body_offset": 50429,
+        "target_file_offset": 50433,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 847,
+        "target_bank": 0,
+        "target_cpu_address": 59518,
+        "target_body_offset": 59518,
+        "target_file_offset": 59522,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 852,
+        "target_bank": 0,
+        "target_cpu_address": 59408,
+        "target_body_offset": 59408,
+        "target_file_offset": 59412,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 857,
+        "target_bank": 0,
+        "target_cpu_address": 58861,
+        "target_body_offset": 58861,
+        "target_file_offset": 58865,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 862,
+        "target_bank": 0,
+        "target_cpu_address": 59546,
+        "target_body_offset": 59546,
+        "target_file_offset": 59550,
+        "inside_this_body": true,
+        "first_target_byte_hex": "02",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 867,
+        "target_bank": 0,
+        "target_cpu_address": 56503,
+        "target_body_offset": 56503,
+        "target_file_offset": 56507,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 872,
+        "target_bank": 0,
+        "target_cpu_address": 59552,
+        "target_body_offset": 59552,
+        "target_file_offset": 59556,
+        "inside_this_body": true,
+        "first_target_byte_hex": "22",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 877,
+        "target_bank": 0,
+        "target_cpu_address": 59553,
+        "target_body_offset": 59553,
+        "target_file_offset": 59557,
+        "inside_this_body": true,
+        "first_target_byte_hex": "22",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 882,
+        "target_bank": 0,
+        "target_cpu_address": 59523,
+        "target_body_offset": 59523,
+        "target_file_offset": 59527,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7f",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 887,
+        "target_bank": 0,
+        "target_cpu_address": 59506,
+        "target_body_offset": 59506,
+        "target_file_offset": 59510,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 892,
+        "target_bank": 0,
+        "target_cpu_address": 59512,
+        "target_body_offset": 59512,
+        "target_file_offset": 59516,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 897,
+        "target_bank": 0,
+        "target_cpu_address": 59418,
+        "target_body_offset": 59418,
+        "target_file_offset": 59422,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 902,
+        "target_bank": 0,
+        "target_cpu_address": 55434,
+        "target_body_offset": 55434,
+        "target_file_offset": 55438,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 907,
+        "target_bank": 0,
+        "target_cpu_address": 51363,
+        "target_body_offset": 51363,
+        "target_file_offset": 51367,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 912,
+        "target_bank": 0,
+        "target_cpu_address": 55812,
+        "target_body_offset": 55812,
+        "target_file_offset": 55816,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 917,
+        "target_bank": 0,
+        "target_cpu_address": 55172,
+        "target_body_offset": 55172,
+        "target_file_offset": 55176,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 922,
+        "target_bank": 0,
+        "target_cpu_address": 55498,
+        "target_body_offset": 55498,
+        "target_file_offset": 55502,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 927,
+        "target_bank": 0,
+        "target_cpu_address": 51761,
+        "target_body_offset": 51761,
+        "target_file_offset": 51765,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 932,
+        "target_bank": 1,
+        "target_cpu_address": 35291,
+        "target_body_offset": 67910,
+        "target_file_offset": 67914,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 937,
+        "target_bank": 1,
+        "target_cpu_address": 61218,
+        "target_body_offset": 93837,
+        "target_file_offset": 93841,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 942,
+        "target_bank": 1,
+        "target_cpu_address": 41781,
+        "target_body_offset": 74400,
+        "target_file_offset": 74404,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 947,
+        "target_bank": 1,
+        "target_cpu_address": 48556,
+        "target_body_offset": 81175,
+        "target_file_offset": 81179,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 952,
+        "target_bank": 1,
+        "target_cpu_address": 56868,
+        "target_body_offset": 89487,
+        "target_file_offset": 89491,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7f",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 957,
+        "target_bank": 1,
+        "target_cpu_address": 57708,
+        "target_body_offset": 90327,
+        "target_file_offset": 90331,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 962,
+        "target_bank": 1,
+        "target_cpu_address": 61222,
+        "target_body_offset": 93841,
+        "target_file_offset": 93845,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 967,
+        "target_bank": 1,
+        "target_cpu_address": 58933,
+        "target_body_offset": 91552,
+        "target_file_offset": 91556,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7f",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 972,
+        "target_bank": 1,
+        "target_cpu_address": 54535,
+        "target_body_offset": 87154,
+        "target_file_offset": 87158,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 977,
+        "target_bank": 1,
+        "target_cpu_address": 50617,
+        "target_body_offset": 83236,
+        "target_file_offset": 83240,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7f",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 982,
+        "target_bank": 1,
+        "target_cpu_address": 61226,
+        "target_body_offset": 93845,
+        "target_file_offset": 93849,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 987,
+        "target_bank": 1,
+        "target_cpu_address": 57443,
+        "target_body_offset": 90062,
+        "target_file_offset": 90066,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 992,
+        "target_bank": 1,
+        "target_cpu_address": 51622,
+        "target_body_offset": 84241,
+        "target_file_offset": 84245,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7f",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 997,
+        "target_bank": 1,
+        "target_cpu_address": 60563,
+        "target_body_offset": 93182,
+        "target_file_offset": 93186,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1002,
+        "target_bank": 1,
+        "target_cpu_address": 51425,
+        "target_body_offset": 84044,
+        "target_file_offset": 84048,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1007,
+        "target_bank": 1,
+        "target_cpu_address": 56571,
+        "target_body_offset": 89190,
+        "target_file_offset": 89194,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1012,
+        "target_bank": 1,
+        "target_cpu_address": 56770,
+        "target_body_offset": 89389,
+        "target_file_offset": 89393,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1017,
+        "target_bank": 1,
+        "target_cpu_address": 55935,
+        "target_body_offset": 88554,
+        "target_file_offset": 88558,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1022,
+        "target_bank": 1,
+        "target_cpu_address": 48276,
+        "target_body_offset": 80895,
+        "target_file_offset": 80899,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1027,
+        "target_bank": 1,
+        "target_cpu_address": 59489,
+        "target_body_offset": 92108,
+        "target_file_offset": 92112,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1032,
+        "target_bank": 1,
+        "target_cpu_address": 56264,
+        "target_body_offset": 88883,
+        "target_file_offset": 88887,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1037,
+        "target_bank": 0,
+        "target_cpu_address": 58695,
+        "target_body_offset": 58695,
+        "target_file_offset": 58699,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1042,
+        "target_bank": 0,
+        "target_cpu_address": 58719,
+        "target_body_offset": 58719,
+        "target_file_offset": 58723,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1047,
+        "target_bank": 0,
+        "target_cpu_address": 58743,
+        "target_body_offset": 58743,
+        "target_file_offset": 58747,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1052,
+        "target_bank": 0,
+        "target_cpu_address": 58767,
+        "target_body_offset": 58767,
+        "target_file_offset": 58771,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1057,
+        "target_bank": 0,
+        "target_cpu_address": 59005,
+        "target_body_offset": 59005,
+        "target_file_offset": 59009,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1062,
+        "target_bank": 0,
+        "target_cpu_address": 58426,
+        "target_body_offset": 58426,
+        "target_file_offset": 58430,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7f",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1067,
+        "target_bank": 0,
+        "target_cpu_address": 36863,
+        "target_body_offset": 36863,
+        "target_file_offset": 36867,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1072,
+        "target_bank": 0,
+        "target_cpu_address": 51858,
+        "target_body_offset": 51858,
+        "target_file_offset": 51862,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1077,
+        "target_bank": 0,
+        "target_cpu_address": 53294,
+        "target_body_offset": 53294,
+        "target_file_offset": 53298,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1082,
+        "target_bank": 0,
+        "target_cpu_address": 58791,
+        "target_body_offset": 58791,
+        "target_file_offset": 58795,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1087,
+        "target_bank": 0,
+        "target_cpu_address": 57941,
+        "target_body_offset": 57941,
+        "target_file_offset": 57945,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1092,
+        "target_bank": 0,
+        "target_cpu_address": 43234,
+        "target_body_offset": 43234,
+        "target_file_offset": 43238,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1097,
+        "target_bank": 0,
+        "target_cpu_address": 56611,
+        "target_body_offset": 56611,
+        "target_file_offset": 56615,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1102,
+        "target_bank": 0,
+        "target_cpu_address": 59484,
+        "target_body_offset": 59484,
+        "target_file_offset": 59488,
+        "inside_this_body": true,
+        "first_target_byte_hex": "78",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1107,
+        "target_bank": 0,
+        "target_cpu_address": 59457,
+        "target_body_offset": 59457,
+        "target_file_offset": 59461,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1112,
+        "target_bank": 0,
+        "target_cpu_address": 59029,
+        "target_body_offset": 59029,
+        "target_file_offset": 59033,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1117,
+        "target_bank": 0,
+        "target_cpu_address": 51055,
+        "target_body_offset": 51055,
+        "target_file_offset": 51059,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1122,
+        "target_bank": 0,
+        "target_cpu_address": 52426,
+        "target_body_offset": 52426,
+        "target_file_offset": 52430,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1127,
+        "target_bank": 0,
+        "target_cpu_address": 58567,
+        "target_body_offset": 58567,
+        "target_file_offset": 58571,
+        "inside_this_body": true,
+        "first_target_byte_hex": "ef",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1132,
+        "target_bank": 0,
+        "target_cpu_address": 52516,
+        "target_body_offset": 52516,
+        "target_file_offset": 52520,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1137,
+        "target_bank": 0,
+        "target_cpu_address": 59349,
+        "target_body_offset": 59349,
+        "target_file_offset": 59353,
+        "inside_this_body": true,
+        "first_target_byte_hex": "ef",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1142,
+        "target_bank": 0,
+        "target_cpu_address": 59397,
+        "target_body_offset": 59397,
+        "target_file_offset": 59401,
+        "inside_this_body": true,
+        "first_target_byte_hex": "ef",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1147,
+        "target_bank": 0,
+        "target_cpu_address": 59257,
+        "target_body_offset": 59257,
+        "target_file_offset": 59261,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1152,
+        "target_bank": 0,
+        "target_cpu_address": 59272,
+        "target_body_offset": 59272,
+        "target_file_offset": 59276,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1157,
+        "target_bank": 1,
+        "target_cpu_address": 60633,
+        "target_body_offset": 93252,
+        "target_file_offset": 93256,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7b",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1162,
+        "target_bank": 1,
+        "target_cpu_address": 61186,
+        "target_body_offset": 93805,
+        "target_file_offset": 93809,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1167,
+        "target_bank": 1,
+        "target_cpu_address": 58738,
+        "target_body_offset": 91357,
+        "target_file_offset": 91361,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1172,
+        "target_bank": 1,
+        "target_cpu_address": 49371,
+        "target_body_offset": 81990,
+        "target_file_offset": 81994,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1177,
+        "target_bank": 0,
+        "target_cpu_address": 59528,
+        "target_body_offset": 59528,
+        "target_file_offset": 59532,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1182,
+        "target_bank": 0,
+        "target_cpu_address": 59532,
+        "target_body_offset": 59532,
+        "target_file_offset": 59536,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1187,
+        "target_bank": 0,
+        "target_cpu_address": 59062,
+        "target_body_offset": 59062,
+        "target_file_offset": 59066,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1192,
+        "target_bank": 0,
+        "target_cpu_address": 59081,
+        "target_body_offset": 59081,
+        "target_file_offset": 59085,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1197,
+        "target_bank": 0,
+        "target_cpu_address": 59554,
+        "target_body_offset": 59554,
+        "target_file_offset": 59558,
+        "inside_this_body": true,
+        "first_target_byte_hex": "22",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1202,
+        "target_bank": 0,
+        "target_cpu_address": 58593,
+        "target_body_offset": 58593,
+        "target_file_offset": 58597,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1207,
+        "target_bank": 0,
+        "target_cpu_address": 57348,
+        "target_body_offset": 57348,
+        "target_file_offset": 57352,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1212,
+        "target_bank": 0,
+        "target_cpu_address": 48395,
+        "target_body_offset": 48395,
+        "target_file_offset": 48399,
+        "inside_this_body": true,
+        "first_target_byte_hex": "a9",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1217,
+        "target_bank": 0,
+        "target_cpu_address": 56170,
+        "target_body_offset": 56170,
+        "target_file_offset": 56174,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1222,
+        "target_bank": 0,
+        "target_cpu_address": 59100,
+        "target_body_offset": 59100,
+        "target_file_offset": 59104,
+        "inside_this_body": true,
+        "first_target_byte_hex": "ef",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1227,
+        "target_bank": 0,
+        "target_cpu_address": 52695,
+        "target_body_offset": 52695,
+        "target_file_offset": 52699,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1232,
+        "target_bank": 0,
+        "target_cpu_address": 57637,
+        "target_body_offset": 57637,
+        "target_file_offset": 57641,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1237,
+        "target_bank": 0,
+        "target_cpu_address": 58011,
+        "target_body_offset": 58011,
+        "target_file_offset": 58015,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1242,
+        "target_bank": 0,
+        "target_cpu_address": 59173,
+        "target_body_offset": 59173,
+        "target_file_offset": 59177,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1247,
+        "target_bank": 0,
+        "target_cpu_address": 58619,
+        "target_body_offset": 58619,
+        "target_file_offset": 58623,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1252,
+        "target_bank": 0,
+        "target_cpu_address": 35445,
+        "target_body_offset": 35445,
+        "target_file_offset": 35449,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1257,
+        "target_bank": 0,
+        "target_cpu_address": 56769,
+        "target_body_offset": 56769,
+        "target_file_offset": 56773,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1262,
+        "target_bank": 0,
+        "target_cpu_address": 59549,
+        "target_body_offset": 59549,
+        "target_file_offset": 59553,
+        "inside_this_body": true,
+        "first_target_byte_hex": "02",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1267,
+        "target_bank": 0,
+        "target_cpu_address": 55105,
+        "target_body_offset": 55105,
+        "target_file_offset": 55109,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1272,
+        "target_bank": 0,
+        "target_cpu_address": 50745,
+        "target_body_offset": 50745,
+        "target_file_offset": 50749,
+        "inside_this_body": true,
+        "first_target_byte_hex": "c2",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1277,
+        "target_bank": 0,
+        "target_cpu_address": 59428,
+        "target_body_offset": 59428,
+        "target_file_offset": 59432,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1282,
+        "target_bank": 0,
+        "target_cpu_address": 58455,
+        "target_body_offset": 58455,
+        "target_file_offset": 58459,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1287,
+        "target_bank": 0,
+        "target_cpu_address": 59190,
+        "target_body_offset": 59190,
+        "target_file_offset": 59194,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1292,
+        "target_bank": 0,
+        "target_cpu_address": 42992,
+        "target_body_offset": 42992,
+        "target_file_offset": 42996,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1297,
+        "target_bank": 0,
+        "target_cpu_address": 47963,
+        "target_body_offset": 47963,
+        "target_file_offset": 47967,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1302,
+        "target_bank": 0,
+        "target_cpu_address": 57677,
+        "target_body_offset": 57677,
+        "target_file_offset": 57681,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1307,
+        "target_bank": 0,
+        "target_cpu_address": 44994,
+        "target_body_offset": 44994,
+        "target_file_offset": 44998,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1312,
+        "target_bank": 0,
+        "target_cpu_address": 54898,
+        "target_body_offset": 54898,
+        "target_file_offset": 54902,
+        "inside_this_body": true,
+        "first_target_byte_hex": "ef",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1317,
+        "target_bank": 0,
+        "target_cpu_address": 36194,
+        "target_body_offset": 36194,
+        "target_file_offset": 36198,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1322,
+        "target_bank": 1,
+        "target_cpu_address": 61159,
+        "target_body_offset": 93778,
+        "target_file_offset": 93782,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7b",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1327,
+        "target_bank": 1,
+        "target_cpu_address": 59663,
+        "target_body_offset": 92282,
+        "target_file_offset": 92286,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1332,
+        "target_bank": 1,
+        "target_cpu_address": 51812,
+        "target_body_offset": 84431,
+        "target_file_offset": 84435,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1337,
+        "target_bank": 1,
+        "target_cpu_address": 61099,
+        "target_body_offset": 93718,
+        "target_file_offset": 93722,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1342,
+        "target_bank": 1,
+        "target_cpu_address": 60822,
+        "target_body_offset": 93441,
+        "target_file_offset": 93445,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1347,
+        "target_bank": 1,
+        "target_cpu_address": 61047,
+        "target_body_offset": 93666,
+        "target_file_offset": 93670,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1352,
+        "target_bank": 1,
+        "target_cpu_address": 50831,
+        "target_body_offset": 83450,
+        "target_file_offset": 83454,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1357,
+        "target_bank": 1,
+        "target_cpu_address": 60958,
+        "target_body_offset": 93577,
+        "target_file_offset": 93581,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7f",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1362,
+        "target_bank": 1,
+        "target_cpu_address": 56671,
+        "target_body_offset": 89290,
+        "target_file_offset": 89294,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1367,
+        "target_bank": 1,
+        "target_cpu_address": 59826,
+        "target_body_offset": 92445,
+        "target_file_offset": 92449,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1372,
+        "target_bank": 1,
+        "target_cpu_address": 59607,
+        "target_body_offset": 92226,
+        "target_file_offset": 92230,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1377,
+        "target_bank": 1,
+        "target_cpu_address": 60850,
+        "target_body_offset": 93469,
+        "target_file_offset": 93473,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1382,
+        "target_bank": 1,
+        "target_cpu_address": 57537,
+        "target_body_offset": 90156,
+        "target_file_offset": 90160,
+        "inside_this_body": true,
+        "first_target_byte_hex": "ef",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1387,
+        "target_bank": 1,
+        "target_cpu_address": 47377,
+        "target_body_offset": 79996,
+        "target_file_offset": 80000,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7b",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1392,
+        "target_bank": 1,
+        "target_cpu_address": 61192,
+        "target_body_offset": 93811,
+        "target_file_offset": 93815,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1397,
+        "target_bank": 0,
+        "target_cpu_address": 53864,
+        "target_body_offset": 53864,
+        "target_file_offset": 53868,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1402,
+        "target_bank": 0,
+        "target_cpu_address": 57717,
+        "target_body_offset": 57717,
+        "target_file_offset": 57721,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1407,
+        "target_bank": 0,
+        "target_cpu_address": 49172,
+        "target_body_offset": 49172,
+        "target_file_offset": 49176,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1412,
+        "target_bank": 0,
+        "target_cpu_address": 57474,
+        "target_body_offset": 57474,
+        "target_file_offset": 57478,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1417,
+        "target_bank": 0,
+        "target_cpu_address": 58511,
+        "target_body_offset": 58511,
+        "target_file_offset": 58515,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7b",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1422,
+        "target_bank": 0,
+        "target_cpu_address": 49995,
+        "target_body_offset": 49995,
+        "target_file_offset": 49999,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7b",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1427,
+        "target_bank": 0,
+        "target_cpu_address": 53459,
+        "target_body_offset": 53459,
+        "target_file_offset": 53463,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1432,
+        "target_bank": 0,
+        "target_cpu_address": 58985,
+        "target_body_offset": 58985,
+        "target_file_offset": 58989,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1437,
+        "target_bank": 0,
+        "target_cpu_address": 53541,
+        "target_body_offset": 53541,
+        "target_file_offset": 53545,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1442,
+        "target_bank": 0,
+        "target_cpu_address": 58539,
+        "target_body_offset": 58539,
+        "target_file_offset": 58543,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7b",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1447,
+        "target_bank": 0,
+        "target_cpu_address": 54615,
+        "target_body_offset": 54615,
+        "target_file_offset": 54619,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7b",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1452,
+        "target_bank": 0,
+        "target_cpu_address": 50107,
+        "target_body_offset": 50107,
+        "target_file_offset": 50111,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1457,
+        "target_bank": 0,
+        "target_cpu_address": 59158,
+        "target_body_offset": 59158,
+        "target_file_offset": 59162,
+        "inside_this_body": true,
+        "first_target_byte_hex": "79",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1462,
+        "target_bank": 0,
+        "target_cpu_address": 59324,
+        "target_body_offset": 59324,
+        "target_file_offset": 59328,
+        "inside_this_body": true,
+        "first_target_byte_hex": "79",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1467,
+        "target_bank": 0,
+        "target_cpu_address": 49294,
+        "target_body_offset": 49294,
+        "target_file_offset": 49298,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1472,
+        "target_bank": 0,
+        "target_cpu_address": 45205,
+        "target_body_offset": 45205,
+        "target_file_offset": 45209,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7b",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1477,
+        "target_bank": 0,
+        "target_cpu_address": 57516,
+        "target_body_offset": 57516,
+        "target_file_offset": 57520,
+        "inside_this_body": true,
+        "first_target_byte_hex": "ad",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1482,
+        "target_bank": 0,
+        "target_cpu_address": 57905,
+        "target_body_offset": 57905,
+        "target_file_offset": 57909,
+        "inside_this_body": true,
+        "first_target_byte_hex": "ad",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1487,
+        "target_bank": 0,
+        "target_cpu_address": 56053,
+        "target_body_offset": 56053,
+        "target_file_offset": 56057,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1492,
+        "target_bank": 1,
+        "target_cpu_address": 40350,
+        "target_body_offset": 72969,
+        "target_file_offset": 72973,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1497,
+        "target_bank": 1,
+        "target_cpu_address": 54813,
+        "target_body_offset": 87432,
+        "target_file_offset": 87436,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1502,
+        "target_bank": 1,
+        "target_cpu_address": 56469,
+        "target_body_offset": 89088,
+        "target_file_offset": 89092,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7b",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1507,
+        "target_bank": 1,
+        "target_cpu_address": 52374,
+        "target_body_offset": 84993,
+        "target_file_offset": 84997,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1512,
+        "target_bank": 1,
+        "target_cpu_address": 48830,
+        "target_body_offset": 81449,
+        "target_file_offset": 81453,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1517,
+        "target_bank": 1,
+        "target_cpu_address": 61065,
+        "target_body_offset": 93684,
+        "target_file_offset": 93688,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7f",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1522,
+        "target_bank": 1,
+        "target_cpu_address": 45306,
+        "target_body_offset": 77925,
+        "target_file_offset": 77929,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7b",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1527,
+        "target_bank": 1,
+        "target_cpu_address": 47981,
+        "target_body_offset": 80600,
+        "target_file_offset": 80604,
+        "inside_this_body": true,
+        "first_target_byte_hex": "7b",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1532,
+        "target_bank": 1,
+        "target_cpu_address": 60666,
+        "target_body_offset": 93285,
+        "target_file_offset": 93289,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1537,
+        "target_bank": 1,
+        "target_cpu_address": 41076,
+        "target_body_offset": 73695,
+        "target_file_offset": 73699,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1542,
+        "target_bank": 1,
+        "target_cpu_address": 52000,
+        "target_body_offset": 84619,
+        "target_file_offset": 84623,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1547,
+        "target_bank": 1,
+        "target_cpu_address": 58803,
+        "target_body_offset": 91422,
+        "target_file_offset": 91426,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1552,
+        "target_bank": 1,
+        "target_cpu_address": 59548,
+        "target_body_offset": 92167,
+        "target_file_offset": 92171,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1557,
+        "target_bank": 1,
+        "target_cpu_address": 61126,
+        "target_body_offset": 93745,
+        "target_file_offset": 93749,
+        "inside_this_body": true,
+        "first_target_byte_hex": "79",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1562,
+        "target_bank": 1,
+        "target_cpu_address": 51227,
+        "target_body_offset": 83846,
+        "target_file_offset": 83850,
+        "inside_this_body": true,
+        "first_target_byte_hex": "e4",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1567,
+        "target_bank": 1,
+        "target_cpu_address": 60120,
+        "target_body_offset": 92739,
+        "target_file_offset": 92743,
+        "inside_this_body": true,
+        "first_target_byte_hex": "12",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1572,
+        "target_bank": 1,
+        "target_cpu_address": 61149,
+        "target_body_offset": 93768,
+        "target_file_offset": 93772,
+        "inside_this_body": true,
+        "first_target_byte_hex": "90",
+        "first_target_byte_nonzero": true
+      },
+      {
+        "stub_cpu_address": 1577,
+        "target_bank": 1,
+        "target_cpu_address": 61232,
+        "target_body_offset": 93851,
+        "target_file_offset": 93855,
+        "inside_this_body": true,
+        "first_target_byte_hex": "22",
+        "first_target_byte_nonzero": true
+      }
+    ],
+    "scope": "Checks only the explicit contiguous bank-thunk table. It does not prove closure of every indirect transfer, absence of ROM calls, or compatibility with a physical board."
+  },
+  "archive": {
+    "path": "outputs/pdx-firmware-research-2026-12-08/ADT_UT3G_ASM246xMPTool.zip",
+    "size_bytes": 5984937,
+    "sha256": "4691d066a508a80958b9f58a05683234608192e9a96c4aa4940aa7fdef682bab",
+    "nested_archives": [
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip"
+        ],
+        "sha256": "d50e6d0e92bb0f20489816bf0e7b72443948f86e117ca24517e51fd0b44074b9",
+        "size_bytes": 2437456
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/20260415_ASM246xMPTool_v1.0.5.4.zip",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/20260415_ASM246xMPTool_v1.0.5.4.zip"
+        ],
+        "sha256": "d96f40eebd5fa516623f0b6c7013767fc3732a1278a989a7b83bbf56483ae465",
+        "size_bytes": 2666622
+      }
+    ],
+    "firmware_members": [
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip!/20240223_ASM246xMPTool_v1.0.4.4/AS_USB4_240129_00_00_00  PDX.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip",
+          "20240223_ASM246xMPTool_v1.0.4.4/AS_USB4_240129_00_00_00  PDX.bin"
+        ],
+        "filename": "AS_USB4_240129_00_00_00  PDX.bin",
+        "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip!/20240223_ASM246xMPTool_v1.0.4.4/AS_USB4_240129_85_00_00  pd.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip",
+          "20240223_ASM246xMPTool_v1.0.4.4/AS_USB4_240129_85_00_00  pd.bin"
+        ],
+        "filename": "AS_USB4_240129_85_00_00  pd.bin",
+        "sha256": "fcc8117ccadb8a98ef51edb13a2b8ccd2d2d2402e781fe7638f5c04827c8f781",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_230525_85_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_230525_85_00_00.bin"
+        ],
+        "filename": "AS_USB4_230525_85_00_00.bin",
+        "sha256": "deabdca88042d337995731ff53c9c4b91aad101d60a1b0fcb052222582f5b3db",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_231005_85_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_231005_85_00_00.bin"
+        ],
+        "filename": "AS_USB4_231005_85_00_00.bin",
+        "sha256": "b3515c638eb198b89c9ffa21ab04e3d7bdf922931264b8bb2418f571f6403f41",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_231204_00_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_231204_00_00_00.bin"
+        ],
+        "filename": "AS_USB4_231204_00_00_00.bin",
+        "sha256": "efe7638bcb7ff0b1657dcb8e67f30b3bb0799f3ecca3df87ebdc3884a13b75d4",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240129_00_00_00  PDX.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_240129_00_00_00  PDX.bin"
+        ],
+        "filename": "AS_USB4_240129_00_00_00  PDX.bin",
+        "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240129_85_00_00  pd.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_240129_85_00_00  pd.bin"
+        ],
+        "filename": "AS_USB4_240129_85_00_00  pd.bin",
+        "sha256": "fcc8117ccadb8a98ef51edb13a2b8ccd2d2d2402e781fe7638f5c04827c8f781",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240229_00_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_240229_00_00_00.bin"
+        ],
+        "filename": "AS_USB4_240229_00_00_00.bin",
+        "sha256": "34e1ef95679eaba82d7b6fe6d20871d9eaa65c73d7e68bd890ff4e58caff09ca",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240417_00_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_240417_00_00_00.bin"
+        ],
+        "filename": "AS_USB4_240417_00_00_00.bin",
+        "sha256": "b78be1ef82510e6546cfd900f1e1e6874be50e067909991106d0147d1036779a",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240417_85_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_240417_85_00_00.bin"
+        ],
+        "filename": "AS_USB4_240417_85_00_00.bin",
+        "sha256": "0acfd7e0b6e3a5dec5abcf4af4ac03817dd463b7800ed4cf1f7c8a0778ab7b8b",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240703_00_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_240703_00_00_00.bin"
+        ],
+        "filename": "AS_USB4_240703_00_00_00.bin",
+        "sha256": "a442150b6fb956dae23f5943a71f6a7e64b348eff835062e7feb1299a9a86b73",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_240703_85_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_240703_85_00_00.bin"
+        ],
+        "filename": "AS_USB4_240703_85_00_00.bin",
+        "sha256": "f2164b7be62d264e7b6ce16450236b428b276d528af3d65ef3ad2139d992d52c",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_241129_00_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_241129_00_00_00.bin"
+        ],
+        "filename": "AS_USB4_241129_00_00_00.bin",
+        "sha256": "961c2a2ae6a5284178917a5b54742fbb40e4ec710cd013e58400c8f3288308a3",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_250123_85_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_250123_85_00_00.bin"
+        ],
+        "filename": "AS_USB4_250123_85_00_00.bin",
+        "sha256": "94ec563343a97ca1118dde785e9b3f12290978ff6ee06ce82c92b5cc568dee05",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_250417_00_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_250417_00_00_00.bin"
+        ],
+        "filename": "AS_USB4_250417_00_00_00.bin",
+        "sha256": "e8c83df4aa92963363fad467681a2247581f1144117824caff1b788d96838aa0",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_250417_85_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_250417_85_00_00.bin"
+        ],
+        "filename": "AS_USB4_250417_85_00_00.bin",
+        "sha256": "ff853050d1fc95162ac651dabc2725b0cc4ba72b7aad2bdcc5dd4cc5f114dadb",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_250717_00_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_250717_00_00_00.bin"
+        ],
+        "filename": "AS_USB4_250717_00_00_00.bin",
+        "sha256": "c2d41a663ad0f85579b4ea31ba33725ea1408ecde3ee7fa6a18df3c8d8147c7c",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_250717_85_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_250717_85_00_00.bin"
+        ],
+        "filename": "AS_USB4_250717_85_00_00.bin",
+        "sha256": "ab37d77f61c6f7d288d6f924f31c8dc5b106c58997493f3c7b1bb1162c5ac405",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_251209_00_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_251209_00_00_00.bin"
+        ],
+        "filename": "AS_USB4_251209_00_00_00.bin",
+        "sha256": "25cc38014b7921309771ed2986c392ba2779c36aa7150a1add4ffd4c9982078b",
+        "size_bytes": 98016
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/AS_USB4_260410_00_00_00.bin",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/AS_USB4_260410_00_00_00.bin"
+        ],
+        "filename": "AS_USB4_260410_00_00_00.bin",
+        "sha256": "43e772c54d79c41baf64303e3f246733535aec8b637023a0ff017b5823420469",
+        "size_bytes": 98016
+      }
+    ],
+    "ini_files": [
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip!/20240223_ASM246xMPTool_v1.0.4.4/as_mp_Toolv0.6.ini",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip",
+          "20240223_ASM246xMPTool_v1.0.4.4/as_mp_Toolv0.6.ini"
+        ],
+        "sha256": "565443b59864bffde4526a35556d0c66dfa03d94bf31b0633f242010dcd9a59d",
+        "encoding": "gb18030",
+        "usb_fw": {
+          "fw_enable": "1",
+          "fw_binary_name": "C:\\Users\\21685\\Desktop\\UT3G问题解决资料\\20230831_ASM246xMPTool_v1.0.3.0\\AS_USB4_230525_85_00_00.bin",
+          "fw_reload": "0",
+          "rescan_after_relink": "0",
+          "ext_fw_enable": "0",
+          "pd_fw_enable": "0",
+          "mcu_fw_enable": "0",
+          "pd_binary_name": "D:\\hello.bin",
+          "mcu_binary_name": ""
+        },
+        "image_slot_selection": {
+          "image0": "1",
+          "image1": "0"
+        },
+        "main_firmware_enabled": true,
+        "extension_firmware_enabled": false,
+        "pd_firmware_enabled": false,
+        "mcu_firmware_enabled": false
+      },
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/20260415_ASM246xMPTool_v1.0.5.4.zip!/20260415_ASM246xMPTool_v1.0.5.4/as_mp_Toolv0.6.ini",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/20260415_ASM246xMPTool_v1.0.5.4.zip",
+          "20260415_ASM246xMPTool_v1.0.5.4/as_mp_Toolv0.6.ini"
+        ],
+        "sha256": "cbe6497dba693fb3a4d5a373be549895ff82e3d41f04de4d5e9e27b34f6a688f",
+        "encoding": "utf-8-sig",
+        "usb_fw": {
+          "fw_enable": "1",
+          "fw_binary_name": "AS_USB4_250123_85_00_00.bin",
+          "fw_reload": "0",
+          "rescan_after_relink": "0",
+          "ext_fw_enable": "0",
+          "pd_fw_enable": "0",
+          "mcu_fw_enable": "0",
+          "pd_binary_name": "",
+          "mcu_binary_name": ""
+        },
+        "image_slot_selection": {
+          "image0": "1",
+          "image1": "0"
+        },
+        "main_firmware_enabled": true,
+        "extension_firmware_enabled": false,
+        "pd_firmware_enabled": false,
+        "mcu_firmware_enabled": false
+      }
+    ],
+    "firmware_path_history": [
+      {
+        "member_path": "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip!/20240223_ASM246xMPTool_v1.0.4.4/BrowsedBINPath.txt",
+        "member_path_parts": [
+          "ADT_UT3G_ASM246xMPTool/20240223_ASM246xMPTool_v1.0.4.4.zip",
+          "20240223_ASM246xMPTool_v1.0.4.4/BrowsedBINPath.txt"
+        ],
+        "sha256": "03ed8d43ba6667190bdd898c7fcdd6e5d2fecb7367a2e14461bfa099651d328f",
+        "encoding": "gb18030",
+        "lines": [
+          "C:\\Users\\21685\\Desktop\\UT3G问题解决资料\\20230831_ASM246xMPTool_v1.0.3.0\\AS_USB4_230525_85_00_00.bin",
+          "C:\\Users\\21685\\Desktop\\UT3G问题解决资料\\20240223_ASM246xMPTool_v1.0.4.4\\AS_USB4_240129_85_00_00  pd.bin"
+        ],
+        "interpretation": "Saved file-picker history; it does not establish a dependency."
+      }
+    ],
+    "execution": "No executable was run. ZIP members were read in memory only.",
+    "provenance_sha256": "4691d066a508a80958b9f58a05683234608192e9a96c4aa4940aa7fdef682bab",
+    "matches_provenance": true
+  },
+  "interpretation": [
+    "No exact archived filename or .bin marker was found in the checked binary encodings.",
+    "All explicit PDX bank-thunk targets resolve to nonzero first bytes within that same body.",
+    "The saved tool settings select one main firmware file and disable extra firmware options.",
+    "When the recorded negative scans, locality checks, and single-file settings pass, they support treating these files as alternative update images, rather than linked code modules.",
+    "The package contains separate same-date files explicitly named PDX and pd; those labels alone do not establish chip compatibility of later unsuffixed files."
+  ],
+  "limits": [
+    "Absence of filename strings does not rule out links encoded through addresses, indices, or another protocol.",
+    "The thunk check covers a known table, not every indirect call or every hardware execution path.",
+    "Boot ROM, board configuration, peripherals, and other external state may remain runtime dependencies.",
+    "Saved INI settings and file-picker history describe packaged defaults; they do not prove every possible updater behavior.",
+    "The pd_fw_enable setting is recorded literally; this check does not equate its meaning with the pd suffix on a main firmware filename."
+  ]
+}

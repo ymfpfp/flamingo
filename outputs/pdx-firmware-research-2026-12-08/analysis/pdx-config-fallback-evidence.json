@@ -1,0 +1,96 @@
+{
+  "purpose": "Bounded static configuration-dependency evidence. No hardware access or writes.",
+  "source_image": "/Users/jc/Programming/flamingo/outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "source_image_sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "body_file": "/Users/jc/Programming/flamingo/outputs/pdx-firmware-research-2026-12-08/analysis/AS_USB4_240129_00_00_00  PDX/code-body.bin",
+  "body_sha256": "696520d9b8145d7589a947657f6a1437c83e153310296e8f976c0fa2e8b6b73e",
+  "address_convention": "Listed CPU addresses match linear body offsets in the bank0 windows used here; no bank1 windows are used.",
+  "instruction_windows": [
+    {
+      "name": "fallback_defaults",
+      "start_hex": "0x928d",
+      "end_exclusive_hex": "0x92bf",
+      "bytes_hex": "e4 90 02 13 f0 90 0b 2f 04 f0 90 0b 28 f0 a3 f0 90 0b 35 f0 90 0b 2a f0 a3 f0 a3 f0 a3 f0 a3 74 0f f0 90 0b 33 74 03 f0 a3 f0 90 0b 30 f0 a3 f0 a3 f0",
+      "interpretation": "Initializes parser defaults; among these, XDATA 0B2D receives 1."
+    },
+    {
+      "name": "primary_and_alternate_read_setup",
+      "start_hex": "0xda7e",
+      "end_exclusive_hex": "0xdaba",
+      "bytes_hex": "90 02 13 e0 fe 70 04 f5 4d 80 0c ee b4 01 05 75 4d 80 80 03 7f 00 22 ef d3 94 02 40 08 e4 25 4d 12 b8 2e 80 07 af 4d 7e 00 e4 fc fd 12 b7 c4 74 80 f0 7d 03 7f 03 12 bd 0b 7f 01 22",
+      "interpretation": "Builds a 128-byte READ03 request. 0213 selects base0 or80; selector>=3 adds20000."
+    },
+    {
+      "name": "read_forwarder",
+      "start_hex": "0xe888",
+      "end_exclusive_hex": "0xe88c",
+      "bytes_hex": "12 da 7e 22",
+      "interpretation": "LCALL DA7E; RET."
+    },
+    {
+      "name": "marker_requirement",
+      "start_hex": "0x92da",
+      "end_exclusive_hex": "0x92e5",
+      "bytes_hex": "90 70 7e e0 64 5a 60 03 02 94 84",
+      "interpretation": "Requires buffer707E==5A; failure jumps to the next attempt."
+    },
+    {
+      "name": "checksum_requirement",
+      "start_hex": "0x92e5",
+      "end_exclusive_hex": "0x9303",
+      "bytes_hex": "ff 7e 04 e4 2e f5 82 e4 34 70 f5 83 e0 2f ff 0e ee b4 7f ef 90 70 7f e0 6f 60 03 02 94 84",
+      "interpretation": "Requires buffer707F==sum(buffer7004..707E) modulo256."
+    },
+    {
+      "name": "flag_extraction",
+      "start_hex": "0x9436",
+      "end_exclusive_hex": "0x9444",
+      "bytes_hex": "90 70 7d e0 c4 13 13 13 54 01 90 0b 2d f0",
+      "interpretation": "Extracts buffer707D bit7 into XDATA0B2D, reached only after valid marker/checksum."
+    },
+    {
+      "name": "valid_parse_exit",
+      "start_hex": "0x9482",
+      "end_exclusive_hex": "0x9484",
+      "bytes_hex": "80 09",
+      "interpretation": "SJMP +9 targets948D after a successful parse."
+    },
+    {
+      "name": "attempt_limit_exit",
+      "start_hex": "0x92c4",
+      "end_exclusive_hex": "0x92d1",
+      "bytes_hex": "90 0a b3 e0 ff c3 94 06 40 03 02 94 8d",
+      "interpretation": "Selector>=6 takes LJMP948D; otherwise attempts another read."
+    },
+    {
+      "name": "shared_exit_override",
+      "start_hex": "0x948d",
+      "end_exclusive_hex": "0x949a",
+      "bytes_hex": "90 0b 30 e0 44 01 f0 90 0b 2d 74 01 f0",
+      "interpretation": "Shared exit sets XDATA0B30 bit0 and unconditionally writes1 toXDATA0B2D."
+    }
+  ],
+  "conclusions": [
+    "An all-FF configuration fails the5A marker requirement, so the707D bit7 parse is skipped.",
+    "The shared exit writes0B2D=1 after either successful parsing or exhausting invalid candidates. Final0B2D=1 cannot be attributed specifically to an all-FF configuration.",
+    "This config-loader analysis alone does not establish whether HDDPC is eventually enabled by other code paths.",
+    "The latest vendor INI/manual has no named HDDPC enable/polarity field.",
+    "hdd_standby=0 is documented as an internal-test field; no mapping to HDDPC is established.",
+    "USB4_U4Mode and PCIE_Scan exist as MPTool settings, but their relation to HDDPC and their binary configuration offsets remain unverified.",
+    "MPTool documentation says firmware updating also updates configuration. Direct upload of only the wrapped code does not apply the INI settings."
+  ],
+  "vendor_sources": {
+    "ini": "/Users/jc/Programming/flamingo/outputs/pdx-firmware-research-2026-12-08/documents/20260415_ASM246xMPTool_v1.0.5.4__as_mp_Toolv0.6.ini",
+    "manual": "/Users/jc/Programming/flamingo/outputs/pdx-firmware-research-2026-12-08/documents/20260415_ASM246xMPTool_v1.0.5.4__ASM2464PD_MPTool_UserManual.pdf",
+    "manual_pdf_pages": {
+      "firmware_and_config_update": 8,
+      "internal_hdd_standby_field": 16,
+      "usb4_mode_and_pcie_scan_fields": 17
+    }
+  },
+  "primary_project_reference": {
+    "url": "https://github.com/tinygrad/asm2464pd-firmware/blob/aa25d2027e7efcf21ce579ccabc685db26575002/flash.py",
+    "evidence": "Writes two independent configuration tables with vendor commandE1 before writing code sections withE3.",
+    "limitation": "Targets ASM2464PD; it does not establish the PDX configuration field mapping or erased-config runtime behavior."
+  }
+}

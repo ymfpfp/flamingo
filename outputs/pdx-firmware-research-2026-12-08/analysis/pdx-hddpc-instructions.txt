@@ -1,0 +1,361 @@
+
+startup_vector
+body[0x00000:0x00003] file[0x00004:0x00007] bank0
+Reset vector LJMP43E1.
+body00000 file00004 CPU0000 02 43 e1  ljmp  $43E1
+
+bank0_dispatch
+body[0x00300:0x00311] file[0x00304:0x00315] bank0
+Writes SFR96=00, then RET enters target fromDPTR onstack.
+body00300 file00304 CPU0300 c0 08     push  direct
+body00302 file00306 CPU0302 74 03     mov   A,#data
+body00304 file00308 CPU0304 c0 e0     push  direct
+body00306 file0030A CPU0306 c0 82     push  direct
+body00308 file0030C CPU0308 c0 83     push  direct
+body0030A file0030E CPU030A 75 08 0a  mov   direct,#data
+body0030D file00311 CPU030D 75 96 00  mov   direct,#data
+body00310 file00314 CPU0310 22        ret   
+
+enable_bank_stub
+body[0x004da:0x004df] file[0x004de:0x004e3] bank0
+DPTR=E725 then AJMP0300.
+body004DA file004DE CPU04DA 90 e7 25  mov   $E725
+body004DD file004E1 CPU04DD 61 00     ajmp  addr11
+
+startup_after_c_runtime
+body[0x043e1:0x043f3] file[0x043e5:0x043f7] bank0
+Cstartup eventuallyjumps1FE7 at43F0.
+body043E1 file043E5 CPU43E1 78 ff     mov   R0,#data
+body043E3 file043E7 CPU43E3 e4        clr   A
+body043E4 file043E8 CPU43E4 f6        mov   @R0,A
+body043E5 file043E9 CPU43E5 d8 fd     djnz  R0,rel -> $43E4
+body043E7 file043EB CPU43E7 75 81 72  mov   direct,#data
+body043EA file043EE CPU43EA 12 03 0a  lcall $030A
+body043ED file043F1 CPU43ED 02 44 19  ljmp  $4419
+body043F0 file043F4 CPU43F0 02 1f e7  ljmp  $1FE7
+
+main_initialization_and_clear
+body[0x01fe7:0x01ffb] file[0x01feb:0x01fff] bank0
+Main unconditionallycalls5196 at1FF2.
+body01FE7 file01FEB CPU1FE7 e4        clr   A
+body01FE8 file01FEC CPU1FE8 90 0a 89  mov   $0A89
+body01FEB file01FEF CPU1FEB f0        movx  @DPTR,A
+body01FEC file01FF0 CPU1FEC 12 52 56  lcall $5256
+body01FEF file01FF3 CPU1FEF 12 04 cb  lcall $04CB
+body01FF2 file01FF6 CPU1FF2 12 51 96  lcall $5196
+body01FF5 file01FF9 CPU1FF5 12 04 ad  lcall $04AD
+body01FF8 file01FFC CPU1FF8 12 4b 7e  lcall $4B7E
+
+gpio_initial_clear
+body[0x05196:0x051d0] file[0x0519a:0x051d4] bank0
+519F..51A5 clearsC656bit5; neighboringC65Bsetupalsooccurs.
+body05196 file0519A CPU5196 90 c6 5b  mov   $C65B
+body05199 file0519D CPU5199 e0        movx  A,@DPTR
+body0519A file0519E CPU519A 54 f7     anl   A,#data
+body0519C file051A0 CPU519C 44 08     orl   A,#data
+body0519E file051A2 CPU519E f0        movx  @DPTR,A
+body0519F file051A3 CPU519F 90 c6 56  mov   $C656
+body051A2 file051A6 CPU51A2 e0        movx  A,@DPTR
+body051A3 file051A7 CPU51A3 54 df     anl   A,#data
+body051A5 file051A9 CPU51A5 f0        movx  @DPTR,A
+body051A6 file051AA CPU51A6 90 c6 5b  mov   $C65B
+body051A9 file051AD CPU51A9 e0        movx  A,@DPTR
+body051AA file051AE CPU51AA 54 df     anl   A,#data
+body051AC file051B0 CPU51AC 44 20     orl   A,#data
+body051AE file051B2 CPU51AE f0        movx  @DPTR,A
+body051AF file051B3 CPU51AF 90 c6 2d  mov   $C62D
+body051B2 file051B6 CPU51B2 e0        movx  A,@DPTR
+body051B3 file051B7 CPU51B3 54 e0     anl   A,#data
+body051B5 file051B9 CPU51B5 44 07     orl   A,#data
+body051B7 file051BB CPU51B7 f0        movx  @DPTR,A
+body051B8 file051BC CPU51B8 90 c6 57  mov   $C657
+body051BB file051BF CPU51BB e0        movx  A,@DPTR
+body051BC file051C0 CPU51BC 54 fb     anl   A,#data
+body051BE file051C2 CPU51BE f0        movx  @DPTR,A
+body051BF file051C3 CPU51BF 90 c6 5c  mov   $C65C
+body051C2 file051C6 CPU51C2 e0        movx  A,@DPTR
+body051C3 file051C7 CPU51C3 54 fb     anl   A,#data
+body051C5 file051C9 CPU51C5 44 04     orl   A,#data
+body051C7 file051CB CPU51C7 f0        movx  @DPTR,A
+body051C8 file051CC CPU51C8 90 c6 32  mov   $C632
+body051CB file051CF CPU51CB e0        movx  A,@DPTR
+body051CC file051D0 CPU51CC 54 e0     anl   A,#data
+body051CE file051D2 CPU51CE f0        movx  @DPTR,A
+body051CF file051D3 CPU51CF 22        ret   
+
+main_conditional_enable
+body[0x02032:0x0206d] file[0x02036:0x02071] bank0
+Calls04DA when0B27!=0,0A89==0,0B2D==0,0A2A==4; assigns0A89=1 beforecall.
+body02032 file02036 CPU2032 c2 af     clr   bit
+body02034 file02038 CPU2034 90 0b 27  mov   $0B27
+body02037 file0203B CPU2037 e0        movx  A,@DPTR
+body02038 file0203C CPU2038 70 03     jnz   rel -> $203D
+body0203A file0203E CPU203A 02 20 c5  ljmp  $20C5
+body0203D file02041 CPU203D 90 0a 89  mov   $0A89
+body02040 file02044 CPU2040 e0        movx  A,@DPTR
+body02041 file02045 CPU2041 70 2a     jnz   rel -> $206D
+body02043 file02047 CPU2043 90 0b 2d  mov   $0B2D
+body02046 file0204A CPU2046 e0        movx  A,@DPTR
+body02047 file0204B CPU2047 70 08     jnz   rel -> $2051
+body02049 file0204D CPU2049 90 0a 2a  mov   $0A2A
+body0204C file02050 CPU204C e0        movx  A,@DPTR
+body0204D file02051 CPU204D 64 04     xrl   A,#data
+body0204F file02053 CPU204F 60 08     jz    rel -> $2059
+body02051 file02055 CPU2051 90 0a 89  mov   $0A89
+body02054 file02058 CPU2054 74 02     mov   A,#data
+body02056 file0205A CPU2056 f0        movx  @DPTR,A
+body02057 file0205B CPU2057 80 14     sjmp  rel -> $206D
+body02059 file0205D CPU2059 90 0a 89  mov   $0A89
+body0205C file02060 CPU205C 74 01     mov   A,#data
+body0205E file02062 CPU205E f0        movx  @DPTR,A
+body0205F file02063 CPU205F e4        clr   A
+body02060 file02064 CPU2060 90 0b 8a  mov   $0B8A
+body02063 file02067 CPU2063 f0        movx  @DPTR,A
+body02064 file02068 CPU2064 90 00 02  mov   $0002
+body02067 file0206B CPU2067 74 ff     mov   A,#data
+body02069 file0206D CPU2069 f0        movx  @DPTR,A
+body0206A file0206E CPU206A 12 04 da  lcall $04DA
+
+enable_wrapper
+body[0x0e725:0x0e736] file[0x0e729:0x0e73a] bank0
+Zeros0866/0867/0B80, callsE02E thenjumpsC76F.
+body0E725 file0E729 CPUE725 e4        clr   A
+body0E726 file0E72A CPUE726 90 08 66  mov   $0866
+body0E729 file0E72D CPUE729 f0        movx  @DPTR,A
+body0E72A file0E72E CPUE72A a3        inc   DPTR
+body0E72B file0E72F CPUE72B f0        movx  @DPTR,A
+body0E72C file0E730 CPUE72C 90 0b 80  mov   $0B80
+body0E72F file0E733 CPUE72F f0        movx  @DPTR,A
+body0E730 file0E734 CPUE730 12 e0 2e  lcall $E02E
+body0E733 file0E737 CPUE733 02 c7 6f  ljmp  $C76F
+
+enable_register_operation
+body[0x0e02e:0x0e058] file[0x0e032:0x0e05c] bank0
+IfC656.5is0,sets09A4=1 andcallsBCB7 withDPTR=C656; thenC65Bsamehelper.
+body0E02E file0E032 CPUE02E 90 c6 56  mov   $C656
+body0E031 file0E035 CPUE031 e0        movx  A,@DPTR
+body0E032 file0E036 CPUE032 20 e5 12  jb    bit,rel -> $E047
+body0E035 file0E039 CPUE035 90 09 a4  mov   $09A4
+body0E038 file0E03C CPUE038 74 01     mov   A,#data
+body0E03A file0E03E CPUE03A f0        movx  @DPTR,A
+body0E03B file0E03F CPUE03B 90 c6 56  mov   $C656
+body0E03E file0E042 CPUE03E 12 bc b7  lcall $BCB7
+body0E041 file0E045 CPUE041 90 c6 5b  mov   $C65B
+body0E044 file0E048 CPUE044 12 bc b7  lcall $BCB7
+body0E047 file0E04B CPUE047 90 c6 57  mov   $C657
+body0E04A file0E04E CPUE04A e0        movx  A,@DPTR
+body0E04B file0E04F CPUE04B 20 e2 09  jb    bit,rel -> $E057
+body0E04E file0E052 CPUE04E 12 bc be  lcall $BCBE
+body0E051 file0E055 CPUE051 90 c6 5c  mov   $C65C
+body0E054 file0E058 CPUE054 12 bc be  lcall $BCBE
+body0E057 file0E05B CPUE057 22        ret   
+
+set_bit5_helper
+body[0x0bcb7:0x0bcbe] file[0x0bcbb:0x0bcc2] bank0
+Readmodifywrite: (old&DF)|20. This explicitlysetsbit5.
+body0BCB7 file0BCBB CPUBCB7 e0        movx  A,@DPTR
+body0BCB8 file0BCBC CPUBCB8 54 df     anl   A,#data
+body0BCBA file0BCBE CPUBCBA 44 20     orl   A,#data
+body0BCBC file0BCC0 CPUBCBC f0        movx  @DPTR,A
+body0BCBD file0BCC1 CPUBCBD 22        ret   
+
+disable_register_operation
+body[0x0e4fb:0x0e515] file[0x0e4ff:0x0e519] bank0
+Readmodifywrite:C656&DF, clearsC657bit2, callsothercleanup.
+body0E4FB file0E4FF CPUE4FB 90 c6 56  mov   $C656
+body0E4FE file0E502 CPUE4FE e0        movx  A,@DPTR
+body0E4FF file0E503 CPUE4FF 54 df     anl   A,#data
+body0E501 file0E505 CPUE501 f0        movx  @DPTR,A
+body0E502 file0E506 CPUE502 a3        inc   DPTR
+body0E503 file0E507 CPUE503 e0        movx  A,@DPTR
+body0E504 file0E508 CPUE504 54 fb     anl   A,#data
+body0E506 file0E50A CPUE506 f0        movx  @DPTR,A
+body0E507 file0E50B CPUE507 7f 0f     mov   R7,#data
+body0E509 file0E50D CPUE509 12 e4 c7  lcall $E4C7
+body0E50C file0E510 CPUE50C 90 09 a4  mov   $09A4
+body0E50F file0E513 CPUE50F 74 01     mov   A,#data
+body0E511 file0E515 CPUE511 f0        movx  @DPTR,A
+body0E512 file0E516 CPUE512 02 c7 6f  ljmp  $C76F
+
+conditional_reenable_when_bit5_clear
+body[0x0474b:0x04761] file[0x0474f:0x04765] bank0
+If0B8C!=0returns;otherwiseifC656.5==0calls04DA.
+body0474B file0474F CPU474B 90 0b 8c  mov   $0B8C
+body0474E file04752 CPU474E e0        movx  A,@DPTR
+body0474F file04753 CPU474F 60 03     jz    rel -> $4754
+body04751 file04755 CPU4751 7f 01     mov   R7,#data
+body04753 file04757 CPU4753 22        ret   
+body04754 file04758 CPU4754 90 c6 56  mov   $C656
+body04757 file0475B CPU4757 e0        movx  A,@DPTR
+body04758 file0475C CPU4758 20 e5 06  jb    bit,rel -> $4761
+body0475B file0475F CPU475B 12 04 da  lcall $04DA
+body0475E file04762 CPU475E 7f 01     mov   R7,#data
+body04760 file04764 CPU4760 22        ret   
+
+recovery_counter_power_cycle
+body[0x08fff:0x09039] file[0x09003:0x0903d] bank0
+0B8CeventcallsE4FB(clear);when0B8Bnonzero and0B8Acounter15callsE725(set). Counterisnottimeunitvalidated.
+body08FFF file09003 CPU8FFF 90 0b 8a  mov   $0B8A
+body09002 file09006 CPU9002 e0        movx  A,@DPTR
+body09003 file09007 CPU9003 04        inc   A
+body09004 file09008 CPU9004 f0        movx  @DPTR,A
+body09005 file09009 CPU9005 90 0b 8c  mov   $0B8C
+body09008 file0900C CPU9008 e0        movx  A,@DPTR
+body09009 file0900D CPU9009 60 0a     jz    rel -> $9015
+body0900B file0900F CPU900B e4        clr   A
+body0900C file09010 CPU900C f0        movx  @DPTR,A
+body0900D file09011 CPU900D 90 0b 8b  mov   $0B8B
+body09010 file09014 CPU9010 04        inc   A
+body09011 file09015 CPU9011 f0        movx  @DPTR,A
+body09012 file09016 CPU9012 12 e4 fb  lcall $E4FB
+body09015 file09019 CPU9015 90 0b 8b  mov   $0B8B
+body09018 file0901C CPU9018 e0        movx  A,@DPTR
+body09019 file0901D CPU9019 60 1e     jz    rel -> $9039
+body0901B file0901F CPU901B 90 0b 8a  mov   $0B8A
+body0901E file09022 CPU901E e0        movx  A,@DPTR
+body0901F file09023 CPU901F b4 15 06  cjne  A,#data,rel -> $9028
+body09022 file09026 CPU9022 12 e7 25  lcall $E725
+body09025 file09029 CPU9025 7f 00     mov   R7,#data
+body09027 file0902B CPU9027 22        ret   
+body09028 file0902C CPU9028 90 0b 8a  mov   $0B8A
+body0902B file0902F CPU902B e0        movx  A,@DPTR
+body0902C file09030 CPU902C d3        setb  C
+body0902D file09031 CPU902D 94 17     subb  A,#data
+body0902F file09033 CPU902F 40 05     jc    rel -> $9036
+body09031 file09035 CPU9031 e4        clr   A
+body09032 file09036 CPU9032 a3        inc   DPTR
+body09033 file09037 CPU9033 f0        movx  @DPTR,A
+body09034 file09038 CPU9034 80 03     sjmp  rel -> $9039
+body09036 file0903A CPU9036 7f 00     mov   R7,#data
+body09038 file0903C CPU9038 22        ret   
+
+config_marker_checksum_gate
+body[0x092c4:0x09303] file[0x092c8:0x09307] bank0
+Scanscandidateinput;requiresbuffer707E=5A andsum7004..707E equal707F toparse.
+body092C4 file092C8 CPU92C4 90 0a b3  mov   $0AB3
+body092C7 file092CB CPU92C7 e0        movx  A,@DPTR
+body092C8 file092CC CPU92C8 ff        mov   R7,A
+body092C9 file092CD CPU92C9 c3        clr   C
+body092CA file092CE CPU92CA 94 06     subb  A,#data
+body092CC file092D0 CPU92CC 40 03     jc    rel -> $92D1
+body092CE file092D2 CPU92CE 02 94 8d  ljmp  $948D
+body092D1 file092D5 CPU92D1 12 e8 88  lcall $E888
+body092D4 file092D8 CPU92D4 ef        mov   A,R7
+body092D5 file092D9 CPU92D5 70 03     jnz   rel -> $92DA
+body092D7 file092DB CPU92D7 02 94 84  ljmp  $9484
+body092DA file092DE CPU92DA 90 70 7e  mov   $707E
+body092DD file092E1 CPU92DD e0        movx  A,@DPTR
+body092DE file092E2 CPU92DE 64 5a     xrl   A,#data
+body092E0 file092E4 CPU92E0 60 03     jz    rel -> $92E5
+body092E2 file092E6 CPU92E2 02 94 84  ljmp  $9484
+body092E5 file092E9 CPU92E5 ff        mov   R7,A
+body092E6 file092EA CPU92E6 7e 04     mov   R6,#data
+body092E8 file092EC CPU92E8 e4        clr   A
+body092E9 file092ED CPU92E9 2e        add   A,R6
+body092EA file092EE CPU92EA f5 82     mov   direct,A
+body092EC file092F0 CPU92EC e4        clr   A
+body092ED file092F1 CPU92ED 34 70     addc  A,#data
+body092EF file092F3 CPU92EF f5 83     mov   direct,A
+body092F1 file092F5 CPU92F1 e0        movx  A,@DPTR
+body092F2 file092F6 CPU92F2 2f        add   A,R7
+body092F3 file092F7 CPU92F3 ff        mov   R7,A
+body092F4 file092F8 CPU92F4 0e        inc   R6
+body092F5 file092F9 CPU92F5 ee        mov   A,R6
+body092F6 file092FA CPU92F6 b4 7f ef  cjne  A,#data,rel -> $92E8
+body092F9 file092FD CPU92F9 90 70 7f  mov   $707F
+body092FC file09300 CPU92FC e0        movx  A,@DPTR
+body092FD file09301 CPU92FD 6f        xrl   A,R7
+body092FE file09302 CPU92FE 60 03     jz    rel -> $9303
+body09300 file09304 CPU9300 02 94 84  ljmp  $9484
+
+config_bit7_read
+body[0x09436:0x09444] file[0x0943a:0x09448] bank0
+Extractsbuffer707Dbit7 to0B2D; thisvalueisoverriddenatsharedexit9494.
+body09436 file0943A CPU9436 90 70 7d  mov   $707D
+body09439 file0943D CPU9439 e0        movx  A,@DPTR
+body0943A file0943E CPU943A c4        swap  A
+body0943B file0943F CPU943B 13        rrc   A
+body0943C file09440 CPU943C 13        rrc   A
+body0943D file09441 CPU943D 13        rrc   A
+body0943E file09442 CPU943E 54 01     anl   A,#data
+body09440 file09444 CPU9440 90 0b 2d  mov   $0B2D
+body09443 file09447 CPU9443 f0        movx  @DPTR,A
+
+config_shared_exit_overrides_gate
+body[0x0947b:0x0949a] file[0x0947f:0x0949e] bank0
+Validparsejumps948D; invalidretryexhaustionalsoarrives948D;9494forces0B2D=1. Notablankconfigspecificfinding.
+body0947B file0947F CPU947B 90 07 f7  mov   $07F7
+body0947E file09482 CPU947E e0        movx  A,@DPTR
+body0947F file09483 CPU947F 44 01     orl   A,#data
+body09481 file09485 CPU9481 f0        movx  @DPTR,A
+body09482 file09486 CPU9482 80 09     sjmp  rel -> $948D
+body09484 file09488 CPU9484 90 0a b3  mov   $0AB3
+body09487 file0948B CPU9487 e0        movx  A,@DPTR
+body09488 file0948C CPU9488 04        inc   A
+body09489 file0948D CPU9489 f0        movx  @DPTR,A
+body0948A file0948E CPU948A 02 92 c4  ljmp  $92C4
+body0948D file09491 CPU948D 90 0b 30  mov   $0B30
+body09490 file09494 CPU9490 e0        movx  A,@DPTR
+body09491 file09495 CPU9491 44 01     orl   A,#data
+body09493 file09497 CPU9493 f0        movx  @DPTR,A
+body09494 file09498 CPU9494 90 0b 2d  mov   $0B2D
+body09497 file0949B CPU9497 74 01     mov   A,#data
+body09499 file0949D CPU9499 f0        movx  @DPTR,A
+
+argument_controlled_hddpc_path
+body[0x15cca:0x15d2d] file[0x15cce:0x15d31] bank1
+FunctionDD5FsavesargR7to0AD1,argR5to0AD2. IfD381testnonzero, maps0AD1bit0 toC656bit5. 0AD1hereisfunctionargumentscratch,notidentifiedflashfield.
+body15CCA file15CCE CPUDD5F 90 0a d1  mov   $0AD1
+body15CCD file15CD1 CPUDD62 ef        mov   A,R7
+body15CCE file15CD2 CPUDD63 f0        movx  @DPTR,A
+body15CCF file15CD3 CPUDD64 a3        inc   DPTR
+body15CD0 file15CD4 CPUDD65 ed        mov   A,R5
+body15CD1 file15CD5 CPUDD66 f0        movx  @DPTR,A
+body15CD2 file15CD6 CPUDD67 12 d3 81  lcall $D381
+body15CD5 file15CD9 CPUDD6A 60 3c     jz    rel -> $DDA8
+body15CD7 file15CDB CPUDD6C 90 0a d1  mov   $0AD1
+body15CDA file15CDE CPUDD6F e0        movx  A,@DPTR
+body15CDB file15CDF CPUDD70 b4 01 08  cjne  A,#data,rel -> $DD7B
+body15CDE file15CE2 CPUDD73 a3        inc   DPTR
+body15CDF file15CE3 CPUDD74 e0        movx  A,@DPTR
+body15CE0 file15CE4 CPUDD75 ff        mov   R7,A
+body15CE1 file15CE5 CPUDD76 12 04 6c  lcall $046C
+body15CE4 file15CE8 CPUDD79 80 08     sjmp  rel -> $DD83
+body15CE6 file15CEA CPUDD7B 90 0a d2  mov   $0AD2
+body15CE9 file15CED CPUDD7E e0        movx  A,@DPTR
+body15CEA file15CEE CPUDD7F ff        mov   R7,A
+body15CEB file15CEF CPUDD80 12 04 67  lcall $0467
+body15CEE file15CF2 CPUDD83 90 0a d1  mov   $0AD1
+body15CF1 file15CF5 CPUDD86 e0        movx  A,@DPTR
+body15CF2 file15CF6 CPUDD87 b4 01 0d  cjne  A,#data,rel -> $DD97
+body15CF5 file15CF9 CPUDD8A 25 e0     add   A,direct
+body15CF7 file15CFB CPUDD8C 25 e0     add   A,direct
+body15CF9 file15CFD CPUDD8E ff        mov   R7,A
+body15CFA file15CFE CPUDD8F 90 c6 57  mov   $C657
+body15CFD file15D01 CPUDD92 e0        movx  A,@DPTR
+body15CFE file15D02 CPUDD93 54 fb     anl   A,#data
+body15D00 file15D04 CPUDD95 4f        orl   A,R7
+body15D01 file15D05 CPUDD96 f0        movx  @DPTR,A
+body15D02 file15D06 CPUDD97 90 0a d1  mov   $0AD1
+body15D05 file15D09 CPUDD9A e0        movx  A,@DPTR
+body15D06 file15D0A CPUDD9B c4        swap  A
+body15D07 file15D0B CPUDD9C 33        rlc   A
+body15D08 file15D0C CPUDD9D 54 e0     anl   A,#data
+body15D0A file15D0E CPUDD9F ff        mov   R7,A
+body15D0B file15D0F CPUDDA0 90 c6 56  mov   $C656
+body15D0E file15D12 CPUDDA3 e0        movx  A,@DPTR
+body15D0F file15D13 CPUDDA4 54 df     anl   A,#data
+body15D11 file15D15 CPUDDA6 4f        orl   A,R7
+body15D12 file15D16 CPUDDA7 f0        movx  @DPTR,A
+body15D13 file15D17 CPUDDA8 12 ee e7  lcall $EEE7
+body15D16 file15D1A CPUDDAB 90 0a d1  mov   $0AD1
+body15D19 file15D1D CPUDDAE e0        movx  A,@DPTR
+body15D1A file15D1E CPUDDAF 7b ff     mov   R3,#data
+body15D1C file15D20 CPUDDB1 b4 01 06  cjne  A,#data,rel -> $DDBA
+body15D1F file15D23 CPUDDB4 7a 3b     mov   R2,#data
+body15D21 file15D25 CPUDDB6 79 05     mov   R1,#data
+body15D23 file15D27 CPUDDB8 80 04     sjmp  rel -> $DDBE
+body15D25 file15D29 CPUDDBA 7a 3b     mov   R2,#data
+body15D27 file15D2B CPUDDBC 79 0c     mov   R1,#data
+body15D29 file15D2D CPUDDBE 12 54 e9  lcall $54E9
+body15D2C file15D30 CPUDDC1 22        ret   

@@ -33,7 +33,7 @@ export function ControlSupportRoutes({omitNets=[]}: {omitNets?: string[]} = {}) 
         {...(net.segments.some(s=>["inner2","inner3"].includes(s.layer)) ? {ref:attachInnerContact} : {})}
         outerDiameter={v.diameter} holeDiameter={v.hole} fromLayer="top" toLayer="bottom" connectsTo={v.connectsTo}/></Fragment>)}
       {net.segments.map(s=><Fragment key={s.name}>
-        {["inner2","inner3"].includes(s.layer) ? <FixedTrace {...s}/> : <trace name={s.name} from={s.from} to={s.to} width={s.width} maxViaCount={0}
+        {["inner2","inner3"].includes(s.layer) ? <FixedTrace {...s}/> : <trace name={s.name} schDisplayLabel={net.net === "FLASH_HOLD" ? "" : undefined} from={s.from} to={s.to} width={s.width} maxViaCount={0}
           pcbPathRelativeTo={`USB4_GND_RETURN_0.${s.layer}`}
           pcbPaths={[s.points.map(([x,y])=>({x:x-frame.x,y:y-frame.y}))]}/>}
       </Fragment>)}

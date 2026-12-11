@@ -1,0 +1,34 @@
+{
+  "source_repository": "https://github.com/zapta/spi_adapter",
+  "source_commit": "81ce31637e9605e36f56d82275f935e335daf531",
+  "source_url": "https://raw.githubusercontent.com/zapta/spi_adapter/81ce31637e9605e36f56d82275f935e335daf531/firmware/release/raspberry_pico.uf2",
+  "source_license": "CC0-1.0",
+  "git_blob_sha1": "448934395616d86a319c6f6fbab1bf2cb27af26b",
+  "sha256": "5096c9d3cc7f553d1d82c0f08601f5d655cc38f6125124458f5a33412693d610",
+  "size_bytes": 158208,
+  "uf2_family": "RP2040",
+  "uf2_family_id": "0xe48bff56",
+  "uf2_blocks": 309,
+  "flash_address_start": "0x10000000",
+  "flash_address_end_exclusive": "0x10013500",
+  "spi_gpio": {
+    "CS0": 10,
+    "CS1": 11,
+    "CS2": 12,
+    "CS3": 13,
+    "CLK": 18,
+    "MOSI": 19,
+    "MISO": 16
+  },
+  "aux_gpio": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "pin_mapping_evidence": "The source commit updates both the released UF2 and the CS GPIO mapping."
+}

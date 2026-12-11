@@ -1,0 +1,2686 @@
+{
+  "purpose": "Static evidence for address calculation in explicitly labelled ASM2464PDX firmware. No firmware or vendor executable was executed; no hardware was accessed.",
+  "firmware": {
+    "path": "/Users/jc/Programming/flamingo/outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+    "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+    "file_size": 98016,
+    "body_offset": 4,
+    "body_length": 98006,
+    "wrapper_valid": true
+  },
+  "comparison_pd": {
+    "path": "/Users/jc/Programming/flamingo/outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_85_00_00  pd.bin",
+    "sha256": "fcc8117ccadb8a98ef51edb13a2b8ccd2d2d2402e781fe7638f5c04827c8f781",
+    "body_segment_selector_offset": 13263,
+    "pdx_body_segment_selector_offset": 13375,
+    "shared_selector_highbit_helper_body_offset": 76484,
+    "finding": "Both same-date PD and PDX contain the same100/10000 segment-base constants and high-bit selector extraction. This corroborates code similarity, not hardware boot behavior."
+  },
+  "mapping_assumptions": {
+    "bank0": "CPU addresses equal unwrapped body offsets belowFF6B in this analysis.",
+    "bank1": "CPU=body_offset-FF6B+8000; consistent with call targets and the repository FIX_BANK1.md, but not an independent capture."
+  },
+  "static_findings": [
+    "Selector&7F must equal50 or51; selectorbit0 is copied toXDATA0004 and selectorbit7 toXDATA0005.",
+    "Segment base=100 for bit7zero,10000 for bit7one. Per-segment offset is added.",
+    "Image-region addition=0 whenbit0zero,20000 whenbit0one.",
+    "Consequently selector50 rawbase100;D0 rawbase10000;51 rawbase20100;D1 rawbase30000. Each includes its per-segment offset.",
+    "100+FF00=10000, matching vendor USB transport splitting afterFF00 bytes. 10000 is the second payload segment, not the second image base.",
+    "Configuration routine selects raw0/80 for imagebit0zero and20000/20080 for imagebit0one, with128-byte program length.",
+    "Program driver writes these calculated addresses toC8A1/C8A2/C8AB and selects SPIopcode02."
+  ],
+  "address_examples": [
+    {
+      "selector_hex": "50",
+      "bit0_image_index": 0,
+      "bit7_segment": 0,
+      "raw_base_hex": "000100"
+    },
+    {
+      "selector_hex": "D0",
+      "bit0_image_index": 0,
+      "bit7_segment": 1,
+      "raw_base_hex": "010000"
+    },
+    {
+      "selector_hex": "51",
+      "bit0_image_index": 1,
+      "bit7_segment": 0,
+      "raw_base_hex": "020100"
+    },
+    {
+      "selector_hex": "D1",
+      "bit0_image_index": 1,
+      "bit7_segment": 1,
+      "raw_base_hex": "030000"
+    }
+  ],
+  "limits": [
+    "This describes the external-firmware updater implementation, not an inspected PDX internal boot ROM.",
+    "The payload must already be running for this updater path to execute; it does not prove a virgin PDX will boot the same layout.",
+    "The exact selector packet-buffer origin and top-level opcode dispatch were not fully traced in this bounded review;50/D0 interpretation is corroborated by static MPTool split logic.",
+    "Configuration bit meanings, required contents/checksum, image validity and boot selection remain unproven for Flamingo.",
+    "No flash image was constructed and no write was performed."
+  ],
+  "instruction_windows": [
+    {
+      "name": "bank0_call_dispatch",
+      "body_start": 768,
+      "body_end_exclusive": 802,
+      "file_start": 772,
+      "file_end_exclusive": 806,
+      "bank": "bank0",
+      "cpu_start": 768,
+      "raw_hex": "c0 08 74 03 c0 e0 c0 82 c0 83 75 08 0a 75 96 00 22 c0 08 74 03 c0 e0 c0 82 c0 83 75 08 1b 75 96 01 22",
+      "interpretation": "030D writes SFR96=00; RET transfers to the DPTR target placed on the stack.",
+      "instructions": [
+        {
+          "body_offset": 768,
+          "file_offset": 772,
+          "cpu_address": 768,
+          "hex": "c0 08",
+          "mnemonic": "push",
+          "operand_format": "direct"
+        },
+        {
+          "body_offset": 770,
+          "file_offset": 774,
+          "cpu_address": 770,
+          "hex": "74 03",
+          "mnemonic": "mov",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 772,
+          "file_offset": 776,
+          "cpu_address": 772,
+          "hex": "c0 e0",
+          "mnemonic": "push",
+          "operand_format": "direct"
+        },
+        {
+          "body_offset": 774,
+          "file_offset": 778,
+          "cpu_address": 774,
+          "hex": "c0 82",
+          "mnemonic": "push",
+          "operand_format": "direct"
+        },
+        {
+          "body_offset": 776,
+          "file_offset": 780,
+          "cpu_address": 776,
+          "hex": "c0 83",
+          "mnemonic": "push",
+          "operand_format": "direct"
+        },
+        {
+          "body_offset": 778,
+          "file_offset": 782,
+          "cpu_address": 778,
+          "hex": "75 08 0a",
+          "mnemonic": "mov",
+          "operand_format": "direct,#data"
+        },
+        {
+          "body_offset": 781,
+          "file_offset": 785,
+          "cpu_address": 781,
+          "hex": "75 96 00",
+          "mnemonic": "mov",
+          "operand_format": "direct,#data"
+        },
+        {
+          "body_offset": 784,
+          "file_offset": 788,
+          "cpu_address": 784,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        },
+        {
+          "body_offset": 785,
+          "file_offset": 789,
+          "cpu_address": 785,
+          "hex": "c0 08",
+          "mnemonic": "push",
+          "operand_format": "direct"
+        },
+        {
+          "body_offset": 787,
+          "file_offset": 791,
+          "cpu_address": 787,
+          "hex": "74 03",
+          "mnemonic": "mov",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 789,
+          "file_offset": 793,
+          "cpu_address": 789,
+          "hex": "c0 e0",
+          "mnemonic": "push",
+          "operand_format": "direct"
+        },
+        {
+          "body_offset": 791,
+          "file_offset": 795,
+          "cpu_address": 791,
+          "hex": "c0 82",
+          "mnemonic": "push",
+          "operand_format": "direct"
+        },
+        {
+          "body_offset": 793,
+          "file_offset": 797,
+          "cpu_address": 793,
+          "hex": "c0 83",
+          "mnemonic": "push",
+          "operand_format": "direct"
+        },
+        {
+          "body_offset": 795,
+          "file_offset": 799,
+          "cpu_address": 795,
+          "hex": "75 08 1b",
+          "mnemonic": "mov",
+          "operand_format": "direct,#data"
+        },
+        {
+          "body_offset": 798,
+          "file_offset": 802,
+          "cpu_address": 798,
+          "hex": "75 96 01",
+          "mnemonic": "mov",
+          "operand_format": "direct,#data"
+        },
+        {
+          "body_offset": 801,
+          "file_offset": 805,
+          "cpu_address": 801,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        }
+      ]
+    },
+    {
+      "name": "program_call_stub",
+      "body_start": 1187,
+      "body_end_exclusive": 1192,
+      "file_start": 1191,
+      "file_end_exclusive": 1196,
+      "bank": "bank0",
+      "cpu_start": 1187,
+      "raw_hex": "90 e6 b6 61 00",
+      "interpretation": "MOV DPTR,E6B6 then AJMP0300.",
+      "instructions": [
+        {
+          "body_offset": 1187,
+          "file_offset": 1191,
+          "cpu_address": 1187,
+          "hex": "90 e6 b6",
+          "mnemonic": "mov",
+          "operand_format": "$E6B6"
+        },
+        {
+          "body_offset": 1190,
+          "file_offset": 1194,
+          "cpu_address": 1190,
+          "hex": "61 00",
+          "mnemonic": "ajmp",
+          "operand_format": "addr11"
+        }
+      ]
+    },
+    {
+      "name": "long_add_helper",
+      "body_start": 3297,
+      "body_end_exclusive": 3310,
+      "file_start": 3301,
+      "file_end_exclusive": 3314,
+      "bank": "bank0",
+      "cpu_start": 3297,
+      "raw_hex": "ef 2b ff ee 3a fe ed 39 fd ec 38 fc 22",
+      "interpretation": "32-bit addition of R0:R1:R2:R3 into R4:R5:R6:R7.",
+      "instructions": [
+        {
+          "body_offset": 3297,
+          "file_offset": 3301,
+          "cpu_address": 3297,
+          "hex": "ef",
+          "mnemonic": "mov",
+          "operand_format": "A,R7"
+        },
+        {
+          "body_offset": 3298,
+          "file_offset": 3302,
+          "cpu_address": 3298,
+          "hex": "2b",
+          "mnemonic": "add",
+          "operand_format": "A,R3"
+        },
+        {
+          "body_offset": 3299,
+          "file_offset": 3303,
+          "cpu_address": 3299,
+          "hex": "ff",
+          "mnemonic": "mov",
+          "operand_format": "R7,A"
+        },
+        {
+          "body_offset": 3300,
+          "file_offset": 3304,
+          "cpu_address": 3300,
+          "hex": "ee",
+          "mnemonic": "mov",
+          "operand_format": "A,R6"
+        },
+        {
+          "body_offset": 3301,
+          "file_offset": 3305,
+          "cpu_address": 3301,
+          "hex": "3a",
+          "mnemonic": "addc",
+          "operand_format": "A,R2"
+        },
+        {
+          "body_offset": 3302,
+          "file_offset": 3306,
+          "cpu_address": 3302,
+          "hex": "fe",
+          "mnemonic": "mov",
+          "operand_format": "R6,A"
+        },
+        {
+          "body_offset": 3303,
+          "file_offset": 3307,
+          "cpu_address": 3303,
+          "hex": "ed",
+          "mnemonic": "mov",
+          "operand_format": "A,R5"
+        },
+        {
+          "body_offset": 3304,
+          "file_offset": 3308,
+          "cpu_address": 3304,
+          "hex": "39",
+          "mnemonic": "addc",
+          "operand_format": "A,R1"
+        },
+        {
+          "body_offset": 3305,
+          "file_offset": 3309,
+          "cpu_address": 3305,
+          "hex": "fd",
+          "mnemonic": "mov",
+          "operand_format": "R5,A"
+        },
+        {
+          "body_offset": 3306,
+          "file_offset": 3310,
+          "cpu_address": 3306,
+          "hex": "ec",
+          "mnemonic": "mov",
+          "operand_format": "A,R4"
+        },
+        {
+          "body_offset": 3307,
+          "file_offset": 3311,
+          "cpu_address": 3307,
+          "hex": "38",
+          "mnemonic": "addc",
+          "operand_format": "A,R0"
+        },
+        {
+          "body_offset": 3308,
+          "file_offset": 3312,
+          "cpu_address": 3308,
+          "hex": "fc",
+          "mnemonic": "mov",
+          "operand_format": "R4,A"
+        },
+        {
+          "body_offset": 3309,
+          "file_offset": 3313,
+          "cpu_address": 3309,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        }
+      ]
+    },
+    {
+      "name": "idata_long_load_helper",
+      "body_start": 3539,
+      "body_end_exclusive": 3552,
+      "file_start": 3543,
+      "file_end_exclusive": 3556,
+      "bank": "bank0",
+      "cpu_start": 3539,
+      "raw_hex": "e6 fb 08 e6 f9 08 e6 fa 08 e6 cb f8 22",
+      "interpretation": "Loads four-byte long addressed by R0 into R0:R1:R2:R3.",
+      "instructions": [
+        {
+          "body_offset": 3539,
+          "file_offset": 3543,
+          "cpu_address": 3539,
+          "hex": "e6",
+          "mnemonic": "mov",
+          "operand_format": "A,@R0"
+        },
+        {
+          "body_offset": 3540,
+          "file_offset": 3544,
+          "cpu_address": 3540,
+          "hex": "fb",
+          "mnemonic": "mov",
+          "operand_format": "R3,A"
+        },
+        {
+          "body_offset": 3541,
+          "file_offset": 3545,
+          "cpu_address": 3541,
+          "hex": "08",
+          "mnemonic": "inc",
+          "operand_format": "R0"
+        },
+        {
+          "body_offset": 3542,
+          "file_offset": 3546,
+          "cpu_address": 3542,
+          "hex": "e6",
+          "mnemonic": "mov",
+          "operand_format": "A,@R0"
+        },
+        {
+          "body_offset": 3543,
+          "file_offset": 3547,
+          "cpu_address": 3543,
+          "hex": "f9",
+          "mnemonic": "mov",
+          "operand_format": "R1,A"
+        },
+        {
+          "body_offset": 3544,
+          "file_offset": 3548,
+          "cpu_address": 3544,
+          "hex": "08",
+          "mnemonic": "inc",
+          "operand_format": "R0"
+        },
+        {
+          "body_offset": 3545,
+          "file_offset": 3549,
+          "cpu_address": 3545,
+          "hex": "e6",
+          "mnemonic": "mov",
+          "operand_format": "A,@R0"
+        },
+        {
+          "body_offset": 3546,
+          "file_offset": 3550,
+          "cpu_address": 3546,
+          "hex": "fa",
+          "mnemonic": "mov",
+          "operand_format": "R2,A"
+        },
+        {
+          "body_offset": 3547,
+          "file_offset": 3551,
+          "cpu_address": 3547,
+          "hex": "08",
+          "mnemonic": "inc",
+          "operand_format": "R0"
+        },
+        {
+          "body_offset": 3548,
+          "file_offset": 3552,
+          "cpu_address": 3548,
+          "hex": "e6",
+          "mnemonic": "mov",
+          "operand_format": "A,@R0"
+        },
+        {
+          "body_offset": 3549,
+          "file_offset": 3553,
+          "cpu_address": 3549,
+          "hex": "cb",
+          "mnemonic": "xch",
+          "operand_format": "A,R3"
+        },
+        {
+          "body_offset": 3550,
+          "file_offset": 3554,
+          "cpu_address": 3550,
+          "hex": "f8",
+          "mnemonic": "mov",
+          "operand_format": "R0,A"
+        },
+        {
+          "body_offset": 3551,
+          "file_offset": 3555,
+          "cpu_address": 3551,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        }
+      ]
+    },
+    {
+      "name": "segment_base_and_program_call",
+      "body_start": 13372,
+      "body_end_exclusive": 13421,
+      "file_start": 13376,
+      "file_end_exclusive": 13425,
+      "bank": "bank0",
+      "cpu_start": 13372,
+      "raw_hex": "12 33 59 90 00 05 e0 60 08 e4 ff fe 7d 01 fc 80 06 e4 ff 7e 01 fd fc 78 6f 12 0d d3 12 0c e1 90 91 0d e0 fb a3 e0 90 0a b1 cb f0 a3 eb f0 12 04 a3",
+      "interpretation": "0005=0 loads 00000100; nonzero loads 00010000, adds per-segment offset, then calls04A3.",
+      "instructions": [
+        {
+          "body_offset": 13372,
+          "file_offset": 13376,
+          "cpu_address": 13372,
+          "hex": "12 33 59",
+          "mnemonic": "lcall",
+          "operand_format": "$3359"
+        },
+        {
+          "body_offset": 13375,
+          "file_offset": 13379,
+          "cpu_address": 13375,
+          "hex": "90 00 05",
+          "mnemonic": "mov",
+          "operand_format": "$0005"
+        },
+        {
+          "body_offset": 13378,
+          "file_offset": 13382,
+          "cpu_address": 13378,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 13379,
+          "file_offset": 13383,
+          "cpu_address": 13379,
+          "hex": "60 08",
+          "mnemonic": "jz",
+          "operand_format": "rel -> $344D"
+        },
+        {
+          "body_offset": 13381,
+          "file_offset": 13385,
+          "cpu_address": 13381,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 13382,
+          "file_offset": 13386,
+          "cpu_address": 13382,
+          "hex": "ff",
+          "mnemonic": "mov",
+          "operand_format": "R7,A"
+        },
+        {
+          "body_offset": 13383,
+          "file_offset": 13387,
+          "cpu_address": 13383,
+          "hex": "fe",
+          "mnemonic": "mov",
+          "operand_format": "R6,A"
+        },
+        {
+          "body_offset": 13384,
+          "file_offset": 13388,
+          "cpu_address": 13384,
+          "hex": "7d 01",
+          "mnemonic": "mov",
+          "operand_format": "R5,#data"
+        },
+        {
+          "body_offset": 13386,
+          "file_offset": 13390,
+          "cpu_address": 13386,
+          "hex": "fc",
+          "mnemonic": "mov",
+          "operand_format": "R4,A"
+        },
+        {
+          "body_offset": 13387,
+          "file_offset": 13391,
+          "cpu_address": 13387,
+          "hex": "80 06",
+          "mnemonic": "sjmp",
+          "operand_format": "rel -> $3453"
+        },
+        {
+          "body_offset": 13389,
+          "file_offset": 13393,
+          "cpu_address": 13389,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 13390,
+          "file_offset": 13394,
+          "cpu_address": 13390,
+          "hex": "ff",
+          "mnemonic": "mov",
+          "operand_format": "R7,A"
+        },
+        {
+          "body_offset": 13391,
+          "file_offset": 13395,
+          "cpu_address": 13391,
+          "hex": "7e 01",
+          "mnemonic": "mov",
+          "operand_format": "R6,#data"
+        },
+        {
+          "body_offset": 13393,
+          "file_offset": 13397,
+          "cpu_address": 13393,
+          "hex": "fd",
+          "mnemonic": "mov",
+          "operand_format": "R5,A"
+        },
+        {
+          "body_offset": 13394,
+          "file_offset": 13398,
+          "cpu_address": 13394,
+          "hex": "fc",
+          "mnemonic": "mov",
+          "operand_format": "R4,A"
+        },
+        {
+          "body_offset": 13395,
+          "file_offset": 13399,
+          "cpu_address": 13395,
+          "hex": "78 6f",
+          "mnemonic": "mov",
+          "operand_format": "R0,#data"
+        },
+        {
+          "body_offset": 13397,
+          "file_offset": 13401,
+          "cpu_address": 13397,
+          "hex": "12 0d d3",
+          "mnemonic": "lcall",
+          "operand_format": "$0DD3"
+        },
+        {
+          "body_offset": 13400,
+          "file_offset": 13404,
+          "cpu_address": 13400,
+          "hex": "12 0c e1",
+          "mnemonic": "lcall",
+          "operand_format": "$0CE1"
+        },
+        {
+          "body_offset": 13403,
+          "file_offset": 13407,
+          "cpu_address": 13403,
+          "hex": "90 91 0d",
+          "mnemonic": "mov",
+          "operand_format": "$910D"
+        },
+        {
+          "body_offset": 13406,
+          "file_offset": 13410,
+          "cpu_address": 13406,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 13407,
+          "file_offset": 13411,
+          "cpu_address": 13407,
+          "hex": "fb",
+          "mnemonic": "mov",
+          "operand_format": "R3,A"
+        },
+        {
+          "body_offset": 13408,
+          "file_offset": 13412,
+          "cpu_address": 13408,
+          "hex": "a3",
+          "mnemonic": "inc",
+          "operand_format": "DPTR"
+        },
+        {
+          "body_offset": 13409,
+          "file_offset": 13413,
+          "cpu_address": 13409,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 13410,
+          "file_offset": 13414,
+          "cpu_address": 13410,
+          "hex": "90 0a b1",
+          "mnemonic": "mov",
+          "operand_format": "$0AB1"
+        },
+        {
+          "body_offset": 13413,
+          "file_offset": 13417,
+          "cpu_address": 13413,
+          "hex": "cb",
+          "mnemonic": "xch",
+          "operand_format": "A,R3"
+        },
+        {
+          "body_offset": 13414,
+          "file_offset": 13418,
+          "cpu_address": 13414,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 13415,
+          "file_offset": 13419,
+          "cpu_address": 13415,
+          "hex": "a3",
+          "mnemonic": "inc",
+          "operand_format": "DPTR"
+        },
+        {
+          "body_offset": 13416,
+          "file_offset": 13420,
+          "cpu_address": 13416,
+          "hex": "eb",
+          "mnemonic": "mov",
+          "operand_format": "A,R3"
+        },
+        {
+          "body_offset": 13417,
+          "file_offset": 13421,
+          "cpu_address": 13417,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 13418,
+          "file_offset": 13422,
+          "cpu_address": 13418,
+          "hex": "12 04 a3",
+          "mnemonic": "lcall",
+          "operand_format": "$04A3"
+        }
+      ]
+    },
+    {
+      "name": "page_program_driver",
+      "body_start": 45416,
+      "body_end_exclusive": 45480,
+      "file_start": 45420,
+      "file_end_exclusive": 45484,
+      "bank": "bank0",
+      "cpu_start": 45416,
+      "raw_hex": "90 0a d4 12 0e 08 e4 f5 51 f5 52 12 b7 ac fd 7f 06 12 bd 0b 12 b8 3a e5 51 f0 a3 e5 52 f0 90 c8 aa 74 02 12 b7 d4 44 03 f0 90 0a d4 12 0d c7 90 c8 a1 ef f0 90 0a d4 12 b7 f1 90 0a d4 12 b7 ff",
+      "interpretation": "Stores raw address into0AD4 then writes its low/middle/high bytes to C8A1/C8A2/C8AB with opcode02.",
+      "instructions": [
+        {
+          "body_offset": 45416,
+          "file_offset": 45420,
+          "cpu_address": 45416,
+          "hex": "90 0a d4",
+          "mnemonic": "mov",
+          "operand_format": "$0AD4"
+        },
+        {
+          "body_offset": 45419,
+          "file_offset": 45423,
+          "cpu_address": 45419,
+          "hex": "12 0e 08",
+          "mnemonic": "lcall",
+          "operand_format": "$0E08"
+        },
+        {
+          "body_offset": 45422,
+          "file_offset": 45426,
+          "cpu_address": 45422,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 45423,
+          "file_offset": 45427,
+          "cpu_address": 45423,
+          "hex": "f5 51",
+          "mnemonic": "mov",
+          "operand_format": "direct,A"
+        },
+        {
+          "body_offset": 45425,
+          "file_offset": 45429,
+          "cpu_address": 45425,
+          "hex": "f5 52",
+          "mnemonic": "mov",
+          "operand_format": "direct,A"
+        },
+        {
+          "body_offset": 45427,
+          "file_offset": 45431,
+          "cpu_address": 45427,
+          "hex": "12 b7 ac",
+          "mnemonic": "lcall",
+          "operand_format": "$B7AC"
+        },
+        {
+          "body_offset": 45430,
+          "file_offset": 45434,
+          "cpu_address": 45430,
+          "hex": "fd",
+          "mnemonic": "mov",
+          "operand_format": "R5,A"
+        },
+        {
+          "body_offset": 45431,
+          "file_offset": 45435,
+          "cpu_address": 45431,
+          "hex": "7f 06",
+          "mnemonic": "mov",
+          "operand_format": "R7,#data"
+        },
+        {
+          "body_offset": 45433,
+          "file_offset": 45437,
+          "cpu_address": 45433,
+          "hex": "12 bd 0b",
+          "mnemonic": "lcall",
+          "operand_format": "$BD0B"
+        },
+        {
+          "body_offset": 45436,
+          "file_offset": 45440,
+          "cpu_address": 45436,
+          "hex": "12 b8 3a",
+          "mnemonic": "lcall",
+          "operand_format": "$B83A"
+        },
+        {
+          "body_offset": 45439,
+          "file_offset": 45443,
+          "cpu_address": 45439,
+          "hex": "e5 51",
+          "mnemonic": "mov",
+          "operand_format": "A,direct"
+        },
+        {
+          "body_offset": 45441,
+          "file_offset": 45445,
+          "cpu_address": 45441,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 45442,
+          "file_offset": 45446,
+          "cpu_address": 45442,
+          "hex": "a3",
+          "mnemonic": "inc",
+          "operand_format": "DPTR"
+        },
+        {
+          "body_offset": 45443,
+          "file_offset": 45447,
+          "cpu_address": 45443,
+          "hex": "e5 52",
+          "mnemonic": "mov",
+          "operand_format": "A,direct"
+        },
+        {
+          "body_offset": 45445,
+          "file_offset": 45449,
+          "cpu_address": 45445,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 45446,
+          "file_offset": 45450,
+          "cpu_address": 45446,
+          "hex": "90 c8 aa",
+          "mnemonic": "mov",
+          "operand_format": "$C8AA"
+        },
+        {
+          "body_offset": 45449,
+          "file_offset": 45453,
+          "cpu_address": 45449,
+          "hex": "74 02",
+          "mnemonic": "mov",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 45451,
+          "file_offset": 45455,
+          "cpu_address": 45451,
+          "hex": "12 b7 d4",
+          "mnemonic": "lcall",
+          "operand_format": "$B7D4"
+        },
+        {
+          "body_offset": 45454,
+          "file_offset": 45458,
+          "cpu_address": 45454,
+          "hex": "44 03",
+          "mnemonic": "orl",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 45456,
+          "file_offset": 45460,
+          "cpu_address": 45456,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 45457,
+          "file_offset": 45461,
+          "cpu_address": 45457,
+          "hex": "90 0a d4",
+          "mnemonic": "mov",
+          "operand_format": "$0AD4"
+        },
+        {
+          "body_offset": 45460,
+          "file_offset": 45464,
+          "cpu_address": 45460,
+          "hex": "12 0d c7",
+          "mnemonic": "lcall",
+          "operand_format": "$0DC7"
+        },
+        {
+          "body_offset": 45463,
+          "file_offset": 45467,
+          "cpu_address": 45463,
+          "hex": "90 c8 a1",
+          "mnemonic": "mov",
+          "operand_format": "$C8A1"
+        },
+        {
+          "body_offset": 45466,
+          "file_offset": 45470,
+          "cpu_address": 45466,
+          "hex": "ef",
+          "mnemonic": "mov",
+          "operand_format": "A,R7"
+        },
+        {
+          "body_offset": 45467,
+          "file_offset": 45471,
+          "cpu_address": 45467,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 45468,
+          "file_offset": 45472,
+          "cpu_address": 45468,
+          "hex": "90 0a d4",
+          "mnemonic": "mov",
+          "operand_format": "$0AD4"
+        },
+        {
+          "body_offset": 45471,
+          "file_offset": 45475,
+          "cpu_address": 45471,
+          "hex": "12 b7 f1",
+          "mnemonic": "lcall",
+          "operand_format": "$B7F1"
+        },
+        {
+          "body_offset": 45474,
+          "file_offset": 45478,
+          "cpu_address": 45474,
+          "hex": "90 0a d4",
+          "mnemonic": "mov",
+          "operand_format": "$0AD4"
+        },
+        {
+          "body_offset": 45477,
+          "file_offset": 45481,
+          "cpu_address": 45477,
+          "hex": "12 b7 ff",
+          "mnemonic": "lcall",
+          "operand_format": "$B7FF"
+        }
+      ]
+    },
+    {
+      "name": "page_program_trigger",
+      "body_start": 45576,
+      "body_end_exclusive": 45615,
+      "file_start": 45580,
+      "file_end_exclusive": 45619,
+      "bank": "bank0",
+      "cpu_start": 45576,
+      "raw_hex": "90 c8 a9 74 01 f0 90 c8 a9 e0 20 e0 f9 7f 01 12 de 8e ef 70 02 ff 22 90 0a d8 e0 70 02 a3 e0 60 03 02 b1 73 7f 01 22",
+      "interpretation": "Triggers C8A9=01 and polls controller completion.",
+      "instructions": [
+        {
+          "body_offset": 45576,
+          "file_offset": 45580,
+          "cpu_address": 45576,
+          "hex": "90 c8 a9",
+          "mnemonic": "mov",
+          "operand_format": "$C8A9"
+        },
+        {
+          "body_offset": 45579,
+          "file_offset": 45583,
+          "cpu_address": 45579,
+          "hex": "74 01",
+          "mnemonic": "mov",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 45581,
+          "file_offset": 45585,
+          "cpu_address": 45581,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 45582,
+          "file_offset": 45586,
+          "cpu_address": 45582,
+          "hex": "90 c8 a9",
+          "mnemonic": "mov",
+          "operand_format": "$C8A9"
+        },
+        {
+          "body_offset": 45585,
+          "file_offset": 45589,
+          "cpu_address": 45585,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 45586,
+          "file_offset": 45590,
+          "cpu_address": 45586,
+          "hex": "20 e0 f9",
+          "mnemonic": "jb",
+          "operand_format": "bit,rel -> $B20E"
+        },
+        {
+          "body_offset": 45589,
+          "file_offset": 45593,
+          "cpu_address": 45589,
+          "hex": "7f 01",
+          "mnemonic": "mov",
+          "operand_format": "R7,#data"
+        },
+        {
+          "body_offset": 45591,
+          "file_offset": 45595,
+          "cpu_address": 45591,
+          "hex": "12 de 8e",
+          "mnemonic": "lcall",
+          "operand_format": "$DE8E"
+        },
+        {
+          "body_offset": 45594,
+          "file_offset": 45598,
+          "cpu_address": 45594,
+          "hex": "ef",
+          "mnemonic": "mov",
+          "operand_format": "A,R7"
+        },
+        {
+          "body_offset": 45595,
+          "file_offset": 45599,
+          "cpu_address": 45595,
+          "hex": "70 02",
+          "mnemonic": "jnz",
+          "operand_format": "rel -> $B21F"
+        },
+        {
+          "body_offset": 45597,
+          "file_offset": 45601,
+          "cpu_address": 45597,
+          "hex": "ff",
+          "mnemonic": "mov",
+          "operand_format": "R7,A"
+        },
+        {
+          "body_offset": 45598,
+          "file_offset": 45602,
+          "cpu_address": 45598,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        },
+        {
+          "body_offset": 45599,
+          "file_offset": 45603,
+          "cpu_address": 45599,
+          "hex": "90 0a d8",
+          "mnemonic": "mov",
+          "operand_format": "$0AD8"
+        },
+        {
+          "body_offset": 45602,
+          "file_offset": 45606,
+          "cpu_address": 45602,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 45603,
+          "file_offset": 45607,
+          "cpu_address": 45603,
+          "hex": "70 02",
+          "mnemonic": "jnz",
+          "operand_format": "rel -> $B227"
+        },
+        {
+          "body_offset": 45605,
+          "file_offset": 45609,
+          "cpu_address": 45605,
+          "hex": "a3",
+          "mnemonic": "inc",
+          "operand_format": "DPTR"
+        },
+        {
+          "body_offset": 45606,
+          "file_offset": 45610,
+          "cpu_address": 45606,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 45607,
+          "file_offset": 45611,
+          "cpu_address": 45607,
+          "hex": "60 03",
+          "mnemonic": "jz",
+          "operand_format": "rel -> $B22C"
+        },
+        {
+          "body_offset": 45609,
+          "file_offset": 45613,
+          "cpu_address": 45609,
+          "hex": "02 b1 73",
+          "mnemonic": "ljmp",
+          "operand_format": "$B173"
+        },
+        {
+          "body_offset": 45612,
+          "file_offset": 45616,
+          "cpu_address": 45612,
+          "hex": "7f 01",
+          "mnemonic": "mov",
+          "operand_format": "R7,#data"
+        },
+        {
+          "body_offset": 45614,
+          "file_offset": 45618,
+          "cpu_address": 45614,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        }
+      ]
+    },
+    {
+      "name": "raw_address_middle_high_helpers",
+      "body_start": 47089,
+      "body_end_exclusive": 47117,
+      "file_start": 47093,
+      "file_end_exclusive": 47121,
+      "bank": "bank0",
+      "cpu_start": 47089,
+      "raw_hex": "12 0d c7 78 08 12 0d 76 90 c8 a2 ef f0 22 12 0d c7 78 10 12 0d 76 90 c8 ab ef f0 22",
+      "interpretation": "Shifts address by8 and16 to write C8A2 and C8AB.",
+      "instructions": [
+        {
+          "body_offset": 47089,
+          "file_offset": 47093,
+          "cpu_address": 47089,
+          "hex": "12 0d c7",
+          "mnemonic": "lcall",
+          "operand_format": "$0DC7"
+        },
+        {
+          "body_offset": 47092,
+          "file_offset": 47096,
+          "cpu_address": 47092,
+          "hex": "78 08",
+          "mnemonic": "mov",
+          "operand_format": "R0,#data"
+        },
+        {
+          "body_offset": 47094,
+          "file_offset": 47098,
+          "cpu_address": 47094,
+          "hex": "12 0d 76",
+          "mnemonic": "lcall",
+          "operand_format": "$0D76"
+        },
+        {
+          "body_offset": 47097,
+          "file_offset": 47101,
+          "cpu_address": 47097,
+          "hex": "90 c8 a2",
+          "mnemonic": "mov",
+          "operand_format": "$C8A2"
+        },
+        {
+          "body_offset": 47100,
+          "file_offset": 47104,
+          "cpu_address": 47100,
+          "hex": "ef",
+          "mnemonic": "mov",
+          "operand_format": "A,R7"
+        },
+        {
+          "body_offset": 47101,
+          "file_offset": 47105,
+          "cpu_address": 47101,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 47102,
+          "file_offset": 47106,
+          "cpu_address": 47102,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        },
+        {
+          "body_offset": 47103,
+          "file_offset": 47107,
+          "cpu_address": 47103,
+          "hex": "12 0d c7",
+          "mnemonic": "lcall",
+          "operand_format": "$0DC7"
+        },
+        {
+          "body_offset": 47106,
+          "file_offset": 47110,
+          "cpu_address": 47106,
+          "hex": "78 10",
+          "mnemonic": "mov",
+          "operand_format": "R0,#data"
+        },
+        {
+          "body_offset": 47108,
+          "file_offset": 47112,
+          "cpu_address": 47108,
+          "hex": "12 0d 76",
+          "mnemonic": "lcall",
+          "operand_format": "$0D76"
+        },
+        {
+          "body_offset": 47111,
+          "file_offset": 47115,
+          "cpu_address": 47111,
+          "hex": "90 c8 ab",
+          "mnemonic": "mov",
+          "operand_format": "$C8AB"
+        },
+        {
+          "body_offset": 47114,
+          "file_offset": 47118,
+          "cpu_address": 47114,
+          "hex": "ef",
+          "mnemonic": "mov",
+          "operand_format": "A,R7"
+        },
+        {
+          "body_offset": 47115,
+          "file_offset": 47119,
+          "cpu_address": 47115,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 47116,
+          "file_offset": 47120,
+          "cpu_address": 47116,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        }
+      ]
+    },
+    {
+      "name": "config_second_image_base_helper",
+      "body_start": 47150,
+      "body_end_exclusive": 47162,
+      "file_start": 47154,
+      "file_end_exclusive": 47166,
+      "bank": "bank0",
+      "cpu_start": 47150,
+      "raw_hex": "ff e4 33 fe e4 34 02 fd e4 33 fc 22",
+      "interpretation": "Adds00020000 to byte offset in accumulator; returns32-bit raw address.",
+      "instructions": [
+        {
+          "body_offset": 47150,
+          "file_offset": 47154,
+          "cpu_address": 47150,
+          "hex": "ff",
+          "mnemonic": "mov",
+          "operand_format": "R7,A"
+        },
+        {
+          "body_offset": 47151,
+          "file_offset": 47155,
+          "cpu_address": 47151,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 47152,
+          "file_offset": 47156,
+          "cpu_address": 47152,
+          "hex": "33",
+          "mnemonic": "rlc",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 47153,
+          "file_offset": 47157,
+          "cpu_address": 47153,
+          "hex": "fe",
+          "mnemonic": "mov",
+          "operand_format": "R6,A"
+        },
+        {
+          "body_offset": 47154,
+          "file_offset": 47158,
+          "cpu_address": 47154,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 47155,
+          "file_offset": 47159,
+          "cpu_address": 47155,
+          "hex": "34 02",
+          "mnemonic": "addc",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 47157,
+          "file_offset": 47161,
+          "cpu_address": 47157,
+          "hex": "fd",
+          "mnemonic": "mov",
+          "operand_format": "R5,A"
+        },
+        {
+          "body_offset": 47158,
+          "file_offset": 47162,
+          "cpu_address": 47158,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 47159,
+          "file_offset": 47163,
+          "cpu_address": 47159,
+          "hex": "33",
+          "mnemonic": "rlc",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 47160,
+          "file_offset": 47164,
+          "cpu_address": 47160,
+          "hex": "fc",
+          "mnemonic": "mov",
+          "operand_format": "R4,A"
+        },
+        {
+          "body_offset": 47161,
+          "file_offset": 47165,
+          "cpu_address": 47161,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        }
+      ]
+    },
+    {
+      "name": "config_program_addresses",
+      "body_start": 54177,
+      "body_end_exclusive": 54252,
+      "file_start": 54181,
+      "file_end_exclusive": 54256,
+      "bank": "bank0",
+      "cpu_start": 54177,
+      "raw_hex": "12 e3 01 90 02 13 e0 ff 70 04 f5 4d 80 0c ef b4 01 05 75 4d 80 80 03 7f 00 22 90 02 13 e0 70 08 12 c5 d0 ef 70 02 ff 22 90 00 04 e0 60 08 e4 25 4d 12 b8 2e 80 07 af 4d 7e 00 e4 fc fd 90 0a d8 e4 f0 74 80 12 b7 dc 12 b1 68 22",
+      "interpretation": "0213 selects00 or80; 0004 selects base0 or20000; size0080 then callsB168.",
+      "instructions": [
+        {
+          "body_offset": 54177,
+          "file_offset": 54181,
+          "cpu_address": 54177,
+          "hex": "12 e3 01",
+          "mnemonic": "lcall",
+          "operand_format": "$E301"
+        },
+        {
+          "body_offset": 54180,
+          "file_offset": 54184,
+          "cpu_address": 54180,
+          "hex": "90 02 13",
+          "mnemonic": "mov",
+          "operand_format": "$0213"
+        },
+        {
+          "body_offset": 54183,
+          "file_offset": 54187,
+          "cpu_address": 54183,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 54184,
+          "file_offset": 54188,
+          "cpu_address": 54184,
+          "hex": "ff",
+          "mnemonic": "mov",
+          "operand_format": "R7,A"
+        },
+        {
+          "body_offset": 54185,
+          "file_offset": 54189,
+          "cpu_address": 54185,
+          "hex": "70 04",
+          "mnemonic": "jnz",
+          "operand_format": "rel -> $D3AF"
+        },
+        {
+          "body_offset": 54187,
+          "file_offset": 54191,
+          "cpu_address": 54187,
+          "hex": "f5 4d",
+          "mnemonic": "mov",
+          "operand_format": "direct,A"
+        },
+        {
+          "body_offset": 54189,
+          "file_offset": 54193,
+          "cpu_address": 54189,
+          "hex": "80 0c",
+          "mnemonic": "sjmp",
+          "operand_format": "rel -> $D3BB"
+        },
+        {
+          "body_offset": 54191,
+          "file_offset": 54195,
+          "cpu_address": 54191,
+          "hex": "ef",
+          "mnemonic": "mov",
+          "operand_format": "A,R7"
+        },
+        {
+          "body_offset": 54192,
+          "file_offset": 54196,
+          "cpu_address": 54192,
+          "hex": "b4 01 05",
+          "mnemonic": "cjne",
+          "operand_format": "A,#data,rel -> $D3B8"
+        },
+        {
+          "body_offset": 54195,
+          "file_offset": 54199,
+          "cpu_address": 54195,
+          "hex": "75 4d 80",
+          "mnemonic": "mov",
+          "operand_format": "direct,#data"
+        },
+        {
+          "body_offset": 54198,
+          "file_offset": 54202,
+          "cpu_address": 54198,
+          "hex": "80 03",
+          "mnemonic": "sjmp",
+          "operand_format": "rel -> $D3BB"
+        },
+        {
+          "body_offset": 54200,
+          "file_offset": 54204,
+          "cpu_address": 54200,
+          "hex": "7f 00",
+          "mnemonic": "mov",
+          "operand_format": "R7,#data"
+        },
+        {
+          "body_offset": 54202,
+          "file_offset": 54206,
+          "cpu_address": 54202,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        },
+        {
+          "body_offset": 54203,
+          "file_offset": 54207,
+          "cpu_address": 54203,
+          "hex": "90 02 13",
+          "mnemonic": "mov",
+          "operand_format": "$0213"
+        },
+        {
+          "body_offset": 54206,
+          "file_offset": 54210,
+          "cpu_address": 54206,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 54207,
+          "file_offset": 54211,
+          "cpu_address": 54207,
+          "hex": "70 08",
+          "mnemonic": "jnz",
+          "operand_format": "rel -> $D3C9"
+        },
+        {
+          "body_offset": 54209,
+          "file_offset": 54213,
+          "cpu_address": 54209,
+          "hex": "12 c5 d0",
+          "mnemonic": "lcall",
+          "operand_format": "$C5D0"
+        },
+        {
+          "body_offset": 54212,
+          "file_offset": 54216,
+          "cpu_address": 54212,
+          "hex": "ef",
+          "mnemonic": "mov",
+          "operand_format": "A,R7"
+        },
+        {
+          "body_offset": 54213,
+          "file_offset": 54217,
+          "cpu_address": 54213,
+          "hex": "70 02",
+          "mnemonic": "jnz",
+          "operand_format": "rel -> $D3C9"
+        },
+        {
+          "body_offset": 54215,
+          "file_offset": 54219,
+          "cpu_address": 54215,
+          "hex": "ff",
+          "mnemonic": "mov",
+          "operand_format": "R7,A"
+        },
+        {
+          "body_offset": 54216,
+          "file_offset": 54220,
+          "cpu_address": 54216,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        },
+        {
+          "body_offset": 54217,
+          "file_offset": 54221,
+          "cpu_address": 54217,
+          "hex": "90 00 04",
+          "mnemonic": "mov",
+          "operand_format": "$0004"
+        },
+        {
+          "body_offset": 54220,
+          "file_offset": 54224,
+          "cpu_address": 54220,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 54221,
+          "file_offset": 54225,
+          "cpu_address": 54221,
+          "hex": "60 08",
+          "mnemonic": "jz",
+          "operand_format": "rel -> $D3D7"
+        },
+        {
+          "body_offset": 54223,
+          "file_offset": 54227,
+          "cpu_address": 54223,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 54224,
+          "file_offset": 54228,
+          "cpu_address": 54224,
+          "hex": "25 4d",
+          "mnemonic": "add",
+          "operand_format": "A,direct"
+        },
+        {
+          "body_offset": 54226,
+          "file_offset": 54230,
+          "cpu_address": 54226,
+          "hex": "12 b8 2e",
+          "mnemonic": "lcall",
+          "operand_format": "$B82E"
+        },
+        {
+          "body_offset": 54229,
+          "file_offset": 54233,
+          "cpu_address": 54229,
+          "hex": "80 07",
+          "mnemonic": "sjmp",
+          "operand_format": "rel -> $D3DE"
+        },
+        {
+          "body_offset": 54231,
+          "file_offset": 54235,
+          "cpu_address": 54231,
+          "hex": "af 4d",
+          "mnemonic": "mov",
+          "operand_format": "R7,direct"
+        },
+        {
+          "body_offset": 54233,
+          "file_offset": 54237,
+          "cpu_address": 54233,
+          "hex": "7e 00",
+          "mnemonic": "mov",
+          "operand_format": "R6,#data"
+        },
+        {
+          "body_offset": 54235,
+          "file_offset": 54239,
+          "cpu_address": 54235,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 54236,
+          "file_offset": 54240,
+          "cpu_address": 54236,
+          "hex": "fc",
+          "mnemonic": "mov",
+          "operand_format": "R4,A"
+        },
+        {
+          "body_offset": 54237,
+          "file_offset": 54241,
+          "cpu_address": 54237,
+          "hex": "fd",
+          "mnemonic": "mov",
+          "operand_format": "R5,A"
+        },
+        {
+          "body_offset": 54238,
+          "file_offset": 54242,
+          "cpu_address": 54238,
+          "hex": "90 0a d8",
+          "mnemonic": "mov",
+          "operand_format": "$0AD8"
+        },
+        {
+          "body_offset": 54241,
+          "file_offset": 54245,
+          "cpu_address": 54241,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 54242,
+          "file_offset": 54246,
+          "cpu_address": 54242,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 54243,
+          "file_offset": 54247,
+          "cpu_address": 54243,
+          "hex": "74 80",
+          "mnemonic": "mov",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 54245,
+          "file_offset": 54249,
+          "cpu_address": 54245,
+          "hex": "12 b7 dc",
+          "mnemonic": "lcall",
+          "operand_format": "$B7DC"
+        },
+        {
+          "body_offset": 54248,
+          "file_offset": 54252,
+          "cpu_address": 54248,
+          "hex": "12 b1 68",
+          "mnemonic": "lcall",
+          "operand_format": "$B168"
+        },
+        {
+          "body_offset": 54251,
+          "file_offset": 54255,
+          "cpu_address": 54251,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        }
+      ]
+    },
+    {
+      "name": "program_image_base",
+      "body_start": 56170,
+      "body_end_exclusive": 56226,
+      "file_start": 56174,
+      "file_end_exclusive": 56230,
+      "bank": "bank0",
+      "cpu_start": 56170,
+      "raw_hex": "90 0a cd 12 0e 08 90 00 04 e0 90 0a cd 60 12 12 0d c7 e4 2f ff e4 3e fe ed 34 02 fd e4 3c fc 80 03 12 0d c7 90 0a d1 e0 fb a3 e0 90 0a d8 cb f0 eb 12 b7 dc 12 b1 68 22",
+      "interpretation": "Adds00020000 when0004 nonzero, loads length and callsB168.",
+      "instructions": [
+        {
+          "body_offset": 56170,
+          "file_offset": 56174,
+          "cpu_address": 56170,
+          "hex": "90 0a cd",
+          "mnemonic": "mov",
+          "operand_format": "$0ACD"
+        },
+        {
+          "body_offset": 56173,
+          "file_offset": 56177,
+          "cpu_address": 56173,
+          "hex": "12 0e 08",
+          "mnemonic": "lcall",
+          "operand_format": "$0E08"
+        },
+        {
+          "body_offset": 56176,
+          "file_offset": 56180,
+          "cpu_address": 56176,
+          "hex": "90 00 04",
+          "mnemonic": "mov",
+          "operand_format": "$0004"
+        },
+        {
+          "body_offset": 56179,
+          "file_offset": 56183,
+          "cpu_address": 56179,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 56180,
+          "file_offset": 56184,
+          "cpu_address": 56180,
+          "hex": "90 0a cd",
+          "mnemonic": "mov",
+          "operand_format": "$0ACD"
+        },
+        {
+          "body_offset": 56183,
+          "file_offset": 56187,
+          "cpu_address": 56183,
+          "hex": "60 12",
+          "mnemonic": "jz",
+          "operand_format": "rel -> $DB8B"
+        },
+        {
+          "body_offset": 56185,
+          "file_offset": 56189,
+          "cpu_address": 56185,
+          "hex": "12 0d c7",
+          "mnemonic": "lcall",
+          "operand_format": "$0DC7"
+        },
+        {
+          "body_offset": 56188,
+          "file_offset": 56192,
+          "cpu_address": 56188,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 56189,
+          "file_offset": 56193,
+          "cpu_address": 56189,
+          "hex": "2f",
+          "mnemonic": "add",
+          "operand_format": "A,R7"
+        },
+        {
+          "body_offset": 56190,
+          "file_offset": 56194,
+          "cpu_address": 56190,
+          "hex": "ff",
+          "mnemonic": "mov",
+          "operand_format": "R7,A"
+        },
+        {
+          "body_offset": 56191,
+          "file_offset": 56195,
+          "cpu_address": 56191,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 56192,
+          "file_offset": 56196,
+          "cpu_address": 56192,
+          "hex": "3e",
+          "mnemonic": "addc",
+          "operand_format": "A,R6"
+        },
+        {
+          "body_offset": 56193,
+          "file_offset": 56197,
+          "cpu_address": 56193,
+          "hex": "fe",
+          "mnemonic": "mov",
+          "operand_format": "R6,A"
+        },
+        {
+          "body_offset": 56194,
+          "file_offset": 56198,
+          "cpu_address": 56194,
+          "hex": "ed",
+          "mnemonic": "mov",
+          "operand_format": "A,R5"
+        },
+        {
+          "body_offset": 56195,
+          "file_offset": 56199,
+          "cpu_address": 56195,
+          "hex": "34 02",
+          "mnemonic": "addc",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 56197,
+          "file_offset": 56201,
+          "cpu_address": 56197,
+          "hex": "fd",
+          "mnemonic": "mov",
+          "operand_format": "R5,A"
+        },
+        {
+          "body_offset": 56198,
+          "file_offset": 56202,
+          "cpu_address": 56198,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 56199,
+          "file_offset": 56203,
+          "cpu_address": 56199,
+          "hex": "3c",
+          "mnemonic": "addc",
+          "operand_format": "A,R4"
+        },
+        {
+          "body_offset": 56200,
+          "file_offset": 56204,
+          "cpu_address": 56200,
+          "hex": "fc",
+          "mnemonic": "mov",
+          "operand_format": "R4,A"
+        },
+        {
+          "body_offset": 56201,
+          "file_offset": 56205,
+          "cpu_address": 56201,
+          "hex": "80 03",
+          "mnemonic": "sjmp",
+          "operand_format": "rel -> $DB8E"
+        },
+        {
+          "body_offset": 56203,
+          "file_offset": 56207,
+          "cpu_address": 56203,
+          "hex": "12 0d c7",
+          "mnemonic": "lcall",
+          "operand_format": "$0DC7"
+        },
+        {
+          "body_offset": 56206,
+          "file_offset": 56210,
+          "cpu_address": 56206,
+          "hex": "90 0a d1",
+          "mnemonic": "mov",
+          "operand_format": "$0AD1"
+        },
+        {
+          "body_offset": 56209,
+          "file_offset": 56213,
+          "cpu_address": 56209,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 56210,
+          "file_offset": 56214,
+          "cpu_address": 56210,
+          "hex": "fb",
+          "mnemonic": "mov",
+          "operand_format": "R3,A"
+        },
+        {
+          "body_offset": 56211,
+          "file_offset": 56215,
+          "cpu_address": 56211,
+          "hex": "a3",
+          "mnemonic": "inc",
+          "operand_format": "DPTR"
+        },
+        {
+          "body_offset": 56212,
+          "file_offset": 56216,
+          "cpu_address": 56212,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 56213,
+          "file_offset": 56217,
+          "cpu_address": 56213,
+          "hex": "90 0a d8",
+          "mnemonic": "mov",
+          "operand_format": "$0AD8"
+        },
+        {
+          "body_offset": 56216,
+          "file_offset": 56220,
+          "cpu_address": 56216,
+          "hex": "cb",
+          "mnemonic": "xch",
+          "operand_format": "A,R3"
+        },
+        {
+          "body_offset": 56217,
+          "file_offset": 56221,
+          "cpu_address": 56217,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 56218,
+          "file_offset": 56222,
+          "cpu_address": 56218,
+          "hex": "eb",
+          "mnemonic": "mov",
+          "operand_format": "A,R3"
+        },
+        {
+          "body_offset": 56219,
+          "file_offset": 56223,
+          "cpu_address": 56219,
+          "hex": "12 b7 dc",
+          "mnemonic": "lcall",
+          "operand_format": "$B7DC"
+        },
+        {
+          "body_offset": 56222,
+          "file_offset": 56226,
+          "cpu_address": 56222,
+          "hex": "12 b1 68",
+          "mnemonic": "lcall",
+          "operand_format": "$B168"
+        },
+        {
+          "body_offset": 56225,
+          "file_offset": 56229,
+          "cpu_address": 56225,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        }
+      ]
+    },
+    {
+      "name": "program_length_forwarder",
+      "body_start": 59062,
+      "body_end_exclusive": 59081,
+      "file_start": 59066,
+      "file_end_exclusive": 59085,
+      "bank": "bank0",
+      "cpu_start": 59062,
+      "raw_hex": "90 0a b1 e0 fb a3 e0 90 0a d1 cb f0 a3 eb f0 12 db 6a 22",
+      "interpretation": "Copies length0AB1 to0AD1 and callsDB6A; forwards address registers unchanged.",
+      "instructions": [
+        {
+          "body_offset": 59062,
+          "file_offset": 59066,
+          "cpu_address": 59062,
+          "hex": "90 0a b1",
+          "mnemonic": "mov",
+          "operand_format": "$0AB1"
+        },
+        {
+          "body_offset": 59065,
+          "file_offset": 59069,
+          "cpu_address": 59065,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 59066,
+          "file_offset": 59070,
+          "cpu_address": 59066,
+          "hex": "fb",
+          "mnemonic": "mov",
+          "operand_format": "R3,A"
+        },
+        {
+          "body_offset": 59067,
+          "file_offset": 59071,
+          "cpu_address": 59067,
+          "hex": "a3",
+          "mnemonic": "inc",
+          "operand_format": "DPTR"
+        },
+        {
+          "body_offset": 59068,
+          "file_offset": 59072,
+          "cpu_address": 59068,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 59069,
+          "file_offset": 59073,
+          "cpu_address": 59069,
+          "hex": "90 0a d1",
+          "mnemonic": "mov",
+          "operand_format": "$0AD1"
+        },
+        {
+          "body_offset": 59072,
+          "file_offset": 59076,
+          "cpu_address": 59072,
+          "hex": "cb",
+          "mnemonic": "xch",
+          "operand_format": "A,R3"
+        },
+        {
+          "body_offset": 59073,
+          "file_offset": 59077,
+          "cpu_address": 59073,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 59074,
+          "file_offset": 59078,
+          "cpu_address": 59074,
+          "hex": "a3",
+          "mnemonic": "inc",
+          "operand_format": "DPTR"
+        },
+        {
+          "body_offset": 59075,
+          "file_offset": 59079,
+          "cpu_address": 59075,
+          "hex": "eb",
+          "mnemonic": "mov",
+          "operand_format": "A,R3"
+        },
+        {
+          "body_offset": 59076,
+          "file_offset": 59080,
+          "cpu_address": 59076,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 59077,
+          "file_offset": 59081,
+          "cpu_address": 59077,
+          "hex": "12 db 6a",
+          "mnemonic": "lcall",
+          "operand_format": "$DB6A"
+        },
+        {
+          "body_offset": 59080,
+          "file_offset": 59084,
+          "cpu_address": 59080,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        }
+      ]
+    },
+    {
+      "name": "selector_source_helper",
+      "body_start": 76113,
+      "body_end_exclusive": 76129,
+      "file_start": 76117,
+      "file_end_exclusive": 76133,
+      "bank": "bank1",
+      "cpu_start": 43494,
+      "raw_hex": "90 00 07 12 0e 20 e9 24 10 f9 e4 3a fa 02 0c 0b",
+      "interpretation": "CPU A9E6: obtains a byte through pointer atXDATA0007 plus10; exact caller packet origin not independently proven here.",
+      "instructions": [
+        {
+          "body_offset": 76113,
+          "file_offset": 76117,
+          "cpu_address": 43494,
+          "hex": "90 00 07",
+          "mnemonic": "mov",
+          "operand_format": "$0007"
+        },
+        {
+          "body_offset": 76116,
+          "file_offset": 76120,
+          "cpu_address": 43497,
+          "hex": "12 0e 20",
+          "mnemonic": "lcall",
+          "operand_format": "$0E20"
+        },
+        {
+          "body_offset": 76119,
+          "file_offset": 76123,
+          "cpu_address": 43500,
+          "hex": "e9",
+          "mnemonic": "mov",
+          "operand_format": "A,R1"
+        },
+        {
+          "body_offset": 76120,
+          "file_offset": 76124,
+          "cpu_address": 43501,
+          "hex": "24 10",
+          "mnemonic": "add",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 76122,
+          "file_offset": 76126,
+          "cpu_address": 43503,
+          "hex": "f9",
+          "mnemonic": "mov",
+          "operand_format": "R1,A"
+        },
+        {
+          "body_offset": 76123,
+          "file_offset": 76127,
+          "cpu_address": 43504,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 76124,
+          "file_offset": 76128,
+          "cpu_address": 43505,
+          "hex": "3a",
+          "mnemonic": "addc",
+          "operand_format": "A,R2"
+        },
+        {
+          "body_offset": 76125,
+          "file_offset": 76129,
+          "cpu_address": 43506,
+          "hex": "fa",
+          "mnemonic": "mov",
+          "operand_format": "R2,A"
+        },
+        {
+          "body_offset": 76126,
+          "file_offset": 76130,
+          "cpu_address": 43507,
+          "hex": "02 0c 0b",
+          "mnemonic": "ljmp",
+          "operand_format": "$0C0B"
+        }
+      ]
+    },
+    {
+      "name": "selector_high_bit_helper",
+      "body_start": 76484,
+      "body_end_exclusive": 76498,
+      "file_start": 76488,
+      "file_end_exclusive": 76502,
+      "bank": "bank1",
+      "cpu_start": 43865,
+      "raw_hex": "54 80 ff c4 13 13 13 54 01 90 00 05 f0 22",
+      "interpretation": "CPU AB59: extracts selector bit7 into XDATA0005.",
+      "instructions": [
+        {
+          "body_offset": 76484,
+          "file_offset": 76488,
+          "cpu_address": 43865,
+          "hex": "54 80",
+          "mnemonic": "anl",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 76486,
+          "file_offset": 76490,
+          "cpu_address": 43867,
+          "hex": "ff",
+          "mnemonic": "mov",
+          "operand_format": "R7,A"
+        },
+        {
+          "body_offset": 76487,
+          "file_offset": 76491,
+          "cpu_address": 43868,
+          "hex": "c4",
+          "mnemonic": "swap",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 76488,
+          "file_offset": 76492,
+          "cpu_address": 43869,
+          "hex": "13",
+          "mnemonic": "rrc",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 76489,
+          "file_offset": 76493,
+          "cpu_address": 43870,
+          "hex": "13",
+          "mnemonic": "rrc",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 76490,
+          "file_offset": 76494,
+          "cpu_address": 43871,
+          "hex": "13",
+          "mnemonic": "rrc",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 76491,
+          "file_offset": 76495,
+          "cpu_address": 43872,
+          "hex": "54 01",
+          "mnemonic": "anl",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 76493,
+          "file_offset": 76497,
+          "cpu_address": 43874,
+          "hex": "90 00 05",
+          "mnemonic": "mov",
+          "operand_format": "$0005"
+        },
+        {
+          "body_offset": 76496,
+          "file_offset": 76500,
+          "cpu_address": 43877,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 76497,
+          "file_offset": 76501,
+          "cpu_address": 43878,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        }
+      ]
+    },
+    {
+      "name": "selector_validation_and_bit0",
+      "body_start": 88883,
+      "body_end_exclusive": 88986,
+      "file_start": 88887,
+      "file_end_exclusive": 88990,
+      "bank": "bank1",
+      "cpu_start": 56264,
+      "raw_hex": "12 a9 e6 54 7f ff 64 50 60 07 ef 64 51 60 02 80 47 12 a9 e6 fe 54 01 90 00 04 f0 ee 12 ab 59 90 90 00 e0 30 e0 17 12 aa 24 12 aa 98 12 0d c7 78 6b 12 0d fc e4 12 ab a6 90 d8 0c e4 f0 90 00 05 e0 70 09 ff 7e ff fd 12 aa c2 50 0c 90 00 05 e0 b4 01 0e 12 aa bd 40 09 12 ab 14 12 53 da 7f 05 22 12 ab 27 7f 02 22",
+      "interpretation": "Masks7F; accepts50/51, hence50/51/D0/D1; stores bit0 into0004 and highbit into0005.",
+      "instructions": [
+        {
+          "body_offset": 88883,
+          "file_offset": 88887,
+          "cpu_address": 56264,
+          "hex": "12 a9 e6",
+          "mnemonic": "lcall",
+          "operand_format": "$A9E6"
+        },
+        {
+          "body_offset": 88886,
+          "file_offset": 88890,
+          "cpu_address": 56267,
+          "hex": "54 7f",
+          "mnemonic": "anl",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 88888,
+          "file_offset": 88892,
+          "cpu_address": 56269,
+          "hex": "ff",
+          "mnemonic": "mov",
+          "operand_format": "R7,A"
+        },
+        {
+          "body_offset": 88889,
+          "file_offset": 88893,
+          "cpu_address": 56270,
+          "hex": "64 50",
+          "mnemonic": "xrl",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 88891,
+          "file_offset": 88895,
+          "cpu_address": 56272,
+          "hex": "60 07",
+          "mnemonic": "jz",
+          "operand_format": "rel -> $DBD9"
+        },
+        {
+          "body_offset": 88893,
+          "file_offset": 88897,
+          "cpu_address": 56274,
+          "hex": "ef",
+          "mnemonic": "mov",
+          "operand_format": "A,R7"
+        },
+        {
+          "body_offset": 88894,
+          "file_offset": 88898,
+          "cpu_address": 56275,
+          "hex": "64 51",
+          "mnemonic": "xrl",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 88896,
+          "file_offset": 88900,
+          "cpu_address": 56277,
+          "hex": "60 02",
+          "mnemonic": "jz",
+          "operand_format": "rel -> $DBD9"
+        },
+        {
+          "body_offset": 88898,
+          "file_offset": 88902,
+          "cpu_address": 56279,
+          "hex": "80 47",
+          "mnemonic": "sjmp",
+          "operand_format": "rel -> $DC20"
+        },
+        {
+          "body_offset": 88900,
+          "file_offset": 88904,
+          "cpu_address": 56281,
+          "hex": "12 a9 e6",
+          "mnemonic": "lcall",
+          "operand_format": "$A9E6"
+        },
+        {
+          "body_offset": 88903,
+          "file_offset": 88907,
+          "cpu_address": 56284,
+          "hex": "fe",
+          "mnemonic": "mov",
+          "operand_format": "R6,A"
+        },
+        {
+          "body_offset": 88904,
+          "file_offset": 88908,
+          "cpu_address": 56285,
+          "hex": "54 01",
+          "mnemonic": "anl",
+          "operand_format": "A,#data"
+        },
+        {
+          "body_offset": 88906,
+          "file_offset": 88910,
+          "cpu_address": 56287,
+          "hex": "90 00 04",
+          "mnemonic": "mov",
+          "operand_format": "$0004"
+        },
+        {
+          "body_offset": 88909,
+          "file_offset": 88913,
+          "cpu_address": 56290,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 88910,
+          "file_offset": 88914,
+          "cpu_address": 56291,
+          "hex": "ee",
+          "mnemonic": "mov",
+          "operand_format": "A,R6"
+        },
+        {
+          "body_offset": 88911,
+          "file_offset": 88915,
+          "cpu_address": 56292,
+          "hex": "12 ab 59",
+          "mnemonic": "lcall",
+          "operand_format": "$AB59"
+        },
+        {
+          "body_offset": 88914,
+          "file_offset": 88918,
+          "cpu_address": 56295,
+          "hex": "90 90 00",
+          "mnemonic": "mov",
+          "operand_format": "$9000"
+        },
+        {
+          "body_offset": 88917,
+          "file_offset": 88921,
+          "cpu_address": 56298,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 88918,
+          "file_offset": 88922,
+          "cpu_address": 56299,
+          "hex": "30 e0 17",
+          "mnemonic": "jnb",
+          "operand_format": "bit,rel -> $DC05"
+        },
+        {
+          "body_offset": 88921,
+          "file_offset": 88925,
+          "cpu_address": 56302,
+          "hex": "12 aa 24",
+          "mnemonic": "lcall",
+          "operand_format": "$AA24"
+        },
+        {
+          "body_offset": 88924,
+          "file_offset": 88928,
+          "cpu_address": 56305,
+          "hex": "12 aa 98",
+          "mnemonic": "lcall",
+          "operand_format": "$AA98"
+        },
+        {
+          "body_offset": 88927,
+          "file_offset": 88931,
+          "cpu_address": 56308,
+          "hex": "12 0d c7",
+          "mnemonic": "lcall",
+          "operand_format": "$0DC7"
+        },
+        {
+          "body_offset": 88930,
+          "file_offset": 88934,
+          "cpu_address": 56311,
+          "hex": "78 6b",
+          "mnemonic": "mov",
+          "operand_format": "R0,#data"
+        },
+        {
+          "body_offset": 88932,
+          "file_offset": 88936,
+          "cpu_address": 56313,
+          "hex": "12 0d fc",
+          "mnemonic": "lcall",
+          "operand_format": "$0DFC"
+        },
+        {
+          "body_offset": 88935,
+          "file_offset": 88939,
+          "cpu_address": 56316,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 88936,
+          "file_offset": 88940,
+          "cpu_address": 56317,
+          "hex": "12 ab a6",
+          "mnemonic": "lcall",
+          "operand_format": "$ABA6"
+        },
+        {
+          "body_offset": 88939,
+          "file_offset": 88943,
+          "cpu_address": 56320,
+          "hex": "90 d8 0c",
+          "mnemonic": "mov",
+          "operand_format": "$D80C"
+        },
+        {
+          "body_offset": 88942,
+          "file_offset": 88946,
+          "cpu_address": 56323,
+          "hex": "e4",
+          "mnemonic": "clr",
+          "operand_format": "A"
+        },
+        {
+          "body_offset": 88943,
+          "file_offset": 88947,
+          "cpu_address": 56324,
+          "hex": "f0",
+          "mnemonic": "movx",
+          "operand_format": "@DPTR,A"
+        },
+        {
+          "body_offset": 88944,
+          "file_offset": 88948,
+          "cpu_address": 56325,
+          "hex": "90 00 05",
+          "mnemonic": "mov",
+          "operand_format": "$0005"
+        },
+        {
+          "body_offset": 88947,
+          "file_offset": 88951,
+          "cpu_address": 56328,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 88948,
+          "file_offset": 88952,
+          "cpu_address": 56329,
+          "hex": "70 09",
+          "mnemonic": "jnz",
+          "operand_format": "rel -> $DC14"
+        },
+        {
+          "body_offset": 88950,
+          "file_offset": 88954,
+          "cpu_address": 56331,
+          "hex": "ff",
+          "mnemonic": "mov",
+          "operand_format": "R7,A"
+        },
+        {
+          "body_offset": 88951,
+          "file_offset": 88955,
+          "cpu_address": 56332,
+          "hex": "7e ff",
+          "mnemonic": "mov",
+          "operand_format": "R6,#data"
+        },
+        {
+          "body_offset": 88953,
+          "file_offset": 88957,
+          "cpu_address": 56334,
+          "hex": "fd",
+          "mnemonic": "mov",
+          "operand_format": "R5,A"
+        },
+        {
+          "body_offset": 88954,
+          "file_offset": 88958,
+          "cpu_address": 56335,
+          "hex": "12 aa c2",
+          "mnemonic": "lcall",
+          "operand_format": "$AAC2"
+        },
+        {
+          "body_offset": 88957,
+          "file_offset": 88961,
+          "cpu_address": 56338,
+          "hex": "50 0c",
+          "mnemonic": "jnc",
+          "operand_format": "rel -> $DC20"
+        },
+        {
+          "body_offset": 88959,
+          "file_offset": 88963,
+          "cpu_address": 56340,
+          "hex": "90 00 05",
+          "mnemonic": "mov",
+          "operand_format": "$0005"
+        },
+        {
+          "body_offset": 88962,
+          "file_offset": 88966,
+          "cpu_address": 56343,
+          "hex": "e0",
+          "mnemonic": "movx",
+          "operand_format": "A,@DPTR"
+        },
+        {
+          "body_offset": 88963,
+          "file_offset": 88967,
+          "cpu_address": 56344,
+          "hex": "b4 01 0e",
+          "mnemonic": "cjne",
+          "operand_format": "A,#data,rel -> $DC29"
+        },
+        {
+          "body_offset": 88966,
+          "file_offset": 88970,
+          "cpu_address": 56347,
+          "hex": "12 aa bd",
+          "mnemonic": "lcall",
+          "operand_format": "$AABD"
+        },
+        {
+          "body_offset": 88969,
+          "file_offset": 88973,
+          "cpu_address": 56350,
+          "hex": "40 09",
+          "mnemonic": "jc",
+          "operand_format": "rel -> $DC29"
+        },
+        {
+          "body_offset": 88971,
+          "file_offset": 88975,
+          "cpu_address": 56352,
+          "hex": "12 ab 14",
+          "mnemonic": "lcall",
+          "operand_format": "$AB14"
+        },
+        {
+          "body_offset": 88974,
+          "file_offset": 88978,
+          "cpu_address": 56355,
+          "hex": "12 53 da",
+          "mnemonic": "lcall",
+          "operand_format": "$53DA"
+        },
+        {
+          "body_offset": 88977,
+          "file_offset": 88981,
+          "cpu_address": 56358,
+          "hex": "7f 05",
+          "mnemonic": "mov",
+          "operand_format": "R7,#data"
+        },
+        {
+          "body_offset": 88979,
+          "file_offset": 88983,
+          "cpu_address": 56360,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        },
+        {
+          "body_offset": 88980,
+          "file_offset": 88984,
+          "cpu_address": 56361,
+          "hex": "12 ab 27",
+          "mnemonic": "lcall",
+          "operand_format": "$AB27"
+        },
+        {
+          "body_offset": 88983,
+          "file_offset": 88987,
+          "cpu_address": 56364,
+          "hex": "7f 02",
+          "mnemonic": "mov",
+          "operand_format": "R7,#data"
+        },
+        {
+          "body_offset": 88985,
+          "file_offset": 88989,
+          "cpu_address": 56366,
+          "hex": "22",
+          "mnemonic": "ret",
+          "operand_format": ""
+        }
+      ]
+    }
+  ]
+}

@@ -59,6 +59,22 @@ export function patchRenderCompletion(source) {
   return source;
 }
 
+// The bundled core predates our local core patch: an explicitly empty label
+// must suppress PCB route names, just as Trace._getSchematicNetLabelText does.
+export function patchSchematicTraceLabels(source, {isWorker = false} = {}) {
+  const before = isWorker
+    ? 'displayLabel=directlyConnectedTraces.find(trace=>trace._parsedProps.schDisplayLabel)?._parsedProps.schDisplayLabel??directlyConnectedTraces.find(trace=>trace._parsedProps.displayName)?._parsedProps.displayName??directlyConnectedTraces.find(trace=>trace._parsedProps.name)?._parsedProps.name'
+    : 'n=e.find(s=>s._parsedProps.schDisplayLabel)?._parsedProps.schDisplayLabel??e.find(s=>s._parsedProps.displayName)?._parsedProps.displayName??e.find(s=>s._parsedProps.name)?._parsedProps.name';
+  const after = isWorker
+    ? 'displayLabel=directlyConnectedTraces.map(trace=>trace._getSchematicNetLabelText()).find(label=>!!label)'
+    : 'n=e.map(s=>s._getSchematicNetLabelText()).find(s=>!!s)';
+  if (source.includes(after)) return source;
+  if (source.split(before).length !== 2) {
+    throw new Error("The preview runtime changed; review the schematic trace-label patch.");
+  }
+  return source.replace(before, after);
+}
+
 const copperConnectivityReplacements = [
   ['Twt=(t,e)=>{if(Array.isArray(e)){',
     'Twt=(t,e,batch)=>{if(Array.isArray(e)){'],
@@ -145,7 +161,9 @@ export function patchEmbeddedCircuitWorker(source) {
     throw new Error("The preview runtime changed; cannot locate its circuit worker.");
   }
   return source.replace(pattern, (_match, prefix, encoded, suffix) => {
-    const worker = patchCopperPourWorker(Buffer.from(encoded, "base64").toString("utf8"));
+    const worker = patchSchematicTraceLabels(
+      patchCopperPourWorker(Buffer.from(encoded, "base64").toString("utf8")), {isWorker: true},
+    );
     return prefix + Buffer.from(worker, "utf8").toString("base64") + suffix;
   });
 }
@@ -154,9 +172,9 @@ if (import.meta.main) {
   const source = readFileSync(require.resolve("tscircuit/browser"), "utf8");
   mkdirSync(".tscircuit", {recursive: true});
   const output = resolve(".tscircuit/preview-runtime.min.js");
-  const patched = patchRenderCompletion(patchEmbeddedCircuitWorker(
+  const patched = patchSchematicTraceLabels(patchRenderCompletion(patchEmbeddedCircuitWorker(
     patchCopperPourObstacleFiltering(patchCopperPourConnectivity(patchFileLoading(patchCameraRestore(source)))),
-  ));
+  )));
   writeFileSync(output, patched);
-  console.log("Prepared preview runtime with camera, file-loading, copper-fill, and render-completion fixes.");
+  console.log("Prepared preview runtime with camera, file-loading, copper-fill, render-completion, and schematic-label fixes.");
 }

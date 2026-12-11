@@ -1,0 +1,40 @@
+{
+  "created_utc": "2026-12-11T02:12:15.692640+00:00",
+  "state": "error",
+  "write_requested": false,
+  "verified": false,
+  "backup_verified": false,
+  "data_verified": false,
+  "image": {
+    "source": "/Users/jc/Programming/flamingo/outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+    "address": 256,
+    "size_bytes": 98016,
+    "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982"
+  },
+  "range": {
+    "address": 0,
+    "length_bytes": 98304,
+    "end_exclusive": 98304
+  },
+  "settings": {
+    "port": "/dev/cu.usbmodem101",
+    "cs": 0,
+    "mode": 0,
+    "speed_hz": 100000
+  },
+  "protection": {
+    "unprotect_requested": false,
+    "temporary_unprotect_attempted": false,
+    "restoration_required": false,
+    "restored": false
+  },
+  "checkpoints": {},
+  "sectors": [],
+  "updated_utc": "2026-12-11T02:12:15.701237+00:00",
+  "error": {
+    "stage": "opening adapter",
+    "type": "SerialException",
+    "message": "[Errno 1] could not open port /dev/cu.usbmodem101: [Errno 1] Operation not permitted: '/dev/cu.usbmodem101'"
+  },
+  "mutation_started": false
+}
