@@ -218,14 +218,6 @@
       "status": "unresolved callee; label describes observed caller role"
     },
     {
-      "service": "SERVICE_BEFORE_CONFIGURATION_STAGE1",
-      "index": 27,
-      "bank": 0,
-      "cpu_address": 58593,
-      "body_offset": 58593,
-      "status": "unresolved callee; label describes observed caller role"
-    },
-    {
       "service": "SERVICE_BEFORE_CONFIGURATION_STAGE2",
       "index": 28,
       "bank": 0,

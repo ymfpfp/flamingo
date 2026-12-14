@@ -16,7 +16,7 @@ byte ref_unresolved_register_blocks_e3xx_b0_be04(void)
 {
   byte bVar1;
   
-  ref_write_diagnostic_string(0xec,0x24,0xff);
+  ref_write_uart_string(0xec,0x24,0xff);
   bVar1 = XDATA_E302;
   return (bVar1 & 0x30) >> 4;
 }

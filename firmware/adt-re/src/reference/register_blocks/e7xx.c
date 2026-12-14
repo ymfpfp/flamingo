@@ -309,36 +309,6 @@ void ref_unresolved_gpio_command_enable(byte param_1)
 }
 
 
-/* FUNCTION ref_unresolved_register_blocks_e7xx_b0_dced
- * Original: bank0_dced; bank0 CPU 0xdced; body 0x0dced; file 0x0dcf1.
- * Naming: unresolved. Function behavior requires further semantic review.
- * Grouping: inferred from the most represented direct hardware register area.
- * Direct named state/register accesses: RAM_CONNECTION_POLICY_FLAGS, XDATA_E7E3.
- */
-void ref_unresolved_register_blocks_e7xx_b0_dced(char param_1)
-
-{
-  if ((((RAM_CONNECTION_POLICY_FLAGS >> 5 & 1) == 0) || (param_1 == '\0')) || (param_1 == '\x02')) {
-    XDATA_E7E3 = 0;
-  }
-  else {
-    if (param_1 == '\x04') {
-      XDATA_E7E3 = 0x30;
-      return;
-    }
-    if (param_1 == '\x01') {
-      XDATA_E7E3 = 0xcc;
-      return;
-    }
-    if (param_1 == -1) {
-      XDATA_E7E3 = 0xfc;
-      return;
-    }
-  }
-  return;
-}
-
-
 /* FUNCTION ref_unresolved_output_settle_delay
  * Original: bank0_e4c7; bank0 CPU 0xe4c7; body 0x0e4c7; file 0x0e4cb.
  * Naming: unresolved_caller_role. Unresolved callee named for its observed role in reviewed source: SERVICE_OUTPUT_SETTLE_DELAY, SERVICE_GPIO_COMMAND_DISABLE.
@@ -433,46 +403,46 @@ void ref_unresolved_register_blocks_e7xx_b1_cbdc(void)
   undefined1 uVar1;
   byte bVar2;
   
-  ref_write_diagnostic_string(0x1b,0x3b,0xff);
+  ref_write_uart_string(0x1b,0x3b,0xff);
   if (XDATA_0AE5 == '\0') {
     uVar1 = 0x28;
   }
   else {
     uVar1 = 0x22;
   }
-  ref_write_diagnostic_string(uVar1,0x3b,0xff);
-  ref_write_diagnostic_string(0x2e,0x3b,0xff);
+  ref_write_uart_string(uVar1,0x3b,0xff);
+  ref_write_uart_string(0x2e,0x3b,0xff);
   if (XDATA_0771 == '\x01') {
     uVar1 = 0x33;
   }
   else {
     uVar1 = 0x35;
   }
-  ref_write_diagnostic_string(uVar1,0x3b,0xff);
+  ref_write_uart_string(uVar1,0x3b,0xff);
   if (((XDATA_0819 & 1) == 0) || ((XDATA_0819 >> 1 & 1) == 0)) {
     uVar1 = 0x3b;
   }
   else {
     uVar1 = 0x37;
   }
-  ref_write_diagnostic_string(uVar1,0x3b,0xff);
+  ref_write_uart_string(uVar1,0x3b,0xff);
   ref_unresolved_unresolved_b1_d3de();
-  ref_write_diagnostic_string();
+  ref_write_uart_string();
   ref_banked_unresolved_register_blocks_b4xx_b0_e779();
   bVar2 = XDATA_E765;
   if ((bVar2 >> 1 & 1) != 0) {
     bVar2 = ref_unresolved_unresolved_b1_cc89(0x47,0x3b,0xff);
-    ref_unresolved_diagnostics_b0_5365(bVar2 & 0xf);
+    ref_write_uart_hex_byte(bVar2 & 0xf);
     bVar2 = ref_unresolved_unresolved_b1_cc89(0x55,0x3b,0xff);
-    ref_unresolved_diagnostics_b0_5365(bVar2 >> 4);
+    ref_write_uart_hex_byte(bVar2 >> 4);
     ref_unresolved_unresolved_b1_d3de();
   }
-  ref_write_diagnostic_string();
-  ref_write_diagnostic_string(0x70,0x3b,0xff);
+  ref_write_uart_string();
+  ref_write_uart_string(0x70,0x3b,0xff);
   uVar1 = ref_unresolved_unresolved_b1_d395();
-  ref_unresolved_diagnostics_b0_5365(uVar1);
+  ref_write_uart_hex_byte(uVar1);
   ref_unresolved_unresolved_b1_d3de();
-  ref_write_diagnostic_string();
+  ref_write_uart_string();
   ref_banked_unresolved_register_blocks_b4xx_b0_e788();
   return;
 }

@@ -2160,9 +2160,12 @@
       },
       "documents": [
         {
+          "file": "NX3008NBK.pdf",
           "source_url": "https://assets.nexperia.com/documents/data-sheet/NX3008NBK.pdf",
-          "origin": "manufacturer PDF reviewed through browser; direct download returned HTTP 403",
+          "download_url": "https://datasheet.lcsc.com/datasheet/pdf/ac8ff0702207b5d15c658aa779d9c57b.pdf?productCode=C179399",
+          "origin": "manufacturer datasheet downloaded from LCSC on 2026-12-11; manufacturer direct download returned HTTP 403",
           "pages": 15,
+          "sha256": "eda75377beed8846f5bdb59959e1e0ce7a7342fb97b59f7a9e4ab4c77deb01fb",
           "revision": "5 November 2022",
           "notes": "Pages 2/3/6: SOT23 G1/S2/D3, 30 V VDS, +/-8 V VGS; max 2.8 ohm at VGS=1.8 V, ID=10 mA, Tj=25 C. Gate-network screening uses a conservative 10 mA sink ceiling."
         }

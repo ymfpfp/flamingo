@@ -23,6 +23,8 @@ import sys
 TARGET_VID = 0x174C
 TARGET_PID = 0x2461
 EXPECTED_VERSION = bytes.fromhex("24 01 29 00 00 00")
+HDDPC_PATCH_VERSION = bytes.fromhex("26 01 29 00 00 00")
+INIT_PATCH_VERSION = bytes.fromhex("27 01 29 00 00 00")
 INQUIRY_CDB = bytes.fromhex("12 00 00 00 24 00")
 REQUEST_SENSE_CDB = bytes.fromhex("03 00 00 00 12 00")
 TEST_UNIT_READY_CDB = bytes(6)
@@ -52,12 +54,68 @@ READ_SPECS = (
     ReadSpec("state_0a89", 0x0A89, 1),
     ReadSpec("state_0a2a", 0x0A2A, 1),
     ReadSpec("state_0b27_0b2d", 0x0B27, 7),
+    ReadSpec("state_0b62", 0x0B62, 1),
+    ReadSpec("state_b480", 0xB480, 1),
+    ReadSpec("state_0b3b", 0x0B3B, 1),
+    ReadSpec("state_0b8c", 0x0B8C, 1),
+    ReadSpec("state_0864_0867", 0x0864, 4),
+    ReadSpec("state_0872", 0x0872, 1),
+    ReadSpec("state_0894", 0x0894, 1),
+    ReadSpec("state_08b6", 0x08B6, 1),
+    ReadSpec("state_08d8", 0x08D8, 1),
+    ReadSpec("state_05ce", 0x05CE, 1),
+    ReadSpec("state_05b5", 0x05B5, 1),
+    ReadSpec("state_0006", 0x0006, 1),
 )
+PRESENCE_INPUT_SPEC = ReadSpec("presence_input_candidate", 0xC650, 1)
+INITIALIZATION_READ_SPECS = (
+    ReadSpec("firmware_version", 0x07F0, 6),
+    ReadSpec("hddpc_control", 0xC656, 1),
+    ReadSpec("runtime_flags_mode", 0x0A29, 2),
+    ReadSpec("state_0a89", 0x0A89, 1),
+    ReadSpec("dispatch_state", 0x0A8A, 1),
+    ReadSpec("state_0b27_0b2d", 0x0B27, 7),
+    ReadSpec("state_0b2e", 0x0B2E, 1),
+    ReadSpec("state_0b30_0b32", 0x0B30, 3),
+    ReadSpec("periodic_event", 0x0B3D, 1),
+    ReadSpec("state_0b62", 0x0B62, 1),
+    ReadSpec("recovery_state", 0x0B8A, 4),
+    ReadSpec("enable_timer", 0xCC5D, 1),
+    ReadSpec("recovery_timer", 0xCC1D, 1),
+    ReadSpec("state_0872", 0x0872, 1),
+    ReadSpec("discovered_count", 0x09A3, 1),
+    ReadSpec("saved_handshake", 0x09A7, 1),
+    ReadSpec("state_05b5", 0x05B5, 1),
+    ReadSpec("controller_status", 0xB432, 1),
+    ReadSpec("controller_ready", 0xE765, 1),
+    ReadSpec("boot_status", 0xE795, 1),
+)
+USB4_ENTRY_READ_SPECS = (
+    ReadSpec("firmware_version", 0x07F0, 6),
+    ReadSpec("runtime_flags_mode", 0x0A29, 2),
+    ReadSpec("pd_entry_policy", 0x0AE8, 1),
+    ReadSpec("pd_revision", 0x0AF6, 1),
+    ReadSpec("pd_parser_scratch", 0x0AD6, 1),
+)
+PD_BUFFER_META_SPECS = (
+    ReadSpec("pd_hardware_mode", 0xE400, 1),
+    ReadSpec("pd_slot_count", 0x0B01, 1),
+    ReadSpec("pd_consumer", 0x0AED, 1),
+)
+PD_RX_SLOT_SPECS = tuple(
+    ReadSpec(f"pd_rx_slot_{index}", 0xE440 + 0x20 * index, 6)
+    for index in range(16)
+)
+PD_TX_BUFFER_SPEC = ReadSpec("pd_tx_identity_buffer", 0xE420, 22)
 
 
 def build_e4_cdb(spec: ReadSpec) -> bytes:
     """Build only one of the fixed, reviewed PDX XDATA-read requests."""
-    if spec not in READ_SPECS:
+    if (spec not in READ_SPECS and spec != PRESENCE_INPUT_SPEC
+            and spec not in INITIALIZATION_READ_SPECS
+            and spec not in USB4_ENTRY_READ_SPECS
+            and spec not in PD_BUFFER_META_SPECS
+            and spec not in PD_RX_SLOT_SPECS and spec != PD_TX_BUFFER_SPEC):
         raise ValueError("The register read is not in the fixed diagnostic allowlist.")
     return bytes((0xE4, spec.length, 0x50, spec.address >> 8, spec.address & 0xFF, 0))
 
@@ -91,6 +149,22 @@ class BotResult:
 
 def hex_bytes(data: bytes) -> str:
     return data.hex(" ").upper() or "(empty)"
+
+
+def format_firmware_version(data: bytes) -> str:
+    if len(data) != 6:
+        raise ValueError("A firmware version must contain exactly six bytes.")
+    return data[:3].hex().upper() + "_" + "_".join(f"{value:02X}" for value in data[3:])
+
+
+def known_firmware_version(data: bytes) -> str | None:
+    if data == EXPECTED_VERSION:
+        return f"expected firmware version {format_firmware_version(data)}"
+    if data == HDDPC_PATCH_VERSION:
+        return f"known experimental startup-HDDPC patch, firmware version {format_firmware_version(data)}"
+    if data == INIT_PATCH_VERSION:
+        return f"known experimental vendor initialization patch, firmware version {format_firmware_version(data)}"
+    return None
 
 
 class BotTransport:
@@ -330,6 +404,8 @@ def print_sense(data: bytes) -> None:
         print("  Sense response is short or has an unrecognized format.", flush=True)
         return
     print(f"  Sense key=0x{key:X} ASC=0x{asc:02X} ASCQ=0x{ascq:02X}", flush=True)
+    if (key, asc, ascq) == (0x02, 0x3A, 0x00):
+        print("  NOT READY: medium not present. The bridge reports no usable storage medium.", flush=True)
 
 
 def request_sense_once(transport: BotTransport) -> None:
@@ -390,6 +466,346 @@ def run_media_probe(transport: BotTransport) -> int:
     return 1 if failures else 0
 
 
+def run_version_check(transport: BotTransport) -> int:
+    """Read and report the six version bytes without an expected-image gate."""
+    spec = next(spec for spec in READ_SPECS if spec.name == "firmware_version")
+    print("\nFirmware version", flush=True)
+    result = transport.read(build_e4_cdb(spec), spec.length)
+    if result.status == 1:
+        request_sense_once(transport)
+        return 1
+    if len(result.data) != spec.length:
+        print(f"  Short version response: {len(result.data)}/{spec.length} bytes; no version is inferred.", flush=True)
+        return 1
+    reported = format_firmware_version(result.data)
+    print(f"  Reported firmware version: {reported}", flush=True)
+    print(f"  Raw version bytes: {hex_bytes(result.data)}", flush=True)
+    return 0
+
+
+def run_presence_check(transport: BotTransport, verbose: bool = False) -> int:
+    """Read the version and one candidate GPIO input for a cold-boot comparison.
+
+    The PDX firmware reads C650, but GPIO2=C650.2 comes from the PD map.
+    A returned bit is not labelled card-present or card-absent here.
+    """
+    version_spec = next(spec for spec in READ_SPECS if spec.name == "firmware_version")
+    print("\nFirmware version", flush=True)
+    version = transport.read(build_e4_cdb(version_spec), version_spec.length)
+    if version.status == 1:
+        request_sense_once(transport)
+        return 1
+    if len(version.data) != version_spec.length:
+        print("  Short version response. The presence-input read was not sent.", flush=True)
+        return 1
+    known_version = known_firmware_version(version.data)
+    if known_version is None:
+        print(f"  Version mismatch: {hex_bytes(version.data)}. Known versions are 240129_00_00_00, 260129_00_00_00, and 270129_00_00_00.", flush=True)
+        print("  The presence-input read was not sent.", flush=True)
+        return 1
+    print(f"  PASS: Controller reports {known_version}.", flush=True)
+    if verbose:
+        print("  Detail: The reported version marker does not prove the complete image hash.", flush=True)
+
+    print("\nPresence input (candidate GPIO2 mapping)", flush=True)
+    result = transport.read(build_e4_cdb(PRESENCE_INPUT_SPEC), PRESENCE_INPUT_SPEC.length)
+    if result.status == 1:
+        request_sense_once(transport)
+        return 1
+    if len(result.data) != PRESENCE_INPUT_SPEC.length:
+        print("  Short input response. No level is inferred.", flush=True)
+        return 1
+    value = result.data[0]
+    print(f"  C650 raw: 0x{value:02X}", flush=True)
+    print(f"  Candidate GPIO2 bit: {'HIGH' if value & 0x04 else 'LOW'} (mask 0x04)", flush=True)
+    print("  Compare the card-removed and card-inserted readings. The GPIO2 mapping remains unconfirmed on PDX.", flush=True)
+    if verbose:
+        print("  This mode reads the version and C650 only. It sends no readiness request or GPIO configuration command.", flush=True)
+    return 0
+
+
+def run_initialization_check(transport: BotTransport, verbose: bool = False) -> int:
+    """Read fixed initialization inputs, gated by the exact known version.
+
+    Evidence: adt-re/src/discovery_status_evidence.json. These XDATA bytes
+    expose firmware conditions, not measurements of PCIe clock/reset or link.
+    """
+    print("\nFirmware version", flush=True)
+    version_spec = INITIALIZATION_READ_SPECS[0]
+    version = transport.read(build_e4_cdb(version_spec), version_spec.length)
+    if version.status == 1:
+        request_sense_once(transport)
+        return 1
+    if len(version.data) != version_spec.length:
+        print("  Short version response. Initialization reads were not sent.", flush=True)
+        return 1
+    known_version = known_firmware_version(version.data)
+    if known_version is None:
+        print(f"  Version mismatch: {hex_bytes(version.data)}. Initialization reads were not sent.", flush=True)
+        return 1
+    print(f"  Controller reports {known_version}.", flush=True)
+    labels = {
+        "hddpc_control": "HDDPC output latch",
+        "runtime_flags_mode": "Runtime flags / configuration mode",
+        "state_0a89": "Enable phase",
+        "dispatch_state": "Recovery dispatch flag",
+        "state_0b27_0b2d": "Enable request and option bytes",
+        "state_0b2e": "Main-loop housekeeping gate",
+        "state_0b30_0b32": "Configuration fields",
+        "periodic_event": "Periodic-event flag",
+        "state_0b62": "Enumeration inhibit",
+        "recovery_state": "Recovery ticks / active / request / retries",
+        "enable_timer": "Enable-timer control",
+        "recovery_timer": "Recovery-timer control",
+        "state_0872": "Port 0 phase",
+        "discovered_count": "Firmware discovered count",
+        "saved_handshake": "Saved command-handshake byte",
+        "state_05b5": "Firmware ready count",
+        "controller_status": "Controller status",
+        "controller_ready": "Controller readiness bits",
+        "boot_status": "Boot status",
+    }
+    print("\nInitialization snapshot (sequential reads, not an atomic snapshot)", flush=True)
+    values = {}
+    failures = 0
+    for spec in INITIALIZATION_READ_SPECS[1:]:
+        result = transport.read(build_e4_cdb(spec), spec.length)
+        label = f"{labels[spec.name]} [0x{spec.address:04X}]"
+        if result.status == 1:
+            failures += 1
+            print(f"  {label}: command failed; no value inferred.", flush=True)
+            request_sense_once(transport)
+        elif len(result.data) != spec.length:
+            failures += 1
+            print(f"  {label}: short response {len(result.data)}/{spec.length}; no value inferred.", flush=True)
+        else:
+            values[spec.name] = result.data
+            print(f"  {label}: {hex_bytes(result.data)}", flush=True)
+
+    print("\nFirmware conditions from the sampled values", flush=True)
+    options = values.get("state_0b27_0b2d")
+    mode = values.get("runtime_flags_mode")
+    if options is not None and mode is not None:
+        initialization_patch = version.data == INIT_PATCH_VERSION
+        eligible = options[0] != 0 and mode[1] == 4 and (initialization_patch or options[6] == 0)
+        requirements = ("requires 0B27!=0, 0A2A=4; version 27 bypasses the 0B2D check"
+                        if initialization_patch else "requires 0B27!=0, 0B2D=0, 0A2A=4")
+        print(f"  Initial timer-path inputs: {'ELIGIBLE' if eligible else 'NOT ELIGIBLE'} "
+              f"({requirements}).", flush=True)
+        print("  Input eligibility does not establish that the timer path ran.", flush=True)
+    else:
+        print("  Initial timer-path inputs: unavailable because a required read failed.", flush=True)
+
+    inhibit = values.get("state_0b62")
+    status = values.get("controller_status")
+    ready = values.get("controller_ready")
+    if status is not None:
+        print(f"  (B432 & 07) == 07: {'YES' if (status[0] & 7) == 7 else 'NO'}.", flush=True)
+    if ready is not None:
+        print(f"  E765 bit 1 set: {'YES' if ready[0] & 2 else 'NO'}.", flush=True)
+    if inhibit is not None and inhibit[0] != 0:
+        print("  Controller-available predicate at CPU E255: FALSE (0B62 is nonzero).", flush=True)
+    elif inhibit is not None and status is not None and ready is not None:
+        available = (status[0] & 7) == 7 and bool(ready[0] & 2)
+        print(f"  Controller-available predicate at CPU E255: {'TRUE' if available else 'FALSE'}.", flush=True)
+    else:
+        print("  Controller-available predicate at CPU E255: unavailable because a required read failed.", flush=True)
+    print("  These conditions do not prove a trained PCIe link or show which routines ran earlier.", flush=True)
+    print("  The saved 09A7 value alone does not establish command completion.", flush=True)
+    if verbose:
+        print("  Fixed XDATA reads only; no configuration-table read or readiness request was sent.", flush=True)
+        print("  Observer effect: E4 handling clears bit 1 of CC38 and CC3A; its command result overwrites IDATA 0x6A with 1.", flush=True)
+        print("  The reported version marker does not prove the complete image hash.", flush=True)
+    return 1 if failures else 0
+
+
+def run_usb4_entry_check(transport: BotTransport, verbose: bool = False) -> int:
+    """Read current PD policy inputs; do not infer a transmitted identity.
+
+    Evidence: adt-re/src/usb4_entry_evidence.json. The reviewed normal
+    Identity path checks AE8, and its constructor for revision code 2 uses A29.
+    AD6 is shared parser scratch, not a persistent negotiated-mode record.
+    """
+    print("\nFirmware version", flush=True)
+    version_spec = USB4_ENTRY_READ_SPECS[0]
+    version = transport.read(build_e4_cdb(version_spec), version_spec.length)
+    if version.status == 1:
+        request_sense_once(transport)
+        return 1
+    if len(version.data) != version_spec.length:
+        print("  Short version response. USB4-entry reads were not sent.", flush=True)
+        return 1
+    known_version = known_firmware_version(version.data)
+    if known_version is None:
+        print(f"  Version mismatch: {hex_bytes(version.data)}. USB4-entry reads were not sent.", flush=True)
+        return 1
+    print(f"  Controller reports {known_version}.", flush=True)
+
+    labels = {
+        "runtime_flags_mode": "Runtime flags / configuration mode",
+        "pd_entry_policy": "PD special-policy selector",
+        "pd_revision": "PD header revision code",
+        "pd_parser_scratch": "Shared PD parser byte",
+    }
+    values = {}
+    failures = 0
+    print("\nUSB4-entry inputs (sequential reads, not an atomic snapshot)", flush=True)
+    for spec in USB4_ENTRY_READ_SPECS[1:]:
+        result = transport.read(build_e4_cdb(spec), spec.length)
+        label = f"{labels[spec.name]} [0x{spec.address:04X}]"
+        if result.status == 1:
+            failures += 1
+            print(f"  {label}: command failed; no value inferred.", flush=True)
+            request_sense_once(transport)
+        elif len(result.data) != spec.length:
+            failures += 1
+            print(f"  {label}: short response {len(result.data)}/{spec.length}; no value inferred.", flush=True)
+        else:
+            values[spec.name] = result.data
+            print(f"  {label}: {hex_bytes(result.data)}", flush=True)
+
+    print("\nIdentity-response policy from the sampled inputs", flush=True)
+    mode = values.get("runtime_flags_mode")
+    policy = values.get("pd_entry_policy")
+    revision = values.get("pd_revision")
+    if mode is None or policy is None or revision is None:
+        print("  Capability prediction unavailable because a required read failed.", flush=True)
+    elif policy[0] != 0:
+        print("  Special PD policy is active: the reviewed normal Discover Identity path is diverted.", flush=True)
+        print("  No normal Identity response or USB4 capability is inferred from this capture.", flush=True)
+    elif revision[0] != 2:
+        print("  The sampled revision does not select the reviewed UFP-VDO branch (requires PD header revision code 2).", flush=True)
+        print("  No USB4 capability conclusion is inferred for this branch.", flush=True)
+    elif mode[0] & 0x03:
+        print("  The reviewed Identity constructor would advertise USB4 capability (UFP VDO bit 27 set).", flush=True)
+    else:
+        print("  The reviewed Identity constructor would omit USB4 capability (UFP VDO bit 27 clear).", flush=True)
+    print("  This predicts the response builder's choice, not what the Mac received or accepted.", flush=True)
+    print("  AD6 is reused by other PD handlers; its current parser context is unverified.", flush=True)
+    print("  These reads do not establish negotiated USB mode or link speed.", flush=True)
+    if verbose:
+        print("  Fixed XDATA reads only. No flash marker, configuration, GPIO, or PHY value was changed by a host write command.", flush=True)
+        print("  Observer effect: E4 handling clears bit 1 of CC38 and CC3A; its command result overwrites IDATA 0x6A with 1.", flush=True)
+        print("  The reported version marker does not prove the complete image hash.", flush=True)
+    return 1 if failures else 0
+
+
+def decode_enter_usb_prefix(data: bytes) -> tuple[int, int] | None:
+    """Recognize a retained PD3 Enter_USB-shaped prefix, without CRC/SOP proof."""
+    if len(data) != 6:
+        return None
+    header = int.from_bytes(data[:2], "little")
+    eudo = int.from_bytes(data[2:], "little")
+    # Nonextended, one object, revision code 2, data-message type 8.
+    if header & 0xF0DF != 0x1088 or eudo & 0x80000000:
+        return None
+    return (eudo >> 28) & 7, eudo
+
+
+def decode_identity_buffer(data: bytes) -> int | None:
+    """Recognize this firmware's current Identity ACK layout; not a TX trace."""
+    if len(data) != 22:
+        return None
+    header = int.from_bytes(data[:2], "little")
+    if header & 0xF1FF != 0x508F or data[2:6] != bytes.fromhex("41 A8 00 FF"):
+        return None
+    return int.from_bytes(data[18:22], "little")
+
+
+def run_pd_buffer_check(transport: BotTransport, verbose: bool = False) -> int:
+    """Read retained PD buffers, with version and ring-layout guards.
+
+    Evidence: adt-re/src/pd_buffer_evidence.json. This is a sequential read
+    of mutable MMIO, not a wire capture or a retained negotiation history.
+    """
+    failures = 0
+
+    def read(spec):
+        nonlocal failures
+        result = transport.read(build_e4_cdb(spec), spec.length)
+        if result.status == 1:
+            failures += 1
+            print(f"  {spec.name}: command failed; no value inferred.", flush=True)
+            request_sense_once(transport)
+            return None
+        if len(result.data) != spec.length:
+            failures += 1
+            print(f"  {spec.name}: short read; no value inferred.", flush=True)
+            return None
+        return result.data
+
+    print("\nFirmware version", flush=True)
+    version = read(USB4_ENTRY_READ_SPECS[0])
+    if version is None:
+        return 1
+    known_version = known_firmware_version(version)
+    if known_version is None:
+        print(f"  Version mismatch: {hex_bytes(version)}. PD buffer reads were not sent.", flush=True)
+        return 1
+    print(f"  Controller reports {known_version}.", flush=True)
+
+    def metadata(label):
+        print(f"\nPD receive-buffer metadata ({label})", flush=True)
+        values = []
+        for spec in PD_BUFFER_META_SPECS:
+            value = read(spec)
+            values.append(value)
+            if value is not None:
+                print(f"  {spec.name} [0x{spec.address:04X}]: {hex_bytes(value)}", flush=True)
+        if any(value is None for value in values):
+            return None
+        mode, count, consumer = (value[0] for value in values)
+        expected_count = 16 if mode & 0x40 else 1
+        if count != expected_count or consumer >= count:
+            print("  Ring metadata is inconsistent with the reviewed 1-slot/16-slot layout.", flush=True)
+            return None
+        return mode, count, consumer
+
+    before = metadata("before")
+    if before is None:
+        print("  PD buffer reads were not sent.", flush=True)
+        return 1
+    print("\nRetained RX buffer prefixes (header plus first data object)", flush=True)
+    slots = []
+    for spec in PD_RX_SLOT_SPECS[:before[1]]:
+        value = read(spec)
+        slots.append(value)
+        if value is not None:
+            print(f"  {spec.name} [0x{spec.address:04X}]: {hex_bytes(value)}", flush=True)
+    print("\nCurrent TX buffer", flush=True)
+    tx = read(PD_TX_BUFFER_SPEC)
+    if tx is not None:
+        print(f"  [0xE420]: {hex_bytes(tx)}", flush=True)
+    after = metadata("after")
+    if after is None or before != after:
+        print("\nPD metadata changed or became unavailable; no buffer decoding is reported.", flush=True)
+        return 1
+
+    print("\nCandidate PD messages from retained bytes", flush=True)
+    candidates = 0
+    for index, value in enumerate(slots):
+        decoded = decode_enter_usb_prefix(value) if value is not None else None
+        if decoded is None:
+            continue
+        candidates += 1
+        mode, eudo = decoded
+        mode_name = {0: "USB2.0", 1: "USB3.2", 2: "USB4"}.get(mode, f"reserved ({mode})")
+        print(f"  RX slot {index} candidate Enter_USB: requested USB mode {mode_name}; EUDO=0x{eudo:08X}.", flush=True)
+    if not candidates:
+        print("  No matching Enter_USB candidate. An earlier request may have been overwritten.", flush=True)
+    ufp = decode_identity_buffer(tx) if tx is not None else None
+    if ufp is None:
+        print("  Current TX buffer does not match the reviewed Identity ACK. An earlier reply may have been overwritten.", flush=True)
+    else:
+        capability = "SET" if ufp & (1 << 27) else "CLEAR"
+        print(f"  Current TX buffer candidate Identity ACK: UFP VDO=0x{ufp:08X}; USB4 capability bit is {capability}.", flush=True)
+    print("  Sequential reads can contain torn or stale data even when metadata is unchanged.", flush=True)
+    print("  No CRC, SOP channel, timestamps, or message order is captured; these are not proof of transmission, acceptance, or link speed.", flush=True)
+    if verbose:
+        print("  Observer effect: E4 handling clears bit 1 of CC38 and CC3A; its command result overwrites IDATA 0x6A with 1.", flush=True)
+    return 1 if failures else 0
+
+
 def run_diagnostics(transport: BotTransport, probe_media: bool = False,
                     verbose: bool = False) -> int:
     """Issue only the fixed read commands; return 1 for command/short-read failures."""
@@ -403,6 +819,18 @@ def run_diagnostics(transport: BotTransport, probe_media: bool = False,
         "state_0a89": "Firmware state at 0x0A89",
         "state_0a2a": "Firmware state at 0x0A2A",
         "state_0b27_0b2d": "Firmware state at 0x0B27 through 0x0B2D",
+        "state_0b62": "Readiness gate at 0x0B62",
+        "state_b480": "Readiness gate at 0xB480",
+        "state_0b3b": "Readiness gate at 0x0B3B",
+        "state_0b8c": "Readiness gate at 0x0B8C",
+        "state_0864_0867": "Port-selection state at 0x0864 through 0x0867",
+        "state_0872": "Port 0 phase at 0x0872",
+        "state_0894": "Port 1 phase at 0x0894",
+        "state_08b6": "Port 2 phase at 0x08B6",
+        "state_08d8": "Port 3 phase at 0x08D8",
+        "state_05ce": "Logical-unit selection at 0x05CE",
+        "state_05b5": "Ready-connection count at 0x05B5",
+        "state_0006": "Later readiness condition at 0x0006",
         "primary_config_0": "Primary configuration table 0",
         "primary_config_1": "Primary configuration table 1",
     }
@@ -424,20 +852,27 @@ def run_diagnostics(transport: BotTransport, probe_media: bool = False,
             revision = result.data[32:36].decode("ascii", errors="replace").strip()
             print(f"  INQUIRY vendor={vendor!r} product={product!r} revision={revision!r}", flush=True)
         elif name == "firmware_version":
-            matches = result.data == EXPECTED_VERSION
-            reported_version = result.data[:3].hex().upper() + "_" + "_".join(f"{value:02X}" for value in result.data[3:])
-            if matches:
-                print(f"  PASS: Controller reports expected firmware version {reported_version}.", flush=True)
+            known_version = known_firmware_version(result.data)
+            if known_version is not None:
+                print(f"  PASS: Controller reports {known_version}.", flush=True)
             else:
-                print(f"  MISMATCH: Controller reports firmware version {reported_version}; expected 240129_00_00_00.", flush=True)
+                print(f"  MISMATCH: Controller reports firmware version {format_firmware_version(result.data)}; known versions are 240129_00_00_00, 260129_00_00_00, and 270129_00_00_00.", flush=True)
             if verbose:
-                print("  Detail: This check covers the six-byte reported version only.", flush=True)
+                print("  Detail: The reported version marker does not prove the complete image hash.", flush=True)
         elif name == "hddpc_control":
             print(f"  C656=0x{result.data[0]:02X}; bit 5 is {'SET' if result.data[0] & 0x20 else 'CLEAR'}.", flush=True)
             if verbose:
                 print("  This reads the control register; it does not measure the HDDPC pin or slot voltage.", flush=True)
         elif name.startswith("state_"):
             print(f"  Value: {hex_bytes(result.data)}", flush=True)
+            if name == "state_0b62" and result.data[0] != 0:
+                print("  This nonzero flag can return medium-not-present before the power-on routine.", flush=True)
+            elif name == "state_b480" and not result.data[0] & 1:
+                print("  Bit 0 is clear. A TEST UNIT READY request can return before the power-on routine.", flush=True)
+            elif name == "state_0b3b" and result.data[0] != 0:
+                print("  This nonzero flag skips the readiness power-on check.", flush=True)
+            elif name == "state_0b8c" and result.data[0] != 0:
+                print("  This nonzero flag blocks the enable call inside the readiness power-on check.", flush=True)
         elif name == "primary_config_0":
             checks = validate_config_table(result.data)
             print(f"  Marker {'VALID' if checks['marker_valid'] else 'INVALID'}; checksum {'VALID' if checks['checksum_valid'] else 'INVALID'} (stored=0x{checks['stored_checksum']:02X}, calculated=0x{checks['calculated_checksum']:02X}).", flush=True)
@@ -473,6 +908,11 @@ def main(argv=None) -> int:
     parser.add_argument("--list", action="store_true", help="List matching USB descriptor identities without claiming an interface")
     parser.add_argument("--print-python", action="store_true", help="Print this environment's Python path and exit before USB imports or enumeration")
     parser.add_argument("--probe-media", action="store_true", help="Also send one normal TEST UNIT READY, read capacity if ready, and reread HDDPC; firmware may wake the downstream device")
+    parser.add_argument("--presence-only", action="store_true", help="Read the version and candidate GPIO2 input for a card-removed/card-inserted comparison")
+    parser.add_argument("--version-only", action="store_true", help="Read and report only the six firmware-version bytes without an expected-version comparison")
+    parser.add_argument("--initialization-only", action="store_true", help="Read fixed initialization gates, recovery timers, and controller-status inputs for a known firmware version")
+    parser.add_argument("--usb4-entry-only", action="store_true", help="Read fixed PD policy and USB4 advertisement inputs for a known firmware version")
+    parser.add_argument("--pd-buffers-only", action="store_true", help="Read retained PD receive prefixes and the current Identity transmit buffer for a known firmware version")
     parser.add_argument("--verbose", action="store_true", help="Show raw command bytes, response bytes, USB status, and diagnostic details")
     parser.add_argument("--bus", type=positive_int, help="Select the USB bus reported by --list")
     parser.add_argument("--address", type=positive_int, help="Select the USB address reported by --list")
@@ -482,8 +922,20 @@ def main(argv=None) -> int:
     if args.print_python:
         print(sys.executable)
         return 0
-    if args.list and (args.detach_kernel_driver or args.probe_media):
-        parser.error("--list does not claim an interface or send commands; omit --detach-kernel-driver and --probe-media.")
+    if args.pd_buffers_only and (args.list or args.version_only or args.presence_only
+                                or args.initialization_only or args.usb4_entry_only or args.probe_media):
+        parser.error("--pd-buffers-only cannot be combined with another diagnostic mode or --probe-media.")
+    if args.usb4_entry_only and (args.list or args.version_only or args.presence_only
+                               or args.initialization_only or args.probe_media):
+        parser.error("--usb4-entry-only cannot be combined with --list, --version-only, --presence-only, --initialization-only, or --probe-media.")
+    if args.initialization_only and (args.list or args.version_only or args.presence_only or args.probe_media):
+        parser.error("--initialization-only cannot be combined with --list, --version-only, --presence-only, or --probe-media.")
+    if args.version_only and (args.list or args.presence_only or args.probe_media):
+        parser.error("--version-only cannot be combined with --list, --presence-only, or --probe-media.")
+    if args.list and (args.detach_kernel_driver or args.probe_media or args.presence_only):
+        parser.error("--list does not claim an interface or send commands; omit the capture and probe options.")
+    if args.presence_only and args.probe_media:
+        parser.error("Choose --presence-only or --probe-media.")
     try:
         import libusb_package
         import usb.core
@@ -524,6 +976,16 @@ def main(argv=None) -> int:
             transport = BotTransport(device, out_endpoint, in_endpoint,
                                      timeout_ms=args.timeout_ms,
                                      trace=(lambda message: print(message, flush=True)) if args.verbose else None)
+            if args.version_only:
+                return run_version_check(transport)
+            if args.presence_only:
+                return run_presence_check(transport, verbose=args.verbose)
+            if args.initialization_only:
+                return run_initialization_check(transport, verbose=args.verbose)
+            if args.usb4_entry_only:
+                return run_usb4_entry_check(transport, verbose=args.verbose)
+            if args.pd_buffers_only:
+                return run_pd_buffer_check(transport, verbose=args.verbose)
             return run_diagnostics(transport, probe_media=args.probe_media,
                                    verbose=args.verbose)
     except ImportError as error:

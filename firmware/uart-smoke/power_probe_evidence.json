@@ -1,0 +1,128 @@
+{
+  "source_file": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "source_sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "source_body_sha256": "696520d9b8145d7589a947657f6a1437c83e153310296e8f976c0fa2e8b6b73e",
+  "scope": "Selected PDX register effects in the standalone power probe; this record does not establish hardware operation.",
+  "diagnostic_source": "power_probe.c",
+  "uart_reference_source": "main.c",
+  "uart_function_bodies_unchanged_ignoring_comments_and_whitespace": [
+    "__sdcc_external_startup",
+    "uart_initialize",
+    "uart_putc",
+    "uart_puts",
+    "uart_puthex",
+    "pause_between_messages"
+  ],
+  "uart_instruction_evidence": "../adt-re/src/uart_evidence.json",
+  "windows": [
+    {
+      "name": "gpio_initialize_full",
+      "bank": 0,
+      "cpu_start": 20886,
+      "cpu_end_exclusive": 20944,
+      "body_start": 20886,
+      "file_start": 20890,
+      "sha256": "9dfc570fdd8fdc11668bc3e27302ff82e8b3a1398f33fae4bc08b586f91af303",
+      "raw_hex": "90 c6 5b e0 54 f7 44 08 f0 90 c6 56 e0 54 df f0 90 c6 5b e0 54 df 44 20 f0 90 c6 2d e0 54 e0 44 07 f0 90 c6 57 e0 54 fb f0 90 c6 5c e0 54 fb 44 04 f0 90 c6 32 e0 54 e0 f0 22",
+      "purpose": "Context only: the probe implements only the selected subset."
+    },
+    {
+      "name": "power_initialize_selected",
+      "bank": 0,
+      "cpu_start": 20895,
+      "cpu_end_exclusive": 20920,
+      "body_start": 20895,
+      "file_start": 20899,
+      "sha256": "88da74ff57e2b2ecdcaf9851258cfdb3417ce56da29997f1547ff139909df03c",
+      "raw_hex": "90 c6 56 e0 54 df f0 90 c6 5b e0 54 df 44 20 f0 90 c6 2d e0 54 e0 44 07 f0",
+      "purpose": "Clear C656 bit5, set C65B bit5, then write (C62D & E0) | 07."
+    },
+    {
+      "name": "enable_first_branch",
+      "bank": 0,
+      "cpu_start": 57390,
+      "cpu_end_exclusive": 57415,
+      "body_start": 57390,
+      "file_start": 57394,
+      "sha256": "e95f752a4cc4c7aad5f61fe8e6cd697a4e92d45d17b3b750fbf5605b7ef97d29",
+      "raw_hex": "90 c6 56 e0 20 e5 12 90 09 a4 74 01 f0 90 c6 56 12 bc b7 90 c6 5b 12 bc b7",
+      "purpose": "Test C656 bit5, set software flag09A4, then set C656.5 and C65B.5."
+    },
+    {
+      "name": "set_pointed_bit5",
+      "bank": 0,
+      "cpu_start": 48311,
+      "cpu_end_exclusive": 48318,
+      "body_start": 48311,
+      "file_start": 48315,
+      "sha256": "326dfdfa05d8e8c52930c4d250a606c5892a627d34c9c466bf7dc233a7336b0c",
+      "raw_hex": "e0 54 df 44 20 f0 22",
+      "purpose": "Read pointed XDATA byte, AND DF, OR20, write, return; equivalent to OR20."
+    }
+  ],
+  "operations_once_per_boot": [
+    {
+      "phase": "OFF",
+      "address": "0xC656",
+      "operation": "value & 0xDF"
+    },
+    {
+      "phase": "OFF",
+      "address": "0xC65B",
+      "operation": "value | 0x20"
+    },
+    {
+      "phase": "OFF",
+      "address": "0xC62D",
+      "operation": "(value & 0xE0) | 0x07",
+      "limit": "The exact stock mask changes bits0..4; no narrower documented pin-mode interpretation is assumed."
+    },
+    {
+      "phase": "ON",
+      "address": "0xC656",
+      "operation": "value | 0x20"
+    },
+    {
+      "phase": "ON",
+      "address": "0xC65B",
+      "operation": "value | 0x20"
+    }
+  ],
+  "omitted_original_operations": [
+    "5196..519E: set C65B bit3; its relationship to the selected HDDPC output is not established.",
+    "51B8..51CE: clear C657 bit2, set C65C bit2, and clear C632 bits0..4 for a separate output.",
+    "E035..E03A: set RAM09A4, which belongs to the vendor connection event loop.",
+    "E047..E054: set the separate C657.2/C65C.2 output pair.",
+    "E725 and C76F: connection-state reset and cleanup paths; the standalone probe has no vendor event loop."
+  ],
+  "mapping_limits": [
+    "The reported board comparison showed C650 bit2 HIGH with the card removed and LOW with the card inserted.",
+    "C656 bit5 and C65B bit5 are the selected candidate HDDPC latch/control; readback does not measure the dedicated C21 pin.",
+    "The exact PDX physical pin controlled by C657.2/C65C.2 is not verified; this output is untouched.",
+    "C62D semantics are not taken from an official PDX register specification."
+  ],
+  "board_connectivity": {
+    "source_files": [
+      "../../index.circuit.tsx",
+      "../../components/SlotPower.tsx",
+      "../../components/SlotDecoupling.tsx"
+    ],
+    "dedicated_pin": "ASM2464PDX C21/HDDPC -> ASM_HDDPC",
+    "power_control": "ASM_HDDPC drives both Q_SLOT_DRV_3V3.G and Q_SLOT_DRV_12V.G; a HIGH request enables their PMOS rail switches.",
+    "large_output_measurement_points": {
+      "C134.pin1": "SLOT_12V",
+      "C135.pin1": "SLOT_3V3",
+      "C136.pin1": "SLOT_3V3"
+    },
+    "measurement_ground": "Bulk capacitor pin2 is GND.",
+    "limit": "Source connectivity does not establish assembled continuity or available upstream power."
+  },
+  "behavior_limits": [
+    "There is one OFF-to-ON request per reset; the print loop does not repeat power writes.",
+    "BOOT, OFF, and ON snapshots are cached; HELD is sampled again each print loop.",
+    "BOOT is sampled after UART setup and the first banner, before the selected power-register writes.",
+    "The physical presence input is reported without gating the explicitly requested power exercise.",
+    "This diagnostic does not initialize USB, PCIe, NVMe, or the flash controller.",
+    "An output-register write does not establish rail voltage, PCIe detection, or an enumerated storage device."
+  ]
+}

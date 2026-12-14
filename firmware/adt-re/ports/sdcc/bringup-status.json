@@ -1,0 +1,2850 @@
+{
+  "scope": "Reviewed-source dependency inventory; no compilation, hardware access, or firmware-completeness claim.",
+  "summary": {
+    "reviewed_c_modules": 10,
+    "declared_service_names": 37,
+    "live_service_names": 35,
+    "live_distinct_service_targets": 34,
+    "declared_without_reviewed_calls": [
+      "SERVICE_BOARD_INITIALIZATION",
+      "SERVICE_RECOVERY_POLL"
+    ],
+    "callback_interfaces": 4,
+    "callback_fields": 38,
+    "reference_function_count": 1690,
+    "reference_name_status_counts": {
+      "exact_instruction_pattern": 75,
+      "reviewed_alias": 70,
+      "unresolved": 1355,
+      "unresolved_caller_role": 34,
+      "verified_bank_trampoline": 156
+    },
+    "complete_bridge_image_established_by_this_audit": false
+  },
+  "source_sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "input_file_sha256": {
+    "src/board.c": "a0e36d83cb8a9799bb3edc5a4dec6516abba7dccedac6d6e7debad05e7db5724",
+    "src/board.h": "ebe50757a502bd1826bb55525321da9f95388d57f4656639f4d9a13337139a55",
+    "src/configuration.c": "2a9ade14bab7377f1a7092f2381e3ccf8f2d3e0565b9991a97f91f84806bbf56",
+    "src/configuration.h": "7d122b4bfebef0b6321ae92eba54f33fb685b43554c5cb7959048af1a0bef98c",
+    "src/connection.c": "be72c0cf99f1dcdddfedbe19909af5698a1065d790ce4c2281ed59f787354146",
+    "src/connection.h": "c7d214299f776f5d2e5b397ec93b2e5164de2669476113f8830b4838d81b1359",
+    "src/controller.c": "bdf1dc767caac47fe471cf7ade59412447f05f8bcc66a1f16f624f603279aecf",
+    "src/controller.h": "9a7aac619a50a44c9ee42c657d2a5fea2c5c4afc25709af6cb97c3d967ee745f",
+    "src/firmware.h": "61386ac55186782309eeb376b34fb98b5839c31f374f0c841f29fe9c6ffa0394",
+    "src/flash.c": "a54fa71814f19f65f46a46947b2b7b4d9594b632085dbe20149a4277ddcf285e",
+    "src/flash.h": "1bc9eaade06b855c5812beba791398073e69cf316c7c7535196fa1e6df5e5c29",
+    "src/gpio.c": "9c2460624b23d9ff125c5eb4ad6fb08e4e65fedf3a41859c7c56af05969b932b",
+    "src/main.c": "2a179290cad8babd56598f6d95e5ce680820555f4fa7d274dd8cc90bf0206a2c",
+    "src/memory.c": "a8ea5df0b3b82e127c636a3ac196e25b9862f0a1d8837e4af91a725bbcf46b26",
+    "src/memory.h": "e6c5afc9c37e2cb4847ae5a215a2c68809831babd54547ec41a0d38680b8abbf",
+    "src/platform.h": "5af571a232324324b2bd6192394b7ade7557a70d6f9bb732aaf79cf4253519e9",
+    "src/reference/semantic_catalog.json": "47276cb4fb46568e2f52963128a56b1bf498e3e4e734b4aac16c5c287319945d",
+    "src/services.json": "aa2fb3778699f4507f6ef10b7e5e6137fb9d05748134a3f2682993d09da7968e",
+    "src/startup.c": "40e794e809bcd6355c8ee1b8296e11179d8b9e40a02e8c11a722661dcd492c8f",
+    "src/startup.h": "8cbda0650754c20d9bed430c4d899fb6146483f1c5160f59687bd20b8b0d5b9e",
+    "src/uart.c": "b26548954b60f9a5756828d7278f6a65236e39adb9ba45ccb9548697e870af0e",
+    "src/uart.h": "7b9a221429ff22bc62b70e20ee3cf1033998d954e068fa15d3793270b261ea30"
+  },
+  "reviewed_modules": [
+    "src/board.c",
+    "src/configuration.c",
+    "src/connection.c",
+    "src/controller.c",
+    "src/flash.c",
+    "src/gpio.c",
+    "src/main.c",
+    "src/memory.c",
+    "src/startup.c",
+    "src/uart.c"
+  ],
+  "service_boundaries": [
+    {
+      "name": "SERVICE_EARLY_CONTROLLER_SETUP",
+      "index": 0,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xCDD7",
+        "reference_name": "ref_unresolved_early_controller_setup",
+        "reference_module": "timers.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 88,
+        "direct_reference_callees": [
+          "ref_apply_early_controller_register_setup",
+          "ref_unresolved_timers_b0_cfda",
+          "ref_unresolved_unresolved_b0_d219",
+          "ref_apply_controller_mode_register",
+          "ref_start_timer",
+          "ref_unresolved_timers_b0_e736",
+          "ref_stop_timer",
+          "ref_set_xdata_bit2",
+          "ref_banked_unresolved_register_blocks_caxx_b1_ecfa"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 58,
+          "function": "firmware_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_BOARD_INITIALIZATION",
+      "index": 1,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0x4B7E",
+        "reference_name": "ref_unresolved_board_initialization",
+        "reference_module": "timers.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 102,
+        "direct_reference_callees": [
+          "ref_banked_unresolved_after_configuration_stage0",
+          "ref_banked_load_configuration",
+          "ref_banked_unresolved_board_finish_stage2",
+          "ref_banked_unresolved_board_finish_stage0",
+          "ref_banked_unresolved_board_finish_stage1",
+          "ref_banked_unresolved_after_configuration_stage1",
+          "ref_banked_unresolved_before_configuration_stage2",
+          "ref_banked_initialize_uart",
+          "ref_banked_unresolved_timers_b0_e736",
+          "ref_banked_modify_reg_bus_feature_control_bf_40",
+          "ref_unresolved_before_configuration_stage3",
+          "ref_set_cc32_bit0",
+          "ref_unresolved_before_configuration_stage0"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": []
+    },
+    {
+      "name": "SERVICE_INITIAL_CONNECTION_SETUP",
+      "index": 2,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xB457",
+        "reference_name": "ref_unresolved_initial_connection_setup",
+        "reference_module": "controller_90xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 175,
+        "direct_reference_callees": [
+          "ref_unresolved_controller_90xx_b0_cf86",
+          "ref_unresolved_register_blocks_c4xx_b0_e0d5",
+          "ref_start_timer",
+          "ref_stop_timer",
+          "ref_unresolved_unresolved_b0_55aa"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 71,
+          "function": "firmware_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_OPTIONAL_MODE_SETUP",
+      "index": 3,
+      "target": {
+        "bank": 1,
+        "cpu_address": "0xE572",
+        "reference_name": "ref_unresolved_optional_mode_setup",
+        "reference_module": "register_blocks/ecxx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 65,
+        "direct_reference_callees": [
+          "ref_banked_unresolved_timers_b0_e736"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 75,
+          "function": "firmware_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_OPTIONAL_AUXILIARY_SETUP",
+      "index": 4,
+      "target": {
+        "bank": 1,
+        "cpu_address": "0xB0FA",
+        "reference_name": "ref_unresolved_optional_auxiliary_setup",
+        "reference_module": "register_blocks/c8xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 374,
+        "direct_reference_callees": [
+          "ref_unresolved_unresolved_b1_969a",
+          "ref_unresolved_unresolved_b1_96a1",
+          "ref_unresolved_unresolved_b1_96aa",
+          "ref_unresolved_unresolved_b1_96ce",
+          "ref_unresolved_unresolved_b1_96d3",
+          "ref_unresolved_unresolved_b1_96db",
+          "ref_unresolved_unresolved_b1_96e3",
+          "ref_unresolved_unresolved_b1_9784",
+          "ref_unresolved_unresolved_b1_9809",
+          "ref_unresolved_unresolved_b1_9816",
+          "ref_unresolved_unresolved_b1_9827",
+          "ref_unresolved_unresolved_b1_98d1",
+          "ref_unresolved_unresolved_b1_995f",
+          "ref_unresolved_unresolved_b1_9972",
+          "ref_unresolved_unresolved_b1_99fa",
+          "ref_read_generic_pointer",
+          "ref_write_generic_pointer",
+          "ref_write_generic_pointer_word",
+          "common_0d9c",
+          "ref_write_uart_hex_byte",
+          "ref_write_uart_string"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 76,
+          "function": "firmware_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_OPTIONAL_PRIMARY_SETUP",
+      "index": 5,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xD268",
+        "reference_name": "ref_unresolved_optional_primary_setup",
+        "reference_module": "gpio.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 79,
+        "direct_reference_callees": [
+          "ref_unresolved_unresolved_b0_b095",
+          "ref_unresolved_unresolved_b0_b9d1",
+          "ref_unresolved_unresolved_b0_b9f3",
+          "ref_read_generic_pointer",
+          "ref_write_generic_pointer"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 77,
+          "function": "firmware_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_OPTIONAL_FINAL_SETUP",
+      "index": 6,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xBB5B",
+        "reference_name": "ref_unresolved_optional_final_setup",
+        "reference_module": "register_blocks/ccxx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 145,
+        "direct_reference_callees": [
+          "ref_unresolved_register_blocks_ccxx_b0_9584",
+          "ref_unresolved_register_blocks_e4xx_b0_ae16",
+          "ref_unresolved_register_blocks_e4xx_b0_b65b",
+          "ref_unresolved_link_event",
+          "ref_apply_controller_mode_register",
+          "ref_unresolved_register_blocks_ccxx_b0_e2df",
+          "ref_unresolved_unresolved_b0_e3fe",
+          "ref_unresolved_unresolved_b0_e473",
+          "ref_unresolved_flash_b0_e617",
+          "ref_unresolved_register_blocks_ccxx_b0_e747",
+          "ref_write_uart_string"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 78,
+          "function": "firmware_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_CONNECTION_CLEANUP",
+      "index": 7,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xC76F",
+        "reference_name": "ref_unresolved_connection_cleanup",
+        "reference_module": "register_blocks/b4xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 103,
+        "direct_reference_callees": [
+          "ref_unresolved_register_blocks_b4xx_b0_99b8",
+          "ref_modify_indirect_xdata_fe_01_b0_99bc",
+          "ref_unresolved_board_finish_stage0",
+          "ref_unresolved_gpio_b0_e7d5",
+          "ref_write_generic_pointer",
+          "ref_unresolved_register_blocks_c8xx_b0_39a2",
+          "ref_unresolved_unresolved_b0_55aa"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/gpio.c",
+          "line": 46,
+          "function": "gpio_start_connection",
+          "kind": "run"
+        },
+        {
+          "file": "src/gpio.c",
+          "line": 55,
+          "function": "gpio_disable_outputs",
+          "kind": "run"
+        },
+        {
+          "file": "src/main.c",
+          "line": 112,
+          "function": "poll_enable_sequence",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_LINK_POLL",
+      "index": 8,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xC639",
+        "reference_name": "ref_unresolved_link_poll",
+        "reference_module": "register_blocks/cdxx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 104,
+        "direct_reference_callees": [
+          "ref_unresolved_gpio_b0_c1f5",
+          "ref_unresolved_controller_90xx_b0_d354",
+          "ref_unresolved_register_blocks_b4xx_b0_d741",
+          "ref_unresolved_register_blocks_cdxx_b0_e641"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 238,
+          "function": "firmware_poll_once",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_LINK_EVENT",
+      "index": 9,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xCB53",
+        "reference_name": "ref_unresolved_link_event",
+        "reference_module": "controller_90xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 95,
+        "direct_reference_callees": [
+          "ref_modify_indirect_xdata_fd_02_b0_bf8a",
+          "ref_apply_controller_mode_register",
+          "ref_unresolved_unresolved_b0_e6dc",
+          "ref_banked_unresolved_register_blocks_c2xx_b1_b911"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 122,
+          "function": "poll_enable_sequence",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_AUXILIARY_POLL",
+      "index": 10,
+      "target": {
+        "bank": 1,
+        "cpu_address": "0xCB20",
+        "reference_name": "ref_unresolved_auxiliary_poll",
+        "reference_module": "unresolved.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 174,
+        "direct_reference_callees": [
+          "ref_unresolved_unresolved_b1_9732",
+          "ref_unresolved_unresolved_b1_973b",
+          "ref_unresolved_register_blocks_ccxx_b1_9835",
+          "ref_unresolved_unresolved_b1_cbce",
+          "ref_unresolved_unresolved_b1_cebf",
+          "ref_unresolved_register_blocks_caxx_b1_e2ab",
+          "ref_unresolved_unresolved_b1_e675",
+          "ref_unresolved_register_blocks_ccxx_b1_ee4c",
+          "ref_write_uart_string"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 131,
+          "function": "poll_auxiliary_work",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_AUXILIARY_FOLLOWUP",
+      "index": 11,
+      "target": {
+        "bank": 1,
+        "cpu_address": "0xEE89",
+        "reference_name": "ref_unresolved_auxiliary_followup",
+        "reference_module": "register_blocks/c2xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 17,
+        "direct_reference_callees": [
+          "ref_unresolved_unresolved_b1_b7c2",
+          "ref_unresolved_register_blocks_c2xx_b1_d822"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 133,
+          "function": "poll_auxiliary_work",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_HOST_TRANSFER",
+      "index": 12,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xE14D",
+        "reference_name": "ref_unresolved_host_transfer",
+        "reference_module": "register_blocks/e4xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 40,
+        "direct_reference_callees": [
+          "ref_unresolved_register_blocks_e4xx_b0_95d3",
+          "ref_unresolved_register_blocks_e4xx_b0_df80"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 139,
+          "function": "poll_auxiliary_work",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_CONTROLLER_EVENTS",
+      "index": 13,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0x48D3",
+        "reference_name": "ref_unresolved_controller_events",
+        "reference_module": "register_blocks/cexx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 123,
+        "direct_reference_callees": [
+          "ref_unresolved_controller_mode1_event",
+          "ref_unresolved_register_blocks_b8xx_b0_288b",
+          "ref_unresolved_unresolved_b0_32ae",
+          "ref_unresolved_register_blocks_c5xx_b0_3f48",
+          "ref_unresolved_register_blocks_c5xx_b0_494e",
+          "ref_unresolved_unresolved_b0_5020"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 243,
+          "function": "firmware_poll_once",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_DEFERRED_CONNECTION_EVENT",
+      "index": 14,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xCA92",
+        "reference_name": "ref_unresolved_deferred_connection_event",
+        "reference_module": "unresolved.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 97,
+        "direct_reference_callees": [
+          "ref_unresolved_unresolved_b0_c9d3",
+          "ref_unresolved_unresolved_b0_ca14",
+          "ref_unresolved_register_blocks_b4xx_b0_e255",
+          "ref_unresolved_register_blocks_c8xx_b0_267a"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 179,
+          "function": "poll_periodic_timer",
+          "kind": "run_u8"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_CONNECTION_STATE",
+      "index": 15,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xE29B",
+        "reference_name": "ref_unresolved_connection_state",
+        "reference_module": "unresolved.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 34,
+        "direct_reference_callees": [
+          "ref_unresolved_unresolved_b0_e795",
+          "ref_unresolved_unresolved_b0_e890"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 249,
+          "function": "firmware_poll_once",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_RECOVERY_POLL",
+      "index": 16,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0x8FFF",
+        "reference_name": "ref_service_gpio_recovery_counter",
+        "reference_module": "gpio.c",
+        "reference_name_status": "reviewed_alias",
+        "recorded_instruction_bytes": 636,
+        "direct_reference_callees": [
+          "ref_unresolved_register_blocks_b2xx_b0_927b",
+          "ref_unresolved_register_blocks_b4xx_b0_9283",
+          "ref_unresolved_register_blocks_80xx_b0_a165",
+          "ref_unresolved_register_blocks_b4xx_b0_a8e2",
+          "ref_unresolved_register_blocks_80xx_b0_aaa5",
+          "ref_unresolved_unresolved_b0_c492",
+          "ref_unresolved_register_blocks_b2xx_b0_c567",
+          "ref_unresolved_unresolved_b0_c708",
+          "ref_unresolved_unresolved_b0_c9cf",
+          "ref_unresolved_unresolved_b0_c9d2",
+          "ref_unresolved_unresolved_b0_c9d3",
+          "ref_unresolved_unresolved_b0_c9dc",
+          "ref_unresolved_unresolved_b0_c9dd",
+          "ref_unresolved_unresolved_b0_c9df",
+          "ref_unresolved_unresolved_b0_ca14",
+          "ref_unresolved_unresolved_b0_ca27",
+          "ref_unresolved_gpio_command_enable",
+          "ref_unresolved_register_blocks_b2xx_b0_d988",
+          "ref_disable_gpio_outputs",
+          "ref_unresolved_register_blocks_b2xx_b0_e19d",
+          "ref_unresolved_register_blocks_b4xx_b0_e255",
+          "ref_unresolved_register_blocks_b2xx_b0_e5d7",
+          "ref_unresolved_register_blocks_80xx_b0_e6a3",
+          "ref_unresolved_timers_b0_e736",
+          "ref_unresolved_unresolved_b0_e805",
+          "ref_enable_outputs_and_clear_recovery_state",
+          "ref_banked_unresolved_register_blocks_f0xx_b1_89db",
+          "ref_unresolved_register_blocks_cexx_b0_377a",
+          "ref_unresolved_register_blocks_c8xx_b0_39a2"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": []
+    },
+    {
+      "name": "SERVICE_CONTROLLER_MODE0_EVENT",
+      "index": 17,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0x34F2",
+        "reference_name": "ref_unresolved_controller_mode0_event",
+        "reference_module": "register_blocks/cexx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 351,
+        "direct_reference_callees": [
+          "ref_banked_unresolved_controller_90xx_b0_e125",
+          "ref_banked_unresolved_register_blocks_b2xx_b0_e577",
+          "ref_advance_dptr_by_scaled_index",
+          "ref_unresolved_controller_90xx_b0_3203",
+          "ref_unresolved_controller_90xx_b0_3220",
+          "ref_modify_indirect_xdata_7f_80_b0_32a7",
+          "ref_modify_indirect_xdata_fb_04",
+          "ref_unresolved_controller_90xx_b0_4dc3",
+          "ref_unresolved_controller_90xx_b0_52b0",
+          "ref_unresolved_controller_90xx_b0_538d",
+          "ref_unresolved_unresolved_b0_54b5"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 224,
+          "function": "poll_recovery_event",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_CONTROLLER_MODE1_EVENT",
+      "index": 18,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0x1846",
+        "reference_name": "ref_unresolved_controller_mode1_event",
+        "reference_module": "register_blocks/c4xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 672,
+        "direct_reference_callees": [
+          "ref_banked_unresolved_register_blocks_c4xx_b0_be9a",
+          "ref_banked_unresolved_controller_90xx_b0_e125",
+          "ref_unresolved_register_blocks_d8xx_b0_0206",
+          "ref_compare_u32_register_values",
+          "ref_load_xdata_u32",
+          "ref_store_xdata_generic_pointer",
+          "ref_unresolved_register_blocks_cexx_b0_303a",
+          "ref_unresolved_unresolved_b0_3241",
+          "ref_unresolved_unresolved_b0_3262",
+          "ref_unresolved_unresolved_b0_329c",
+          "ref_unresolved_unresolved_b0_32b1",
+          "ref_unresolved_unresolved_b0_32b9",
+          "ref_unresolved_unresolved_b0_32bb",
+          "ref_unresolved_register_blocks_cexx_b0_32d4",
+          "ref_unresolved_unresolved_b0_32fc",
+          "ref_unresolved_unresolved_b0_32ff",
+          "ref_unresolved_unresolved_b0_3314",
+          "ref_unresolved_unresolved_b0_3338",
+          "ref_modify_indirect_xdata_ef_10",
+          "ref_unresolved_unresolved_b0_3378",
+          "ref_unresolved_controller_90xx_b0_3d7f",
+          "ref_unresolved_register_blocks_d8xx_b0_4264",
+          "ref_unresolved_controller_90xx_b0_4f50"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/main.c",
+          "line": 226,
+          "function": "poll_recovery_event",
+          "kind": "run_u8"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_OUTPUT_SETTLE_DELAY",
+      "index": 19,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xE4C7",
+        "reference_name": "ref_unresolved_output_settle_delay",
+        "reference_module": "register_blocks/e7xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 26,
+        "direct_reference_callees": [],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/gpio.c",
+          "line": 53,
+          "function": "gpio_disable_outputs",
+          "kind": "run_u8"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_GPIO_COMMAND_ALLOWED",
+      "index": 20,
+      "target": {
+        "bank": 1,
+        "cpu_address": "0xD381",
+        "reference_name": "ref_unresolved_gpio_command_allowed",
+        "reference_module": "unresolved.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 7,
+        "direct_reference_callees": [],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/gpio.c",
+          "line": 62,
+          "function": "gpio_apply_command",
+          "kind": "result"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_GPIO_COMMAND_DISABLE",
+      "index": 21,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xE4C7",
+        "reference_name": "ref_unresolved_output_settle_delay",
+        "reference_module": "register_blocks/e7xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 26,
+        "direct_reference_callees": [],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/gpio.c",
+          "line": 67,
+          "function": "gpio_apply_command",
+          "kind": "run_u8"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_GPIO_COMMAND_ENABLE",
+      "index": 22,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xCD24",
+        "reference_name": "ref_unresolved_gpio_command_enable",
+        "reference_module": "register_blocks/e7xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 90,
+        "direct_reference_callees": [
+          "ref_modify_indirect_xdata_fe_01_b0_cc45",
+          "ref_unresolved_register_blocks_e7xx_b0_e6ef",
+          "ref_unresolved_timers_b0_e736"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/gpio.c",
+          "line": 64,
+          "function": "gpio_apply_command",
+          "kind": "run_u8"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_GPIO_COMMAND_FOLLOWUP",
+      "index": 23,
+      "target": {
+        "bank": 1,
+        "cpu_address": "0xEEE7",
+        "reference_name": "ref_unresolved_gpio_command_followup",
+        "reference_module": "unresolved.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 9,
+        "direct_reference_callees": [
+          "ref_write_uart_string"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/gpio.c",
+          "line": 80,
+          "function": "gpio_apply_command",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_PREPARE_CONFIGURATION_PROGRAM",
+      "index": 24,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xE301",
+        "reference_name": "ref_unresolved_prepare_configuration_program",
+        "reference_module": "unresolved.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 33,
+        "direct_reference_callees": [
+          "ref_clear_spi_command_address",
+          "ref_modify_xdata_c805_f9_02_b0_b845",
+          "ref_execute_spi_command"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/flash.c",
+          "line": 97,
+          "function": "configuration_program_table",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_CONFIGURATION_PROGRAM_GATE",
+      "index": 25,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xC5D0",
+        "reference_name": "ref_unresolved_configuration_program_gate",
+        "reference_module": "flash.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 105,
+        "direct_reference_callees": [
+          "ref_clear_spi_command_scratch",
+          "ref_unresolved_unresolved_b0_b7b1",
+          "ref_clear_spi_command_address",
+          "ref_unresolved_unresolved_b0_b80d",
+          "ref_unresolved_flash_b0_b821",
+          "ref_execute_spi_command",
+          "ref_wait_for_flash_ready",
+          "ref_multiply_u32_register_values"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/flash.c",
+          "line": 104,
+          "function": "configuration_program_table",
+          "kind": "result"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_BEFORE_CONFIGURATION_STAGE0",
+      "index": 26,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0x5461",
+        "reference_name": "ref_unresolved_before_configuration_stage0",
+        "reference_module": "register_blocks/e7xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 28,
+        "direct_reference_callees": [
+          "ref_banked_unresolved_unresolved_b0_d672",
+          "ref_unresolved_unresolved_b0_4d6a"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/board.c",
+          "line": 47,
+          "function": "board_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_BEFORE_CONFIGURATION_STAGE2",
+      "index": 28,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xE004",
+        "reference_name": "ref_unresolved_before_configuration_stage2",
+        "reference_module": "flash.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 42,
+        "direct_reference_callees": [
+          "ref_clear_spi_command_scratch",
+          "ref_clear_spi_command_address",
+          "ref_unresolved_unresolved_b0_b80d",
+          "ref_modify_xdata_c805_f9_02_b0_b845",
+          "ref_execute_spi_command",
+          "ref_wait_for_flash_ready",
+          "ref_unresolved_flash_b0_e343"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/board.c",
+          "line": 49,
+          "function": "board_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_BEFORE_CONFIGURATION_STAGE3",
+      "index": 29,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0x4CB0",
+        "reference_name": "ref_unresolved_before_configuration_stage3",
+        "reference_module": "register_blocks/c8xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 95,
+        "direct_reference_callees": [
+          "ref_banked_unresolved_controller_90xx_b0_ca31",
+          "ref_banked_unresolved_register_blocks_c8xx_b1_ef02",
+          "ref_banked_unresolved_register_blocks_c2xx_b1_ef08",
+          "ref_set_indirect_byte_bit0"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/board.c",
+          "line": 50,
+          "function": "board_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_AFTER_CONFIGURATION_STAGE0",
+      "index": 30,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0x8D62",
+        "reference_name": "ref_unresolved_after_configuration_stage0",
+        "reference_module": "register_blocks/e7xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 669,
+        "direct_reference_callees": [
+          "ref_unresolved_unresolved_b0_bbec",
+          "ref_unresolved_unresolved_b0_da41",
+          "ref_unresolved_unresolved_b0_da43",
+          "ref_unresolved_unresolved_b0_da57",
+          "ref_unresolved_unresolved_b0_da60",
+          "ref_unresolved_unresolved_b0_da6a",
+          "ref_unresolved_unresolved_b0_da74",
+          "ref_unresolved_flash_b0_e888",
+          "ref_banked_unresolved_unresolved_b1_9d9e"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/board.c",
+          "line": 62,
+          "function": "board_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_AFTER_CONFIGURATION_STAGE1",
+      "index": 31,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xDDC1",
+        "reference_name": "ref_unresolved_after_configuration_stage1",
+        "reference_module": "timers.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 52,
+        "direct_reference_callees": [
+          "ref_unresolved_gpio_b0_c1f5",
+          "ref_unresolved_register_blocks_cdxx_b0_e641"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/board.c",
+          "line": 63,
+          "function": "board_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_AFTER_CONFIGURATION_STAGE2",
+      "index": 32,
+      "target": {
+        "bank": 1,
+        "cpu_address": "0xEEDD",
+        "reference_name": "ref_modify_reg_bus_feature_control_bf_40",
+        "reference_module": "register_blocks/c8xx.c",
+        "reference_name_status": "exact_instruction_pattern",
+        "recorded_instruction_bytes": 10,
+        "direct_reference_callees": [],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/board.c",
+          "line": 64,
+          "function": "board_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_BOARD_FINISH_STAGE0",
+      "index": 33,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xCCCA",
+        "reference_name": "ref_unresolved_board_finish_stage0",
+        "reference_module": "register_blocks/b4xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 90,
+        "direct_reference_callees": [
+          "ref_unresolved_register_blocks_b4xx_b0_99b8",
+          "ref_modify_indirect_xdata_fe_01_b0_99bc",
+          "ref_unresolved_register_blocks_b4xx_b0_c7d6",
+          "ref_read_generic_pointer",
+          "ref_write_generic_pointer"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/board.c",
+          "line": 85,
+          "function": "board_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_BOARD_FINISH_STAGE1",
+      "index": 34,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xD02E",
+        "reference_name": "ref_unresolved_board_finish_stage1",
+        "reference_module": "register_blocks/b2xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 83,
+        "direct_reference_callees": [],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/board.c",
+          "line": 87,
+          "function": "board_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_BOARD_FINISH_STAGE2",
+      "index": 35,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xBE18",
+        "reference_name": "ref_unresolved_board_finish_stage2",
+        "reference_module": "controller_90xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 130,
+        "direct_reference_callees": [
+          "ref_unresolved_connection_cleanup",
+          "ref_modify_indirect_xdata_fe_01_b0_c99b",
+          "ref_unresolved_timers_b0_d1c8",
+          "ref_unresolved_timers_b0_d50f",
+          "ref_unresolved_timers_b0_e0fd",
+          "ref_unresolved_register_blocks_c4xx_b0_49c3",
+          "ref_unresolved_unresolved_b0_55aa"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/board.c",
+          "line": 88,
+          "function": "board_initialize",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_CONFIGURATION_FEATURE_ZERO",
+      "index": 36,
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xDB30",
+        "reference_name": "ref_unresolved_configuration_feature_zero",
+        "reference_module": "register_blocks/caxx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 58,
+        "direct_reference_callees": [
+          "ref_modify_indirect_xdata_fd_02_b0_bc88",
+          "ref_modify_indirect_xdata_fe_01_b0_bc92",
+          "ref_modify_indirect_xdata_bf_40_b0_bcce",
+          "ref_modify_indirect_xdata_7f_80_b0_bcfa",
+          "ref_banked_unresolved_register_blocks_c2xx_b1_e0c1"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/board.c",
+          "line": 36,
+          "function": "configuration_feature_zero",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "name": "SERVICE_CONFIGURATION_FEATURE_TWO",
+      "index": 37,
+      "target": {
+        "bank": 1,
+        "cpu_address": "0xECD9",
+        "reference_name": "ref_unresolved_configuration_feature_two",
+        "reference_module": "unresolved.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 33,
+        "direct_reference_callees": [
+          "ref_unresolved_unresolved_b1_949d",
+          "ref_write_generic_pointer"
+        ],
+        "reference_analysis_warnings": []
+      },
+      "callsites": [
+        {
+          "file": "src/board.c",
+          "line": 42,
+          "function": "configuration_feature_two",
+          "kind": "run"
+        }
+      ]
+    }
+  ],
+  "callback_interfaces": [
+    {
+      "structure": "configuration_bus",
+      "header": "src/configuration.h",
+      "fields": [
+        {
+          "name": "read8",
+          "kind": "memory_instruction_binding",
+          "line": 36,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "read8",
+              "file": "src/configuration.c",
+              "line": 22,
+              "function": "read_byte"
+            }
+          ]
+        },
+        {
+          "name": "write8",
+          "kind": "memory_instruction_binding",
+          "line": 37,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "write8",
+              "file": "src/configuration.c",
+              "line": 28,
+              "function": "write_byte"
+            }
+          ]
+        },
+        {
+          "name": "execute_spi_command",
+          "kind": "reviewed_wrapper_needs_binding",
+          "line": 44,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xBD0B",
+              "reference_name": "ref_execute_spi_command",
+              "reference_module": "flash.c",
+              "reference_name_status": "reviewed_alias",
+              "recorded_instruction_bytes": 137,
+              "direct_reference_callees": [
+                "ref_unresolved_flash_b0_b7d1",
+                "ref_modify_reg_spi_transfer_flags_ef_10",
+                "ref_unresolved_flash_b0_b7f1",
+                "ref_unresolved_flash_b0_b7ff",
+                "ref_set_spi_transfer_count",
+                "ref_load_xdata_u32"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [
+            "spi_execute_command"
+          ],
+          "callsites": [
+            {
+              "field": "execute_spi_command",
+              "file": "src/configuration.c",
+              "line": 62,
+              "function": "configuration_read_candidate"
+            }
+          ]
+        },
+        {
+          "name": "configure_feature_zero",
+          "kind": "vendor_operation_boundary",
+          "line": 50,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xDB30",
+              "reference_name": "ref_unresolved_configuration_feature_zero",
+              "reference_module": "register_blocks/caxx.c",
+              "reference_name_status": "unresolved_caller_role",
+              "recorded_instruction_bytes": 58,
+              "direct_reference_callees": [
+                "ref_modify_indirect_xdata_fd_02_b0_bc88",
+                "ref_modify_indirect_xdata_fe_01_b0_bc92",
+                "ref_modify_indirect_xdata_bf_40_b0_bcce",
+                "ref_modify_indirect_xdata_7f_80_b0_bcfa",
+                "ref_banked_unresolved_register_blocks_c2xx_b1_e0c1"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "configure_feature_zero",
+              "file": "src/configuration.c",
+              "line": 210,
+              "function": "apply_options"
+            }
+          ]
+        },
+        {
+          "name": "configure_feature_two",
+          "kind": "vendor_operation_boundary",
+          "line": 51,
+          "targets": [
+            {
+              "bank": 1,
+              "cpu_address": "0xECD9",
+              "reference_name": "ref_unresolved_configuration_feature_two",
+              "reference_module": "unresolved.c",
+              "reference_name_status": "unresolved_caller_role",
+              "recorded_instruction_bytes": 33,
+              "direct_reference_callees": [
+                "ref_unresolved_unresolved_b1_949d",
+                "ref_write_generic_pointer"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "configure_feature_two",
+              "file": "src/configuration.c",
+              "line": 212,
+              "function": "apply_options"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "structure": "connection_bus",
+      "header": "src/connection.h",
+      "fields": [
+        {
+          "name": "read8",
+          "kind": "memory_instruction_binding",
+          "line": 53,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "read8",
+              "file": "src/connection.c",
+              "line": 20,
+              "function": "read_byte"
+            }
+          ]
+        },
+        {
+          "name": "write8",
+          "kind": "memory_instruction_binding",
+          "line": 54,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "write8",
+              "file": "src/connection.c",
+              "line": 26,
+              "function": "write_byte"
+            }
+          ]
+        },
+        {
+          "name": "set_gpio_enabled",
+          "kind": "reviewed_wrapper_needs_binding",
+          "line": 55,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xE725",
+              "reference_name": "ref_enable_outputs_and_clear_recovery_state",
+              "reference_module": "gpio.c",
+              "reference_name_status": "reviewed_alias",
+              "recorded_instruction_bytes": 17,
+              "direct_reference_callees": [
+                "ref_unresolved_connection_cleanup",
+                "ref_enable_gpio_outputs"
+              ],
+              "reference_analysis_warnings": []
+            },
+            {
+              "bank": 0,
+              "cpu_address": "0xE4FB",
+              "reference_name": "ref_disable_gpio_outputs",
+              "reference_module": "gpio.c",
+              "reference_name_status": "reviewed_alias",
+              "recorded_instruction_bytes": 26,
+              "direct_reference_callees": [
+                "ref_unresolved_connection_cleanup",
+                "ref_unresolved_output_settle_delay"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [
+            "gpio_start_connection",
+            "gpio_disable_outputs"
+          ],
+          "callsites": [
+            {
+              "field": "set_gpio_enabled",
+              "file": "src/connection.c",
+              "line": 185,
+              "function": "connection_poll_recovery"
+            },
+            {
+              "field": "set_gpio_enabled",
+              "file": "src/connection.c",
+              "line": 190,
+              "function": "connection_poll_recovery"
+            }
+          ]
+        },
+        {
+          "name": "delay_timer",
+          "kind": "vendor_operation_boundary",
+          "line": 56,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xE736",
+              "reference_name": "ref_unresolved_timers_b0_e736",
+              "reference_module": "timers.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 17,
+              "direct_reference_callees": [
+                "ref_start_timer"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "delay_timer",
+              "file": "src/connection.c",
+              "line": 199,
+              "function": "connection_poll_recovery"
+            },
+            {
+              "field": "delay_timer",
+              "file": "src/connection.c",
+              "line": 204,
+              "function": "connection_poll_recovery"
+            }
+          ]
+        },
+        {
+          "name": "reset_connection_engine",
+          "kind": "vendor_operation_boundary",
+          "line": 57,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xA8E2",
+              "reference_name": "ref_unresolved_register_blocks_b4xx_b0_a8e2",
+              "reference_module": "register_blocks/b4xx.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 227,
+              "direct_reference_callees": [
+                "ref_unresolved_unresolved_b0_9a1e",
+                "ref_unresolved_controller_90xx_b0_d354",
+                "ref_unresolved_unresolved_b0_e278",
+                "ref_banked_unresolved_register_blocks_b4xx_b1_ed96",
+                "ref_write_generic_pointer"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "reset_connection_engine",
+              "file": "src/connection.c",
+              "line": 200,
+              "function": "connection_poll_recovery"
+            }
+          ]
+        },
+        {
+          "name": "set_discovery_mode",
+          "kind": "vendor_operation_boundary",
+          "line": 58,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xCD24",
+              "reference_name": "ref_unresolved_gpio_command_enable",
+              "reference_module": "register_blocks/e7xx.c",
+              "reference_name_status": "unresolved_caller_role",
+              "recorded_instruction_bytes": 90,
+              "direct_reference_callees": [
+                "ref_modify_indirect_xdata_fe_01_b0_cc45",
+                "ref_unresolved_register_blocks_e7xx_b0_e6ef",
+                "ref_unresolved_timers_b0_e736"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "set_discovery_mode",
+              "file": "src/connection.c",
+              "line": 201,
+              "function": "connection_poll_recovery"
+            }
+          ]
+        },
+        {
+          "name": "prepare_discovery",
+          "kind": "vendor_operation_boundary",
+          "line": 59,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xC492",
+              "reference_name": "ref_unresolved_unresolved_b0_c492",
+              "reference_module": "unresolved.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 107,
+              "direct_reference_callees": [
+                "ref_unresolved_unresolved_b0_9908",
+                "ref_unresolved_unresolved_b0_9924",
+                "ref_unresolved_unresolved_b0_9926",
+                "ref_unresolved_unresolved_b0_9932",
+                "ref_unresolved_unresolved_b0_9a57",
+                "ref_unresolved_register_blocks_b2xx_b0_a014",
+                "ref_unresolved_register_blocks_b2xx_b0_d90a",
+                "ref_unresolved_register_blocks_80xx_b0_dd8d",
+                "ref_unresolved_unresolved_b0_e695",
+                "ref_unresolved_register_blocks_b2xx_b0_e85c",
+                "ref_store_xdata_u32",
+                "ref_advance_dptr_by_scaled_index"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "prepare_discovery",
+              "file": "src/connection.c",
+              "line": 220,
+              "function": "connection_poll_recovery"
+            }
+          ]
+        },
+        {
+          "name": "enumerate_connections",
+          "kind": "vendor_operation_boundary",
+          "line": 60,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xA165",
+              "reference_name": "ref_unresolved_register_blocks_80xx_b0_a165",
+              "reference_module": "register_blocks/80xx.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 318,
+              "direct_reference_callees": [
+                "ref_unresolved_unresolved_b0_9924",
+                "ref_unresolved_unresolved_b0_994f",
+                "ref_unresolved_unresolved_b0_9997",
+                "ref_unresolved_unresolved_b0_99ce",
+                "ref_unresolved_unresolved_b0_9a62",
+                "ref_unresolved_register_blocks_b2xx_b0_a014",
+                "ref_unresolved_register_blocks_b2xx_b0_cf31",
+                "ref_unresolved_register_blocks_80xx_b0_d3ec",
+                "ref_unresolved_register_blocks_b2xx_b0_d90a",
+                "ref_unresolved_register_blocks_b2xx_b0_daba",
+                "ref_unresolved_register_blocks_80xx_b0_dd8d",
+                "ref_unresolved_unresolved_b0_e5bf",
+                "ref_unresolved_unresolved_b0_e690",
+                "ref_unresolved_register_blocks_b2xx_b0_e85c",
+                "ref_store_xdata_u32"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "enumerate_connections",
+              "file": "src/connection.c",
+              "line": 224,
+              "function": "connection_poll_recovery"
+            }
+          ]
+        },
+        {
+          "name": "probe_discovery_status",
+          "kind": "vendor_operation_boundary",
+          "line": 62,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xC708",
+              "reference_name": "ref_unresolved_unresolved_b0_c708",
+              "reference_module": "unresolved.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 103,
+              "direct_reference_callees": [
+                "ref_unresolved_register_blocks_b2xx_b0_8000",
+                "ref_unresolved_unresolved_b0_9926",
+                "ref_unresolved_unresolved_b0_994f",
+                "ref_unresolved_unresolved_b0_9967",
+                "ref_unresolved_unresolved_b0_99d0",
+                "ref_unresolved_register_blocks_80xx_b0_dd8d",
+                "ref_unresolved_register_blocks_b4xx_b0_e255",
+                "ref_unresolved_unresolved_b0_e690",
+                "ref_unresolved_register_blocks_b2xx_b0_e85c"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "probe_discovery_status",
+              "file": "src/connection.c",
+              "line": 232,
+              "function": "connection_poll_recovery"
+            }
+          ]
+        },
+        {
+          "name": "finish_discovery",
+          "kind": "vendor_operation_boundary",
+          "line": 63,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xC567",
+              "reference_name": "ref_unresolved_register_blocks_b2xx_b0_c567",
+              "reference_module": "register_blocks/b2xx.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 105,
+              "direct_reference_callees": [
+                "ref_unresolved_unresolved_b0_993a",
+                "ref_unresolved_unresolved_b0_9966",
+                "ref_unresolved_unresolved_b0_99d8",
+                "ref_unresolved_unresolved_b0_99f8",
+                "ref_unresolved_unresolved_b0_9a92",
+                "ref_unresolved_register_blocks_b2xx_b0_de29",
+                "ref_or_u32_register_values",
+                "ref_store_idata_u32"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "finish_discovery",
+              "file": "src/connection.c",
+              "line": 233,
+              "function": "connection_poll_recovery"
+            }
+          ]
+        },
+        {
+          "name": "cleanup_connections",
+          "kind": "vendor_operation_boundary",
+          "line": 64,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xC76F",
+              "reference_name": "ref_unresolved_connection_cleanup",
+              "reference_module": "register_blocks/b4xx.c",
+              "reference_name_status": "unresolved_caller_role",
+              "recorded_instruction_bytes": 103,
+              "direct_reference_callees": [
+                "ref_unresolved_register_blocks_b4xx_b0_99b8",
+                "ref_modify_indirect_xdata_fe_01_b0_99bc",
+                "ref_unresolved_board_finish_stage0",
+                "ref_unresolved_gpio_b0_e7d5",
+                "ref_write_generic_pointer",
+                "ref_unresolved_register_blocks_c8xx_b0_39a2",
+                "ref_unresolved_unresolved_b0_55aa"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "cleanup_connections",
+              "file": "src/connection.c",
+              "line": 59,
+              "function": "request_cleanup"
+            }
+          ]
+        },
+        {
+          "name": "poll_probe_phase",
+          "kind": "vendor_operation_boundary",
+          "line": 65,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xE19D",
+              "reference_name": "ref_unresolved_register_blocks_b2xx_b0_e19d",
+              "reference_module": "register_blocks/b2xx.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 38,
+              "direct_reference_callees": [
+                "ref_unresolved_unresolved_b0_ca00",
+                "ref_unresolved_unresolved_b0_e67d",
+                "ref_unresolved_register_blocks_b2xx_b0_e838",
+                "ref_unresolved_register_blocks_b2xx_b0_5574"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "poll_probe_phase",
+              "file": "src/connection.c",
+              "line": 102,
+              "function": "poll_connection"
+            }
+          ]
+        },
+        {
+          "name": "poll_ready_flag",
+          "kind": "vendor_operation_boundary",
+          "line": 66,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xE5D7",
+              "reference_name": "ref_unresolved_register_blocks_b2xx_b0_e5d7",
+              "reference_module": "register_blocks/b2xx.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 22,
+              "direct_reference_callees": [
+                "ref_unresolved_unresolved_b0_e67d",
+                "ref_unresolved_register_blocks_b2xx_b0_e838"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "poll_ready_flag",
+              "file": "src/connection.c",
+              "line": 108,
+              "function": "poll_connection"
+            },
+            {
+              "field": "poll_ready_flag",
+              "file": "src/connection.c",
+              "line": 113,
+              "function": "poll_connection"
+            },
+            {
+              "field": "poll_ready_flag",
+              "file": "src/connection.c",
+              "line": 129,
+              "function": "poll_connection"
+            }
+          ]
+        },
+        {
+          "name": "begin_port_transition",
+          "kind": "vendor_operation_boundary",
+          "line": 67,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xD988",
+              "reference_name": "ref_unresolved_register_blocks_b2xx_b0_d988",
+              "reference_module": "register_blocks/b2xx.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 62,
+              "direct_reference_callees": [
+                "ref_unresolved_unresolved_b0_c9d6",
+                "ref_unresolved_unresolved_b0_e67d",
+                "ref_unresolved_register_blocks_b2xx_b0_e841",
+                "ref_or_u32_register_values",
+                "ref_shift_u32_left",
+                "ref_store_xdata_u32"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "begin_port_transition",
+              "file": "src/connection.c",
+              "line": 114,
+              "function": "poll_connection"
+            }
+          ]
+        },
+        {
+          "name": "apply_port_transition",
+          "kind": "vendor_operation_boundary",
+          "line": 68,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0x39A2",
+              "reference_name": "ref_unresolved_register_blocks_c8xx_b0_39a2",
+              "reference_module": "register_blocks/c8xx.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 257,
+              "direct_reference_callees": [
+                "ref_unresolved_unresolved_b0_1632",
+                "ref_unresolved_unresolved_b0_16a3",
+                "ref_unresolved_unresolved_b0_16d1",
+                "ref_unresolved_unresolved_b0_16dd",
+                "ref_unresolved_unresolved_b0_16e9",
+                "ref_unresolved_unresolved_b0_16fa",
+                "ref_unresolved_unresolved_b0_1706",
+                "ref_unresolved_unresolved_b0_170f",
+                "ref_unresolved_unresolved_b0_1721",
+                "ref_unresolved_unresolved_b0_172e",
+                "ref_unresolved_register_blocks_c8xx_b0_1736",
+                "ref_unresolved_unresolved_b0_1739",
+                "ref_unresolved_register_blocks_c8xx_b0_1782",
+                "ref_unresolved_unresolved_b0_17ba",
+                "ref_unresolved_register_blocks_c8xx_b0_1808",
+                "ref_unresolved_unresolved_b0_1812",
+                "ref_unresolved_register_blocks_c8xx_b0_4b16"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "apply_port_transition",
+              "file": "src/connection.c",
+              "line": 115,
+              "function": "poll_connection"
+            }
+          ]
+        },
+        {
+          "name": "poll_check_phase",
+          "kind": "vendor_operation_boundary",
+          "line": 69,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xAAA5",
+              "reference_name": "ref_unresolved_register_blocks_80xx_b0_aaa5",
+              "reference_module": "register_blocks/80xx.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 193,
+              "direct_reference_callees": [
+                "ref_unresolved_register_blocks_b2xx_b0_ab66",
+                "ref_unresolved_register_blocks_b2xx_b0_ab78",
+                "ref_unresolved_register_blocks_b2xx_b0_c83d",
+                "ref_unresolved_unresolved_b0_ca00",
+                "ref_unresolved_unresolved_b0_ca07",
+                "ref_unresolved_unresolved_b0_ca21",
+                "ref_unresolved_register_blocks_b2xx_b0_d988",
+                "ref_unresolved_unresolved_b0_e67d",
+                "ref_unresolved_register_blocks_b2xx_b0_e841",
+                "ref_store_xdata_u32",
+                "ref_advance_dptr_by_scaled_index"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "poll_check_phase",
+              "file": "src/connection.c",
+              "line": 122,
+              "function": "poll_connection"
+            }
+          ]
+        },
+        {
+          "name": "initialize_endpoint",
+          "kind": "vendor_operation_boundary",
+          "line": 70,
+          "targets": [
+            {
+              "bank": 1,
+              "cpu_address": "0x89DB",
+              "reference_name": "ref_unresolved_register_blocks_f0xx_b1_89db",
+              "reference_module": "register_blocks/f0xx.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 1100,
+              "direct_reference_callees": [
+                "ref_unresolved_register_blocks_c8xx_b1_8e27",
+                "ref_unresolved_unresolved_b1_aa17",
+                "ref_unresolved_unresolved_b1_aa18",
+                "ref_unresolved_unresolved_b1_aa1b",
+                "ref_unresolved_unresolved_b1_aa2c",
+                "ref_unresolved_unresolved_b1_aa2f",
+                "ref_unresolved_unresolved_b1_aa32",
+                "ref_unresolved_unresolved_b1_aa43",
+                "ref_unresolved_unresolved_b1_aa44",
+                "ref_unresolved_unresolved_b1_aa47",
+                "ref_unresolved_unresolved_b1_aa4d",
+                "ref_unresolved_unresolved_b1_aa50",
+                "ref_unresolved_unresolved_b1_aa56",
+                "ref_unresolved_unresolved_b1_aa57",
+                "ref_unresolved_unresolved_b1_aa74",
+                "ref_unresolved_unresolved_b1_aa81",
+                "ref_unresolved_unresolved_b1_aa8f",
+                "ref_unresolved_unresolved_b1_aab5",
+                "ref_unresolved_unresolved_b1_aacc",
+                "ref_unresolved_unresolved_b1_aad6",
+                "ref_unresolved_unresolved_b1_aada",
+                "ref_unresolved_unresolved_b1_aae8",
+                "ref_unresolved_unresolved_b1_aaf0",
+                "ref_unresolved_unresolved_b1_ab1b",
+                "ref_unresolved_unresolved_b1_ab20",
+                "ref_unresolved_unresolved_b1_ab31",
+                "ref_unresolved_unresolved_b1_ab32",
+                "ref_unresolved_unresolved_b1_ab39",
+                "ref_unresolved_unresolved_b1_ab67",
+                "ref_mask_xdata_c8d9_with_f8",
+                "ref_shift_u32_right",
+                "ref_load_xdata_u32",
+                "ref_store_xdata_u32",
+                "ref_advance_dptr_by_scaled_index",
+                "ref_unresolved_register_blocks_c8xx_b0_267a"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "initialize_endpoint",
+              "file": "src/connection.c",
+              "line": 132,
+              "function": "poll_connection"
+            }
+          ]
+        },
+        {
+          "name": "complete_connection_group",
+          "kind": "vendor_operation_boundary",
+          "line": 71,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0xE6A3",
+              "reference_name": "ref_unresolved_register_blocks_80xx_b0_e6a3",
+              "reference_module": "register_blocks/80xx.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 19,
+              "direct_reference_callees": [
+                "ref_unresolved_register_blocks_80xx_b0_9719",
+                "ref_unresolved_register_blocks_b2xx_b0_c6a1"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "complete_connection_group",
+              "file": "src/connection.c",
+              "line": 144,
+              "function": "poll_connection"
+            }
+          ]
+        },
+        {
+          "name": "publish_connection_group",
+          "kind": "vendor_operation_boundary",
+          "line": 72,
+          "targets": [
+            {
+              "bank": 0,
+              "cpu_address": "0x377A",
+              "reference_name": "ref_unresolved_register_blocks_cexx_b0_377a",
+              "reference_module": "register_blocks/cexx.c",
+              "reference_name_status": "unresolved",
+              "recorded_instruction_bytes": 280,
+              "direct_reference_callees": [
+                "ref_load_xdata_u32",
+                "ref_store_xdata_u32",
+                "ref_modify_indirect_xdata_fe_01_b0_320c",
+                "ref_unresolved_unresolved_b0_32c3",
+                "ref_modify_indirect_xdata_ef_10"
+              ],
+              "reference_analysis_warnings": []
+            }
+          ],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "publish_connection_group",
+              "file": "src/connection.c",
+              "line": 145,
+              "function": "poll_connection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "structure": "firmware_memory_bus",
+      "header": "src/memory.h",
+      "fields": [
+        {
+          "name": "read_code_dptr",
+          "kind": "memory_instruction_binding",
+          "line": 27,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "read_code_dptr",
+              "file": "src/memory.c",
+              "line": 18,
+              "function": "memory_read_paged"
+            },
+            {
+              "field": "read_code_dptr",
+              "file": "src/memory.c",
+              "line": 60,
+              "function": "memory_read_generic"
+            }
+          ]
+        },
+        {
+          "name": "read_xdata_dptr",
+          "kind": "memory_instruction_binding",
+          "line": 28,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "read_xdata_dptr",
+              "file": "src/memory.c",
+              "line": 15,
+              "function": "memory_read_paged"
+            },
+            {
+              "field": "read_xdata_dptr",
+              "file": "src/memory.c",
+              "line": 48,
+              "function": "memory_read_generic"
+            }
+          ]
+        },
+        {
+          "name": "write_xdata_dptr",
+          "kind": "memory_instruction_binding",
+          "line": 29,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "write_xdata_dptr",
+              "file": "src/memory.c",
+              "line": 35,
+              "function": "memory_write_paged"
+            },
+            {
+              "field": "write_xdata_dptr",
+              "file": "src/memory.c",
+              "line": 70,
+              "function": "memory_write_generic"
+            }
+          ]
+        },
+        {
+          "name": "read_idata_r1",
+          "kind": "memory_instruction_binding",
+          "line": 31,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "read_idata_r1",
+              "file": "src/memory.c",
+              "line": 51,
+              "function": "memory_read_generic"
+            }
+          ]
+        },
+        {
+          "name": "write_idata_r1",
+          "kind": "memory_instruction_binding",
+          "line": 32,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "write_idata_r1",
+              "file": "src/memory.c",
+              "line": 74,
+              "function": "memory_write_generic"
+            }
+          ]
+        },
+        {
+          "name": "read_xdata_r1",
+          "kind": "memory_instruction_binding",
+          "line": 33,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "read_xdata_r1",
+              "file": "src/memory.c",
+              "line": 54,
+              "function": "memory_read_generic"
+            }
+          ]
+        },
+        {
+          "name": "write_xdata_r1",
+          "kind": "memory_instruction_binding",
+          "line": 34,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "write_xdata_r1",
+              "file": "src/memory.c",
+              "line": 78,
+              "function": "memory_write_generic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "structure": "firmware_startup_bus",
+      "header": "src/startup.h",
+      "fields": [
+        {
+          "name": "read_code",
+          "kind": "memory_instruction_binding",
+          "line": 14,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "read_code",
+              "file": "src/startup.c",
+              "line": 234,
+              "function": "read_initializer"
+            }
+          ]
+        },
+        {
+          "name": "read_idata",
+          "kind": "memory_instruction_binding",
+          "line": 15,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "read_idata",
+              "file": "src/startup.c",
+              "line": 303,
+              "function": "firmware_apply_initialization_stream"
+            }
+          ]
+        },
+        {
+          "name": "write_idata",
+          "kind": "memory_instruction_binding",
+          "line": 16,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "write_idata",
+              "file": "src/startup.c",
+              "line": 221,
+              "function": "firmware_reset"
+            },
+            {
+              "field": "write_idata",
+              "file": "src/startup.c",
+              "line": 224,
+              "function": "firmware_reset"
+            },
+            {
+              "field": "write_idata",
+              "file": "src/startup.c",
+              "line": 308,
+              "function": "firmware_apply_initialization_stream"
+            },
+            {
+              "field": "write_idata",
+              "file": "src/startup.c",
+              "line": 320,
+              "function": "firmware_apply_initialization_stream"
+            }
+          ]
+        },
+        {
+          "name": "write_xdata",
+          "kind": "memory_instruction_binding",
+          "line": 17,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "write_xdata",
+              "file": "src/startup.c",
+              "line": 212,
+              "function": "firmware_initialize_runtime"
+            },
+            {
+              "field": "write_xdata",
+              "file": "src/startup.c",
+              "line": 290,
+              "function": "firmware_apply_initialization_stream"
+            }
+          ]
+        },
+        {
+          "name": "write_xdata_indirect",
+          "kind": "memory_instruction_binding",
+          "line": 18,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "write_xdata_indirect",
+              "file": "src/startup.c",
+              "line": 318,
+              "function": "firmware_apply_initialization_stream"
+            }
+          ]
+        },
+        {
+          "name": "write_generic",
+          "kind": "memory_instruction_binding",
+          "line": 19,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "write_generic",
+              "file": "src/startup.c",
+              "line": 280,
+              "function": "firmware_apply_initialization_stream"
+            }
+          ]
+        },
+        {
+          "name": "write_sfr",
+          "kind": "memory_instruction_binding",
+          "line": 21,
+          "targets": [],
+          "reviewed_adapters": [],
+          "callsites": [
+            {
+              "field": "write_sfr",
+              "file": "src/startup.c",
+              "line": 223,
+              "function": "firmware_reset"
+            },
+            {
+              "field": "write_sfr",
+              "file": "src/startup.c",
+              "line": 225,
+              "function": "firmware_reset"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cold_boot_possible_service_order": [
+    {
+      "name": "SERVICE_EARLY_CONTROLLER_SETUP",
+      "callsite": {
+        "file": "src/main.c",
+        "line": 58,
+        "function": "firmware_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xCDD7",
+        "reference_name": "ref_unresolved_early_controller_setup",
+        "reference_module": "timers.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 88,
+        "direct_reference_callees": [
+          "ref_apply_early_controller_register_setup",
+          "ref_unresolved_timers_b0_cfda",
+          "ref_unresolved_unresolved_b0_d219",
+          "ref_apply_controller_mode_register",
+          "ref_start_timer",
+          "ref_unresolved_timers_b0_e736",
+          "ref_stop_timer",
+          "ref_set_xdata_bit2",
+          "ref_banked_unresolved_register_blocks_caxx_b1_ecfa"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_BEFORE_CONFIGURATION_STAGE0",
+      "callsite": {
+        "file": "src/board.c",
+        "line": 47,
+        "function": "board_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0x5461",
+        "reference_name": "ref_unresolved_before_configuration_stage0",
+        "reference_module": "register_blocks/e7xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 28,
+        "direct_reference_callees": [
+          "ref_banked_unresolved_unresolved_b0_d672",
+          "ref_unresolved_unresolved_b0_4d6a"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_BEFORE_CONFIGURATION_STAGE2",
+      "callsite": {
+        "file": "src/board.c",
+        "line": 49,
+        "function": "board_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xE004",
+        "reference_name": "ref_unresolved_before_configuration_stage2",
+        "reference_module": "flash.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 42,
+        "direct_reference_callees": [
+          "ref_clear_spi_command_scratch",
+          "ref_clear_spi_command_address",
+          "ref_unresolved_unresolved_b0_b80d",
+          "ref_modify_xdata_c805_f9_02_b0_b845",
+          "ref_execute_spi_command",
+          "ref_wait_for_flash_ready",
+          "ref_unresolved_flash_b0_e343"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_BEFORE_CONFIGURATION_STAGE3",
+      "callsite": {
+        "file": "src/board.c",
+        "line": 50,
+        "function": "board_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0x4CB0",
+        "reference_name": "ref_unresolved_before_configuration_stage3",
+        "reference_module": "register_blocks/c8xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 95,
+        "direct_reference_callees": [
+          "ref_banked_unresolved_controller_90xx_b0_ca31",
+          "ref_banked_unresolved_register_blocks_c8xx_b1_ef02",
+          "ref_banked_unresolved_register_blocks_c2xx_b1_ef08",
+          "ref_set_indirect_byte_bit0"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_AFTER_CONFIGURATION_STAGE0",
+      "callsite": {
+        "file": "src/board.c",
+        "line": 62,
+        "function": "board_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0x8D62",
+        "reference_name": "ref_unresolved_after_configuration_stage0",
+        "reference_module": "register_blocks/e7xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 669,
+        "direct_reference_callees": [
+          "ref_unresolved_unresolved_b0_bbec",
+          "ref_unresolved_unresolved_b0_da41",
+          "ref_unresolved_unresolved_b0_da43",
+          "ref_unresolved_unresolved_b0_da57",
+          "ref_unresolved_unresolved_b0_da60",
+          "ref_unresolved_unresolved_b0_da6a",
+          "ref_unresolved_unresolved_b0_da74",
+          "ref_unresolved_flash_b0_e888",
+          "ref_banked_unresolved_unresolved_b1_9d9e"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_AFTER_CONFIGURATION_STAGE1",
+      "callsite": {
+        "file": "src/board.c",
+        "line": 63,
+        "function": "board_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xDDC1",
+        "reference_name": "ref_unresolved_after_configuration_stage1",
+        "reference_module": "timers.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 52,
+        "direct_reference_callees": [
+          "ref_unresolved_gpio_b0_c1f5",
+          "ref_unresolved_register_blocks_cdxx_b0_e641"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_AFTER_CONFIGURATION_STAGE2",
+      "callsite": {
+        "file": "src/board.c",
+        "line": 64,
+        "function": "board_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 1,
+        "cpu_address": "0xEEDD",
+        "reference_name": "ref_modify_reg_bus_feature_control_bf_40",
+        "reference_module": "register_blocks/c8xx.c",
+        "reference_name_status": "exact_instruction_pattern",
+        "recorded_instruction_bytes": 10,
+        "direct_reference_callees": [],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_BOARD_FINISH_STAGE0",
+      "callsite": {
+        "file": "src/board.c",
+        "line": 85,
+        "function": "board_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xCCCA",
+        "reference_name": "ref_unresolved_board_finish_stage0",
+        "reference_module": "register_blocks/b4xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 90,
+        "direct_reference_callees": [
+          "ref_unresolved_register_blocks_b4xx_b0_99b8",
+          "ref_modify_indirect_xdata_fe_01_b0_99bc",
+          "ref_unresolved_register_blocks_b4xx_b0_c7d6",
+          "ref_read_generic_pointer",
+          "ref_write_generic_pointer"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_BOARD_FINISH_STAGE1",
+      "callsite": {
+        "file": "src/board.c",
+        "line": 87,
+        "function": "board_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xD02E",
+        "reference_name": "ref_unresolved_board_finish_stage1",
+        "reference_module": "register_blocks/b2xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 83,
+        "direct_reference_callees": [],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_BOARD_FINISH_STAGE2",
+      "callsite": {
+        "file": "src/board.c",
+        "line": 88,
+        "function": "board_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xBE18",
+        "reference_name": "ref_unresolved_board_finish_stage2",
+        "reference_module": "controller_90xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 130,
+        "direct_reference_callees": [
+          "ref_unresolved_connection_cleanup",
+          "ref_modify_indirect_xdata_fe_01_b0_c99b",
+          "ref_unresolved_timers_b0_d1c8",
+          "ref_unresolved_timers_b0_d50f",
+          "ref_unresolved_timers_b0_e0fd",
+          "ref_unresolved_register_blocks_c4xx_b0_49c3",
+          "ref_unresolved_unresolved_b0_55aa"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_OUTPUT_SETTLE_DELAY",
+      "callsite": {
+        "file": "src/gpio.c",
+        "line": 53,
+        "function": "gpio_disable_outputs",
+        "kind": "run_u8"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xE4C7",
+        "reference_name": "ref_unresolved_output_settle_delay",
+        "reference_module": "register_blocks/e7xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 26,
+        "direct_reference_callees": [],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_CONNECTION_CLEANUP",
+      "callsite": {
+        "file": "src/gpio.c",
+        "line": 55,
+        "function": "gpio_disable_outputs",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xC76F",
+        "reference_name": "ref_unresolved_connection_cleanup",
+        "reference_module": "register_blocks/b4xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 103,
+        "direct_reference_callees": [
+          "ref_unresolved_register_blocks_b4xx_b0_99b8",
+          "ref_modify_indirect_xdata_fe_01_b0_99bc",
+          "ref_unresolved_board_finish_stage0",
+          "ref_unresolved_gpio_b0_e7d5",
+          "ref_write_generic_pointer",
+          "ref_unresolved_register_blocks_c8xx_b0_39a2",
+          "ref_unresolved_unresolved_b0_55aa"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_INITIAL_CONNECTION_SETUP",
+      "callsite": {
+        "file": "src/main.c",
+        "line": 71,
+        "function": "firmware_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xB457",
+        "reference_name": "ref_unresolved_initial_connection_setup",
+        "reference_module": "controller_90xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 175,
+        "direct_reference_callees": [
+          "ref_unresolved_controller_90xx_b0_cf86",
+          "ref_unresolved_register_blocks_c4xx_b0_e0d5",
+          "ref_start_timer",
+          "ref_stop_timer",
+          "ref_unresolved_unresolved_b0_55aa"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_OPTIONAL_MODE_SETUP",
+      "callsite": {
+        "file": "src/main.c",
+        "line": 75,
+        "function": "firmware_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 1,
+        "cpu_address": "0xE572",
+        "reference_name": "ref_unresolved_optional_mode_setup",
+        "reference_module": "register_blocks/ecxx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 65,
+        "direct_reference_callees": [
+          "ref_banked_unresolved_timers_b0_e736"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_OPTIONAL_AUXILIARY_SETUP",
+      "callsite": {
+        "file": "src/main.c",
+        "line": 76,
+        "function": "firmware_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 1,
+        "cpu_address": "0xB0FA",
+        "reference_name": "ref_unresolved_optional_auxiliary_setup",
+        "reference_module": "register_blocks/c8xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 374,
+        "direct_reference_callees": [
+          "ref_unresolved_unresolved_b1_969a",
+          "ref_unresolved_unresolved_b1_96a1",
+          "ref_unresolved_unresolved_b1_96aa",
+          "ref_unresolved_unresolved_b1_96ce",
+          "ref_unresolved_unresolved_b1_96d3",
+          "ref_unresolved_unresolved_b1_96db",
+          "ref_unresolved_unresolved_b1_96e3",
+          "ref_unresolved_unresolved_b1_9784",
+          "ref_unresolved_unresolved_b1_9809",
+          "ref_unresolved_unresolved_b1_9816",
+          "ref_unresolved_unresolved_b1_9827",
+          "ref_unresolved_unresolved_b1_98d1",
+          "ref_unresolved_unresolved_b1_995f",
+          "ref_unresolved_unresolved_b1_9972",
+          "ref_unresolved_unresolved_b1_99fa",
+          "ref_read_generic_pointer",
+          "ref_write_generic_pointer",
+          "ref_write_generic_pointer_word",
+          "common_0d9c",
+          "ref_write_uart_hex_byte",
+          "ref_write_uart_string"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_OPTIONAL_PRIMARY_SETUP",
+      "callsite": {
+        "file": "src/main.c",
+        "line": 77,
+        "function": "firmware_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xD268",
+        "reference_name": "ref_unresolved_optional_primary_setup",
+        "reference_module": "gpio.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 79,
+        "direct_reference_callees": [
+          "ref_unresolved_unresolved_b0_b095",
+          "ref_unresolved_unresolved_b0_b9d1",
+          "ref_unresolved_unresolved_b0_b9f3",
+          "ref_read_generic_pointer",
+          "ref_write_generic_pointer"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_OPTIONAL_FINAL_SETUP",
+      "callsite": {
+        "file": "src/main.c",
+        "line": 78,
+        "function": "firmware_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xBB5B",
+        "reference_name": "ref_unresolved_optional_final_setup",
+        "reference_module": "register_blocks/ccxx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 145,
+        "direct_reference_callees": [
+          "ref_unresolved_register_blocks_ccxx_b0_9584",
+          "ref_unresolved_register_blocks_e4xx_b0_ae16",
+          "ref_unresolved_register_blocks_e4xx_b0_b65b",
+          "ref_unresolved_link_event",
+          "ref_apply_controller_mode_register",
+          "ref_unresolved_register_blocks_ccxx_b0_e2df",
+          "ref_unresolved_unresolved_b0_e3fe",
+          "ref_unresolved_unresolved_b0_e473",
+          "ref_unresolved_flash_b0_e617",
+          "ref_unresolved_register_blocks_ccxx_b0_e747",
+          "ref_write_uart_string"
+        ],
+        "reference_analysis_warnings": []
+      }
+    }
+  ],
+  "next_cold_boot_boundaries": [
+    {
+      "name": "SERVICE_EARLY_CONTROLLER_SETUP",
+      "callsite": {
+        "file": "src/main.c",
+        "line": 58,
+        "function": "firmware_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xCDD7",
+        "reference_name": "ref_unresolved_early_controller_setup",
+        "reference_module": "timers.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 88,
+        "direct_reference_callees": [
+          "ref_apply_early_controller_register_setup",
+          "ref_unresolved_timers_b0_cfda",
+          "ref_unresolved_unresolved_b0_d219",
+          "ref_apply_controller_mode_register",
+          "ref_start_timer",
+          "ref_unresolved_timers_b0_e736",
+          "ref_stop_timer",
+          "ref_set_xdata_bit2",
+          "ref_banked_unresolved_register_blocks_caxx_b1_ecfa"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_BEFORE_CONFIGURATION_STAGE0",
+      "callsite": {
+        "file": "src/board.c",
+        "line": 47,
+        "function": "board_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0x5461",
+        "reference_name": "ref_unresolved_before_configuration_stage0",
+        "reference_module": "register_blocks/e7xx.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 28,
+        "direct_reference_callees": [
+          "ref_banked_unresolved_unresolved_b0_d672",
+          "ref_unresolved_unresolved_b0_4d6a"
+        ],
+        "reference_analysis_warnings": []
+      }
+    },
+    {
+      "name": "SERVICE_BEFORE_CONFIGURATION_STAGE2",
+      "callsite": {
+        "file": "src/board.c",
+        "line": 49,
+        "function": "board_initialize",
+        "kind": "run"
+      },
+      "target": {
+        "bank": 0,
+        "cpu_address": "0xE004",
+        "reference_name": "ref_unresolved_before_configuration_stage2",
+        "reference_module": "flash.c",
+        "reference_name_status": "unresolved_caller_role",
+        "recorded_instruction_bytes": 42,
+        "direct_reference_callees": [
+          "ref_clear_spi_command_scratch",
+          "ref_clear_spi_command_address",
+          "ref_unresolved_unresolved_b0_b80d",
+          "ref_modify_xdata_c805_f9_02_b0_b845",
+          "ref_execute_spi_command",
+          "ref_wait_for_flash_ready",
+          "ref_unresolved_flash_b0_e343"
+        ],
+        "reference_analysis_warnings": []
+      }
+    }
+  ],
+  "milestones": [
+    {
+      "name": "Hardware backend and reset",
+      "exit_check": "SDCC reset enters reviewed C with real memory/register access and bounded stack use.",
+      "interfaces": [
+        "register_read/register_write",
+        "XDATA/IDATA/CODE/page handling",
+        "IE/IP bits",
+        "reset and interrupt ABI",
+        "bank/link placement"
+      ]
+    },
+    {
+      "name": "Cold boot",
+      "exit_check": "Implement and byte-check the nested startup and board dependencies before enabling interrupts.",
+      "source_entry": "src/main.c:firmware_initialize",
+      "queue": "next_cold_boot_boundaries"
+    },
+    {
+      "name": "USB enumeration and event handling",
+      "exit_check": "A source-built image enumerates with real control transfers and interrupt/event dispatch.",
+      "entry_targets": [
+        {
+          "bank": 0,
+          "cpu_address": "0x0E9E",
+          "reference_name": "ref_external_interrupt0_handler",
+          "reference_module": "interrupts.c",
+          "reference_name_status": "reviewed_alias",
+          "recorded_instruction_bytes": 827,
+          "direct_reference_callees": [
+            "ref_banked_unresolved_controller_90xx_b0_9a9c",
+            "ref_banked_unresolved_controller_90xx_b0_c4fd",
+            "ref_banked_unresolved_controller_90xx_b0_ce86",
+            "ref_banked_unresolved_controller_90xx_b0_d88a",
+            "ref_banked_unresolved_controller_90xx_b0_dcb7",
+            "ref_banked_unresolved_controller_90xx_b0_e5ed",
+            "ref_banked_unresolved_unresolved_b0_e810",
+            "ref_banked_unresolved_unresolved_b0_e81a",
+            "ref_banked_unresolved_unresolved_b0_e872",
+            "ref_banked_unresolved_unresolved_b0_e878",
+            "ref_banked_unresolved_register_blocks_c6xx_b0_e87e",
+            "ref_banked_unresolved_register_blocks_c6xx_b0_e883",
+            "ref_banked_unresolved_controller_90xx_b0_e89a",
+            "ref_banked_return_immediately",
+            "ref_banked_return_immediately_b0_e8a1",
+            "ref_unresolved_register_blocks_c4xx_b0_11d9",
+            "ref_unresolved_controller_mode1_event",
+            "ref_unresolved_register_blocks_b8xx_b0_288b",
+            "ref_unresolved_controller_90xx_b0_337e",
+            "ref_unresolved_controller_mode0_event",
+            "ref_unresolved_register_blocks_c8xx_b0_3ba2",
+            "ref_unresolved_register_blocks_c5xx_b0_3f48",
+            "ref_unresolved_controller_90xx_b0_484b",
+            "ref_unresolved_register_blocks_c5xx_b0_494e",
+            "ref_unresolved_register_blocks_c5xx_b0_4aa8",
+            "ref_unresolved_controller_90xx_b0_4e6f",
+            "ref_unresolved_controller_90xx_b0_5422",
+            "ref_unresolved_controller_90xx_b0_5590",
+            "ref_unresolved_controller_90xx_b0_55a3"
+          ],
+          "reference_analysis_warnings": []
+        },
+        {
+          "bank": 0,
+          "cpu_address": "0x454D",
+          "reference_name": "ref_external_interrupt1_handler",
+          "reference_module": "interrupts.c",
+          "reference_name_status": "reviewed_alias",
+          "recorded_instruction_bytes": 172,
+          "direct_reference_callees": [
+            "ref_banked_unresolved_register_blocks_ccxx_b0_a7f0",
+            "ref_banked_unresolved_register_blocks_e4xx_b0_afc2",
+            "ref_banked_unresolved_controller_90xx_b0_c014",
+            "ref_banked_unresolved_register_blocks_c6xx_b0_c8a3",
+            "ref_banked_unresolved_register_blocks_caxx_b1_a074",
+            "ref_banked_unresolved_register_blocks_eaxx_b1_c0db",
+            "ref_banked_unresolved_register_blocks_c8xx_b1_e8d7",
+            "ref_banked_return_immediately_b1_ef30"
+          ],
+          "reference_analysis_warnings": []
+        },
+        {
+          "bank": 0,
+          "cpu_address": "0x48D3",
+          "reference_name": "ref_unresolved_controller_events",
+          "reference_module": "register_blocks/cexx.c",
+          "reference_name_status": "unresolved_caller_role",
+          "recorded_instruction_bytes": 123,
+          "direct_reference_callees": [
+            "ref_unresolved_controller_mode1_event",
+            "ref_unresolved_register_blocks_b8xx_b0_288b",
+            "ref_unresolved_unresolved_b0_32ae",
+            "ref_unresolved_register_blocks_c5xx_b0_3f48",
+            "ref_unresolved_register_blocks_c5xx_b0_494e",
+            "ref_unresolved_unresolved_b0_5020"
+          ],
+          "reference_analysis_warnings": []
+        }
+      ],
+      "limit": "These are IRQ/event entry points. Their complete USB dependency graph is not established by source labels."
+    },
+    {
+      "name": "Connection discovery and PCIe device setup",
+      "exit_check": "Recover and bind connection_bus operations, then verify the actual downstream link and device.",
+      "source_entry": "src/connection.c:connection_poll_recovery",
+      "queue": "callback_interfaces:connection_bus"
+    },
+    {
+      "name": "NVMe storage and normal transfers",
+      "exit_check": "Complete the storage command/data path and validate known device identity, capacity, and read contents.",
+      "limit": "Neither powered-card presence nor named recovery phases prove this milestone. A full dependency list remains to be recovered."
+    }
+  ],
+  "limits": [
+    "Service counts are boundary names and targets, not remaining-function counts or a completion percentage.",
+    "Reference name categories describe labels, not whether a body is source-buildable or semantically recovered.",
+    "Callbacks can be primitive memory instructions, reviewed wrappers needing wiring, or unrecovered vendor operations; do not count them all as missing vendor functions.",
+    "Cold-boot order traverses reviewed direct C calls only, including conditional paths; callback calls and raw decompiler edges are listed separately.",
+    "No indirect-call completeness, target ABI correctness, hardware bindings, timing, or physical behavior is proved by this inventory."
+  ]
+}

@@ -51,7 +51,11 @@ XDATA_NAMES = {
     0x7000: ("TRANSFER_BUFFER_BEGIN", "Transfer buffer byte; also holds the received SPI status byte."),
     0x707e: ("CONFIG_MARKER_BYTE", "Configuration validation requires this byte to equal 0x5a."),
     0x707f: ("CONFIG_ADDITIVE_CHECKSUM", "Configuration checksum byte compared with sum of 0x7004..0x707e."),
-    0xc001: ("DIAGNOSTIC_OUTPUT_BYTE", "The diagnostic string writer writes each nonzero character here."),
+    0xc001: ("REG_UART_TX_DATA", "UART transmit data; the string and hexadecimal writers store bytes here."),
+    0xc004: ("REG_UART_FIFO_CONTROL", "UART initializer sets bit 1; other FIFO control meanings remain unresolved."),
+    0xc006: ("REG_UART_FIFO_FREE", "Transmit-idle helper waits for the low five bits to equal 0x10."),
+    0xc007: ("REG_UART_LINE_CONTROL", "UART initializer clears bit 3; other line control meanings remain unresolved."),
+    0xc00e: ("REG_UART_TRANSMIT_STATUS", "Transmit-idle helper waits for the low three bits to become zero."),
     0xc8a1: ("SPI_ADDRESS_LOW", "Controller flash-address bits 0..7."),
     0xc8a2: ("SPI_ADDRESS_MID", "Controller flash-address bits 8..15."),
     0xc8a3: ("SPI_TRANSFER_COUNT_HIGH", "Controller transfer count, high byte."),
@@ -63,6 +67,7 @@ XDATA_NAMES = {
     0xc8ad: ("SPI_TRANSFER_CONTROL", "Controller transfer options; individual bit meanings remain incomplete."),
     0xc8ae: ("SPI_BUFFER_OFFSET_HIGH", "Controller transfer-buffer offset, high byte."),
     0xc8af: ("SPI_BUFFER_OFFSET_LOW", "Controller transfer-buffer offset, low byte."),
+    0xca2e: ("REG_UART_SETUP_CA2E", "UART initializer sets bit 0; this register's physical function remains unresolved."),
     0xcc10: ("TIMER_SELECTION", "Reviewed timer helper updates the low three selector bits."),
     0xcc11: ("TIMER_CONTROL_STATUS", "Reviewed timer helper uses command values 4, 2, 1; bit 1 signals expiry."),
     0xcc12: ("TIMER_RELOAD_HIGH", "Timer reload, high byte; physical timer units remain unknown."),
@@ -117,7 +122,8 @@ KNOWN = {
     (0, 0x5259): ("set_indirect_byte_bit0", "runtime", "Set bit zero of the pointed-to byte."),
     (0, 0x5260): ("set_pending_flags_0b62_0b12", "application", "Set the two pending state flags used by the main polling loop."),
     (0, 0x526e): ("read_92f7_high_nibble", "controller_90xx", "Return the high nibble of register 92F7."),
-    (0, 0x54e9): ("write_diagnostic_string", "diagnostics", "Read a zero-terminated generic string and write bytes to C001."),
+    (0, 0x5365): ("write_uart_hex_byte", "uart", "Byte-verified CPU 5365..538C: encode R7 as two uppercase hexadecimal characters and write them to UART C001."),
+    (0, 0x54e9): ("write_uart_string", "uart", "Byte-verified CPU 54E9..5502: read a zero-terminated generic string and write each nonzero byte to UART C001."),
     (0, 0x8fff): ("service_gpio_recovery_counter", "gpio", "Consume recovery flags and select GPIO disable/enable using counter thresholds."),
     (0, 0x928d): ("load_configuration", "configuration", "Load and parse configuration candidates; see reviewed configuration.c."),
     (0, 0xb168): ("program_flash_pages", "flash", "Write-enable, program chunks, and poll SPI flash ready status."),
@@ -128,13 +134,17 @@ KNOWN = {
     (0, 0xbcb7): ("set_xdata_bit5", "gpio", "Read-modify-write the pointed XDATA byte to set bit 5."),
     (0, 0xbcbe): ("set_xdata_bit2", "gpio", "Read-modify-write the pointed XDATA byte to set bit 2."),
     (0, 0xbd0b): ("execute_spi_command", "flash", "Set opcode/address/count/options, trigger the controller, and wait for completion."),
+    (0, 0xce2f): ("apply_early_controller_register_setup", "controller", "Complete byte-checked early setup leaf, including helper DPTR changes and the additional CC38 write; see reviewed controller.c."),
     (0, 0xd3a1): ("program_configuration_table", "configuration", "Select a 128-byte configuration table and invoke the page driver."),
     (0, 0xdb6a): ("program_selected_image_region", "flash", "Add the image-region stride, copy transfer length, and invoke the page driver."),
+    (0, 0xdced): ("apply_controller_mode_register", "controller", "Complete byte-checked mode-dependent E7E3 write; preserve unhandled modes when 0B36 bit 5 is set; see reviewed controller.c."),
     (0, 0xde8e): ("wait_for_flash_ready", "flash", "Poll Read Status opcode 05 until ready or timer expiry."),
     (0, 0xe02e): ("enable_gpio_outputs", "gpio", "Set paired GPIO output and direction masks when their first bit is clear."),
     (0, 0xe457): ("start_timer", "timers", "Stop timer, set selection and reload, then write start command."),
+    (0, 0xe4e1): ("initialize_uart", "uart", "Byte-verified CPU E4E1..E4FA: set C004 bit 1, clear C007 bit 3, and set CA2E bit 0; CA2E's physical function remains unresolved."),
     (0, 0xe4fb): ("disable_gpio_outputs", "gpio", "Clear the observed GPIO output bits and invoke the cleanup path."),
     (0, 0xe6b6): ("forward_program_length", "flash", "Copy update length to the image program wrapper."),
+    (0, 0xe6c9): ("wait_for_uart_transmit_idle", "uart", "Byte-verified CPU E6C9..E6DB: wait for (C006 & 1F) == 10, then for (C00E & 07) == 0; neither loop has a timeout."),
     (0, 0xe725): ("enable_outputs_and_clear_recovery_state", "gpio", "Clear recovery scratch, enable GPIO outputs, and invoke the cleanup path."),
     (0, 0xe824): ("stop_timer", "timers", "Write timer command 4 followed by command 2."),
     (1, 0xdbc8): ("handle_firmware_update_selector", "flash", "Validate update selector and derive image/segment flags."),
@@ -252,8 +262,8 @@ def classify_page(address: int) -> str | None:
         return "timers"
     if 0x9000 <= address < 0x9500:
         return "controller_90xx"
-    if address == 0xc001:
-        return "diagnostics"
+    if address in {0xc001, 0xc004, 0xc006, 0xc007, 0xc00e, 0xca2e}:
+        return "uart"
     if address >= 0x8000:
         return f"register_blocks/{address >> 8:02x}xx"
     return None
@@ -418,7 +428,7 @@ def build_files() -> tuple[dict[Path, str], dict]:
                                                       stub["target_cpu_address"]))
                     if not callee:
                         continue
-                if callee["module"] not in {"unresolved", "runtime", "bank_calls", "diagnostics", "timers"}:
+                if callee["module"] not in {"unresolved", "runtime", "bank_calls", "diagnostics", "uart", "timers"}:
                     target_modules.append(callee["module"])
             if target_modules and len(set(target_modules)) == 1:
                 function["module"] = target_modules[0]
@@ -489,10 +499,12 @@ def build_files() -> tuple[dict[Path, str], dict]:
         output_path = function["module"] + ".c"
         reviewed_path = None
         if (function["bank"], function["entry_cpu_address"]) in KNOWN:
-            if function["module"] in {"application", "startup", "configuration", "flash", "gpio"}:
+            if function["module"] in {"application", "startup", "configuration", "flash", "gpio", "controller"}:
                 reviewed_path = "../" + {"application": "main", "startup": "startup"}.get(function["module"], function["module"]) + ".c"
             elif function["entry_cpu_address"] in {0x0b04, 0x0b1f, 0x0c0b, 0x0c29} and function["bank"] == 0:
                 reviewed_path = "../memory.c"
+            elif function["entry_cpu_address"] == 0xe4e1 and function["bank"] == 0:
+                reviewed_path = "../uart.c"
         comment = [f"/* FUNCTION {function['readable_name']}",
                    f" * Original: {function['name']}; {function['view']} CPU 0x{function['entry_cpu_address']:04x}; body 0x{function['body_offset']:05x}; file 0x{function['file_offset']:05x}.",
                    f" * Naming: {function['name_status']}. {function['description']}",

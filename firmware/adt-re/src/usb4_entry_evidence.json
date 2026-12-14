@@ -1,0 +1,375 @@
+{
+  "source": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "source_sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "body_sha256": "696520d9b8145d7589a947657f6a1437c83e153310296e8f976c0fa2e8b6b73e",
+  "body_length": 98006,
+  "scope": "Static evidence for the focused USB4 entry readout on the original PDX body and the known26/27 local patches. No hardware access or replacement firmware implementation.",
+  "hardware_accessed": false,
+  "address_convention": "All windows are bank0. CPU address equals body offset; wrapped-file offset is body offset plus4.",
+  "readout": {
+    "command": "--usb4-entry-only",
+    "known_runtime_versions": [
+      "24 01 29 00 00 00",
+      "26 01 29 00 00 00",
+      "27 01 29 00 00 00"
+    ],
+    "version_must_be_first": true,
+    "unknown_or_short_version_must_stop_before_further_reads": true,
+    "fixed_reads": [
+      {
+        "address": "0x07F0",
+        "length": 6,
+        "cdb": "e4 06 50 07 f0 00"
+      },
+      {
+        "address": "0x0A29",
+        "length": 2,
+        "cdb": "e4 02 50 0a 29 00"
+      },
+      {
+        "address": "0x0AE8",
+        "length": 1,
+        "cdb": "e4 01 50 0a e8 00"
+      },
+      {
+        "address": "0x0AF6",
+        "length": 1,
+        "cdb": "e4 01 50 0a f6 00"
+      },
+      {
+        "address": "0x0AD6",
+        "length": 1,
+        "cdb": "e4 01 50 0a d6 00"
+      }
+    ],
+    "read_count": 5,
+    "excluded_claims": [
+      "No flash-marker byte is read by this mode.",
+      "No PD transmit buffer or captured wire packet is read.",
+      "No USB4 link training or physical connection speed is established."
+    ],
+    "observer_effect": "The fixed E4 handler clears bit1 of CC38 and CC3A; its command result overwrites IDATA6A with1. Sequential reads do not form an atomic, unperturbed PD trace.",
+    "maximum_fixed_e4_data_bytes": 11,
+    "failure_path": "A valid failed command can add one standard REQUEST SENSE through the existing transport. The five-read/11-byte inventory describes the fixed successful E4 sequence."
+  },
+  "interpretation": {
+    "A29_A2A": "A29 is a policy/mode input. The adjacent A2A state is included as raw context; neither byte alone measures physical USB speed.",
+    "AE8_nonzero": "Special PD policy is active. The normal Discover Identity command switch is bypassed at9C57. Current values cannot establish what was previously sent to the host.",
+    "AE8_zero_AF6_two": "For this current state, the reviewed A9C5 constructor would set UFP VDO USB4-capable bit27 exactly when(A29&3)!=0. This conditional prediction is not a captured advertisement.",
+    "AF6_not_two": "The reviewed A9C5 branch does not append its UFP VDO. Do not infer that the hardware lacks USB4 support.",
+    "AD6": "Shared PD parser byte. During9D67 Enter_USB processing,0/1/2 decode USB2.0/USB3.2/USB4. Other PD processing also overwrites it. Message context, validity, and timestamp are not captured.",
+    "card_relation": "The reviewed identity/mode decisions contain no direct read of C650.2 card presence or B432/E765/05B5 PCIe readiness. This does not exclude indirect coupling elsewhere."
+  },
+  "discover_identity_layout": {
+    "condition": "AF6==2 and normal Discover Identity dispatch reaches A9C5.",
+    "pd_header_revision_encoding": 2,
+    "pd_header_data_object_count": 5,
+    "structured_vdm_header_hex": "FF00A841",
+    "objects": [
+      {
+        "address": "E422..E425",
+        "meaning": "Structured VDM header, Discover Identity ACK"
+      },
+      {
+        "address": "E426..E429",
+        "meaning": "Identity Header VDO, VID174C, UFP peripheral"
+      },
+      {
+        "address": "E42A..E42D",
+        "meaning": "Certificate Status VDO"
+      },
+      {
+        "address": "E42E..E431",
+        "meaning": "Product VDO"
+      },
+      {
+        "address": "E432..E435",
+        "meaning": "UFP VDO1"
+      }
+    ],
+    "byte_order": "Each32-bit object is stored least-significant byte first in this transmit-buffer layout.",
+    "E435_6D_vs_65": "Changes full-UFP-VDO bit27: device-capability nibbleD versus5. Both retain USB2 and USB3; onlyD includes USB4.",
+    "ufp_vdo_version_field": 3,
+    "version_limit": "UFP VDO version bits31:29 are distinct from the PD-header revision encoding. No human-readable revision name is assigned to raw UFP version3 here.",
+    "primary_definition": "https://raw.githubusercontent.com/torvalds/linux/master/include/linux/usb/pd_vdo.h",
+    "primary_definition_section": "UFP VDO: device capability bits27:24; DEV_USB4_CAPABLE is relative bit3; reviewed2026-12-11."
+  },
+  "compatibility": [
+    {
+      "runtime_version": "24 01 29 00 00 00",
+      "image": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+      "known_changed_body_offsets": [],
+      "windows_overlap_known_patch_offsets": false,
+      "image_sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+      "all_recorded_windows_equal_original": true
+    },
+    {
+      "runtime_version": "26 01 29 00 00 00",
+      "image": "firmware/adt-patches/build-hddpc-startup/adt-pdx-hddpc-startup.bin",
+      "known_changed_body_offsets": [
+        "0x4CB4",
+        "0x51A3",
+        "0x51A4"
+      ],
+      "windows_overlap_known_patch_offsets": false,
+      "image_sha256": "a8642e573f68f6ff3ae03d30c8b729d6c03fbc520b43c16546fada0d746ae28b",
+      "all_recorded_windows_equal_original": true
+    },
+    {
+      "runtime_version": "27 01 29 00 00 00",
+      "image": "firmware/adt-patches/build-hddpc-init/adt-pdx-hddpc-init.bin",
+      "known_changed_body_offsets": [
+        "0x2048",
+        "0x4CB4",
+        "0x51A3",
+        "0x51A4"
+      ],
+      "windows_overlap_known_patch_offsets": false,
+      "image_sha256": "d6442f1893b9d38b73ca76161b585731e6d27277fb48ae0104c0fcf496d4b360",
+      "all_recorded_windows_equal_original": true
+    }
+  ],
+  "windows": [
+    {
+      "name": "hardware_mode_selection",
+      "bank": 0,
+      "cpu_start": 36812,
+      "body_start": 36812,
+      "body_end_exclusive": 36849,
+      "file_start": 36816,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 11962,
+      "raw_hex": "90 e7 95 e0 90 0a 29 20 e1 0b 74 85 f0 90 0a 2b 74 02 f0 80 03 74 04 f0 90 e7 95 e0 20 e5 06 90 0a 29 74 04 f0",
+      "sha256": "dd8aaf24d4c498c9a74f224c2cb5244c0c6121d499b7f700a6310a2283415313",
+      "interpretation": "Selects A29=85 when E795 bit1 is clear and bit5 is set; otherwise selects A29=04. E795=39 meets the85 condition. This is a firmware mode selection, not a measured USB or PCIe link."
+    },
+    {
+      "name": "vdm_parser_shared_ad6",
+      "bank": 0,
+      "cpu_start": 39984,
+      "body_start": 39984,
+      "body_end_exclusive": 40002,
+      "file_start": 39988,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 13693,
+      "raw_hex": "12 95 4a 12 96 75 e0 ff a3 e0 90 0a d6 cf f0 a3 ef f0",
+      "sha256": "df7e22211b6d501d5caf610f39930e6d5b41dfc032fe5c9e97fc89de9d044787",
+      "interpretation": "The VDM parser writes received bytes to AD6 and AD7. AD6 therefore cannot be treated as a persistent last-Enter_USB mode."
+    },
+    {
+      "name": "vdm_dispatch_policy_gate",
+      "bank": 0,
+      "cpu_start": 40023,
+      "body_start": 40023,
+      "body_end_exclusive": 40132,
+      "file_start": 40027,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 13715,
+      "raw_hex": "90 0a e8 e0 ff 60 42 c3 94 02 40 20 12 dc 80 7d 02 7f 01 12 df d9 90 0a d6 e0 ff a3 e0 90 e4 24 cf f0 a3 ef f0 90 0a f0 74 06 80 19 90 0a f6 e0 b4 01 06 e4 fd 7f 04 80 04 e4 fd 7f 10 12 dc 87 90 0a f0 74 02 f0 02 e1 4d 90 0a d5 e0 24 fe 60 1c 14 60 25 14 60 2e 14 60 3c 14 60 4b 24 05 70 4a 7a 25 79 84 12 9d 4b 12 a9 c5 80 3e",
+      "sha256": "85d2d3cd63b9754d480fad981bf3ce19dd4ce0be0220187e5e6dd51b2ee9041f",
+      "interpretation": "Any nonzero AE8 diverts execution from the normal command switch at9CA0. The zero-policy path dispatches Discover Identity command1 to A9C5."
+    },
+    {
+      "name": "discover_identity_response",
+      "bank": 0,
+      "cpu_start": 43461,
+      "body_start": 43461,
+      "body_end_exclusive": 43676,
+      "file_start": 43465,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 15496,
+      "raw_hex": "12 96 7c f4 4a 60 03 02 aa 9c 90 0a f6 e0 b4 02 04 7d 05 80 02 7d 04 7f 0f 12 dc 87 7d 01 7f 01 12 df d9 90 e4 26 74 4c f0 a3 74 17 f0 90 0a f6 e0 ff 90 e4 28 b4 02 05 74 40 f0 80 02 e4 f0 90 0a e8 e0 fe 70 0f 90 0a 29 e0 30 e7 08 90 e4 29 74 54 f0 80 06 90 e4 29 74 50 f0 90 e4 2a 12 95 c7 f0 90 0a 87 e0 90 e4 30 f0 90 0a 88 e0 90 e4 31 f0 ef 64 02 70 4e 90 0a 29 e0 ff 54 03 fd 7c 02 60 02 7c 03 90 0a d8 ec f0 ef 30 e7 04 e0 44 08 f0 ee 60 08 90 e4 32 74 02 f0 80 08 90 0a d8 e0 90 e4 32 f0 90 e4 33 e4 f0 a3 74 80 f0 90 0a e8 e0 70 0b ed 60 08 90 e4 35 74 6d f0 80 06 90 e4 35 74 65 f0 90 0a f6 e0 90 0a f0 b4 02 04 74 16 f0 22 74 12 f0 22",
+      "sha256": "9d3b959a7914778d77f3507db03370842de5553527d52eea0e46606e75bf7025",
+      "interpretation": "AF6=2 selects five data objects and adds the UFP VDO at E432..E435. E435=6D only when AE8=0 and(A29&3)!=0; otherwise65. A29 bit7 separately controls modal-operation and alternate-mode fields."
+    },
+    {
+      "name": "pd_header_builder",
+      "bank": 0,
+      "cpu_start": 56455,
+      "body_start": 56455,
+      "body_end_exclusive": 56503,
+      "file_start": 56459,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 22303,
+      "raw_hex": "90 0a f6 e0 fe 64 02 60 04 ee b4 03 08 90 e4 20 74 80 f0 80 06 90 e4 20 74 40 f0 12 96 03 c0 83 c0 82 12 96 bc fd ee 4d d0 82 d0 83 12 96 c5 22",
+      "sha256": "8f4adae0eec7d25ff5bb86f36512cec95b8bf9aab7ad88ab288145bc971624d7",
+      "interpretation": "AF6=2 or3 selects PD-header revision encoding2; otherwise encoding1. The requested object count is passed through9603 into E421 bits6:4, and R7 supplies the message type. Discover Identity passes R7=0F and R5=5 when AF6=2."
+    },
+    {
+      "name": "pd_header_object_count_helper",
+      "bank": 0,
+      "cpu_start": 38403,
+      "body_start": 38403,
+      "body_end_exclusive": 38421,
+      "file_start": 38407,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 12812,
+      "raw_hex": "90 e4 05 e0 54 f8 f0 ae 05 ee c4 54 70 90 e4 21 f0 22",
+      "sha256": "d5879898d691f9b4d6bfddf0bbba371d0e64d070c2a2b5f6c042263ad206a5c2",
+      "interpretation": "Writes (R5<<4)&70 to E421, the PD-header high byte; this places NDO in full-header bits14:12."
+    },
+    {
+      "name": "structured_vdm_header_builder",
+      "bank": 0,
+      "cpu_start": 57305,
+      "body_start": 57305,
+      "body_end_exclusive": 57348,
+      "file_start": 57309,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 22741,
+      "raw_hex": "ae 05 ee c4 33 33 54 c0 4f 54 cf 90 e4 22 f0 90 0a f6 e0 90 e4 23 b4 01 05 74 80 f0 80 03 74 a8 f0 90 e4 24 e4 f0 a3 74 ff f0 22",
+      "sha256": "747a5c7d3d8fa20abf0c7a15a7ba5b4e603e1c232e72e793cbaa8e68fd85688e",
+      "interpretation": "DFD9(1,1) constructs bytes41 A8 00 FF for AF6=2: USB-IF SVIDFF00, structured Discover Identity ACK. AF6=1 instead uses byte80 at E423."
+    },
+    {
+      "name": "enter_usb_call_context",
+      "bank": 0,
+      "cpu_start": 34020,
+      "body_start": 34020,
+      "body_end_exclusive": 34037,
+      "file_start": 34024,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 10630,
+      "raw_hex": "7a 26 79 07 12 87 32 e0 b4 05 06 12 9d 67 02 87 03",
+      "sha256": "74d955a2a5fc23be9915281201d7f088b23d1e54f6428d7ee5f2775170e3f194",
+      "interpretation": "Prints the generic Enter_USB label, then calls9D67 when the current PD state returned by8732 equals5."
+    },
+    {
+      "name": "enter_usb_mode_decode",
+      "bank": 0,
+      "cpu_start": 40382,
+      "body_start": 40382,
+      "body_end_exclusive": 40420,
+      "file_start": 40386,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 13906,
+      "raw_hex": "12 95 4a 12 96 74 e0 54 e0 fd c4 13 54 07 90 0a f8 12 96 d9 a3 e0 54 70 ff c4 54 0f 90 0a d6 f0 12 e8 6b 12 e6 55",
+      "sha256": "13b9146c9425c1c73c27d7acfcd18fafabf5ec0f77559c2acb5ea1bdbf5918d0",
+      "interpretation": "9DD2..9DDD decodes a received buffer byte with mask70 and right shift4, then writes AD6. This is parsing message content, not reading the USB data-link speed."
+    },
+    {
+      "name": "enter_usb_policy_and_labels",
+      "bank": 0,
+      "cpu_start": 40420,
+      "body_start": 40420,
+      "body_end_exclusive": 40593,
+      "file_start": 40424,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 13926,
+      "raw_hex": "90 0a 29 e0 54 03 70 03 02 9e 88 90 0a f8 e0 70 0f 90 0a d6 e0 d3 94 00 40 06 7e 00 7f 01 80 04 7e 00 7f 00 90 0a d6 e0 fb d3 94 02 90 00 00 40 03 90 00 01 e5 83 4e fe e5 82 4f 4e 60 09 e4 fd 7f 04 12 dc 87 80 66 eb 64 02 70 25 90 0a e8 e0 70 1f fd 7f 03 12 dc 87 af 04 ec 60 50 90 0a e7 74 01 f0 7b ff 7a 25 79 21 12 54 e9 90 0a e6 80 39 12 96 32 90 0a d6 e0 b4 01 0b 7b ff 7a 25 79 2f 12 9e b3 80 24 90 0a d6 e0 7b ff 70 0a 7a 25 79 3f 12 9e b3 f0 80 15 7a 25 79 4f 12 54 e9 12 96 fe 80 06 12 96 32 12 96 fe 74 01 f0",
+      "sha256": "737c46af613588dc9b9e75272a6c6a6055f20065c75314abfee740c70915b0ed",
+      "interpretation": "A29 low two bits and AE8 gate the PD response. Parsed AD6 selects USB4 for2, USB3.2 for1, USB2.0 for0, or reserved for other values. No card-presence or PCIe-ready register is directly read here."
+    },
+    {
+      "name": "legacy_enter_usb_state_commit",
+      "bank": 0,
+      "cpu_start": 40627,
+      "body_start": 40627,
+      "body_end_exclusive": 40640,
+      "file_start": 40631,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 14029,
+      "raw_hex": "12 54 e9 90 0a 2a 74 04 f0 90 0b 27 22",
+      "sha256": "e048fea39a45ab7fd928a17d215edfc161e1b15d898d2a4e7175e30a93c3eb7b",
+      "interpretation": "After printing a USB2/USB3.2 label, writes A2A=4 and returns DPTR=B27; the caller then sets B27=1. A2A is not a direct physical speed measurement."
+    },
+    {
+      "name": "pd_policy_clear",
+      "bank": 0,
+      "cpu_start": 46767,
+      "body_start": 46767,
+      "body_end_exclusive": 46815,
+      "file_start": 46771,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 17230,
+      "raw_hex": "e4 90 0b 0a f0 a3 f0 90 0a e5 f0 a3 f0 90 0a f8 f0 90 0a f7 f0 90 0a f9 f0 a3 f0 a3 f0 90 0a e7 f0 90 0a f4 f0 90 0a ea f0 90 0a e8 f0 12 e2 bd",
+      "sha256": "9305283871d8dbe83e3942fa5d41816178a3a0afdfb999bc3bef2a96e6658d15",
+      "interpretation": "Clears PD state bytes including AE8 at B6DB during the B65B initialization path."
+    },
+    {
+      "name": "special_marker_read",
+      "bank": 0,
+      "cpu_start": 58903,
+      "body_start": 58903,
+      "body_end_exclusive": 58924,
+      "file_start": 58907,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 23562,
+      "raw_hex": "7f 00 7e 80 7d 01 7c 00 12 b7 c4 74 04 f0 7d 03 7f 03 02 bd 0b",
+      "sha256": "125f668e2a5e24de1b776c5bd9acb9fbf51b10b33c4f675a88964d0851422dc8",
+      "interpretation": "Loads the32-bit address00018000 through B7C4, configures AE2=4, and invokes BD0B with R7=03 and R5=03. This window describes stock firmware marker loading; the USB diagnostic does not call it."
+    },
+    {
+      "name": "special_marker_address_setup",
+      "bank": 0,
+      "cpu_start": 47044,
+      "body_start": 47044,
+      "body_end_exclusive": 47057,
+      "file_start": 47048,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 17371,
+      "raw_hex": "90 0a dd 12 0e 08 90 0a e1 e4 f0 a3 22",
+      "sha256": "d7824167ce0354d03c6af1691f137705922e8f945bda22781e4a9bf4b5b7ba4f",
+      "interpretation": "Stores R4..R7 through the common U32 helper into ADD..AE0, then clears AE1 and returns DPTR=AE2."
+    },
+    {
+      "name": "special_marker_dispatch",
+      "bank": 0,
+      "cpu_start": 47963,
+      "body_start": 47963,
+      "body_end_exclusive": 48108,
+      "file_start": 47967,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 17898,
+      "raw_hex": "90 e7 95 e0 20 e5 03 02 bb eb 12 ae 16 12 b6 5b e4 ff 12 dc ed 12 e6 17 90 70 00 e0 b4 3a 1b 90 0a e8 74 01 f0 90 0a e4 f0 12 e3 fe 7b ff 7a 24 79 7e 12 54 e9 7f ff 02 e4 73 90 70 00 e0 64 3b 70 11 90 0a e8 74 02 f0 7b ff 7a 24 79 8e 12 54 e9 80 17 90 70 00 e0 64 3c 70 2b 7b ff 7a 24 79 a8 12 54 e9 90 0a e8 74 03 f0 90 cc 98 e0 54 f8 44 06 f0 12 95 84 14 f0 7f ff 12 e4 73 90 0b 27 74 01 f0 02 cb 53 7f 9c 7e 18 12 e7 47 12 e2 df 22",
+      "sha256": "4ffc270d416a9c19685d0af451c061d7b2462ab2e8f7c9bbb0b6d6bfb36b8e74",
+      "interpretation": "When E795 bit5 is set, clears PD state via B65B, calls E617, then inspects buffer7000. Markers3A/3B/3C set AE8 to1/2/3 respectively. These are special-policy states, not USB link-speed values."
+    },
+    {
+      "name": "special_marker_fallback_writer",
+      "bank": 0,
+      "cpu_start": 58483,
+      "body_start": 58483,
+      "body_end_exclusive": 58511,
+      "file_start": 58487,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 23339,
+      "raw_hex": "90 0a d3 ef f0 e4 ff 12 dc ed 12 e6 02 ef 60 0b 90 0a d3 e0 90 70 00 f0 12 e3 c2 22",
+      "sha256": "a040c4e1890dd3f639d328f102faae2f2dad11c2e8fb6d99454678af18cf9c3f",
+      "interpretation": "Copies requested marker into AD3, prepares/erases through E602, and on success stores the requested byte at7000 before E3C2. This is a stock flash-mutating fallback path; it is evidence only and is never invoked by the USB readout."
+    },
+    {
+      "name": "special_marker_fallback_erase_address",
+      "bank": 0,
+      "cpu_start": 58882,
+      "body_start": 58882,
+      "body_end_exclusive": 58903,
+      "file_start": 58886,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 23553,
+      "raw_hex": "12 e3 01 7f 00 7e 80 7d 01 7c 00 90 0b 6e 12 0e 08 12 d0 81 22",
+      "sha256": "6133285b46c2adcb476f4516312eda2cc89983b55c4318b7773693b08d2f77a6",
+      "interpretation": "Prepares00018000 as the erase address before D081. No write or erase CDB is exposed by the diagnostic."
+    },
+    {
+      "name": "special_marker_fallback_write_setup",
+      "bank": 0,
+      "cpu_start": 58306,
+      "body_start": 58306,
+      "body_end_exclusive": 58336,
+      "file_start": 58310,
+      "listing": "firmware/adt-re/images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm",
+      "listing_line": 23238,
+      "raw_hex": "90 0b 73 e4 f0 a3 74 04 f0 90 0b 6e 12 0d c7 90 0a d8 e4 f0 a3 74 04 12 b7 dd 12 b1 68 22",
+      "sha256": "9e65a2e7d21b45aa0e758dc4fef2493c74faf8d925bb574a125fdbdbe683f4f9",
+      "interpretation": "Sets a four-byte programming length and starts the stock write helper B168 using the prepared address. Included only to identify marker provenance; no diagnostic operation invokes it."
+    }
+  ],
+  "limits": [
+    "A version marker does not prove a complete-image hash.",
+    "Runtime values can change between reads. No received-message validity flag is included.",
+    "The static response constructor does not prove that a host received or accepted its output.",
+    "Zero or unexpected parser values do not independently diagnose a host, cable, board, or firmware defect.",
+    "No new policy value, forced capability, flash write, reset, or PCIe state change is justified by this evidence alone."
+  ]
+}

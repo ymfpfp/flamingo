@@ -26,7 +26,7 @@ void ref_unresolved_register_blocks_caxx_b0_a3d7(void)
     bVar2 = XDATA_CA06;
     XDATA_CA06 = bVar2 & 0x1f | 0x60;
   }
-  ref_unresolved_register_blocks_e7xx_b0_dced(0);
+  ref_apply_controller_mode_register(0);
   ref_unresolved_unresolved_b0_e6dc(1);
   ref_banked_unresolved_register_blocks_c2xx_b1_e0c1(0);
   if (XDATA_0AE6 == '\0') {
@@ -64,7 +64,7 @@ void ref_unresolved_register_blocks_caxx_b0_a3d7(void)
   if ((RAM_CONFIGURATION_MODE >> 1 & 1) != 0) {
     uVar1 = 2;
   }
-  ref_unresolved_register_blocks_e7xx_b0_dced(uVar1);
+  ref_apply_controller_mode_register(uVar1);
   cVar3 = ref_unresolved_unresolved_b0_ba1f();
   if (cVar3 != '\0') {
     ref_unresolved_unresolved_b0_ba13();
@@ -74,7 +74,7 @@ void ref_unresolved_register_blocks_caxx_b0_a3d7(void)
     bVar2 = XDATA_CA06;
     XDATA_CA06 = bVar2 & 0xef;
     if ((RAM_CONNECTION_POLICY_FLAGS >> 4 & 1) != 0) {
-      ref_unresolved_register_blocks_c0xx_b0_e6c9();
+      ref_wait_for_uart_transmit_idle();
       bVar2 = XDATA_CC30;
       XDATA_CC30 = bVar2 & 0xfe;
       bVar2 = XDATA_E710;
@@ -306,7 +306,7 @@ void ref_unresolved_register_blocks_caxx_b1_a074(char *param_1)
     bVar4 = ref_read_generic_pointer(cVar1);
     if ((bVar4 & 1) != 0) {
       cVar2 = -0x27;
-      ref_write_diagnostic_string(0xd9,0x22,0xff);
+      ref_write_uart_string(0xd9,0x22,0xff);
       cVar1 = ref_unresolved_unresolved_b1_97a3(2);
       ref_write_generic_pointer(cVar1 + '\x01');
       ref_unresolved_unresolved_b1_9972(cVar2 + '\x01');
@@ -319,7 +319,7 @@ void ref_unresolved_register_blocks_caxx_b1_a074(char *param_1)
   bVar4 = ref_unresolved_unresolved_b1_978d();
   if (((bVar4 & 2) == 0) && (bVar4 = ref_read_generic_pointer(cVar1 + -1,0), (bVar4 >> 1 & 1) != 0)) {
     cVar2 = -0x14;
-    ref_write_diagnostic_string(0xec,0x22,0xff);
+    ref_write_uart_string(0xec,0x22,0xff);
     cVar1 = ref_unresolved_unresolved_b1_9711(2);
     ref_write_generic_pointer(cVar1 + -1);
     ref_read_generic_pointer(cVar2 + '\x01');
@@ -331,7 +331,7 @@ LAB_CODE_a14a:
   bVar4 = ref_unresolved_unresolved_b1_96e9();
   if ((bVar4 & 1) != 0) {
     ref_write_generic_pointer(1);
-    ref_write_diagnostic_string(0xff,0x22,0xff);
+    ref_write_uart_string(0xff,0x22,0xff);
     ref_unresolved_register_blocks_ccxx_b1_eeba();
     ref_unresolved_unresolved_b1_988e();
   }
@@ -343,9 +343,9 @@ LAB_CODE_a14a:
   bVar4 = ref_unresolved_unresolved_b1_96ff();
   if ((bVar4 & 1) != 0) {
     ref_write_generic_pointer(1);
-    ref_write_diagnostic_string(0xd,0x23,0xff);
+    ref_write_uart_string(0xd,0x23,0xff);
     bVar4 = ref_unresolved_unresolved_b1_9732();
-    ref_unresolved_diagnostics_b0_5365(bVar4 & 0xf);
+    ref_write_uart_hex_byte(bVar4 & 0xf);
     ref_unresolved_unresolved_b1_97ac();
     ref_unresolved_unresolved_b1_9802();
     bVar4 = ref_unresolved_unresolved_b1_986e();
@@ -364,9 +364,9 @@ LAB_CODE_a14a:
   bVar4 = ref_unresolved_unresolved_b1_96ff();
   if ((bVar4 >> 1 & 1) != 0) {
     ref_write_generic_pointer(2);
-    ref_write_diagnostic_string(0x17,0x23,0xff);
+    ref_write_uart_string(0x17,0x23,0xff);
     bVar4 = ref_unresolved_unresolved_b1_973b();
-    ref_unresolved_diagnostics_b0_5365(bVar4 & 0xf);
+    ref_write_uart_hex_byte(bVar4 & 0xf);
     ref_unresolved_unresolved_b1_97ac();
     ref_unresolved_unresolved_b1_9816();
     if (((XDATA_0819 & 1) == 0) || (bVar4 = ref_read_generic_pointer(0xa0), (bVar4 & 0xf) == 2)) {
@@ -383,7 +383,7 @@ LAB_CODE_a14a:
   bVar4 = ref_unresolved_unresolved_b1_96e9();
   if ((bVar4 >> 2 & 1) != 0) {
     ref_write_generic_pointer(4);
-    ref_write_diagnostic_string(0x21,0x23,0xff);
+    ref_write_uart_string(0x21,0x23,0xff);
     param_1 = (char *)0xb6d;
     if ((XDATA_0B6D == '\0') && (bVar4 = ref_unresolved_unresolved_b1_98b5(), (bVar4 & 1) != 1)) {
       ref_unresolved_register_blocks_caxx_b1_e2ab();
@@ -392,7 +392,7 @@ LAB_CODE_a14a:
   bVar4 = ref_unresolved_unresolved_b1_96e9();
   if ((bVar4 >> 5 & 1) != 0) {
     ref_write_generic_pointer(0x20);
-    ref_write_diagnostic_string(0x2b,0x23,0xff);
+    ref_write_uart_string(0x2b,0x23,0xff);
     bVar4 = ref_unresolved_unresolved_b1_986e();
     if (((bVar4 >> 1 != 0) && (param_1 = (char *)0xb6d, XDATA_0B6D == '\0')) &&
        (bVar4 = ref_unresolved_unresolved_b1_98b5(bVar4), (bVar4 & 1) != 1)) {
@@ -402,19 +402,19 @@ LAB_CODE_a14a:
   bVar4 = ref_unresolved_unresolved_b1_96e9();
   if ((bVar4 >> 3 & 1) != 0) {
     ref_write_generic_pointer(8);
-    ref_write_diagnostic_string(0x35,0x23,0xff);
+    ref_write_uart_string(0x35,0x23,0xff);
     ref_unresolved_register_blocks_caxx_b1_e2ab();
   }
   bVar4 = ref_unresolved_unresolved_b1_96e9();
   if ((bVar4 >> 6 & 1) != 0) {
     ref_write_generic_pointer(0x40);
-    ref_write_diagnostic_string(0x43,0x23,0xff);
+    ref_write_uart_string(0x43,0x23,0xff);
     ref_unresolved_register_blocks_caxx_b1_e2ab();
   }
   bVar4 = ref_unresolved_unresolved_b1_9708();
   if ((bVar4 >> 2 & 1) != 0) {
     ref_write_generic_pointer(4);
-    ref_write_diagnostic_string(0x51,0x23,0xff);
+    ref_write_uart_string(0x51,0x23,0xff);
     ref_unresolved_unresolved_b1_989a();
     ref_unresolved_unresolved_b1_9720(0x80);
     ref_unresolved_unresolved_b1_d6a1();
@@ -423,7 +423,7 @@ LAB_CODE_a14a:
   bVar4 = ref_unresolved_unresolved_b1_9708();
   if ((bVar4 >> 4 & 1) != 0) {
     ref_write_generic_pointer(0x10);
-    ref_write_diagnostic_string(0x5e,0x23,0xff);
+    ref_write_uart_string(0x5e,0x23,0xff);
     ref_unresolved_unresolved_b1_989a();
     ref_unresolved_unresolved_b1_9720(0xa0);
     ref_unresolved_unresolved_b1_d6a1();
@@ -434,12 +434,12 @@ LAB_CODE_a14a:
   bVar4 = ref_unresolved_unresolved_b1_96ff();
   if ((bVar4 >> 4 & 1) != 0) {
     ref_write_generic_pointer(0x10);
-    ref_write_diagnostic_string(0x6b,0x23,0xff);
+    ref_write_uart_string(0x6b,0x23,0xff);
   }
   bVar4 = ref_unresolved_unresolved_b1_96ff();
   if ((bVar4 >> 5 & 1) != 0) {
     ref_write_generic_pointer(0x20);
-    ref_write_diagnostic_string(0x79,0x23,0xff);
+    ref_write_uart_string(0x79,0x23,0xff);
   }
   cVar2 = ref_read_generic_pointer(0xf6,0x28,2);
   if (cVar2 < '\0') {
@@ -488,7 +488,7 @@ void ref_unresolved_register_blocks_caxx_b1_c3e8(void)
   IDATA_50 = (bVar2 & 0x20) >> 5;
 LAB_CODE_c44e:
   if (~IDATA_4F != IDATA_4E) {
-    ref_write_diagnostic_string(0x70,0x22,0xff);
+    ref_write_uart_string(0x70,0x22,0xff);
     return;
   }
   bVar2 = IDATA_4E & 0xf;

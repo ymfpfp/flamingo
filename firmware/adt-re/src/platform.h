@@ -4,9 +4,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-/* Analysis model of the 8051's RAM and interrupt bits. A hardware port can
- * replace these bindings. Address meanings below describe observed uses;
- * they are reconstructed names, not an ASMedia register specification. */
+/* Host analysis bindings remain the default. The SDCC port selects physical
+ * address spaces and interrupt bits explicitly. Address names describe
+ * observed uses, not an ASMedia register specification. */
+#ifdef PDX_TARGET_SDCC
+#include "../ports/sdcc/bindings.h"
+#else
 extern volatile uint8_t firmware_xdata[65536];
 extern volatile uint8_t firmware_idata[256];
 extern volatile bool interrupts_enabled;
@@ -14,6 +17,7 @@ extern volatile bool external_interrupt0_enabled;
 extern volatile bool external_interrupt1_enabled;
 extern volatile bool external_interrupt0_high_priority;
 extern volatile bool external_interrupt1_high_priority;
+#endif
 #define RAM8(field) (firmware_xdata[(uint16_t)(field)])
 
 enum firmware_ram_field {
@@ -73,6 +77,11 @@ enum firmware_register {
     REG_LINK_COMMAND = 0x92e1,
     REG_LINK_STATE = 0x92f7,
     REG_CONNECTION_EVENT = 0xb480,
+    REG_UART_TX_DATA = 0xc001,
+    REG_UART_FIFO_CONTROL = 0xc004,
+    REG_UART_FIFO_FREE = 0xc006,
+    REG_UART_LINE_CONTROL = 0xc007,
+    REG_UART_TRANSMIT_STATUS = 0xc00e,
     REG_GPIO_MODE0 = 0xc62d,
     REG_GPIO_MODE1 = 0xc632,
     REG_GPIO_OUTPUT0 = 0xc656,
@@ -93,6 +102,7 @@ enum firmware_register {
     REG_SPI_TRANSFER_FLAGS = 0xc8ad,
     REG_SPI_BUFFER_OFFSET_HIGH = 0xc8ae,
     REG_SPI_BUFFER_OFFSET_LOW = 0xc8af,
+    REG_UART_SETUP_CA2E = 0xca2e, /* UART setup bit 0; physical role unresolved. */
     REG_FLASH_TIMER_MODE = 0xcc10,
     REG_FLASH_TIMER_CONTROL = 0xcc11,
     REG_FLASH_TIMER_RELOAD_HIGH = 0xcc12,
@@ -142,8 +152,8 @@ enum firmware_service {
     SERVICE_PREPARE_CONFIGURATION_PROGRAM,
     SERVICE_CONFIGURATION_PROGRAM_GATE,
     SERVICE_BEFORE_CONFIGURATION_STAGE0,
-    SERVICE_BEFORE_CONFIGURATION_STAGE1,
-    SERVICE_BEFORE_CONFIGURATION_STAGE2,
+    /* Former service index 27 is now the implemented uart_initialize(). */
+    SERVICE_BEFORE_CONFIGURATION_STAGE2 = 28,
     SERVICE_BEFORE_CONFIGURATION_STAGE3,
     SERVICE_AFTER_CONFIGURATION_STAGE0,
     SERVICE_AFTER_CONFIGURATION_STAGE1,

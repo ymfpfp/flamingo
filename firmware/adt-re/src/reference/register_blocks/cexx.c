@@ -498,7 +498,7 @@ void ref_unresolved_register_blocks_cexx_b0_303a(void)
       }
       return;
     }
-    pcVar6 = ref_unresolved_timers_b0_ce2f + 7;
+    pcVar6 = ref_apply_early_controller_register_setup + 7;
     XDATA_CE36 = XDATA_05DF;
     cVar1 = _0_1;
     if (cVar1 != '\x01') {

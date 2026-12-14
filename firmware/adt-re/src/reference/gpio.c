@@ -586,7 +586,7 @@ void ref_unresolved_gpio_b1_ca64(undefined1 *param_1)
     ref_unresolved_gpio_command_followup();
     uVar1 = 0xb3;
   }
-  ref_write_diagnostic_string(uVar1,0x3a,0xff);
+  ref_write_uart_string(uVar1,0x3a,0xff);
   return;
 }
 
@@ -629,7 +629,7 @@ void ref_control_gpio_from_command_arguments(undefined1 param_1,char param_2)
   else {
     uVar2 = 0xc;
   }
-  ref_write_diagnostic_string(uVar2,0x3b,0xff);
+  ref_write_uart_string(uVar2,0x3b,0xff);
   return;
 }
 
@@ -649,7 +649,7 @@ void ref_unresolved_gpio_b1_e345(void)
   IDATA_4D = XDATA_EA81;
   cVar2 = IDATA_4D + 0xb0;
   if ((IDATA_4D < 0x50) && (cVar2 = IDATA_4D + 0xae, 0x51 < IDATA_4D)) {
-    ref_write_diagnostic_string(0x10,0x53,0xff);
+    ref_write_uart_string(0x10,0x53,0xff);
     return;
   }
   ref_banked_unresolved_timers_b0_e736(cVar2,3,0xe7,4);

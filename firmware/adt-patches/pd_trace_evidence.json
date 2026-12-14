@@ -1,0 +1,192 @@
+{
+  "source": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "source_sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "scope": "Experimental bank0 post-response UART trace. Static instruction evidence and byte-oracle validation do not establish hardware timing or host acceptance.",
+  "hardware_accessed": false,
+  "hardware_tested": false,
+  "output_sha256": "6b58c413f6749cd07465dcb755afa8d82bc1b923a900e84e0bedce8ae17a4cc2",
+  "body_length": 98006,
+  "bank1_body_offset": 65387,
+  "source_assembly": "firmware/adt-patches/pd_trace.asm",
+  "assembly_sha256": "a1d3a237bab77a84d7d64b8430080c08d6be9cc601d1a734d239e0876ff0e023",
+  "helper_dense_sha256": "df46236d2bc3494717543d049ebf685ba38d3290f0b11de4ab3af60acc0b6b24",
+  "emitted_helper_bytes": 549,
+  "placement": {
+    "bank": 0,
+    "cpu_start": 59648,
+    "cpu_end_exclusive": 60448,
+    "original_bytes": "800zero bytes",
+    "original_sha256": "67042dfda5683aead81b6055d19c4dba238341f9dd82f49c0e7cc0c19c5f10d1",
+    "zero_suffix": "E8A5..FF6A",
+    "identified_code_references_into_helper": [],
+    "bank1_thunks_with_numeric_targets_in_E9xx_ECxx": [
+      "03E5",
+      "0485",
+      "052F",
+      "0557",
+      "05FC",
+      "061F"
+    ],
+    "xdata_operands_that_are_not_code_references": [
+      "45A7:EC06read",
+      "45AE:EC04write"
+    ],
+    "constant_audit": "22raw16-bit coincidences classified as14CRC32C-table pairs,2crossed switch-table fields,6runtime/opcode pairs. No constant-pointer table identified.",
+    "limit": "Computed accesses, physical program/XDATA aliases, and exact boot-ROM copying are not fully established."
+  },
+  "hooks": [
+    {
+      "body_cpu_address": "E172",
+      "original_hex": "7F 01 22",
+      "patched_hex": "02 E9 00",
+      "point": "E14D reached its local E41C.0-clear completion point; restore state, MOV R7,1, RET"
+    },
+    {
+      "body_cpu_address": "84F2",
+      "original_hex": "02 87 03",
+      "patched_hex": "02 EA 00",
+      "point": "9D67 returned after handling Enter_USB; restore state, continue8703 before consumer advance"
+    }
+  ],
+  "abi": {
+    "saved": "IE,PSW,A,B,DPL,DPH,page93,bank0R0..R7",
+    "scratch_bank": 0,
+    "unchanged": "Code-bank selector96 and Keil direct byte08",
+    "identity_exit": "Restore original PSW, then MOV active-bank R7,1 and RET.",
+    "enter_exit": "Restore all state, then LJMP8703.",
+    "interrupts": "EA is cleared for the trace and complete IE restored last.",
+    "stack": "15saved bytes plus at most6call-return bytes. Guard checks SP after the first3pushes;entry needs3free stack bytes.",
+    "skip_conditions": "SP after3pushes>=D0, or page93!=0. UART failure aborts only this record."
+  },
+  "uart": {
+    "register_writes": [
+      "C001"
+    ],
+    "idle_predicates": [
+      "(C006&1F)==10",
+      "(C00E&07)==0"
+    ],
+    "maximum_failed_poll_passes_per_byte": 8192,
+    "wall_clock_poll_timeout": "unmeasured",
+    "framing": {
+      "I": {
+        "payload_bytes": 30,
+        "wire_characters": 74
+      },
+      "E": {
+        "payload_bytes": 11,
+        "wire_characters": 36
+      },
+      "format": "CR LF @PD28{kind}:uppercase-hex*CRC8 CR LF",
+      "crc": "polynomial07, initial0, kind ASCII byte followed by payload",
+      "baud": "inherited, received previously at921600 8N1"
+    },
+    "can_perturb_pd_interrupt_latency": true
+  },
+  "record_limits": [
+    "The helper occupies statically reviewed zero padding. Computed uses, physical aliases and ROM copying are not independently measured.",
+    "The original body length and serialized bank1 boundary remain unchanged.",
+    "PD handling can run inside an interrupt. The trace masks EA and extends that handler while UART characters drain.",
+    "At921600 8N1, a74-character Identity record takes at least0.803ms on the wire, excluding software overhead.",
+    "UART polling aborts a record after8192 failed passes; its wall-clock timeout is uncalibrated.",
+    "A stack-headroom or nonzero-page93 guard can omit a record. A wholly missing record has no sequence-number detection.",
+    "No persistent capture RAM is reserved. Record bytes are read sequentially; hardware receive activity is not frozen.",
+    "An Identity record proves only the buffer at the local TX-completion point. It does not prove GoodCRC, host acceptance, or actual wire contents.",
+    "Enter_USB records describe the handled request and current local response; no physical USB speed is measured.",
+    "This is an observation experiment, not a USB4 fix. It can change negotiation timing. Restore version27 for an uninstrumented control."
+  ],
+  "verify": [
+    "python3.13 -m unittest discover -s firmware/adt-patches -p test_pd_trace_patch.py",
+    "python3.13 -m unittest discover -s firmware -p test_capture_pdx_pd_trace.py"
+  ],
+  "windows": [
+    {
+      "name": "transmit_completion",
+      "bank": 0,
+      "cpu_start": 57677,
+      "body_start": 57677,
+      "body_end_exclusive": 57717,
+      "file_start": 57681,
+      "sha256": "fc895e7c3a5924dd336124bc5592d0cfa4f6488c843cd96c6ec29cdf1329a798",
+      "raw_hex": "12 df 80 ef 70 fa 90 0a f0 e0 90 e4 03 f0 12 95 d3 90 e4 1c e0 20 e0 f9 90 0a ef e0 04 54 07 f0 e4 90 0a e3 f0 7f 01 22"
+    },
+    {
+      "name": "enter_usb_handoff",
+      "bank": 0,
+      "cpu_start": 34020,
+      "body_start": 34020,
+      "body_end_exclusive": 34037,
+      "file_start": 34024,
+      "sha256": "74d955a2a5fc23be9915281201d7f088b23d1e54f6428d7ee5f2775170e3f194",
+      "raw_hex": "7a 26 79 07 12 87 32 e0 b4 05 06 12 9d 67 02 87 03"
+    },
+    {
+      "name": "receive_consumer_advance_call",
+      "bank": 0,
+      "cpu_start": 34563,
+      "body_start": 34563,
+      "body_end_exclusive": 34566,
+      "file_start": 34567,
+      "sha256": "a83a3c59043f52beb486671a8cb1ced197b044a011cc234d4287db4fc08089b8",
+      "raw_hex": "12 96 8d"
+    },
+    {
+      "name": "stock_uart_idle",
+      "bank": 0,
+      "cpu_start": 59081,
+      "body_start": 59081,
+      "body_end_exclusive": 59100,
+      "file_start": 59085,
+      "sha256": "04b2ef5e64c674badb131823a1038dde0c51f5762176d74d67510d2b126f7618",
+      "raw_hex": "90 c0 06 e0 54 1f ff bf 10 f6 90 c0 0e e0 54 07 70 f8 22"
+    },
+    {
+      "name": "interrupt1_entry",
+      "bank": 0,
+      "cpu_start": 17741,
+      "body_start": 17741,
+      "body_end_exclusive": 17806,
+      "file_start": 17745,
+      "sha256": "2b33c2ece4312767d7600b23c3448fc4364fc19ee640057002e95d8464f2bb27",
+      "raw_hex": "c0 e0 c0 f0 c0 83 c0 82 c0 d0 75 d0 00 c0 00 c0 01 c0 02 c0 03 c0 04 c0 05 c0 06 c0 07 90 c8 06 e0 30 e0 03 12 05 0c 90 cc 33 e0 30 e2 06 74 04 f0 12 03 8b 90 c8 0a e0 30 e6 03 12 05 1b 90 0a 29"
+    },
+    {
+      "name": "pd_dispatch_from_interrupt",
+      "bank": 0,
+      "cpu_start": 45062,
+      "body_start": 45062,
+      "body_end_exclusive": 45068,
+      "file_start": 45066,
+      "sha256": "deecea46bf9b0e1031a0c2ec33e6779814766c073ee260f62d0d44f53a614133",
+      "raw_hex": "74 01 f0 12 83 d6"
+    },
+    {
+      "name": "original_stack_initialization",
+      "bank": 0,
+      "cpu_start": 17377,
+      "body_start": 17377,
+      "body_end_exclusive": 17395,
+      "file_start": 17381,
+      "sha256": "5326d3d2a41481ce73a9bc4b3fad7069ab5d9d1ea98e356b0ecd14f829b3fbcc",
+      "raw_hex": "78 ff e4 f6 d8 fd 75 81 72 12 03 0a 02 44 19 02 1f e7"
+    },
+    {
+      "name": "bank0_padding_predecessor",
+      "bank": 0,
+      "cpu_start": 59555,
+      "body_start": 59555,
+      "body_end_exclusive": 59557,
+      "file_start": 59559,
+      "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "raw_hex": "22 22"
+    }
+  ],
+  "offline_validation": {
+    "patch_tests": 24,
+    "capture_tests": 13,
+    "existing_usb_diagnostic_tests": 84,
+    "machine_byte_oracle": "All4register banks, varied PSW/IE, originaltail comparison, frameCRC,8192pollbound, partial timeout, page and stack guards, helper/source/IHEX corruption guards.",
+    "independent_emulator": "uCsim s51 C52 single Identity case reachedFFFFwith R7=1,A=0,DPTR=0AE3,IE=80,SP restored afterRET,final UART byteLF.",
+    "limits": "Simulators model the stated8051 instructions and MMIO responses. No physical timing, board execution, or host receipt tested."
+  }
+}

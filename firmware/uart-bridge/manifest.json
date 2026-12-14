@@ -1,0 +1,74 @@
+{
+  "purpose": "Buffered UART receiver for the Flamingo PD trace; replaces the UART Pico firmware only.",
+  "source_repository": "https://github.com/Noltari/pico-uart-bridge",
+  "source_commit": "4ac734f550b17938d2e8c4d1da2ac844eb7c81e9",
+  "source_local_path": "/Users/jc/Programming/clones/pico-uart-bridge",
+  "original_local_uf2_sha256": "e9df6c3cb6bbc7865715cd80909327b0b6f135d6137763ef83217221a5be2ac5",
+  "installed_original_receiver_version_verified": false,
+  "license": "MIT; copyright notices and LICENSE.md retained.",
+  "sdk_commit": "a1438dff1d38bd9c65dbd693f0e5db4b9ae91779",
+  "sdk_version": "2.2.0",
+  "target_board": "pico",
+  "target_cpu": "RP2040",
+  "output": "/Users/jc/Programming/flamingo/firmware/uart-bridge/build/uart_bridge.uf2",
+  "sha256": "6958db90cd3f339cae9f79a9b645db7502a7ed2481682a72953e2d133f179ace",
+  "size_bytes": 64000,
+  "uf2_family_id": "0xE48BFF56",
+  "uf2_blocks": 125,
+  "flash_address_start": "0x10000000",
+  "flash_address_end_exclusive": "0x10007d00",
+  "uart_interfaces": [
+    {
+      "cdc": 0,
+      "uart": 0,
+      "tx_gpio": 16,
+      "rx_gpio": 17
+    },
+    {
+      "cdc": 1,
+      "uart": 1,
+      "tx_gpio": 4,
+      "rx_gpio": 5
+    }
+  ],
+  "changes": [
+    "Enable the hardware UART FIFO.",
+    "Replace the shared RX mutex and memmove buffer with a16384-byte producer/consumer ring per UART.",
+    "Advance the consumer only by the bytes accepted by TinyUSB.",
+    "Use native32-bit atomic loads/stores and ARM DMB barriers; no atomic read-modify-write or IRQ mutex.",
+    "Identify the receiver as Pico UART buffered; bcdDevice0200."
+  ],
+  "source_hashes": {
+    "uart-bridge.c": "1a42e3e11467d37987c824dcd4d3d50e4e62b044f96d994d578c459b9dc4a3cb",
+    "rx_ring.h": "5c90c0974b96e3f691ae351908015396095bf0608014d530df778a312701d987",
+    "CMakeLists.txt": "cc5f2366be535f44eb866555c4c2ec45ae23484ed939b7369df0687e77aac2dc",
+    "board.h": "1091b3f4f2b5848fff4fb20e97263a635ca3a01563b77d4c992911748dcee5e7",
+    "tusb_config.h": "9a350207e274829587efbbfee8e058582ff87e9cfb4060af15a897cb28c66cc6",
+    "usb-descriptors.c": "e60c0564cf54701da58805935e2afe59aea4a752a5f446adb8fc19e2fae5c6bf",
+    "LICENSE.md": "ba66bdf605962322a5552441d25b8ba820788dbe3ffe2dbad159c11fd3f2b0cc"
+  },
+  "hardware_accessed": false,
+  "hardware_tested": false,
+  "limits": [
+    "The installed old UART Pico revision is unverified, although the local bridge matches GP16/17 wiring.",
+    "Finite buffers can still overflow when the host does not read. The dropped counter records software-ring overflow but has no USB query interface.",
+    "UART framing/overrun hardware counters are not exposed; clean capture still requires board validation.",
+    "This UF2 is for a standard RP2040 Raspberry Pi Pico, not Pico2/RP2350.",
+    "The SPI Pico and Flamingo firmware are not changed by this receiver build."
+  ],
+  "offline_build": "cmake -S firmware/uart-bridge -B firmware/uart-bridge/build -G Ninja -DPICO_BOARD=pico -DPICO_SDK_PATH=/Users/jc/Programming/clones/pico-uart-bridge/pico-sdk -Dpicotool_DIR=/Users/jc/Programming/clones/pico-uart-bridge/build/pico/_deps/picotool -DCMAKE_BUILD_TYPE=Release -DFETCHCONTENT_FULLY_DISCONNECTED=ON",
+  "build_result": {
+    "text_bytes": 35860,
+    "data_bytes": 0,
+    "bss_bytes": 47452,
+    "elf_atomic_or_sync_runtime_symbols": []
+  },
+  "validation": {
+    "host_tests": 2,
+    "concurrent_ordered_bytes": 1000000,
+    "cross_compile": "passed",
+    "uf2_block_validation": "passed:125RP2040blocks",
+    "irq_disassembly": "nativeLDR/STR+DMB,noBL/BLXcalls",
+    "hardware_tested": false
+  }
+}

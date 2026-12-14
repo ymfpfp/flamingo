@@ -2,6 +2,7 @@
 #include "platform.h"
 #include "configuration.h"
 #include "flash.h"
+#include "uart.h"
 
 /* Complete initialization sequence: CPU 0x4b7e..0x4be3. The configuration
  * loader and SPI/timer engines are readable modules. The remaining stage
@@ -44,7 +45,7 @@ static void configuration_feature_two(void *context)
 void board_initialize(void)
 {
     firmware_service_run(SERVICE_BEFORE_CONFIGURATION_STAGE0);
-    firmware_service_run(SERVICE_BEFORE_CONFIGURATION_STAGE1);
+    uart_initialize();
     firmware_service_run(SERVICE_BEFORE_CONFIGURATION_STAGE2);
     firmware_service_run(SERVICE_BEFORE_CONFIGURATION_STAGE3);
 

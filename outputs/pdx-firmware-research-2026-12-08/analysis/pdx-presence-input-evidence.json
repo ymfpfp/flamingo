@@ -1,0 +1,42 @@
+{
+  "purpose": "Separate physical card-presence facts from the candidate GPIO-input mapping. No live USB access was performed for this analysis.",
+  "firmware_sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "board": {
+    "slot_sense_net": "PCIE_PRESENT_N",
+    "asm_sense_net": "ASM_PRESENT_N",
+    "series_link": "R_PCIE_PRESENT, zero ohms",
+    "asm_pin": "GPIO2 / B1",
+    "source": "index.circuit.tsx; imports/ASM2464PDX.tsx"
+  },
+  "reported_measurements": {
+    "point": "slot contact B81 to GND, all power disconnected",
+    "card_inserted_ohms": 2,
+    "card_removed_ohms": 6000,
+    "interpretation": "The slot-side card-presence contact changes from a ground connection to a much higher resistance. This does not establish continuity through the zero-ohm link to the chip."
+  },
+  "register_candidate": {
+    "address": "0xC650",
+    "mask": "0x04",
+    "basis": "The ASM2464PD reverse-engineering map reads GPIO n from C650+(n>>3), bit(n&7).",
+    "source": "https://github.com/tinygrad/asm2464pd-firmware/blob/aa25d2027e7efcf21ce579ccabc685db26575002/handmade/src/registers.h",
+    "pdx_gpio2_bit_mapping_verified": false
+  },
+  "pdx_register_read_window": {
+    "body_start": "0x88cc",
+    "body_end_exclusive": "0x88ee",
+    "file_start": "0x88d0",
+    "hex": "90 c6 50 e0 90 9e 00 30 e3 04 74 55 80 02 74 aa f0 a3 f0 02 8a 29 7f 05 22 12 a5 ff 74 0a f0 a3 74 59",
+    "interpretation": "The exact PDX image loads DPTR=C650 and executes MOVX A,@DPTR. This code tests bit3, so it does not establish the GPIO2/bit2 mapping."
+  },
+  "comparison": {
+    "expected_candidate_card_removed": "HIGH",
+    "expected_candidate_card_inserted": "LOW",
+    "supporting_result": "The expected change supports the proposed input mapping and onward presence path.",
+    "unchanged_result": "Inconclusive. An open link, a different input mapping or input-mode selection can produce unchanged readings."
+  },
+  "limits": [
+    "The USB input read is not an analog pin-voltage measurement.",
+    "The physical presence input depends on the selected PCIe port layout. The running layout is not yet established.",
+    "The E4 handler can change runtime timer controls. No E5, flash-programming, GPIO-mode-change or readiness commands are part of the focused mode."
+  ]
+}

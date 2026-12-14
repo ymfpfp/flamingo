@@ -1,0 +1,192 @@
+{
+  "source": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "source_sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "scope": "Fixed PD receive-prefix and current transmit-buffer observations for known firmware versions24/26/27. No hardware accessed.",
+  "hardware_accessed": false,
+  "command": "--pd-buffers-only",
+  "read_inventory": {
+    "version": [
+      "07F0",
+      6
+    ],
+    "metadata_before_and_after": [
+      [
+        "E400",
+        1
+      ],
+      [
+        "0B01",
+        1
+      ],
+      [
+        "0AED",
+        1
+      ]
+    ],
+    "rx_prefixes": {
+      "first": "E440",
+      "stride": 32,
+      "bytes_per_slot": 6,
+      "active_slots": [
+        1,
+        16
+      ],
+      "last_possible_prefix": "E620..E625"
+    },
+    "current_tx": [
+      "E420",
+      22
+    ],
+    "successful_cdb_counts": [
+      9,
+      24
+    ],
+    "successful_data_byte_totals": [
+      40,
+      130
+    ]
+  },
+  "layout": {
+    "slot_count": "B68A..B6A2 stores1 when E400.6 is clear,16 when set.",
+    "consumer": "968D stores(AED+1)&(B01-1). Reviewed consumers advance the index without clearing slot bytes.",
+    "rx_header": "E440+0x20*i, little-endian16-bit header.",
+    "rx_first_object": "E442+0x20*i, little-endian32-bit object.",
+    "tx": "See usb4_entry_evidence.json discover_identity_layout. The same buffer is reused by other responses."
+  },
+  "decoder_guards": {
+    "rx": "Exactly6bytes;(header&F0DF)==1088;EUDO bit31clear. Mode=(EUDO>>28)&7;0USB2.0,1USB3.2,2USB4,othersreserved.",
+    "tx": "Exactly22bytes;(header&F1FF)==508F;bytes2..5=41A800FF. UFP VDO is bytes18..21;USB4 capability bit27."
+  },
+  "primary_definitions": [
+    "https://raw.githubusercontent.com/torvalds/linux/master/include/linux/usb/pd.h",
+    "https://raw.githubusercontent.com/coreboot/chrome-ec/main/include/usb_pd_vdo.h"
+  ],
+  "limits": [
+    "Slot retention and overwrite ordering are hardware-driven and undocumented here. No guaranteed history is recovered.",
+    "Metadata consistency does not prove stable contents. Sequential reads can be torn, stale, or span a consumer wrap.",
+    "No CRC, SOP channel, timestamp, message order, host acceptance, actual transmission, or physical speed is captured.",
+    "No matching prefix does not prove the request was absent; an earlier frame may have been overwritten.",
+    "The original firmware repeatedly reads each slot before advancing its software consumer, but additional MMIO read effects are undocumented.",
+    "E4 handling clears CC38/CC3A bit1 and overwrites IDATA6A with1. This is not an unperturbed trace.",
+    "Failed commands can add one REQUEST SENSE; no automatic retry or reset is sent."
+  ],
+  "compatibility": [
+    {
+      "image": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+      "image_sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+      "all_recorded_windows_equal_original": true
+    },
+    {
+      "image": "firmware/adt-patches/build-hddpc-startup/adt-pdx-hddpc-startup.bin",
+      "image_sha256": "a8642e573f68f6ff3ae03d30c8b729d6c03fbc520b43c16546fada0d746ae28b",
+      "all_recorded_windows_equal_original": true
+    },
+    {
+      "image": "firmware/adt-patches/build-hddpc-init/adt-pdx-hddpc-init.bin",
+      "image_sha256": "d6442f1893b9d38b73ca76161b585731e6d27277fb48ae0104c0fcf496d4b360",
+      "all_recorded_windows_equal_original": true
+    }
+  ],
+  "windows": [
+    {
+      "name": "rx_header_parser",
+      "bank": 0,
+      "cpu_start": 33767,
+      "body_start": 33767,
+      "body_end_exclusive": 33831,
+      "file_start": 33771,
+      "sha256": "5e7bc8b33b784a1e67df630e67c472c5335d46dde2bde61d56dbfdc528390efd",
+      "raw_hex": "90 0a ed e0 fa 75 f0 20 a4 24 40 12 96 a2 12 96 af a3 e0 c4 54 07 90 0a ee f0 8d 82 8c 83 a3 e0 c3 13 54 07 90 0a d2 f0 12 96 af e0 54 1f 90 0a d1 f0 8d 82 8c 83 e0 c4 13 13 54 03 90 0a f6 f0"
+    },
+    {
+      "name": "enter_usb_dispatch",
+      "bank": 0,
+      "cpu_start": 34014,
+      "body_start": 34014,
+      "body_end_exclusive": 34037,
+      "file_start": 34018,
+      "sha256": "c5cc573d6f3dbc61e550ff5136af4387bb18a77715ba74538a112b342d2af9b5",
+      "raw_hex": "12 ac 63 02 87 03 7a 26 79 07 12 87 32 e0 b4 05 06 12 9d 67 02 87 03"
+    },
+    {
+      "name": "rx_data_address",
+      "bank": 0,
+      "cpu_start": 38196,
+      "body_start": 38196,
+      "body_end_exclusive": 38226,
+      "file_start": 38200,
+      "sha256": "1fbbd50137a7bf2fabccf5d309b2bf96c573d332f280241790aed038e83f1bc9",
+      "raw_hex": "90 0a ed e0 75 f0 20 a4 24 42 fe e5 f0 34 e4 90 0a eb f0 a3 ce f0 90 0a eb e0 fe a3 e0 22"
+    },
+    {
+      "name": "rx_consumer_advance",
+      "bank": 0,
+      "cpu_start": 38541,
+      "body_start": 38541,
+      "body_end_exclusive": 38555,
+      "file_start": 38545,
+      "sha256": "1cd38e0cea4d4a5e7f947f5a5fe2dd3ffd1a5ba7d211c0c1244f2fa03d25938b",
+      "raw_hex": "90 0b 01 e0 14 ff 90 0a ed e0 04 5f f0 22"
+    },
+    {
+      "name": "rx_header_address",
+      "bank": 0,
+      "cpu_start": 38562,
+      "body_start": 38562,
+      "body_end_exclusive": 38587,
+      "file_start": 38566,
+      "sha256": "61952b5cfb6eddcd72090c86c61cea2a2f119de3aea31cb93daaebbaa586256b",
+      "raw_hex": "fe e5 f0 34 e4 90 0a eb f0 a3 ce f0 22 90 0a eb e0 fc a3 e0 fd f5 82 8c 83"
+    },
+    {
+      "name": "rx_consumer_call_1",
+      "bank": 0,
+      "cpu_start": 34563,
+      "body_start": 34563,
+      "body_end_exclusive": 34578,
+      "file_start": 34567,
+      "sha256": "79e9d7961bc556d55c78d265f8afae2a4a8a317463a99637e11e1442824a1169",
+      "raw_hex": "12 96 8d 90 0a e3 e0 60 25 02 e1 4d 02 db a2"
+    },
+    {
+      "name": "rx_consumer_call_2",
+      "bank": 0,
+      "cpu_start": 34606,
+      "body_start": 34606,
+      "body_end_exclusive": 34618,
+      "file_start": 34610,
+      "sha256": "585e48a75b1c8147d88a7c66acec4fdf84dee4d1d825494c967d4c803a5fef68",
+      "raw_hex": "12 96 8d 22 7b ff 12 54 e9 90 0a e9"
+    },
+    {
+      "name": "enter_usb_mode_extract",
+      "bank": 0,
+      "cpu_start": 40382,
+      "body_start": 40382,
+      "body_end_exclusive": 40420,
+      "file_start": 40386,
+      "sha256": "13b9146c9425c1c73c27d7acfcd18fafabf5ec0f77559c2acb5ea1bdbf5918d0",
+      "raw_hex": "12 95 4a 12 96 74 e0 54 e0 fd c4 13 54 07 90 0a f8 12 96 d9 a3 e0 54 70 ff c4 54 0f 90 0a d6 f0 12 e8 6b 12 e6 55"
+    },
+    {
+      "name": "identity_builder",
+      "bank": 0,
+      "cpu_start": 43461,
+      "body_start": 43461,
+      "body_end_exclusive": 43731,
+      "file_start": 43465,
+      "sha256": "594a84253c4b8ec210dbf5cbf4007c0b23b185396912170607bf49ddc44e23a0",
+      "raw_hex": "12 96 7c f4 4a 60 03 02 aa 9c 90 0a f6 e0 b4 02 04 7d 05 80 02 7d 04 7f 0f 12 dc 87 7d 01 7f 01 12 df d9 90 e4 26 74 4c f0 a3 74 17 f0 90 0a f6 e0 ff 90 e4 28 b4 02 05 74 40 f0 80 02 e4 f0 90 0a e8 e0 fe 70 0f 90 0a 29 e0 30 e7 08 90 e4 29 74 54 f0 80 06 90 e4 29 74 50 f0 90 e4 2a 12 95 c7 f0 90 0a 87 e0 90 e4 30 f0 90 0a 88 e0 90 e4 31 f0 ef 64 02 70 4e 90 0a 29 e0 ff 54 03 fd 7c 02 60 02 7c 03 90 0a d8 ec f0 ef 30 e7 04 e0 44 08 f0 ee 60 08 90 e4 32 74 02 f0 80 08 90 0a d8 e0 90 e4 32 f0 90 e4 33 e4 f0 a3 74 80 f0 90 0a e8 e0 70 0b ed 60 08 90 e4 35 74 6d f0 80 06 90 e4 35 74 65 f0 90 0a f6 e0 90 0a f0 b4 02 04 74 16 f0 22 74 12 f0 22 12 dc 83 7f 01 12 95 6e 22 12 ca 00 e0 64 02 60 03 02 ab 63 12 c8 3d ef 60 03 02 ab 63 90 80 02 e0 fe a3 e0 c3 94 1f ee 94 00 50 03 7f ff 22 90 08 64 e0 fe 90 08 92"
+    },
+    {
+      "name": "rx_slot_count_initializer",
+      "bank": 0,
+      "cpu_start": 46730,
+      "body_start": 46730,
+      "body_end_exclusive": 46755,
+      "file_start": 46734,
+      "sha256": "3455d5ea6f759216a2f3afde4ea87d65f3234cc1633b5e9be2ba3ee1fc3c7fb8",
+      "raw_hex": "90 e4 00 e0 54 40 ff c4 13 13 54 03 90 0b 01 60 05 74 10 f0 80 03 74 01 f0"
+    }
+  ]
+}

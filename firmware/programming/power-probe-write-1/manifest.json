@@ -1,0 +1,97 @@
+{
+  "created_utc": "2026-12-12T00:40:30.982530+00:00",
+  "state": "verified",
+  "write_requested": true,
+  "verified": true,
+  "backup_verified": true,
+  "data_verified": true,
+  "image": {
+    "source": "/Users/jc/Programming/flamingo/firmware/uart-smoke/build-power-probe/power-probe-wrapped.bin",
+    "address": 256,
+    "size_bytes": 1049,
+    "sha256": "c4bef29a1abf8426b433a0867b34d535d2034e55990f6bc8fb568285c089ee5e"
+  },
+  "range": {
+    "address": 0,
+    "length_bytes": 4096,
+    "end_exclusive": 4096
+  },
+  "settings": {
+    "port": "/dev/cu.usbmodem101",
+    "cs": 0,
+    "mode": 0,
+    "speed_hz": 100000
+  },
+  "protection": {
+    "unprotect_requested": true,
+    "temporary_unprotect_attempted": true,
+    "restoration_required": true,
+    "restored": true,
+    "original_statuses": {
+      "SR1": 28,
+      "SR2": 2,
+      "SR3": 96
+    },
+    "final_statuses": {
+      "SR1": 28,
+      "SR2": 2,
+      "SR3": 96
+    }
+  },
+  "checkpoints": {
+    "before-1": {
+      "time_utc": "2026-12-12T00:40:31.017666+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    },
+    "before-2": {
+      "time_utc": "2026-12-12T00:40:31.360555+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    },
+    "after-backups": {
+      "time_utc": "2026-12-12T00:40:31.714854+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    },
+    "after-data": {
+      "time_utc": "2026-12-12T00:40:33.362840+00:00",
+      "statuses": {
+        "SR1": 0,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    }
+  },
+  "sectors": [
+    {
+      "address": 0,
+      "changed": true,
+      "erased": true,
+      "verified": true,
+      "erase_attempted": true
+    }
+  ],
+  "updated_utc": "2026-12-12T00:40:33.383472+00:00",
+  "backup_1_sha256": "4d4c0247a24d4c1f4fb9bd660078d722ba54247e8f7619326bf738f2568d1fdf",
+  "backup_2_sha256": "4d4c0247a24d4c1f4fb9bd660078d722ba54247e8f7619326bf738f2568d1fdf",
+  "readback_sha256": "276abb8335c9bc4b27f3002ed02966712cdbbe32b832cb147497baedf9afcd01",
+  "mutation_started": true
+}

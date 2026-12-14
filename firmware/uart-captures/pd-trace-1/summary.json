@@ -1,0 +1,26 @@
+{
+  "protocol_version": 28,
+  "port": "/dev/cu.usbmodem101",
+  "baud": 921600,
+  "serial_format": "8N1",
+  "flow_control": false,
+  "exclusive": true,
+  "dtr_asserted_while_open": true,
+  "started_utc": "2026-12-12T03:05:32.275876+00:00",
+  "requested_seconds": 60.0,
+  "status": "complete",
+  "error": null,
+  "raw_file": "uart.raw",
+  "raw_byte_count": 804,
+  "valid_record_count": 0,
+  "records": [],
+  "checksum_errors": 0,
+  "malformed_frames": 1,
+  "truncated_frames": 0,
+  "limits": [
+    "UART records describe local firmware hooks, not a passive wire capture.",
+    "Local TX completion does not prove GoodCRC, host receipt, or acceptance.",
+    "Neither the requested mode nor an advertised capability proves active USB mode or link speed.",
+    "The UART record checksum detects damaged records; it is not the USB PD wire CRC."
+  ]
+}

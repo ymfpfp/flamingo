@@ -140,6 +140,8 @@ class DiagnosticDevice(BotDevice, InterfaceDevice):
         raise AssertionError("The diagnostic must not change the alternate setting")
 
     def response(self, cdb, count):
+        if cdb[0] == 0xE4 and cdb[3:5] == b"\x07\xf0":
+            return diagnostic.EXPECTED_VERSION
         if cdb[0] == 0xE0:
             data = bytearray(128)
             data[126] = 0x5A if cdb[2] == 0 else 0xA5
@@ -148,6 +150,35 @@ class DiagnosticDevice(BotDevice, InterfaceDevice):
         if cdb[0] == 0x25:
             return struct.pack(">II", 4095, 512)
         return bytes(count)
+
+
+class PresenceDevice(DiagnosticDevice):
+    def __init__(self, *, value=0x04, version_data=None, candidate_data=None,
+                 version_status=0, candidate_status=0):
+        super().__init__()
+        self.version_data = diagnostic.EXPECTED_VERSION if version_data is None else version_data
+        self.candidate_data = bytes([value]) if candidate_data is None else candidate_data
+        self.version_status = version_status
+        self.candidate_status = candidate_status
+
+    def response(self, cdb, count):
+        if cdb[0] == 0xE4 and cdb[3:5] == b"\x07\xf0":
+            return self.version_data
+        if cdb[0] == 0xE4 and cdb[3:5] == b"\xc6\x50":
+            return self.candidate_data
+        if cdb == diagnostic.REQUEST_SENSE_CDB:
+            return bytes(18)
+        raise AssertionError(f"Unexpected command in presence-only mode: {cdb.hex()}")
+
+    def write(self, endpoint, data, timeout):
+        cdb = bytes(data)[15:]
+        if cdb[:5] == b"\xe4\x06\x50\x07\xf0":
+            self.status = self.version_status
+        elif cdb[:5] == b"\xe4\x01\x50\xc6\x50":
+            self.status = self.candidate_status
+        else:
+            self.status = 0
+        return super().write(endpoint, data, timeout)
 
 
 @contextmanager
@@ -247,7 +278,12 @@ class BotTransportTests(unittest.TestCase):
 
 class ReadSpecificationTests(unittest.TestCase):
     def test_fixed_e4_specs_use_the_read_selector_and_exact_six_byte_cdb(self):
-        expected = {(0x07F0, 6), (0xC656, 1), (0x0A89, 1), (0x0A2A, 1), (0x0B27, 7)}
+        expected = {
+            (0x07F0, 6), (0xC656, 1), (0x0A89, 1), (0x0A2A, 1), (0x0B27, 7),
+            (0x0B62, 1), (0xB480, 1), (0x0B3B, 1), (0x0B8C, 1),
+            (0x0864, 4), (0x0872, 1), (0x0894, 1), (0x08B6, 1), (0x08D8, 1),
+            (0x05CE, 1), (0x05B5, 1), (0x0006, 1),
+        }
         self.assertEqual({(spec.address, spec.length) for spec in diagnostic.READ_SPECS}, expected)
         for spec in diagnostic.READ_SPECS:
             with self.subTest(name=spec.name):
@@ -405,11 +441,11 @@ class InterfaceDescriptorTests(unittest.TestCase):
 
 
 class DiagnosticCommandTests(unittest.TestCase):
-    def run_commands(self, device, *, probe_media=False):
+    def run_commands(self, device, *, probe_media=False, verbose=False):
         output = io.StringIO()
         transport = diagnostic.BotTransport(device, 0x02, 0x81)
         with redirect_stdout(output):
-            code = diagnostic.run_diagnostics(transport, probe_media=probe_media)
+            code = diagnostic.run_diagnostics(transport, probe_media=probe_media, verbose=verbose)
         commands = [(packet[15:15 + packet[14]], struct.unpack_from("<I", packet, 8)[0])
                     for _, packet, _ in device.writes]
         return SimpleNamespace(code=code, out=output.getvalue(), commands=commands, transport=transport)
@@ -426,6 +462,51 @@ class DiagnosticCommandTests(unittest.TestCase):
         self.assertEqual(len(result.commands), len(allowed))
         self.assertNotIn(0x00, [cdb[0] for cdb, _ in result.commands])
         self.assertNotIn(0x25, [cdb[0] for cdb, _ in result.commands])
+
+    def test_known_hddpc_patch_is_reported_without_changing_the_command_sequence(self):
+        baseline = self.run_commands(DiagnosticDevice())
+        for verbose in (False, True):
+            device = DiagnosticDevice()
+            original_response = device.response
+            device.payload = lambda cdb, count: (
+                diagnostic.HDDPC_PATCH_VERSION if cdb == b"\xe4\x06\x50\x07\xf0\x00"
+                else original_response(cdb, count)
+            )
+            with self.subTest(verbose=verbose):
+                result = self.run_commands(device, verbose=verbose)
+                self.assertEqual(result.code, 0, result.out)
+                self.assertEqual(result.commands, baseline.commands)
+                self.assertIn("PASS: Controller reports known experimental startup-HDDPC patch", result.out)
+                self.assertIn("firmware version 260129_00_00_00", result.out)
+                self.assertNotIn("MISMATCH", result.out)
+                if verbose:
+                    self.assertIn("does not prove the complete image hash", result.out)
+
+    def test_unknown_control_image_marker_is_not_reported_as_known(self):
+        device = DiagnosticDevice()
+        original_response = device.response
+        device.payload = lambda cdb, count: (
+            bytes.fromhex("25 01 29 00 00 00") if cdb == b"\xe4\x06\x50\x07\xf0\x00"
+            else original_response(cdb, count)
+        )
+        result = self.run_commands(device)
+        self.assertIn("MISMATCH: Controller reports firmware version 250129_00_00_00", result.out)
+        self.assertNotIn("PASS: Controller reports", result.out)
+
+    def test_initialization_patch_is_known_without_changing_default_commands(self):
+        baseline = self.run_commands(DiagnosticDevice())
+        device = DiagnosticDevice()
+        original_response = device.response
+        device.payload = lambda cdb, count: (
+            diagnostic.INIT_PATCH_VERSION if cdb == b"\xe4\x06\x50\x07\xf0\x00"
+            else original_response(cdb, count)
+        )
+        result = self.run_commands(device)
+        self.assertEqual(result.code, 0, result.out)
+        self.assertEqual(result.commands, baseline.commands)
+        self.assertIn("PASS: Controller reports known experimental vendor initialization patch", result.out)
+        self.assertIn("firmware version 270129_00_00_00", result.out)
+        self.assertNotIn("MISMATCH", result.out)
 
     def test_optional_media_probe_runs_one_tur_capacity_and_final_hddpc_read(self):
         result = self.run_commands(DiagnosticDevice(), probe_media=True)
@@ -486,6 +567,136 @@ class DiagnosticCommandTests(unittest.TestCase):
                 self.assertIn(text, result.out)
                 self.assertNotIn("  Capacity=", result.out)
                 self.assertNotIn(0x9E, [cdb[0] for cdb, _ in result.commands])
+
+
+class VersionOnlyTests(unittest.TestCase):
+    def run_version(self, device):
+        output = io.StringIO()
+        transport = diagnostic.BotTransport(device, 0x02, 0x81)
+        with redirect_stdout(output):
+            code = diagnostic.run_version_check(transport)
+        commands = [(packet[15:15 + packet[14]], struct.unpack_from("<I", packet, 8)[0])
+                    for _, packet, _ in device.writes]
+        return SimpleNamespace(code=code, out=output.getvalue(), commands=commands)
+
+    def test_one_fixed_version_read_reports_stock_or_marker_without_a_gate(self):
+        for data, reported in ((diagnostic.EXPECTED_VERSION, "240129_00_00_00"),
+                               (bytes.fromhex("25 01 29 00 00 00"), "250129_00_00_00")):
+            with self.subTest(data=data):
+                result = self.run_version(PresenceDevice(version_data=data))
+                self.assertEqual(result.code, 0, result.out)
+                self.assertEqual(result.commands, [(b"\xe4\x06\x50\x07\xf0\x00", 6)])
+                self.assertIn(f"Reported firmware version: {reported}", result.out)
+                self.assertIn(f"Raw version bytes: {data.hex(' ').upper()}", result.out)
+                self.assertNotRegex(result.out, r"PASS|MISMATCH|expected")
+
+    def test_short_version_reports_failure_without_a_version_value_or_more_commands(self):
+        result = self.run_version(PresenceDevice(version_data=diagnostic.EXPECTED_VERSION[:5]))
+        self.assertEqual(result.code, 1)
+        self.assertEqual(result.commands, [(b"\xe4\x06\x50\x07\xf0\x00", 6)])
+        self.assertIn("Short version response: 5/6 bytes", result.out)
+        self.assertNotIn("Reported firmware version:", result.out)
+        self.assertNotIn("Raw version bytes:", result.out)
+
+    def test_failed_version_requests_sense_once_even_if_sense_also_fails(self):
+        for sense_fails in (False, True):
+            device = BotDevice(status=1) if sense_fails else PresenceDevice(version_status=1)
+            with self.subTest(sense_fails=sense_fails):
+                result = self.run_version(device)
+                self.assertEqual(result.code, 1)
+                self.assertEqual(result.commands, [(b"\xe4\x06\x50\x07\xf0\x00", 6),
+                                                   (diagnostic.REQUEST_SENSE_CDB, 18)])
+                self.assertNotIn("Reported firmware version:", result.out)
+                self.assertNotIn("Raw version bytes:", result.out)
+
+
+class PresenceOnlyTests(unittest.TestCase):
+    def run_presence(self, device, *, verbose=False):
+        output = io.StringIO()
+        transport = diagnostic.BotTransport(device, 0x02, 0x81)
+        with redirect_stdout(output):
+            code = diagnostic.run_presence_check(transport, verbose=verbose)
+        commands = [(packet[15:15 + packet[14]], struct.unpack_from("<I", packet, 8)[0])
+                    for _, packet, _ in device.writes]
+        return SimpleNamespace(code=code, out=output.getvalue(), commands=commands)
+
+    def test_presence_spec_is_separate_from_normal_diagnostics_and_builds_a_read(self):
+        self.assertEqual(diagnostic.PRESENCE_INPUT_SPEC.address, 0xC650)
+        self.assertEqual(diagnostic.PRESENCE_INPUT_SPEC.length, 1)
+        self.assertNotIn(diagnostic.PRESENCE_INPUT_SPEC, diagnostic.READ_SPECS)
+        self.assertFalse(any(spec.address == 0xC650 for spec in diagnostic.READ_SPECS))
+        self.assertEqual(diagnostic.build_e4_cdb(diagnostic.PRESENCE_INPUT_SPEC), b"\xe4\x01\x50\xc6\x50\x00")
+
+    def test_only_version_and_candidate_register_are_read_and_bit_two_is_used(self):
+        expected = [(b"\xe4\x06\x50\x07\xf0\x00", 6), (b"\xe4\x01\x50\xc6\x50\x00", 1)]
+        for value, level, verbose in ((0xFB, "LOW", False), (0x04, "HIGH", False), (0x04, "HIGH", True)):
+            with self.subTest(value=value, verbose=verbose):
+                result = self.run_presence(PresenceDevice(value=value), verbose=verbose)
+                self.assertEqual(result.code, 0, result.out)
+                self.assertEqual(result.commands, expected)
+                self.assertIn(f"C650 raw: 0x{value:02X}", result.out)
+                self.assertIn(f"Candidate GPIO2 bit: {level}", result.out)
+                self.assertIn("unconfirmed", result.out)
+                pass_lines = [line for line in result.out.splitlines() if "PASS" in line]
+                self.assertEqual(len(pass_lines), 1)
+                self.assertIn("firmware version", pass_lines[0])
+
+    def test_wrong_version_stops_before_reading_the_candidate(self):
+        for version in ("24 01 29 85 00 00", "25 01 29 00 00 00", "26 01 29 00 00 01",
+                        "27 01 29 00 00 01", "28 01 29 00 00 00"):
+            with self.subTest(version=version):
+                result = self.run_presence(PresenceDevice(version_data=bytes.fromhex(version)))
+                self.assertEqual(result.code, 1)
+                self.assertEqual(result.commands, [(b"\xe4\x06\x50\x07\xf0\x00", 6)])
+                self.assertIn("mismatch", result.out)
+                self.assertNotIn("C650 raw", result.out)
+                self.assertNotRegex(result.out, r"\b(?:HIGH|LOW)\b")
+
+    def test_known_hddpc_patch_allows_only_the_existing_presence_sequence(self):
+        self.assertEqual(diagnostic.EXPECTED_VERSION, bytes.fromhex("24 01 29 00 00 00"))
+        self.assertEqual(diagnostic.HDDPC_PATCH_VERSION, bytes.fromhex("26 01 29 00 00 00"))
+        for verbose in (False, True):
+            with self.subTest(verbose=verbose):
+                result = self.run_presence(PresenceDevice(version_data=diagnostic.HDDPC_PATCH_VERSION), verbose=verbose)
+                self.assertEqual(result.code, 0, result.out)
+                self.assertEqual(result.commands, [(b"\xe4\x06\x50\x07\xf0\x00", 6),
+                                                   (b"\xe4\x01\x50\xc6\x50\x00", 1)])
+                self.assertIn("known experimental startup-HDDPC patch", result.out)
+                self.assertIn("firmware version 260129_00_00_00", result.out)
+                self.assertIn("C650 raw: 0x04", result.out)
+                if verbose:
+                    self.assertIn("does not prove the complete image hash", result.out)
+
+    def test_known_initialization_patch_allows_only_the_existing_presence_sequence(self):
+        self.assertEqual(diagnostic.INIT_PATCH_VERSION, bytes.fromhex("27 01 29 00 00 00"))
+        result = self.run_presence(PresenceDevice(version_data=diagnostic.INIT_PATCH_VERSION))
+        self.assertEqual(result.code, 0, result.out)
+        self.assertEqual(result.commands, [(b"\xe4\x06\x50\x07\xf0\x00", 6),
+                                           (b"\xe4\x01\x50\xc6\x50\x00", 1)])
+        self.assertIn("known experimental vendor initialization patch", result.out)
+        self.assertIn("firmware version 270129_00_00_00", result.out)
+        self.assertIn("C650 raw: 0x04", result.out)
+
+    def test_short_or_failed_version_cannot_be_used_to_interpret_presence(self):
+        for settings in ({"version_data": diagnostic.EXPECTED_VERSION[:5]}, {"version_status": 1}):
+            with self.subTest(settings=settings):
+                result = self.run_presence(PresenceDevice(**settings))
+                self.assertEqual(result.code, 1)
+                e4 = [cdb for cdb, _ in result.commands if cdb[0] == 0xE4]
+                self.assertEqual(e4, [b"\xe4\x06\x50\x07\xf0\x00"])
+                self.assertTrue(all(cdb[0] in (0xE4, 0x03) for cdb, _ in result.commands))
+                self.assertNotIn("C650 raw", result.out)
+                self.assertNotRegex(result.out, r"\b(?:HIGH|LOW)\b")
+
+    def test_short_or_failed_candidate_response_cannot_produce_a_level(self):
+        for settings in ({"candidate_data": b""}, {"candidate_status": 1}):
+            with self.subTest(settings=settings):
+                result = self.run_presence(PresenceDevice(**settings))
+                self.assertEqual(result.code, 1)
+                e4 = [cdb for cdb, _ in result.commands if cdb[0] == 0xE4]
+                self.assertEqual(e4, [b"\xe4\x06\x50\x07\xf0\x00", b"\xe4\x01\x50\xc6\x50\x00"])
+                self.assertNotIn("C650 raw", result.out)
+                self.assertNotRegex(result.out, r"\b(?:HIGH|LOW)\b")
 
 
 class DarwinCaptureGuardTests(unittest.TestCase):
@@ -553,7 +764,7 @@ class CommandLineTests(unittest.TestCase):
                     code = diagnostic.main(args)
                 except SystemExit as error:
                     code = error.code
-            return SimpleNamespace(code=code, out=output.getvalue(), err=errors.getvalue(), utility=utility)
+            return SimpleNamespace(code=code, out=output.getvalue(), err=errors.getvalue(), utility=utility, find=core.find)
 
     def test_list_never_claims_detaches_or_sends_a_bulk_command(self):
         device = DiagnosticDevice()
@@ -590,6 +801,77 @@ class CommandLineTests(unittest.TestCase):
         output = io.StringIO()
         with patch.dict(sys.modules, {"usb": None, "libusb_package": None}), redirect_stdout(output):
             code = diagnostic.main(["--print-python"])
+        self.assertEqual(code, 0)
+        self.assertEqual(output.getvalue().strip(), sys.executable)
+
+    def test_presence_only_cli_sends_no_normal_diagnostics_or_wake_commands(self):
+        device = PresenceDevice(value=0xFB)
+        result = self.run_main([device], ["--presence-only"])
+        self.assertEqual(result.code, 0, result.err)
+        commands = [packet[15:15 + packet[14]] for _, packet, _ in device.writes]
+        self.assertEqual(commands, [b"\xe4\x06\x50\x07\xf0\x00", b"\xe4\x01\x50\xc6\x50\x00"])
+        self.assertEqual(device.control_reads, [(0x81, 0x0A, 0, 0, 1, 2000)])
+        result.utility.release_interface.assert_called_once_with(device, 0)
+        self.assertIn("Candidate GPIO2 bit: LOW", result.out)
+
+    def test_version_only_cli_sends_one_fixed_read_and_releases_the_interface(self):
+        device = PresenceDevice(version_data=bytes.fromhex("25 01 29 00 00 00"))
+        result = self.run_main([device], ["--version-only"])
+        self.assertEqual(result.code, 0, result.err)
+        commands = [packet[15:15 + packet[14]] for _, packet, _ in device.writes]
+        self.assertEqual(commands, [b"\xe4\x06\x50\x07\xf0\x00"])
+        self.assertEqual(device.control_reads, [(0x81, 0x0A, 0, 0, 1, 2000)])
+        self.assertEqual(device.detached, [])
+        result.utility.claim_interface.assert_called_once_with(device, 0)
+        result.utility.release_interface.assert_called_once_with(device, 0)
+        result.utility.dispose_resources.assert_called_once_with(device)
+        self.assertIn("250129_00_00_00", result.out)
+        self.assertIn("25 01 29 00 00 00", result.out)
+        self.assertNotIn("PASS", result.out)
+
+    def test_version_only_conflicts_are_refused_before_usb_enumeration(self):
+        for extra in ("--list", "--presence-only", "--probe-media"):
+            device = PresenceDevice()
+            with self.subTest(extra=extra):
+                result = self.run_main([device], ["--version-only", extra])
+                self.assertEqual(result.code, 2)
+                result.find.assert_not_called()
+                result.utility.claim_interface.assert_not_called()
+                self.assertEqual(device.writes, [])
+
+    def test_version_only_print_python_still_needs_no_usb_import(self):
+        output = io.StringIO()
+        with patch.dict(sys.modules, {"usb": None, "libusb_package": None}), redirect_stdout(output):
+            code = diagnostic.main(["--version-only", "--print-python"])
+        self.assertEqual(code, 0)
+        self.assertEqual(output.getvalue().strip(), sys.executable)
+
+    def test_version_only_transport_failure_reports_no_value_and_releases(self):
+        device = PresenceDevice()
+        device.signature = b"FAIL"
+        result = self.run_main([device], ["--version-only"])
+        self.assertEqual(result.code, 2, result.err)
+        self.assertEqual(len(device.writes), 1)
+        self.assertIn("Invalid CSW signature", result.err)
+        self.assertNotIn("Reported firmware version:", result.out)
+        self.assertNotIn("Raw version bytes:", result.out)
+        result.utility.release_interface.assert_called_once_with(device, 0)
+        result.utility.dispose_resources.assert_called_once_with(device)
+
+    def test_presence_only_conflicts_are_refused_before_usb_enumeration(self):
+        for extra in ("--list", "--probe-media"):
+            device = PresenceDevice()
+            with self.subTest(extra=extra):
+                result = self.run_main([device], ["--presence-only", extra])
+                self.assertEqual(result.code, 2)
+                result.find.assert_not_called()
+                result.utility.claim_interface.assert_not_called()
+                self.assertEqual(device.writes, [])
+
+    def test_presence_only_print_python_still_needs_no_usb_import(self):
+        output = io.StringIO()
+        with patch.dict(sys.modules, {"usb": None, "libusb_package": None}), redirect_stdout(output):
+            code = diagnostic.main(["--presence-only", "--print-python"])
         self.assertEqual(code, 0)
         self.assertEqual(output.getvalue().strip(), sys.executable)
 

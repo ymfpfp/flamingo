@@ -1,0 +1,237 @@
+{
+  "created_utc": "2026-12-12T01:32:54.146420+00:00",
+  "state": "verified",
+  "write_requested": true,
+  "verified": true,
+  "backup_verified": true,
+  "data_verified": true,
+  "image": {
+    "source": "/Users/jc/Programming/flamingo/firmware/adt-patches/build-hddpc-init/adt-pdx-hddpc-init.bin",
+    "address": 256,
+    "size_bytes": 98016,
+    "sha256": "d6442f1893b9d38b73ca76161b585731e6d27277fb48ae0104c0fcf496d4b360"
+  },
+  "range": {
+    "address": 0,
+    "length_bytes": 98304,
+    "end_exclusive": 98304
+  },
+  "settings": {
+    "port": "/dev/cu.usbmodem101",
+    "cs": 0,
+    "mode": 0,
+    "speed_hz": 100000
+  },
+  "protection": {
+    "unprotect_requested": true,
+    "temporary_unprotect_attempted": true,
+    "restoration_required": true,
+    "restored": true,
+    "original_statuses": {
+      "SR1": 28,
+      "SR2": 2,
+      "SR3": 96
+    },
+    "final_statuses": {
+      "SR1": 28,
+      "SR2": 2,
+      "SR3": 96
+    }
+  },
+  "checkpoints": {
+    "before-1": {
+      "time_utc": "2026-12-12T01:32:54.179141+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    },
+    "before-2": {
+      "time_utc": "2026-12-12T01:33:02.401176+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    },
+    "after-backups": {
+      "time_utc": "2026-12-12T01:33:10.687629+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    },
+    "after-data": {
+      "time_utc": "2026-12-12T01:33:23.474235+00:00",
+      "statuses": {
+        "SR1": 0,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    }
+  },
+  "sectors": [
+    {
+      "address": 0,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 4096,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 8192,
+      "changed": true,
+      "erased": true,
+      "verified": true,
+      "erase_attempted": true
+    },
+    {
+      "address": 12288,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 16384,
+      "changed": true,
+      "erased": true,
+      "verified": true,
+      "erase_attempted": true
+    },
+    {
+      "address": 20480,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 24576,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 28672,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 32768,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 36864,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 40960,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 45056,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 49152,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 53248,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 57344,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 61440,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 65536,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 69632,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 73728,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 77824,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 81920,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 86016,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 90112,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    },
+    {
+      "address": 94208,
+      "changed": true,
+      "erased": true,
+      "verified": true,
+      "erase_attempted": true
+    }
+  ],
+  "updated_utc": "2026-12-12T01:33:23.504153+00:00",
+  "backup_1_sha256": "f98d5420a955f74c79bd7327d05c2c6441fddf0c0437d4afce0044b0b991e0f7",
+  "backup_2_sha256": "f98d5420a955f74c79bd7327d05c2c6441fddf0c0437d4afce0044b0b991e0f7",
+  "readback_sha256": "2e3d684220df982d988625afff70c32667b7e4c2135dda8dc72c6ae578091de5",
+  "mutation_started": true
+}

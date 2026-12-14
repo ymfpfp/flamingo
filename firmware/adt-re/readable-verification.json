@@ -8,11 +8,13 @@
         "board.c",
         "configuration.c",
         "connection.c",
+        "controller.c",
         "flash.c",
         "gpio.c",
         "main.c",
         "memory.c",
-        "startup.c"
+        "startup.c",
+        "uart.c"
       ]
     },
     "flash_gpio": {
@@ -57,18 +59,20 @@
     },
     "board": {
       "passed": true,
-      "source_windows": 5,
+      "source_windows": 6,
       "behavior_cases": 4096,
-      "original_instruction_sites": 85,
+      "original_instruction_sites": 100,
       "initial_register_values": 256,
       "readiness_delay_pairs": 16,
+      "uart_initialization_cases": 256,
+      "uart_initial_values_per_register": 256,
       "compared": [
         "full XDATA",
         "ordered MMIO reads/writes",
         "stage/configuration call order",
         "state at each boundary"
       ],
-      "scope": "Complete board initialization plus system-enable and timer helpers versus original 8051 bytes. Configuration load and ten unresolved stages are matching non-mutating call boundaries. Hardware readiness is simulated; compiler register and IDATA scratch are outside the C interface."
+      "scope": "Complete board initialization, UART initialization, system-enable and timer helpers versus original 8051 bytes. Configuration load and nine unresolved stages are matching non-mutating call boundaries. Hardware readiness is simulated; compiler register and IDATA scratch are outside the C interface."
     },
     "connection": {
       "passed": true,
@@ -80,6 +84,33 @@
       "comparison": "Full XDATA, ordered writes/calls, and original R7 result versus original 8051 execution",
       "scope": "Complete 8FFF..927A state machine; listed external operations modeled by identical hooks"
     },
+    "controller": {
+      "passed": true,
+      "behavior_cases": 1536,
+      "early_setup_cases": 512,
+      "mode_register_cases": 1024,
+      "initial_values_per_register": 256,
+      "read_modes": [
+        "static",
+        "changes on each read"
+      ],
+      "early_setup_writes_per_case": 17,
+      "original_instruction_sites": 111,
+      "mode_argument_values": 256,
+      "mode_flag_byte_values": [
+        0,
+        32,
+        223,
+        255
+      ],
+      "compared": [
+        "ordered XDATA reads and writes",
+        "full XDATA",
+        "all reached bit helpers",
+        "all mode arguments"
+      ],
+      "scope": "Complete CE2F early setup leaf, all reached bit helpers, and DCED mode-register leaf. Comparison covers ordered XDATA accesses and full XDATA, not physical register roles, timing, reset ABI, or the unresolved CDD7 caller."
+    },
     "reference": {
       "passed": true,
       "mode": "check",
@@ -87,9 +118,9 @@
       "function_count": 1690,
       "name_status_counts": {
         "exact_instruction_pattern": 75,
-        "reviewed_alias": 65,
-        "unresolved": 1359,
-        "unresolved_caller_role": 35,
+        "reviewed_alias": 70,
+        "unresolved": 1355,
+        "unresolved_caller_role": 34,
         "verified_bank_trampoline": 156
       },
       "global_symbols": 1241,

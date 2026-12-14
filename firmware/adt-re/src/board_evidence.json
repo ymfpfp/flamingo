@@ -1,7 +1,7 @@
 {
   "source": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
   "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
-  "scope": "Complete board initialization plus system-enable and timer helpers versus original 8051 bytes. Configuration load and ten unresolved stages are matching non-mutating call boundaries. Hardware readiness is simulated; compiler register and IDATA scratch are outside the C interface.",
+  "scope": "Complete board initialization, UART initialization, system-enable and timer helpers versus original 8051 bytes. Configuration load and nine unresolved stages are matching non-mutating call boundaries. Hardware readiness is simulated; compiler register and IDATA scratch are outside the C interface.",
   "c_file": "src/board.c",
   "entry_cpu_address": 19326,
   "windows": [
@@ -14,6 +14,16 @@
       "file_start": 19330,
       "sha256": "12cca1700c0dfc467b9db2ade7fb64bd7cc0d05e9d7a932773883825819f566d",
       "raw_hex": "12 54 61 12 04 b2 12 04 b7 12 4c b0 12 03 2c 12 05 25 12 04 e9 12 06 24 12 52 56 90 c8 01 e0 54 df 44 20 f0 90 cc 33 74 04 f0 a3 e0 54 fb f0 90 e7 fa e0 44 0f f0 7d 63 7c 00 7f 05 12 05 07 90 e7 fa e0 54 f0 f0 90 c6 b3 e0 54 30 60 f8 90 cc 33 74 04 f0 74 02 f0 12 04 62 90 09 a4 74 01 f0 12 04 35 02 03 40"
+    },
+    {
+      "name": "uart_initialize",
+      "bank": 0,
+      "cpu_start": 58593,
+      "body_start": 58593,
+      "body_end_exclusive": 58619,
+      "file_start": 58597,
+      "sha256": "2a710bb86fbcfc68474275cee6bf1d8db8c3936fc13863698cf380102b9db840",
+      "raw_hex": "90 c0 04 e0 54 fd 44 02 f0 90 c0 07 e0 54 f7 f0 90 ca 2e e0 54 fe 44 01 f0 22"
     },
     {
       "name": "set_system_enable_bit",
@@ -58,7 +68,6 @@
   ],
   "stage_services": [
     "SERVICE_BEFORE_CONFIGURATION_STAGE0",
-    "SERVICE_BEFORE_CONFIGURATION_STAGE1",
     "SERVICE_BEFORE_CONFIGURATION_STAGE2",
     "SERVICE_BEFORE_CONFIGURATION_STAGE3",
     "SERVICE_AFTER_CONFIGURATION_STAGE0",

@@ -2523,7 +2523,7 @@ void ref_unresolved_link_event(void)
   byte bVar1;
   
   if (RAM_CONFIGURATION_MODE == '\x04') {
-    ref_unresolved_register_blocks_e7xx_b0_dced(4);
+    ref_apply_controller_mode_register(4);
     ref_unresolved_unresolved_b0_e6dc(0);
   }
   if (RAM_ENABLE_SEQUENCE_REQUESTED == '\x01') {

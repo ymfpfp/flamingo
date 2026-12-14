@@ -850,10 +850,10 @@ void ref_unresolved_optional_auxiliary_setup(void)
   char cVar2;
   byte bVar3;
   
-  ref_write_diagnostic_string(0x31,0x22,0xff);
+  ref_write_uart_string(0x31,0x22,0xff);
   bVar3 = XDATA_C6DB;
-  ref_unresolved_diagnostics_b0_5365(bVar3 & 1);
-  ref_write_diagnostic_string(0x37,0x22,0xff);
+  ref_write_uart_hex_byte(bVar3 & 1);
+  ref_write_uart_string(0x37,0x22,0xff);
   ref_unresolved_unresolved_b1_969a(1);
   ref_unresolved_unresolved_b1_96db();
   ref_write_generic_pointer();
@@ -1221,7 +1221,7 @@ void ref_unresolved_register_blocks_c8xx_b1_e8d7(void)
     if ((bVar1 >> 2 & 1) != 0) {
       XDATA_E763 = 4;
       ref_unresolved_gpio_command_followup();
-      ref_write_diagnostic_string(0x82,0x3b,0xff);
+      ref_write_uart_string(0x82,0x3b,0xff);
       ref_unresolved_gpio_command_allowed();
       return;
     }
@@ -1229,7 +1229,7 @@ void ref_unresolved_register_blocks_c8xx_b1_e8d7(void)
     if ((bVar1 >> 3 & 1) != 0) {
       XDATA_E763 = 8;
       ref_unresolved_gpio_command_followup();
-      ref_write_diagnostic_string(0x8e,0x3b,0xff);
+      ref_write_uart_string(0x8e,0x3b,0xff);
     }
   }
   return;

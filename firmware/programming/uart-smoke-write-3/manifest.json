@@ -1,0 +1,97 @@
+{
+  "created_utc": "2026-12-12T00:27:30.259386+00:00",
+  "state": "verified",
+  "write_requested": true,
+  "verified": true,
+  "backup_verified": true,
+  "data_verified": true,
+  "image": {
+    "source": "/Users/jc/Programming/flamingo/firmware/uart-smoke/build-v2/uart-smoke-wrapped.bin",
+    "address": 256,
+    "size_bytes": 522,
+    "sha256": "74c43838773b8b495633c7a80314a1d8af2fa8c2879684cbc2723b5ff3a57574"
+  },
+  "range": {
+    "address": 0,
+    "length_bytes": 4096,
+    "end_exclusive": 4096
+  },
+  "settings": {
+    "port": "/dev/cu.usbmodem101",
+    "cs": 0,
+    "mode": 0,
+    "speed_hz": 100000
+  },
+  "protection": {
+    "unprotect_requested": true,
+    "temporary_unprotect_attempted": true,
+    "restoration_required": true,
+    "restored": true,
+    "original_statuses": {
+      "SR1": 28,
+      "SR2": 2,
+      "SR3": 96
+    },
+    "final_statuses": {
+      "SR1": 28,
+      "SR2": 2,
+      "SR3": 96
+    }
+  },
+  "checkpoints": {
+    "before-1": {
+      "time_utc": "2026-12-12T00:27:30.292380+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    },
+    "before-2": {
+      "time_utc": "2026-12-12T00:27:30.640921+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    },
+    "after-backups": {
+      "time_utc": "2026-12-12T00:27:30.991552+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    },
+    "after-data": {
+      "time_utc": "2026-12-12T00:27:32.631235+00:00",
+      "statuses": {
+        "SR1": 0,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    }
+  },
+  "sectors": [
+    {
+      "address": 0,
+      "changed": true,
+      "erased": true,
+      "verified": true,
+      "erase_attempted": true
+    }
+  ],
+  "updated_utc": "2026-12-12T00:27:32.648844+00:00",
+  "backup_1_sha256": "fec3af0af2b01837d0c3b460db2af620347b5e46e8c083863176dc5f412cc298",
+  "backup_2_sha256": "fec3af0af2b01837d0c3b460db2af620347b5e46e8c083863176dc5f412cc298",
+  "readback_sha256": "4d4c0247a24d4c1f4fb9bd660078d722ba54247e8f7619326bf738f2568d1fdf",
+  "mutation_started": true
+}

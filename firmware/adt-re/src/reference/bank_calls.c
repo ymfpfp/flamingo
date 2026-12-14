@@ -1064,15 +1064,15 @@ void ref_banked_forward_program_length(void)
 }
 
 
-/* FUNCTION ref_banked_unresolved_register_blocks_c0xx_b0_e6c9
+/* FUNCTION ref_banked_wait_for_uart_transmit_idle
  * Original: call_bank0_e6c9; bank0 CPU 0x04a8; body 0x004a8; file 0x004ac.
- * Naming: verified_bank_trampoline. Bank-call trampoline targeting ref_unresolved_register_blocks_c0xx_b0_e6c9.
+ * Naming: verified_bank_trampoline. Bank-call trampoline targeting ref_wait_for_uart_transmit_idle.
  * Grouping: verified compiler bank-trampoline table.
  */
-void ref_banked_unresolved_register_blocks_c0xx_b0_e6c9(void)
+void ref_banked_wait_for_uart_transmit_idle(void)
 
 {
-  ref_dispatch_call_to_bank0(ref_unresolved_register_blocks_c0xx_b0_e6c9);
+  ref_dispatch_call_to_bank0(ref_wait_for_uart_transmit_idle);
   return;
 }
 
@@ -1090,15 +1090,15 @@ void ref_banked_return_immediately_b0_e8a2(void)
 }
 
 
-/* FUNCTION ref_banked_unresolved_before_configuration_stage1
+/* FUNCTION ref_banked_initialize_uart
  * Original: call_bank0_e4e1; bank0 CPU 0x04b2; body 0x004b2; file 0x004b6.
- * Naming: verified_bank_trampoline. Bank-call trampoline targeting ref_unresolved_before_configuration_stage1.
+ * Naming: verified_bank_trampoline. Bank-call trampoline targeting ref_initialize_uart.
  * Grouping: verified compiler bank-trampoline table.
  */
-void ref_banked_unresolved_before_configuration_stage1(void)
+void ref_banked_initialize_uart(void)
 
 {
-  ref_dispatch_call_to_bank0(ref_unresolved_before_configuration_stage1);
+  ref_dispatch_call_to_bank0(ref_initialize_uart);
   return;
 }
 

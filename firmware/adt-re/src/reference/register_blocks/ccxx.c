@@ -106,7 +106,7 @@ LAB_CODE_8703:
     if (5 < RAM_COMMAND_ARGUMENT0 - 2) {
       if (RAM_COMMAND_ARGUMENT0 != 8) {
         if (RAM_COMMAND_ARGUMENT0 != 0xf) goto LAB_CODE_8712;
-        ref_write_diagnostic_string(0xf4,0x25,0xff);
+        ref_write_uart_string(0xf4,0x25,0xff);
         ref_unresolved_register_blocks_e4xx_b0_9c07();
         goto LAB_CODE_8703;
       }
@@ -295,7 +295,7 @@ void ref_unresolved_register_blocks_ccxx_b0_a7f0(void)
   bVar1 = XDATA_CC91;
   if ((bVar1 >> 1 & 1) != 0) {
     XDATA_CC91 = 2;
-    ref_write_diagnostic_string(0x54,0x55,0xff);
+    ref_write_uart_string(0x54,0x55,0xff);
     XDATA_0AE7 = 1;
     pcVar3 = "";
     if ((RAM_RUNTIME_MODE_FLAGS >> 6 & 1) == 0) {
@@ -386,19 +386,19 @@ void ref_unresolved_optional_final_setup(void)
   }
   ref_unresolved_register_blocks_e4xx_b0_ae16();
   ref_unresolved_register_blocks_e4xx_b0_b65b();
-  ref_unresolved_register_blocks_e7xx_b0_dced(0);
+  ref_apply_controller_mode_register(0);
   ref_unresolved_flash_b0_e617();
   if (RAM_FLASH_RECEIVE_BUFFER == ':') {
     XDATA_0AE8 = 1;
     XDATA_0AE4 = 1;
     ref_unresolved_unresolved_b0_e3fe();
-    ref_write_diagnostic_string(0x7e,0x24,0xff);
+    ref_write_uart_string(0x7e,0x24,0xff);
     ref_unresolved_unresolved_b0_e473(0xff);
     return;
   }
   if (RAM_FLASH_RECEIVE_BUFFER == ';') {
     XDATA_0AE8 = 2;
-    ref_write_diagnostic_string(0x8e,0x24,0xff);
+    ref_write_uart_string(0x8e,0x24,0xff);
   }
   else {
     if (RAM_FLASH_RECEIVE_BUFFER != '<') {
@@ -406,7 +406,7 @@ void ref_unresolved_optional_final_setup(void)
       ref_unresolved_register_blocks_ccxx_b0_e2df();
       return;
     }
-    ref_write_diagnostic_string(0xa8,0x24,0xff);
+    ref_write_uart_string(0xa8,0x24,0xff);
     XDATA_0AE8 = 3;
   }
   pcVar3 = &XDATA_CC98;
@@ -519,7 +519,7 @@ void ref_unresolved_register_blocks_ccxx_b0_d62c(void)
   short sVar2;
   undefined1 *puVar3;
   
-  ref_write_diagnostic_string(0xce,0x25,0xff);
+  ref_write_uart_string(0xce,0x25,0xff);
   ref_modify_indirect_xdata_fe_01_b0_95d6(0xcc32);
   REG_STARTUP_OUTPUT_MASK = 0xf;
   sVar2 = -0x3378;
@@ -533,7 +533,7 @@ void ref_unresolved_register_blocks_ccxx_b0_d62c(void)
   puVar3 = &XDATA_CC31;
   ref_modify_indirect_xdata_fe_01_b0_95d6();
   puVar3[1] = puVar3[1] & 0xfe;
-  ref_write_diagnostic_string(0xdf,0x25,0xff);
+  ref_write_uart_string(0xdf,0x25,0xff);
   do {
                     /* WARNING: Do nothing block with infinite loop */
   } while( true );
@@ -552,7 +552,7 @@ void ref_unresolved_register_blocks_ccxx_b0_dba2(void)
   byte bVar1;
   char cVar2;
   
-  ref_write_diagnostic_string(0xd2,0x24,0xff);
+  ref_write_uart_string(0xd2,0x24,0xff);
   ref_unresolved_unresolved_b0_e864();
   ref_write_01_to_xdata_0b0a();
   ref_unresolved_register_blocks_e4xx_b0_b65b();
@@ -584,7 +584,7 @@ void ref_unresolved_register_blocks_ccxx_b0_def1(void)
 {
   byte bVar1;
   
-  ref_write_diagnostic_string(0xc3,0x24,0xff);
+  ref_write_uart_string(0xc3,0x24,0xff);
   ref_write_01_to_xdata_0b0a();
   ref_unresolved_register_blocks_e4xx_b0_b65b();
   ref_unresolved_register_blocks_e4xx_b0_9504();
@@ -685,7 +685,7 @@ void ref_unresolved_register_blocks_ccxx_b0_e363(void)
 {
   byte bVar1;
   
-  ref_write_diagnostic_string(0xdd,0x24,0xff);
+  ref_write_uart_string(0xdd,0x24,0xff);
   ref_unresolved_register_blocks_e4xx_b0_9504();
   do {
     bVar1 = XDATA_CC89;
@@ -911,7 +911,7 @@ char ref_unresolved_register_blocks_ccxx_b1_ad96(char param_1)
         XDATA_077A = 0;
       }
       else {
-        ref_write_diagnostic_string(0x9d,0x22,0xff);
+        ref_write_uart_string(0x9d,0x22,0xff);
         ref_unresolved_unresolved_b1_975b(0x50,2);
         ref_unresolved_unresolved_b1_97fd(0xb);
         XDATA_077A = 0x10;
@@ -922,7 +922,7 @@ char ref_unresolved_register_blocks_ccxx_b1_ad96(char param_1)
         XDATA_077B = 0;
       }
       else {
-        ref_write_diagnostic_string(0xa6,0x22,0xff,bVar2);
+        ref_write_uart_string(0xa6,0x22,0xff,bVar2);
         ref_unresolved_unresolved_b1_9744(2);
         ref_unresolved_unresolved_b1_9813(0xb,1);
         XDATA_077B = 0x10;

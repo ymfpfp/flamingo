@@ -648,7 +648,7 @@ void ref_unresolved_register_blocks_c2xx_b1_a5e6(char param_1)
   undefined1 *puVar6;
   byte *pbVar7;
   
-  ref_write_diagnostic_string(0xb6,0x22,0xff);
+  ref_write_uart_string(0xb6,0x22,0xff);
   RAM_FLASH_ARGUMENT_ADDRESS = XDATA_09C8;
   XDATA_0ACE = XDATA_09C9;
   XDATA_0ACF = XDATA_09CA;
@@ -762,7 +762,7 @@ LAB_CODE_a710:
     }
     uVar1 = 0xc3;
   }
-  ref_write_diagnostic_string(cVar5,uVar1,0x22,0xff);
+  ref_write_uart_string(cVar5,uVar1,0x22,0xff);
   XDATA_0ACE = 0;
   XDATA_0AD0 = XDATA_0AD0 | 4;
 LAB_CODE_a71a:
@@ -833,11 +833,11 @@ void ref_unresolved_register_blocks_c2xx_b1_a7df(char param_1)
     ref_unresolved_unresolved_b1_e41a();
   }
   if ((XDATA_0797 == '\0') && (XDATA_0AFA != '\0')) {
-    ref_write_diagnostic_string(0x92,0x22,0xff);
+    ref_write_uart_string(0x92,0x22,0xff);
     XDATA_0739 = 0;
   }
   else {
-    ref_write_diagnostic_string(0x87,0x22,0xff);
+    ref_write_uart_string(0x87,0x22,0xff);
     XDATA_0739 = 4;
   }
   if (((XDATA_079B & 1) != 0) && ((XDATA_081A & 1) != 0)) {
@@ -1139,7 +1139,7 @@ LAB_CODE_b9aa:
             cVar3 = IDATA_54 - bVar1, bVar1 <= IDATA_54)))))) &&
          (bVar1 = IDATA_58 - (((IDATA_55 < IDATA_59 + 1U) << 7) >> 7),
          cVar3 = IDATA_54 - bVar1, (IDATA_54 < bVar1) << 7 < '\0')) {
-        bVar1 = ref_write_diagnostic_string(cVar3,0x82,0x55,0xff);
+        bVar1 = ref_write_uart_string(cVar3,0x82,0x55,0xff);
         return bVar1;
       }
     }
@@ -1165,7 +1165,7 @@ void ref_unresolved_register_blocks_c2xx_b1_bb6d(void)
   char cVar1;
   byte bVar2;
   
-  ref_write_diagnostic_string(0x39,0x22,0xff);
+  ref_write_uart_string(0x39,0x22,0xff);
   ref_unresolved_register_blocks_c2xx_b1_e0c1(0);
   ref_unresolved_unresolved_b1_9784();
   ref_unresolved_unresolved_b1_96db();
@@ -1863,7 +1863,7 @@ void ref_unresolved_register_blocks_c2xx_b1_e9e4(byte *param_1)
   undefined1 uVar2;
   undefined1 *puVar3;
   
-  ref_write_diagnostic_string(0x59,0x22,0xff);
+  ref_write_uart_string(0x59,0x22,0xff);
   bVar1 = ref_unresolved_timers_b1_9867();
   *param_1 = bVar1 | 4;
   ref_unresolved_unresolved_b1_9a36(0xc20e);
@@ -1873,7 +1873,7 @@ void ref_unresolved_register_blocks_c2xx_b1_e9e4(byte *param_1)
   ref_banked_unresolved_timers_b0_e736(0,0x28,2);
   uVar2 = ref_unresolved_timers_b1_9867();
   *puVar3 = uVar2;
-  ref_write_diagnostic_string(0x69,0x22,0xff);
+  ref_write_uart_string(0x69,0x22,0xff);
   return;
 }
 

@@ -287,7 +287,7 @@ void ref_unresolved_register_blocks_e4xx_b0_9c07(undefined1 param_1)
         return;
       }
       if (XDATA_0B60 == '\0') {
-        ref_write_diagnostic_string(0xc0,0x25,0xff);
+        ref_write_uart_string(0xc0,0x25,0xff);
         ref_unresolved_register_blocks_caxx_b0_a3d7();
         return;
       }
@@ -476,7 +476,7 @@ void ref_unresolved_register_blocks_e4xx_b0_ae16(void)
  * Original: bank0_afc2; bank0 CPU 0xafc2; body 0x0afc2; file 0x0afc6.
  * Naming: unresolved. Function behavior requires further semantic review.
  * Grouping: inferred from the most represented direct hardware register area.
- * Direct named state/register accesses: DIAGNOSTIC_OUTPUT_BYTE, XDATA_E314, XDATA_E40F, XDATA_E410, XDATA_E661.
+ * Direct named state/register accesses: REG_UART_TX_DATA, XDATA_E314, XDATA_E40F, XDATA_E410, XDATA_E661.
  */
 void ref_unresolved_register_blocks_e4xx_b0_afc2(void)
 
@@ -486,15 +486,15 @@ void ref_unresolved_register_blocks_e4xx_b0_afc2(void)
   char cVar3;
   undefined1 *puVar4;
   
-  DIAGNOSTIC_OUTPUT_BYTE = 10;
-  DIAGNOSTIC_OUTPUT_BYTE = 0xd;
-  ref_write_diagnostic_string(0x71,0x26,0xff);
+  REG_UART_TX_DATA = 10;
+  REG_UART_TX_DATA = 0xd;
+  ref_write_uart_string(0x71,0x26,0xff);
   uVar2 = XDATA_E40F;
-  ref_unresolved_diagnostics_b0_5365(uVar2);
-  DIAGNOSTIC_OUTPUT_BYTE = 0x3a;
+  ref_write_uart_hex_byte(uVar2);
+  REG_UART_TX_DATA = 0x3a;
   uVar2 = XDATA_E410;
-  ref_unresolved_diagnostics_b0_5365(uVar2);
-  DIAGNOSTIC_OUTPUT_BYTE = 0x5d;
+  ref_write_uart_hex_byte(uVar2);
+  REG_UART_TX_DATA = 0x5d;
   cVar3 = XDATA_E40F;
   if (cVar3 < '\0') {
     ref_unresolved_register_blocks_ccxx_b0_def1();
@@ -631,7 +631,7 @@ void ref_unresolved_register_blocks_e4xx_b0_b65b(void)
 {
   byte bVar1;
   
-  ref_write_diagnostic_string(0x67,0x24,0xff);
+  ref_write_uart_string(0x67,0x24,0xff);
   RAM_HOST_TRANSFER_PENDING = 0;
   XDATA_0AE4 = 0;
   XDATA_0AEF = 0;
@@ -713,7 +713,7 @@ void ref_unresolved_register_blocks_e4xx_b0_b8ef(byte param_1,byte param_2,byte 
     ref_unresolved_register_blocks_e4xx_b0_dfd9(1,4);
     XDATA_0AE5 = 1;
     XDATA_0AE7 = 1;
-    ref_write_diagnostic_string(0x73,0x25,0xff);
+    ref_write_uart_string(0x73,0x25,0xff);
   }
   else {
     ref_unresolved_register_blocks_e4xx_b0_dfd9(2,4);
@@ -741,13 +741,13 @@ void ref_unresolved_register_blocks_e4xx_b0_bd94(void)
   bVar2 = bVar2 & 0x30;
   if (bVar2 == 0x30) {
     ref_unresolved_register_blocks_e3xx_b0_be04();
-    ref_unresolved_diagnostics_b0_5365();
-    ref_write_diagnostic_string(8,0x25,0xff);
+    ref_write_uart_hex_byte();
+    ref_write_uart_string(8,0x25,0xff);
     return;
   }
   ref_unresolved_register_blocks_e3xx_b0_be04();
-  ref_unresolved_diagnostics_b0_5365();
-  ref_write_diagnostic_string(0xf7,0x24,0xff);
+  ref_write_uart_hex_byte();
+  ref_write_uart_string(0xf7,0x24,0xff);
   ref_unresolved_unresolved_b0_e655();
   ref_unresolved_register_blocks_e4xx_b0_b65b();
   ref_unresolved_register_blocks_e4xx_b0_9504();

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Compare readable board initialization with the original bounded 8051 code.
 
-The original board sequence, timer wait, timer start/stop, and system-enable
-helper execute from vendor bytes. Configuration loading and unresolved stage
-calls are matching non-mutating boundaries on both sides. This does not prove
-the unrecovered stage callees or physical timer behavior.
+The original board sequence, UART initialization, timer wait, timer start/stop,
+and system-enable helper execute from vendor bytes. Configuration loading and
+unresolved stage calls are matching non-mutating boundaries on both sides.
+This does not prove the unrecovered stage callees or physical UART/timer behavior.
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
 SOURCE = REPO / "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin"
 SNAPSHOTS = (0x09a4, 0xc801, 0xc6b3, 0xcc10, 0xcc11, 0xcc12, 0xcc13,
-             0xcc32, 0xcc33, 0xcc34, 0xe7fa)
+             0xcc32, 0xcc33, 0xcc34, 0xe7fa, 0xc004, 0xc007, 0xca2e)
 CONFIGURATION_BOUNDARY = 65535
 
 HARNESS = r'''
@@ -146,7 +146,7 @@ class BoardOracle:
             if tail:
                 return self.return_from_call()
             return False
-        assert bank == 0 and target in {0x5256, 0xe736, 0xe457, 0xe824}, (bank, hex(target))
+        assert bank == 0 and target in {0x5256, 0xe4e1, 0xe736, 0xe457, 0xe824}, (bank, hex(target))
         if not tail:
             self.stack.append(self.pc)
         self.pc = target
@@ -158,8 +158,8 @@ class BoardOracle:
         self.pc = self.stack.pop()
         return False
 
-    def run(self):
-        self.pc = 0x4b7e
+    def run(self, entry=0x4b7e):
+        self.pc = entry
         for _ in range(2000):
             site = self.pc
             self.visited.add(site)
@@ -241,7 +241,7 @@ def main():
     compiler = shutil.which("clang") or shutil.which("cc")
     if not compiler:
         raise SystemExit("A C11 compiler is required")
-    cases, visited = 0, set()
+    cases, uart_cases, visited = 0, 0, set()
     with tempfile.TemporaryDirectory(prefix="pdx-board-") as directory:
         temp = Path(directory)
         harness = temp / "harness.c"
@@ -249,12 +249,15 @@ def main():
         library_path = temp / "board.so"
         subprocess.run([compiler, "-std=c11", "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC",
                         "-I", str(ROOT / "src"), str(harness), str(ROOT / "src/board.c"),
-                        str(ROOT / "src/flash.c"), "-o", str(library_path)], check=True)
+                        str(ROOT / "src/flash.c"), str(ROOT / "src/uart.c"),
+                        "-o", str(library_path)], check=True)
         library = ctypes.CDLL(str(library_path))
         memory = (ctypes.c_uint8 * 65536).in_dll(library, "firmware_xdata")
         traces = ((ctypes.c_uint32 * 4) * 512).in_dll(library, "trace_events")
         count = ctypes.c_uint32.in_dll(library, "trace_count")
         library.begin_case.argtypes = [ctypes.c_uint, ctypes.c_uint, ctypes.c_uint8]
+        library.uart_initialize.argtypes = []
+        library.uart_initialize.restype = None
         for seed in range(256):
             initial = bytes([seed]) * 65536
             for timer_delay in (0, 1, 3, 7):
@@ -272,6 +275,24 @@ def main():
                         raise AssertionError(f"seed {seed}, timer {timer_delay}, readiness {ready_delay}, trace {first}: C {actual_trace[first:first+2]}, original {oracle.trace[first:first+2]}")
                     assert bytes(memory) == oracle.memory, (seed, timer_delay, ready_delay, "XDATA differs")
                     cases += 1
+        # Exercise each UART register through every byte value independently of
+        # the board's uniform-memory cases. Odd multipliers permute all 256
+        # values while giving the three registers different initial contents.
+        for seed in range(256):
+            initial = bytearray([seed]) * 65536
+            initial[0xc004] = seed
+            initial[0xc007] = (73 * seed + 19) & 0xff
+            initial[0xca2e] = (151 * seed + 79) & 0xff
+            ctypes.memmove(memory, bytes(initial), len(initial))
+            library.begin_case(0, 0, 0x10)
+            library.uart_initialize()
+            actual_trace = [tuple(traces[index]) for index in range(count.value)]
+            oracle = BoardOracle(body, initial, services, stubs, 0, 0, 0x10)
+            oracle.run(entry=0xe4e1)
+            visited.update(oracle.visited)
+            assert actual_trace == oracle.trace, (seed, "UART MMIO trace differs", actual_trace, oracle.trace)
+            assert bytes(memory) == oracle.memory, (seed, "UART XDATA differs")
+            uart_cases += 1
     expected_sites = set()
     for line in (ROOT / "images/as_usb4_240129_00_00_00_pdx/bank0/instructions.asm").read_text().splitlines():
         if line.startswith(";"):
@@ -283,6 +304,8 @@ def main():
     print(json.dumps({"passed": True, "source_windows": len(evidence["windows"]),
                       "behavior_cases": cases, "original_instruction_sites": len(visited),
                       "initial_register_values": 256, "readiness_delay_pairs": 16,
+                      "uart_initialization_cases": uart_cases,
+                      "uart_initial_values_per_register": 256,
                       "compared": ["full XDATA", "ordered MMIO reads/writes", "stage/configuration call order", "state at each boundary"],
                       "scope": evidence["scope"]}, indent=2))
 

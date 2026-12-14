@@ -1,0 +1,40 @@
+{
+  "source": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "scope": "UART initialization register access order and bit masks, compared against original PDX instructions by the board verifier.",
+  "c_file": "src/uart.c",
+  "entry_cpu_address": 58593,
+  "bank_call_cpu_address": 1202,
+  "windows": [
+    {
+      "name": "uart_initialize",
+      "bank": 0,
+      "cpu_start": 58593,
+      "body_start": 58593,
+      "body_end_exclusive": 58619,
+      "file_start": 58597,
+      "sha256": "2a710bb86fbcfc68474275cee6bf1d8db8c3936fc13863698cf380102b9db840",
+      "raw_hex": "90 c0 04 e0 54 fd 44 02 f0 90 c0 07 e0 54 f7 f0 90 ca 2e e0 54 fe 44 01 f0 22"
+    }
+  ],
+  "registers": {
+    "REG_UART_FIFO_CONTROL": {
+      "address": "0xC004",
+      "operation": "Set bit 1; preserve all other bits."
+    },
+    "REG_UART_LINE_CONTROL": {
+      "address": "0xC007",
+      "operation": "Clear bit 3; preserve all other bits."
+    },
+    "REG_UART_SETUP_CA2E": {
+      "address": "0xCA2E",
+      "operation": "Set bit 0; preserve all other bits.",
+      "limit": "The physical hardware role of this setup bit is unresolved."
+    }
+  },
+  "limits": [
+    "No baud-divisor setup is present in this routine.",
+    "The comparison verifies register operations, not physical UART output or baud rate."
+  ],
+  "verify": "python3 firmware/adt-re/tools/verify_board.py"
+}

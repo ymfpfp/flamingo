@@ -1,0 +1,108 @@
+{
+  "state": "complete",
+  "port": "/dev/cu.usbmodem101",
+  "format": "8N1",
+  "seconds_per_rate": 5.0,
+  "uart_data_transmitted": false,
+  "baud_rates_are_requested_not_measured": true,
+  "results": [
+    {
+      "requested_baud": 9600,
+      "state": "captured",
+      "raw_file": "baud-9600.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 19200,
+      "state": "captured",
+      "raw_file": "baud-19200.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 38400,
+      "state": "captured",
+      "raw_file": "baud-38400.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 57600,
+      "state": "captured",
+      "raw_file": "baud-57600.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 115200,
+      "state": "captured",
+      "raw_file": "baud-115200.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 230400,
+      "state": "captured",
+      "raw_file": "baud-230400.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 460800,
+      "state": "captured",
+      "raw_file": "baud-460800.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 500000,
+      "state": "captured",
+      "raw_file": "baud-500000.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 576000,
+      "state": "captured",
+      "raw_file": "baud-576000.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 921600,
+      "state": "captured",
+      "raw_file": "baud-921600.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 1000000,
+      "state": "captured",
+      "raw_file": "baud-1000000.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 1500000,
+      "state": "captured",
+      "raw_file": "baud-1500000.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 2000000,
+      "state": "captured",
+      "raw_file": "baud-2000000.bin",
+      "received_bytes": 0,
+      "banners": []
+    },
+    {
+      "requested_baud": 3000000,
+      "state": "captured",
+      "raw_file": "baud-3000000.bin",
+      "received_bytes": 0,
+      "banners": []
+    }
+  ]
+}

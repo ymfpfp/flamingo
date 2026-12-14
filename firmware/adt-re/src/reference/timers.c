@@ -33,7 +33,7 @@ void ref_unresolved_board_initialization(void)
   byte bVar1;
   
   ref_unresolved_before_configuration_stage0();
-  ref_banked_unresolved_before_configuration_stage1();
+  ref_banked_initialize_uart();
   ref_banked_unresolved_before_configuration_stage2();
   ref_unresolved_before_configuration_stage3();
   ref_banked_load_configuration();
@@ -99,7 +99,7 @@ void ref_unresolved_timers_b0_8a75(byte param_1)
   undefined1 *puVar7;
   
   RAM_FLASH_ARGUMENT_ADDRESS = param_1;
-  ref_write_diagnostic_string(0x1a,0x4e,0xff);
+  ref_write_uart_string(0x1a,0x4e,0xff);
   bVar2 = XDATA_C8FF;
   if (bVar2 < 6) {
     XDATA_0AD0 = 10;
@@ -113,12 +113,12 @@ void ref_unresolved_timers_b0_8a75(byte param_1)
     XDATA_CC3A = bVar2 & 0xf7 | 8;
     uVar1 = 0x26;
   }
-  ref_write_diagnostic_string(uVar1,0x4e,0xff);
+  ref_write_uart_string(uVar1,0x4e,0xff);
   if ((RAM_FLASH_ARGUMENT_ADDRESS < 3) << 7 < '\0') {
-    ref_unresolved_register_blocks_e7xx_b0_dced(RAM_FLASH_ARGUMENT_ADDRESS - 3,0xff);
+    ref_apply_controller_mode_register(RAM_FLASH_ARGUMENT_ADDRESS - 3,0xff);
     bVar2 = XDATA_E764;
     XDATA_E764 = bVar2 & 0xef;
-    ref_unresolved_register_blocks_c0xx_b0_e6c9();
+    ref_wait_for_uart_transmit_idle();
     ref_modify_indirect_xdata_fe_01_b0_bc92(0xca81);
     bVar2 = XDATA_E710;
     XDATA_0ACF = bVar2 & 0x1f;
@@ -149,7 +149,7 @@ void ref_unresolved_timers_b0_8a75(byte param_1)
         bVar2 = XDATA_E717;
         XDATA_E717 = bVar2 & 0xfe;
       }
-      ref_unresolved_register_blocks_c0xx_b0_8d59(0x2a,0x4e);
+      ref_unresolved_unresolved_b0_8d59(0x2a,0x4e);
       ref_write_generic_pointer(1,0x1f,1,2);
       if ((XDATA_0AD0 >> 1 & 1) != 0) {
         ref_unresolved_timers_b0_bc7c();
@@ -159,7 +159,7 @@ void ref_unresolved_timers_b0_8a75(byte param_1)
       if ((XDATA_0AD0 >> 1 & 1) != 0) {
         ref_mask_xdata_cc3b_with_fd();
       }
-      ref_unresolved_register_blocks_c0xx_b0_8d59(0x2f,0x4e);
+      ref_unresolved_unresolved_b0_8d59(0x2f,0x4e);
       XDATA_92E0 = 1;
       if ((XDATA_0AD0 >> 1 & 1) != 0) {
         ref_modify_indirect_xdata_bf_40_b0_bcce(0xcc3b);
@@ -167,16 +167,16 @@ void ref_unresolved_timers_b0_8a75(byte param_1)
       }
     }
     else {
-      ref_write_diagnostic_string(0x34,0x4e,0xff);
-      ref_unresolved_register_blocks_c0xx_b0_e6c9();
+      ref_write_uart_string(0x34,0x4e,0xff);
+      ref_wait_for_uart_transmit_idle();
       XDATA_91D0 = 1;
     }
     ref_unresolved_timers_b0_e736(0,0x27,2);
     XDATA_0B60 = '\x01';
-    ref_write_diagnostic_string(0x39,0x4e,0xff);
+    ref_write_uart_string(0x39,0x4e,0xff);
     cVar3 = ref_unresolved_register_blocks_caxx_b0_bd01();
     if ((cVar3 != '\0') && ((XDATA_0AD0 >> 3 & 1) != 0)) {
-      ref_write_diagnostic_string(0x41,0x4e,0xff);
+      ref_write_uart_string(0x41,0x4e,0xff);
       ref_modify_indirect_xdata_fd_02_b0_bc88(0xcc3f);
       ref_set_xdata_bit2();
       ref_unresolved_unresolved_b0_bcc5();
@@ -190,7 +190,7 @@ void ref_unresolved_timers_b0_8a75(byte param_1)
       if (((XDATA_0B28 == '\0') && (bVar2 = REG_BOARD_TIMER_CONTROL, (bVar2 >> 2 & 1) == 1)) ||
          (XDATA_0B60 == '\0')) break;
     }
-    ref_write_diagnostic_string(0x49,0x4e,0xff);
+    ref_write_uart_string(0x49,0x4e,0xff);
     if (((XDATA_0AD0 >> 3 & 1) != 0) && (cVar3 = XDATA_CC3D, cVar3 < '\0')) {
       ref_unresolved_timers_b0_cfda();
     }
@@ -258,7 +258,7 @@ void ref_unresolved_timers_b0_8a75(byte param_1)
     else {
       uVar1 = 4;
     }
-    ref_unresolved_register_blocks_e7xx_b0_dced(uVar1);
+    ref_apply_controller_mode_register(uVar1);
     if (XDATA_0B60 == '\0') {
       bVar2 = RAM_FLASH_ARGUMENT_ADDRESS;
       if (RAM_FLASH_ARGUMENT_ADDRESS == 0) {
@@ -281,7 +281,7 @@ void ref_unresolved_timers_b0_8a75(byte param_1)
       REG_BOARD_TIMER_CONTROL = 4;
       ref_unresolved_register_blocks_c6xx_b0_c8a3();
     }
-    ref_write_diagnostic_string(0x4f,0x4e,0xff);
+    ref_write_uart_string(0x4f,0x4e,0xff);
   }
   return;
 }
@@ -500,7 +500,7 @@ void ref_unresolved_early_controller_setup(void)
   if (((bVar1 >> 1 & 1) == 1) || (bVar1 = XDATA_CC3F, (bVar1 >> 2 & 1) != 0)) {
     ref_unresolved_timers_b0_cfda();
   }
-  ref_unresolved_timers_b0_ce2f();
+  ref_apply_early_controller_register_setup();
   ref_banked_unresolved_register_blocks_caxx_b1_ecfa();
   bVar1 = XDATA_C233;
   XDATA_C233 = bVar1 & 0xfc;
@@ -515,52 +515,8 @@ void ref_unresolved_early_controller_setup(void)
     bVar1 = REG_FLASH_TIMER_CONTROL;
   } while ((bVar1 >> 1 & 1) == 0);
   ref_stop_timer();
-  ref_unresolved_register_blocks_e7xx_b0_dced(0);
+  ref_apply_controller_mode_register(0);
   ref_unresolved_unresolved_b0_d219();
-  return;
-}
-
-
-/* FUNCTION ref_unresolved_timers_b0_ce2f
- * Original: bank0_ce2f; bank0 CPU 0xce2f; body 0x0ce2f; file 0x0ce33.
- * Naming: unresolved. Function behavior requires further semantic review.
- * Grouping: inferred from the most represented direct hardware register area.
- * Direct named state/register accesses: REG_BOARD_TIMER_CONTROL, XDATA_CC30, XDATA_CC3B, XDATA_CC3E, XDATA_E324.
- */
-void ref_unresolved_timers_b0_ce2f(void)
-
-{
-  byte bVar1;
-  byte *pbVar2;
-  code *pcVar3;
-  short sVar4;
-  
-  pbVar2 = &XDATA_CC30;
-  ref_modify_indirect_xdata_fe_01_b0_bc92();
-  bVar1 = ref_unresolved_register_blocks_e7xx_b0_bce5();
-  *pbVar2 = bVar1 | 4;
-  ref_modify_indirect_xdata_fe_01_b0_bc92(0xc6a8);
-  REG_BOARD_TIMER_CONTROL = 4;
-  bVar1 = XDATA_E324;
-  XDATA_E324 = bVar1 & 0xfb;
-  pcVar3 = ref_unresolved_unresolved_b0_cc3a + 1;
-  bVar1 = XDATA_CC3B;
-  XDATA_CC3B = bVar1 & 0xfe;
-  ref_unresolved_register_blocks_e7xx_b0_bc8f();
-  ref_mask_xdata_cc3e_with_fd();
-  ref_mask_xdata_cc3b_with_fd();
-  *pcVar3 = (code)((byte)*pcVar3 & 0xbf);
-  bVar1 = ref_unresolved_register_blocks_e7xx_b0_bcec();
-  *pcVar3 = (code)(bVar1 | 3);
-  bVar1 = XDATA_CC3E;
-  XDATA_CC3E = bVar1 & 0xfe;
-  sVar4 = -0x33c7;
-  ref_modify_indirect_xdata_fd_02_b0_bc88();
-  pbVar2 = (byte *)(sVar4 + 1);
-  ref_unresolved_timers_b0_bcab();
-  bVar1 = ref_unresolved_register_blocks_caxx_b0_bcf3();
-  *pbVar2 = bVar1 | 0x60;
-  ref_modify_indirect_xdata_fe_01_b0_bc92(0xca81);
   return;
 }
 
@@ -769,8 +725,8 @@ void ref_unresolved_timers_b0_e48f(void)
 {
   byte bVar1;
   
-  ref_write_diagnostic_string(0xb,0x51,0xff);
-  ref_unresolved_register_blocks_c0xx_b0_e6c9();
+  ref_write_uart_string(0xb,0x51,0xff);
+  ref_wait_for_uart_transmit_idle();
   ref_unresolved_unresolved_b0_e473(0x3a);
   bVar1 = XDATA_CC31;
   XDATA_CC31 = bVar1 & 0xfe | 1;

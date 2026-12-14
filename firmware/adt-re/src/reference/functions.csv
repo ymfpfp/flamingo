@@ -87,9 +87,9 @@ ref_banked_unresolved_register_blocks_eaxx_b1_c0db,call_bank1_c0db,bank0,0x0494,
 ref_banked_unresolved_flash_b0_e888,call_bank0_e888,bank0,0x0499,bank_calls.c,verified_bank_trampoline,Bank-call trampoline targeting ref_unresolved_flash_b0_e888.
 ref_banked_unresolved_configuration_b0_e88c,call_bank0_e88c,bank0,0x049e,bank_calls.c,verified_bank_trampoline,Bank-call trampoline targeting ref_unresolved_configuration_b0_e88c.
 ref_banked_forward_program_length,call_bank0_e6b6,bank0,0x04a3,bank_calls.c,verified_bank_trampoline,Bank-call trampoline targeting ref_forward_program_length.
-ref_banked_unresolved_register_blocks_c0xx_b0_e6c9,call_bank0_e6c9,bank0,0x04a8,bank_calls.c,verified_bank_trampoline,Bank-call trampoline targeting ref_unresolved_register_blocks_c0xx_b0_e6c9.
+ref_banked_wait_for_uart_transmit_idle,call_bank0_e6c9,bank0,0x04a8,bank_calls.c,verified_bank_trampoline,Bank-call trampoline targeting ref_wait_for_uart_transmit_idle.
 ref_banked_return_immediately_b0_e8a2,call_bank0_e8a2,bank0,0x04ad,bank_calls.c,verified_bank_trampoline,Bank-call trampoline targeting ref_return_immediately_b0_e8a2.
-ref_banked_unresolved_before_configuration_stage1,call_bank0_e4e1,bank0,0x04b2,bank_calls.c,verified_bank_trampoline,Bank-call trampoline targeting ref_unresolved_before_configuration_stage1.
+ref_banked_initialize_uart,call_bank0_e4e1,bank0,0x04b2,bank_calls.c,verified_bank_trampoline,Bank-call trampoline targeting ref_initialize_uart.
 ref_banked_unresolved_before_configuration_stage2,call_bank0_e004,bank0,0x04b7,bank_calls.c,verified_bank_trampoline,Bank-call trampoline targeting ref_unresolved_before_configuration_stage2.
 ref_banked_execute_spi_command,call_bank0_bd0b,bank0,0x04bc,bank_calls.c,verified_bank_trampoline,Bank-call trampoline targeting ref_execute_spi_command.
 ref_banked_program_selected_image_region,call_bank0_db6a,bank0,0x04c1,bank_calls.c,verified_bank_trampoline,Bank-call trampoline targeting ref_program_selected_image_region.
@@ -471,7 +471,7 @@ ref_read_92f7_high_nibble,common_526e,bank0,0x526e,controller_90xx.c,reviewed_al
 ref_unresolved_unresolved_b0_5279,common_5279,bank0,0x5279,unresolved.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_controller_90xx_b0_52b0,common_52b0,bank0,0x52b0,controller_90xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_register_blocks_b2xx_b0_533c,common_533c,bank0,0x533c,register_blocks/b2xx.c,unresolved,Function behavior requires further semantic review.
-ref_unresolved_diagnostics_b0_5365,common_5365,bank0,0x5365,diagnostics.c,unresolved,Function behavior requires further semantic review.
+ref_write_uart_hex_byte,common_5365,bank0,0x5365,uart.c,reviewed_alias,Byte-verified CPU 5365..538C: encode R7 as two uppercase hexadecimal characters and write them to UART C001.
 ref_unresolved_controller_90xx_b0_538d,common_538d,bank0,0x538d,controller_90xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_controller_90xx_b0_53b4,common_53b4,bank0,0x53b4,controller_90xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_controller_90xx_b0_53da,common_53da,bank0,0x53da,controller_90xx.c,unresolved,Function behavior requires further semantic review.
@@ -483,7 +483,7 @@ ref_unresolved_controller_90xx_b0_547d,common_547d,bank0,0x547d,controller_90xx.
 ref_unresolved_register_blocks_cexx_b0_5499,common_5499,bank0,0x5499,register_blocks/cexx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_unresolved_b0_54b5,common_54b5,bank0,0x54b5,unresolved.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_register_blocks_cexx_b0_54cf,common_54cf,bank0,0x54cf,register_blocks/cexx.c,unresolved,Function behavior requires further semantic review.
-ref_write_diagnostic_string,common_54e9,bank0,0x54e9,diagnostics.c,reviewed_alias,Read a zero-terminated generic string and write bytes to C001.
+ref_write_uart_string,common_54e9,bank0,0x54e9,uart.c,reviewed_alias,Byte-verified CPU 54E9..5502: read a zero-terminated generic string and write each nonzero byte to UART C001.
 ref_unresolved_controller_90xx_b0_5503,common_5503,bank0,0x5503,controller_90xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_register_blocks_d8xx_b0_551c,common_551c,bank0,0x551c,register_blocks/d8xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_register_blocks_c5xx_b0_5530,common_5530,bank0,0x5530,register_blocks/c5xx.c,unresolved,Function behavior requires further semantic review.
@@ -508,7 +508,7 @@ ref_unresolved_controller_90xx_b0_8a53,bank0_8a53,bank0,0x8a53,controller_90xx.c
 ref_unresolved_controller_90xx_b0_8a5e,bank0_8a5e,bank0,0x8a5e,controller_90xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_controller_90xx_b0_8a6a,bank0_8a6a,bank0,0x8a6a,controller_90xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_timers_b0_8a75,bank0_8a75,bank0,0x8a75,timers.c,unresolved,Function behavior requires further semantic review.
-ref_unresolved_register_blocks_c0xx_b0_8d59,bank0_8d59,bank0,0x8d59,register_blocks/c0xx.c,unresolved,Function behavior requires further semantic review.
+ref_unresolved_unresolved_b0_8d59,bank0_8d59,bank0,0x8d59,unresolved.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_after_configuration_stage0,bank0_8d62,bank0,0x8d62,register_blocks/e7xx.c,unresolved_caller_role,Unresolved callee named for its observed role in reviewed source: SERVICE_AFTER_CONFIGURATION_STAGE0.
 ref_service_gpio_recovery_counter,bank0_recovery_counter_8fff,bank0,0x8fff,gpio.c,reviewed_alias,Consume recovery flags and select GPIO disable/enable using counter thresholds.
 ref_unresolved_register_blocks_b2xx_b0_927b,bank0_927b,bank0,0x927b,register_blocks/b2xx.c,unresolved,Function behavior requires further semantic review.
@@ -911,7 +911,7 @@ ref_unresolved_gpio_command_enable,bank0_cd24,bank0,0xcd24,register_blocks/e7xx.
 ref_unresolved_unresolved_b0_cd7e,bank0_cd7e,bank0,0xcd7e,unresolved.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_unresolved_b0_cd81,bank0_cd81,bank0,0xcd81,unresolved.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_early_controller_setup,bank0_cdd7,bank0,0xcdd7,timers.c,unresolved_caller_role,Unresolved callee named for its observed role in reviewed source: SERVICE_EARLY_CONTROLLER_SETUP.
-ref_unresolved_timers_b0_ce2f,bank0_ce2f,bank0,0xce2f,timers.c,unresolved,Function behavior requires further semantic review.
+ref_apply_early_controller_register_setup,bank0_ce2f,bank0,0xce2f,controller.c,reviewed_alias,"Complete byte-checked early setup leaf, including helper DPTR changes and the additional CC38 write; see reviewed controller.c."
 ref_unresolved_controller_90xx_b0_ce86,bank0_ce86,bank0,0xce86,controller_90xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_controller_90xx_b0_cedc,bank0_cedc,bank0,0xcedc,controller_90xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_register_blocks_b2xx_b0_cf31,bank0_cf31,bank0,0xcf31,register_blocks/b2xx.c,unresolved,Function behavior requires further semantic review.
@@ -974,7 +974,7 @@ ref_unresolved_register_blocks_e4xx_b0_dc80,bank0_dc80,bank0,0xdc80,register_blo
 ref_unresolved_register_blocks_e4xx_b0_dc83,bank0_dc83,bank0,0xdc83,register_blocks/e4xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_register_blocks_e4xx_b0_dc87,bank0_dc87,bank0,0xdc87,register_blocks/e4xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_controller_90xx_b0_dcb7,bank0_dcb7,bank0,0xdcb7,controller_90xx.c,unresolved,Function behavior requires further semantic review.
-ref_unresolved_register_blocks_e7xx_b0_dced,bank0_dced,bank0,0xdced,register_blocks/e7xx.c,unresolved,Function behavior requires further semantic review.
+ref_apply_controller_mode_register,bank0_dced,bank0,0xdced,controller.c,reviewed_alias,Complete byte-checked mode-dependent E7E3 write; preserve unhandled modes when 0B36 bit 5 is set; see reviewed controller.c.
 ref_unresolved_register_blocks_b2xx_b0_dd23,bank0_dd23,bank0,0xdd23,register_blocks/b2xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_register_blocks_e4xx_b0_dd58,bank0_dd58,bank0,0xdd58,register_blocks/e4xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_register_blocks_80xx_b0_dd8d,bank0_dd8d,bank0,0xdd8d,register_blocks/80xx.c,unresolved,Function behavior requires further semantic review.
@@ -1027,7 +1027,7 @@ ref_unresolved_unresolved_b0_e473,bank0_e473,bank0,0xe473,unresolved.c,unresolve
 ref_unresolved_timers_b0_e48f,bank0_e48f,bank0,0xe48f,timers.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_unresolved_b0_e4ab,bank0_e4ab,bank0,0xe4ab,unresolved.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_output_settle_delay,bank0_e4c7,bank0,0xe4c7,register_blocks/e7xx.c,unresolved_caller_role,"Unresolved callee named for its observed role in reviewed source: SERVICE_OUTPUT_SETTLE_DELAY, SERVICE_GPIO_COMMAND_DISABLE."
-ref_unresolved_before_configuration_stage1,bank0_e4e1,bank0,0xe4e1,register_blocks/c0xx.c,unresolved_caller_role,Unresolved callee named for its observed role in reviewed source: SERVICE_BEFORE_CONFIGURATION_STAGE1.
+ref_initialize_uart,bank0_e4e1,bank0,0xe4e1,uart.c,reviewed_alias,"Byte-verified CPU E4E1..E4FA: set C004 bit 1, clear C007 bit 3, and set CA2E bit 0; CA2E's physical function remains unresolved."
 ref_disable_gpio_outputs,bank0_disable_e4fb,bank0,0xe4fb,gpio.c,reviewed_alias,Clear the observed GPIO output bits and invoke the cleanup path.
 ref_unresolved_controller_90xx_b0_e515,bank0_e515,bank0,0xe515,controller_90xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_timers_b0_e52e,bank0_e52e,bank0,0xe52e,timers.c,unresolved,Function behavior requires further semantic review.
@@ -1051,7 +1051,7 @@ ref_unresolved_unresolved_b0_e690,bank0_e690,bank0,0xe690,unresolved.c,unresolve
 ref_unresolved_unresolved_b0_e695,bank0_e695,bank0,0xe695,unresolved.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_register_blocks_80xx_b0_e6a3,bank0_e6a3,bank0,0xe6a3,register_blocks/80xx.c,unresolved,Function behavior requires further semantic review.
 ref_forward_program_length,bank0_program_length_forwarder_e6b6,bank0,0xe6b6,flash.c,reviewed_alias,Copy update length to the image program wrapper.
-ref_unresolved_register_blocks_c0xx_b0_e6c9,bank0_e6c9,bank0,0xe6c9,register_blocks/c0xx.c,unresolved,Function behavior requires further semantic review.
+ref_wait_for_uart_transmit_idle,bank0_e6c9,bank0,0xe6c9,uart.c,reviewed_alias,"Byte-verified CPU E6C9..E6DB: wait for (C006 & 1F) == 10, then for (C00E & 07) == 0; neither loop has a timeout."
 ref_unresolved_unresolved_b0_e6dc,bank0_e6dc,bank0,0xe6dc,unresolved.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_register_blocks_e7xx_b0_e6ef,bank0_e6ef,bank0,0xe6ef,register_blocks/e7xx.c,unresolved,Function behavior requires further semantic review.
 ref_unresolved_unresolved_b0_e701,bank0_e701,bank0,0xe701,unresolved.c,unresolved,Function behavior requires further semantic review.

@@ -839,7 +839,7 @@ void ref_unresolved_register_blocks_b4xx_b1_e52f(void)
   REG_CONNECTION_EVENT = bVar1 & 0xf7;
   ref_unresolved_register_blocks_e7xx_b1_e9b2();
   ref_unresolved_gpio_command_followup();
-  ref_write_diagnostic_string(0xe8,0x3a,0xff);
+  ref_write_uart_string(0xe8,0x3a,0xff);
   return;
 }
 

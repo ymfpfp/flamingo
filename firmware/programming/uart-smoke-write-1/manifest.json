@@ -1,0 +1,91 @@
+{
+  "created_utc": "2026-12-11T23:41:10.524040+00:00",
+  "state": "verified",
+  "write_requested": true,
+  "verified": true,
+  "backup_verified": true,
+  "data_verified": true,
+  "image": {
+    "source": "/Users/jc/Programming/flamingo/firmware/uart-smoke/build/uart-smoke-wrapped.bin",
+    "address": 256,
+    "size_bytes": 369,
+    "sha256": "906da71f7211aafee27e6fdfeed959a938dd4006ebaed4d1e3131e117cafeec9"
+  },
+  "range": {
+    "address": 0,
+    "length_bytes": 4096,
+    "end_exclusive": 4096
+  },
+  "settings": {
+    "port": "/dev/cu.usbmodem101",
+    "cs": 0,
+    "mode": 0,
+    "speed_hz": 100000
+  },
+  "protection": {
+    "unprotect_requested": true,
+    "temporary_unprotect_attempted": false,
+    "restoration_required": false,
+    "restored": false,
+    "original_statuses": {
+      "SR1": 28,
+      "SR2": 2,
+      "SR3": 96
+    }
+  },
+  "checkpoints": {
+    "before-1": {
+      "time_utc": "2026-12-11T23:41:10.557621+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    },
+    "before-2": {
+      "time_utc": "2026-12-11T23:41:10.900554+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    },
+    "after-backups": {
+      "time_utc": "2026-12-11T23:41:11.245096+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    },
+    "after-data": {
+      "time_utc": "2026-12-11T23:41:11.594207+00:00",
+      "statuses": {
+        "SR1": 28,
+        "SR2": 2,
+        "SR3": 96
+      },
+      "jedec_id": "EF 40 16",
+      "valid": true
+    }
+  },
+  "sectors": [
+    {
+      "address": 0,
+      "changed": false,
+      "erased": false,
+      "verified": false
+    }
+  ],
+  "updated_utc": "2026-12-11T23:41:11.597146+00:00",
+  "backup_1_sha256": "bf1dab8ac2244856cc9509fd5ab3a06fcde5b44884840362a0f85666ee23b691",
+  "backup_2_sha256": "bf1dab8ac2244856cc9509fd5ab3a06fcde5b44884840362a0f85666ee23b691",
+  "readback_sha256": "bf1dab8ac2244856cc9509fd5ab3a06fcde5b44884840362a0f85666ee23b691",
+  "mutation_started": false
+}

@@ -1,0 +1,783 @@
+{
+  "source": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "body_length": 98006,
+  "scope": "Static instruction evidence for a fixed initialization-status USB capture. No register writes, hardware access, or proposed firmware changes.",
+  "address_convention": "All windows use bank0; CPU address equals body offset. Wrapped file offset is body offset plus4.",
+  "compatible_startup_patch": {
+    "runtime_version_hex": "26 01 29 00 00 00",
+    "declared_body_changes": [
+      {
+        "body_offset": "0x51A3",
+        "before": "54 DF",
+        "after": "44 20"
+      },
+      {
+        "body_offset": "0x4CB4",
+        "before": "24",
+        "after": "26"
+      }
+    ],
+    "path": "firmware/adt-patches/build-hddpc-startup/adt-pdx-hddpc-startup.bin",
+    "sha256": "a8642e573f68f6ff3ae03d30c8b729d6c03fbc520b43c16546fada0d746ae28b",
+    "all_recorded_windows_identical": true
+  },
+  "reads": [
+    {
+      "name": "firmware_version",
+      "address": "0x07F0",
+      "length": 6,
+      "cdb_hex": "E4 06 50 07 F0 00",
+      "direction": "data-IN",
+      "firmware_role": "Runtime version bytes; the local startup patch changes the first byte to 26.",
+      "evidence_windows": [
+        "compatible_startup_patch"
+      ],
+      "limit": "The version marker does not establish disk operation."
+    },
+    {
+      "name": "hddpc_control",
+      "address": "0xC656",
+      "length": 1,
+      "cdb_hex": "E4 01 50 C6 56 00",
+      "direction": "data-IN",
+      "firmware_role": "Bit 5 is the output latch used by the original enable/OFF routines.",
+      "evidence_windows": [
+        "gpio_output_latch_usage"
+      ],
+      "limit": "This read does not measure HDDPC voltage or the slot rails."
+    },
+    {
+      "name": "runtime_flags_mode",
+      "address": "0x0A29",
+      "length": 2,
+      "cdb_hex": "E4 02 50 0A 29 00",
+      "direction": "data-IN",
+      "firmware_role": "Two runtime fields. B457 compares0A29 with4; main compares0A2A with4 before selecting the enable phase.",
+      "evidence_windows": [
+        "initial_connection_mode_handoff",
+        "main_enable_phase_selection"
+      ],
+      "limit": "It is not a directly measured host USB speed or PCIe lane mode."
+    },
+    {
+      "name": "state_0a89",
+      "address": "0x0A89",
+      "length": 1,
+      "cdb_hex": "E4 01 50 0A 89 00",
+      "direction": "data-IN",
+      "firmware_role": "Enable-sequence phase used by the main loop.",
+      "evidence_windows": [
+        "main_enable_phase_selection",
+        "main_enable_timer"
+      ],
+      "limit": "Phase 2 skips the phase-1 timer branch. Other recovery paths can still run."
+    },
+    {
+      "name": "dispatch_state",
+      "address": "0x0A8A",
+      "length": 1,
+      "cdb_hex": "E4 01 50 0A 8A 00",
+      "direction": "data-IN",
+      "firmware_role": "Software dispatch flag cleared before scheduling checks and set on dispatch paths.",
+      "evidence_windows": [
+        "main_recovery_event_timers",
+        "focused_main_dispatch_gates"
+      ],
+      "limit": "A snapshot does not establish whether the outer IDATA event gate occurred."
+    },
+    {
+      "name": "state_0b27_0b2d",
+      "address": "0x0B27",
+      "length": 7,
+      "cdb_hex": "E4 07 50 0B 27 00",
+      "direction": "data-IN",
+      "firmware_role": "Seven runtime/configuration fields. Main reads 0B27 as a request gate and 0B2D as an enable override.",
+      "evidence_windows": [
+        "main_enable_phase_selection",
+        "configuration_defaults",
+        "configuration_shared_exit"
+      ],
+      "limit": "The remaining fields receive no electrical interpretation here."
+    },
+    {
+      "name": "state_0b2e",
+      "address": "0x0B2E",
+      "length": 1,
+      "cdb_hex": "E4 01 50 0B 2E 00",
+      "direction": "data-IN",
+      "firmware_role": "Main compares this field with 0F to gate E29B timer housekeeping.",
+      "evidence_windows": [
+        "main_connection_service_gate",
+        "configuration_defaults",
+        "gated_timer_housekeeping"
+      ],
+      "limit": "The skip is confirmed. It is not established as the missing-disk root cause or an alternate PCIe-discovery gate."
+    },
+    {
+      "name": "state_0b30_0b32",
+      "address": "0x0B30",
+      "length": 3,
+      "cdb_hex": "E4 03 50 0B 30 00",
+      "direction": "data-IN",
+      "firmware_role": "Configuration-derived fields; A8E2 reads0B31/0B32.",
+      "evidence_windows": [
+        "configuration_defaults",
+        "configuration_shared_exit",
+        "setup_policy_inputs"
+      ],
+      "limit": "No physical lane-count, pin-mux, or speed interpretation is established here."
+    },
+    {
+      "name": "periodic_event",
+      "address": "0x0B3D",
+      "length": 1,
+      "cdb_hex": "E4 01 50 0B 3D 00",
+      "direction": "data-IN",
+      "firmware_role": "Software pending-event field tested before CC1D/CC5D scheduling branches.",
+      "evidence_windows": [
+        "focused_main_dispatch_gates",
+        "main_recovery_event_timers"
+      ],
+      "limit": "Nonzero selects a dispatch path. It does not measure a physical PCIe condition."
+    },
+    {
+      "name": "state_0b62",
+      "address": "0x0B62",
+      "length": 1,
+      "cdb_hex": "E4 01 50 0B 62 00",
+      "direction": "data-IN",
+      "firmware_role": "Software field included in E255 and written by several request/recovery paths.",
+      "evidence_windows": [
+        "controller_availability_predicate",
+        "recovery_discovery_counts_and_retries"
+      ],
+      "limit": "Normal USB request handling can set it. Do not clear it to bypass readiness or interpret it as a standalone electrical fault."
+    },
+    {
+      "name": "recovery_state",
+      "address": "0x0B8A",
+      "length": 4,
+      "cdb_hex": "E4 04 50 0B 8A 00",
+      "direction": "data-IN",
+      "firmware_role": "Recovery invocation counter, active power-cycle flag, power-cycle request, and retry count.",
+      "evidence_windows": [
+        "recovery_entry_and_power_cycle",
+        "recovery_availability_early_returns",
+        "recovery_discovery_counts_and_retries"
+      ],
+      "limit": "0B8A counts invocations modulo256, not measured milliseconds. Other code can reset or assign it."
+    },
+    {
+      "name": "enable_timer",
+      "address": "0xCC5D",
+      "length": 1,
+      "cdb_hex": "E4 01 50 CC 5D 00",
+      "direction": "data-IN",
+      "firmware_role": "Bits0/1 select timer branches in main.",
+      "evidence_windows": [
+        "main_enable_timer",
+        "main_recovery_event_timers"
+      ],
+      "limit": "Use raw bits. These windows do not establish physical time units or a PCIe clock frequency."
+    },
+    {
+      "name": "recovery_timer",
+      "address": "0xCC1D",
+      "length": 1,
+      "cdb_hex": "E4 01 50 CC 1D 00",
+      "direction": "data-IN",
+      "firmware_role": "Bits0/1 select the alternate recovery-event timer branches.",
+      "evidence_windows": [
+        "main_recovery_event_timers"
+      ],
+      "limit": "A snapshot does not show that the IDATA6A event gate occurred."
+    },
+    {
+      "name": "state_0872",
+      "address": "0x0872",
+      "length": 1,
+      "cdb_hex": "E4 01 50 08 72 00",
+      "direction": "data-IN",
+      "firmware_role": "Port-0 phase. Cleanup stores 10 and recovery clears it after setup.",
+      "evidence_windows": [
+        "recovery_phase10_handoff",
+        "cleanup_phase10_writer"
+      ],
+      "limit": "Persistent 10 does not identify a unique failed callee or distinguish repeated cleanup from an incomplete handoff."
+    },
+    {
+      "name": "discovered_count",
+      "address": "0x09A3",
+      "length": 1,
+      "cdb_hex": "E4 01 50 09 A3 00",
+      "direction": "data-IN",
+      "firmware_role": "Entry count used by recovery and discovery.",
+      "evidence_windows": [
+        "recovery_discovery_counts_and_retries",
+        "cleanup_phase10_writer"
+      ],
+      "limit": "A nonzero count alone does not establish usable NVMe media or successful PCIe transactions."
+    },
+    {
+      "name": "saved_handshake",
+      "address": "0x09A7",
+      "length": 1,
+      "cdb_hex": "E4 01 50 09 A7 00",
+      "direction": "data-IN",
+      "firmware_role": "Software result from one CD24/E762bit4 handshake branch.",
+      "evidence_windows": [
+        "setup_handshake_and_result"
+      ],
+      "limit": "Zero can also be the initial value. It is not an execution counter or an independent electrical success flag."
+    },
+    {
+      "name": "state_05b5",
+      "address": "0x05B5",
+      "length": 1,
+      "cdb_hex": "E4 01 50 05 B5 00",
+      "direction": "data-IN",
+      "firmware_role": "Ready-group count populated from 09A3 after work/phase completion checks.",
+      "evidence_windows": [
+        "recovery_ready_count_store"
+      ],
+      "limit": "Zero does not identify which prerequisite prevented completion."
+    },
+    {
+      "name": "controller_status",
+      "address": "0xB432",
+      "length": 1,
+      "cdb_hex": "E4 01 50 B4 32 00",
+      "direction": "data-IN",
+      "firmware_role": "Low three bits participate in E255 equality-to-seven test.",
+      "evidence_windows": [
+        "controller_availability_predicate"
+      ],
+      "limit": "The low bits are not labelled as an electrically measured link width or trained state."
+    },
+    {
+      "name": "controller_ready",
+      "address": "0xE765",
+      "length": 1,
+      "cdb_hex": "E4 01 50 E7 65 00",
+      "direction": "data-IN",
+      "firmware_role": "Bit1 participates in E255 nonzero test.",
+      "evidence_windows": [
+        "controller_availability_predicate"
+      ],
+      "limit": "PD research calls bit1 PCIe link-up. This file establishes only its exact PDX predicate use."
+    },
+    {
+      "name": "boot_status",
+      "address": "0xE795",
+      "length": 1,
+      "cdb_hex": "E4 01 50 E7 95 00",
+      "direction": "data-IN",
+      "firmware_role": "XDATA boot/status register. Startup tests bit 1 before calling the original OFF routine.",
+      "evidence_windows": [
+        "startup_off_guard"
+      ],
+      "limit": "This XDATA address is distinct from the CODE helper at numerical address E795."
+    }
+  ],
+  "windows": [
+    {
+      "name": "controller_availability_predicate",
+      "bank": 0,
+      "cpu_start": 57941,
+      "body_start": 57941,
+      "body_end_exclusive": 57976,
+      "file_start": 57945,
+      "sha256": "fe18fc4d3351330ef334dfd04156c8bf57d5c752da98d81935e63a39988ac9de",
+      "raw_hex": "90 0b 62 e0 60 03 7f 00 22 90 b4 32 e0 54 07 ff bf 07 0d 90 e7 65 e0 54 02 c3 13 60 03 7f 01 22 7f 00 22",
+      "interpretation": "Returns R7=1 only for 0B62==0, (B432 & 07)==07, and (E765 & 02)!=0. Otherwise returns zero."
+    },
+    {
+      "name": "main_enable_phase_selection",
+      "bank": 0,
+      "cpu_start": 8244,
+      "body_start": 8244,
+      "body_end_exclusive": 8301,
+      "file_start": 8248,
+      "sha256": "feea9a4c1e4b5b8d1da8c4aec0b4f7953b84351dc52a8ce6ee265a85238fad21",
+      "raw_hex": "90 0b 27 e0 70 03 02 20 c5 90 0a 89 e0 70 2a 90 0b 2d e0 70 08 90 0a 2a e0 64 04 60 08 90 0a 89 74 02 f0 80 14 90 0a 89 74 01 f0 e4 90 0b 8a f0 90 00 02 74 ff f0 12 04 da",
+      "interpretation": "If 0B27 is nonzero and 0A89 is zero, 0B2D!=0 or 0A2A!=4 selects phase 2. Otherwise selects phase 1, clears 0B8A, and calls 04DA/E725."
+    },
+    {
+      "name": "main_enable_timer",
+      "bank": 0,
+      "cpu_start": 8301,
+      "body_start": 8301,
+      "body_end_exclusive": 8347,
+      "file_start": 8305,
+      "sha256": "c9aaab87bffa8101a34e808c2760fde2615cf5fe5ad4f498394ad92c1d6dd576",
+      "raw_hex": "90 0a 89 e0 64 01 70 26 90 cc 5d e0 20 e0 1f e0 20 e1 08 74 04 f0 74 01 f0 80 13 12 22 23 60 0e 90 0a 89 74 02 f0 90 09 a4 14 f0 12 04 5d",
+      "interpretation": "Only phase 1 reaches CC5D control-bit tests and the 2223 recovery wrapper from this path."
+    },
+    {
+      "name": "main_connection_service_gate",
+      "bank": 0,
+      "cpu_start": 8592,
+      "body_start": 8592,
+      "body_end_exclusive": 8607,
+      "file_start": 8596,
+      "sha256": "26c6be4b28603acda80e4330ebce76fcf5d81f244369110e048506f0552b8dda",
+      "raw_hex": "90 0b 2e e0 64 0f 60 07 c2 af 12 04 d5 d2 af",
+      "interpretation": "0B2E==0F skips 04D5/E29B. Other values call E29B with interrupts disabled. The recorded E29B windows show CC23/0B91 timer housekeeping, not alternate PCIe discovery."
+    },
+    {
+      "name": "main_recovery_event_timers",
+      "bank": 0,
+      "cpu_start": 8607,
+      "body_start": 8607,
+      "body_end_exclusive": 8704,
+      "file_start": 8611,
+      "sha256": "b0420b48029d5ac8e04751c568d975475038f3ad7e2a6038b6452a5cf114f69c",
+      "raw_hex": "78 6a e6 64 0b 60 03 02 20 32 c2 af 90 0a 8a f0 90 0b 3d e0 60 02 80 43 90 cc 1d e0 20 e0 24 e0 20 e1 10 12 04 3a 90 cc 1d 74 01 f0 e4 90 0b 8a f0 80 2e 90 05 b5 e0 70 05 90 05 b6 04 f0 12 04 2b 80 18 90 cc 5d e0 20 e0 17 e0 20 e1 08 74 04 f0 74 01 f0 80 0b 12 22 23 60 06 90 0a 8a 74 01 f0",
+      "interpretation": "IDATA6A must equal 0B to enter this event path. CC1D bits 0 and 1 select branches; one branch calls 042B/8FFF, another tests CC5D and can call 2223."
+    },
+    {
+      "name": "initial_connection_mode_handoff",
+      "bank": 0,
+      "cpu_start": 46324,
+      "body_start": 46324,
+      "body_end_exclusive": 46342,
+      "file_start": 46328,
+      "sha256": "3b62129572f2f8db3efbdbdcc1dbdb7bd2132350905212529ac7fddec5abc1a4",
+      "raw_hex": "90 0a 29 e0 b4 04 0a 90 0a 2a 74 04 f0 90 0b 27 f0 22",
+      "interpretation": "B457 tail reads 0A29. If it equals 4, stores 4 to 0A2A and 0B27."
+    },
+    {
+      "name": "configuration_defaults",
+      "bank": 0,
+      "cpu_start": 37517,
+      "body_start": 37517,
+      "body_end_exclusive": 37567,
+      "file_start": 37521,
+      "sha256": "9cfba2a59bffadd3e33e8e5f172cb65b00f57e8f45104cb7f1e0bc6516329a76",
+      "raw_hex": "e4 90 02 13 f0 90 0b 2f 04 f0 90 0b 28 f0 a3 f0 90 0b 35 f0 90 0b 2a f0 a3 f0 a3 f0 a3 f0 a3 74 0f f0 90 0b 33 74 03 f0 a3 f0 90 0b 30 f0 a3 f0 a3 f0",
+      "interpretation": "Configuration defaults include 0B2E=0F and 0B30..0B32=03 before candidate-table parsing."
+    },
+    {
+      "name": "configuration_shared_exit",
+      "bank": 0,
+      "cpu_start": 38029,
+      "body_start": 38029,
+      "body_end_exclusive": 38042,
+      "file_start": 38033,
+      "sha256": "5fe1d9eed8a86a7042e0f6879d53bdc3d76895c3e0bc7fe0fcc83f5fd69d99ef",
+      "raw_hex": "90 0b 30 e0 44 01 f0 90 0b 2d 74 01 f0",
+      "interpretation": "After either valid parsing or exhausted candidates, 0B30 bit 0 is set and 0B2D is forced to 1."
+    },
+    {
+      "name": "recovery_entry_and_power_cycle",
+      "bank": 0,
+      "cpu_start": 36863,
+      "body_start": 36863,
+      "body_end_exclusive": 36921,
+      "file_start": 36867,
+      "sha256": "31a09cd0991020048b48955a7f6d31f63ebaacf33a64a8a51217f05c50885ce2",
+      "raw_hex": "90 0b 8a e0 04 f0 90 0b 8c e0 60 0a e4 f0 90 0b 8b 04 f0 12 e4 fb 90 0b 8b e0 60 1e 90 0b 8a e0 b4 15 06 12 e7 25 7f 00 22 90 0b 8a e0 d3 94 17 40 05 e4 a3 f0 80 03 7f 00 22",
+      "interpretation": "Increments 0B8A. Consumes 0B8C into 0B8B and calls OFF. If 0B8B!=0, count15h calls E725 and returns; counts less than18h otherwise return before the phase reset."
+    },
+    {
+      "name": "recovery_phase10_handoff",
+      "bank": 0,
+      "cpu_start": 36921,
+      "body_start": 36921,
+      "body_end_exclusive": 36964,
+      "file_start": 36925,
+      "sha256": "97b903bf26e78b5d884f2b55c4d46526c2b7e8186801d8e6b4f8aed70f6be15e",
+      "raw_hex": "90 08 72 e0 b4 10 24 7d 2b 7c 01 7f 04 12 e7 36 12 a8 e2 7f 01 12 cd 24 7f 01 12 e8 05 e4 90 08 72 f0 7d e7 7c 03 7f 04 12 e7 36",
+      "interpretation": "If 0872==10, calls E736(4,012B), A8E2, CD24(1), E805(1), stores 0872=0, then calls E736(4,03E7). Physical timer duration is not established."
+    },
+    {
+      "name": "recovery_availability_early_returns",
+      "bank": 0,
+      "cpu_start": 36964,
+      "body_start": 36964,
+      "body_end_exclusive": 37008,
+      "file_start": 36968,
+      "sha256": "448119226efb47c418953c41b21a491a0612cc5856095f446c859589ad9b9478",
+      "raw_hex": "12 e2 55 ef 70 26 90 0b 8a e0 24 f6 60 09 24 05 70 0b 12 92 83 80 06 90 0b 8c 74 01 f0 90 0b 8a e0 d3 94 1c 40 03 02 92 4e 7f 00 22",
+      "interpretation": "Calls E255. If unavailable, count5 calls cleanup; count0A requests a power cycle; counts less than1D return zero. This does not bypass the earlier phase10 handoff."
+    },
+    {
+      "name": "recovery_discovery_counts_and_retries",
+      "bank": 0,
+      "cpu_start": 37008,
+      "body_start": 37008,
+      "body_end_exclusive": 37115,
+      "file_start": 37012,
+      "sha256": "391573a861d1fa6036a6ee84cf3b1145af1ac40cb49d02a4c6cd1b364e6a5219",
+      "raw_hex": "90 09 a3 e0 70 65 12 c4 92 90 0b 36 e0 30 e3 09 90 ca 06 e0 54 ef 44 10 f0 e4 fd 7f 01 12 a1 65 ef 70 42 90 09 a3 e0 70 02 80 33 12 c7 08 ef 70 05 12 c5 67 80 35 90 0b 8d e0 c3 94 03 50 16 e0 04 f0 90 0b 8a 74 0a f0 90 0b 8c 74 01 f0 e4 90 09 a3 f0 80 16 e4 90 09 a6 f0 90 09 a3 f0 90 0b 62 04 f0 ff 22 90 0b 62 02 92 73",
+      "interpretation": "Reads 09A3; calls C492/A165 when zero. 0B8D limits one later retry path to three. Failure paths clear count/activity or set 0B62. The snapshot does not identify which writer ran."
+    },
+    {
+      "name": "setup_policy_inputs",
+      "bank": 0,
+      "cpu_start": 43234,
+      "body_start": 43234,
+      "body_end_exclusive": 43269,
+      "file_start": 43238,
+      "sha256": "640d68fd9297038e395ebe026390b2d5147242e3abd018264aeb9f5785952dad",
+      "raw_hex": "90 0b 31 e0 ff 90 0b 32 e0 fe 90 ca 81 e0 54 fe f0 ef 64 03 70 5a ee 64 03 70 55 90 0a 2a e0 54 81 60 38",
+      "interpretation": "A8E2 reads 0B31 and 0B32, clears CA81 bit 0, and selects a fallback path when both fields equal3. It then reads 0A2A &81."
+    },
+    {
+      "name": "setup_handshake_and_result",
+      "bank": 0,
+      "cpu_start": 52516,
+      "body_start": 52516,
+      "body_end_exclusive": 52606,
+      "file_start": 52520,
+      "sha256": "a3c813a050ed3e066aeca57aadca555ebadbffa5f61c10454ed8de0d68972f3e",
+      "raw_hex": "90 0a d3 ef f0 12 e6 ef 90 0a d3 e0 30 e0 0d 90 e7 64 e0 54 fe f0 e0 54 fd 44 02 f0 7d cf 7c 07 7f 01 12 e7 36 90 0a d3 e0 30 e0 2d 90 e7 62 e0 90 e7 64 30 e4 0d 12 cc 45 e0 54 fd f0 e4 90 09 a7 f0 22 e0 54 f7 f0 e0 54 fb f0 e0 54 fe f0 e0 54 fd f0 90 09 a7 74 01 f0 22",
+      "interpretation": "CD24 stores its argument, calls E6EF, changes E764, waits through E736, and tests E762 bit4 for odd arguments. The set-bit branch stores09A7=0; the clear-bit branch stores09A7=1. An initial zero does not prove this routine executed."
+    },
+    {
+      "name": "cleanup_phase10_writer",
+      "bank": 0,
+      "cpu_start": 51117,
+      "body_start": 51117,
+      "body_end_exclusive": 51158,
+      "file_start": 51121,
+      "sha256": "063c3b9ce826ae1cb6a6806216edc9b7572e9be94ebf940eb7f7bd9b68563afa",
+      "raw_hex": "90 09 a3 f0 ff fe 7b 01 74 71 2f f9 74 08 3e fa e4 12 0c 29 0f bf 00 01 0e be 01 ea bf 32 e7 12 39 a2 90 08 72 74 10 f0 22",
+      "interpretation": "C76F clears09A3, zeroes0871..09A2, calls39A2, then stores0872=10."
+    },
+    {
+      "name": "startup_off_guard",
+      "bank": 0,
+      "cpu_start": 8187,
+      "body_start": 8187,
+      "body_end_exclusive": 8203,
+      "file_start": 8191,
+      "sha256": "59107af6ad9be8159bec0205934120428fa877fceb1f0e634660edf4f8d785e7",
+      "raw_hex": "90 e7 95 e0 30 e1 09 12 52 60 74 05 f0 12 04 df",
+      "interpretation": "Reads E795 bit1. If set, calls5260, stores5 through its DPTR side effect, then calls04DF/E4FB to turn the original outputs OFF."
+    },
+    {
+      "name": "gpio_output_latch_usage",
+      "bank": 0,
+      "cpu_start": 57390,
+      "body_start": 57390,
+      "body_end_exclusive": 57415,
+      "file_start": 57394,
+      "sha256": "e95f752a4cc4c7aad5f61fe8e6cd697a4e92d45d17b3b750fbf5605b7ef97d29",
+      "raw_hex": "90 c6 56 e0 20 e5 12 90 09 a4 74 01 f0 90 c6 56 12 bc b7 90 c6 5b 12 bc b7",
+      "interpretation": "Tests C656 bit5. If clear, sets09A4=1, then sets bit5 of C656 andC65B. This does not measure the external voltage."
+    },
+    {
+      "name": "recovery_ready_count_store",
+      "bank": 0,
+      "cpu_start": 37328,
+      "body_start": 37328,
+      "body_end_exclusive": 37407,
+      "file_start": 37332,
+      "sha256": "4af0042107d221b78733f21472d0cd03ce38055f00a700eeef3e526918728f35",
+      "raw_hex": "90 09 a3 e0 14 65 21 70 4e 90 09 a6 f0 f5 22 90 09 a3 e0 ff e5 22 c3 9f 50 1f e5 22 12 c9 df e0 b4 01 16 74 66 25 22 f5 82 e4 34 08 f5 83 12 c9 d2 e0 b4 04 04 05 22 80 d6 e5 22 b5 07 19 90 09 a3 e0 90 05 b5 f0 12 e6 a3 12 37 7a 7f 01 22",
+      "interpretation": "After all work-state entries equal1 and all selected port phases equal4, copies09A3 into05B5 and invokes the completion/publish paths."
+    },
+    {
+      "name": "gated_timer_housekeeping",
+      "bank": 0,
+      "cpu_start": 58011,
+      "body_start": 58011,
+      "body_end_exclusive": 58045,
+      "file_start": 58015,
+      "sha256": "13ebac83574a0d1aecc1262567b75a70801000a9a3f873b355e9d3cc418eb746",
+      "raw_hex": "90 05 b5 e0 60 18 90 0b 7f e0 60 07 e4 90 0b 80 f0 80 0b 90 0b 80 e0 60 02 80 03 02 e7 95 12 e8 90 22",
+      "interpretation": "E29B tests 05B5, 0B7F, and 0B80. It either tail-calls the CODE E795 timer-start helper or calls E890 to stop/reset the timer. It is not an alternate PCIe-discovery routine."
+    },
+    {
+      "name": "housekeeping_timer_stop_forwarder",
+      "bank": 0,
+      "cpu_start": 59536,
+      "body_start": 59536,
+      "body_end_exclusive": 59540,
+      "file_start": 59540,
+      "sha256": "f59d092686007edb9db47cdc3dd31d0c15ad0bfa1d030cc36fbb7ff3d5bbdacd",
+      "raw_hex": "12 bc 99 22",
+      "interpretation": "E890 calls BC99, then returns."
+    },
+    {
+      "name": "housekeeping_timer_stop",
+      "bank": 0,
+      "cpu_start": 48281,
+      "body_start": 48281,
+      "body_end_exclusive": 48296,
+      "file_start": 48285,
+      "sha256": "7b19477799ab770a4310fd91134e30e5a4ea8a76bb292304b87755e60e9941d0",
+      "raw_hex": "e4 90 0b 91 f0 90 cc 23 74 04 f0 74 02 f0 22",
+      "interpretation": "Clears XDATA 0B91, then writes 4 and 2 to XDATA CC23. BC9D is a shared entry that first stores ACC through the incoming DPTR."
+    },
+    {
+      "name": "housekeeping_timer_start_code_e795",
+      "bank": 0,
+      "cpu_start": 59285,
+      "body_start": 59285,
+      "body_end_exclusive": 59298,
+      "file_start": 59289,
+      "sha256": "e1a22febfa4946344ebfccb378d3e7f62198a70f6057860e9d61ee47fcbb8e9a",
+      "raw_hex": "90 0b 91 e0 70 06 04 12 bc 9d 14 f0 22",
+      "interpretation": "If XDATA 0B91 is zero, stores 1 there through BC9D, writes CC23=4 then 2, and writes CC23=1 after BC9D changes DPTR. The final write targets CC23, not 0B91."
+    },
+    {
+      "name": "focused_main_dispatch_gates",
+      "bank": 0,
+      "cpu_start": 8607,
+      "body_start": 8607,
+      "body_end_exclusive": 8698,
+      "file_start": 8611,
+      "sha256": "ada66d28f4e31c9d5361df3429127347491a2399c4137f7b98c94c2fa3ae2bdb",
+      "raw_hex": "78 6a e6 64 0b 60 03 02 20 32 c2 af 90 0a 8a f0 90 0b 3d e0 60 02 80 43 90 cc 1d e0 20 e0 24 e0 20 e1 10 12 04 3a 90 cc 1d 74 01 f0 e4 90 0b 8a f0 80 2e 90 05 b5 e0 70 05 90 05 b6 04 f0 12 04 2b 80 18 90 cc 5d e0 20 e0 17 e0 20 e1 08 74 04 f0 74 01 f0 80 0b 12 22 23 60 06",
+      "interpretation": "IDATA 6A must equal 0B before entry. The path clears 0A8A, checks 0B3D, then checks CC1D and CC5D control bits to select recovery calls. This window includes the complete conditional branch at CPU 21F8."
+    }
+  ],
+  "known_predicates": [
+    "The reported postpatch0A89=2 skips the initial phase1/CC5D path. Other event paths can still call recovery.",
+    "E255 is a combined software/hardware predicate. Its zero result must not be translated into a claim that the physical PCIe link is down.",
+    "0B62 has multiple writers, including normal USB request handling. This capture does not authorize clearing it.",
+    "Persistent0872=10 means the phase10 handoff has not completed since the latest cleanup, or cleanup occurred again. It does not uniquely identify a failed callee.",
+    "0B2E==0F skips E29B timer housekeeping. This confirmed skip is not established as the missing-disk root cause."
+  ],
+  "limits": [
+    "None of these reads measures voltage, PERST pin level, a reference-clock waveform, negotiated PCIe speed, or NVMe media operation.",
+    "The capture uses fixed E4 reads with selector50. The existing read handler can alter runtime timer controls.",
+    "Snapshot bytes arrive sequentially and are not an atomic state capture.",
+    "Zero or unchanged counters do not uniquely establish a stopped CPU or missing timer events.",
+    "The selected evidence windows remain identical in the startup-HDDPC patch.",
+    "No C source was changed. The JSON records static evidence, not a new hardware verification result."
+  ],
+  "focused_capture": {
+    "source_api": "firmware/diagnose_pdx_usb.py:INITIALIZATION_READ_SPECS",
+    "purpose": "Initialization-only fixed-register capture. No configuration reads, SCSI readiness request, capacity request, or register-write command.",
+    "request_count": 20,
+    "data_in_bytes": 37,
+    "requests": [
+      {
+        "name": "firmware_version",
+        "address": "0x07F0",
+        "length": 6,
+        "cdb_hex": "E4 06 50 07 F0 00",
+        "evidence": [
+          "compatible_startup_patch"
+        ]
+      },
+      {
+        "name": "hddpc_control",
+        "address": "0xC656",
+        "length": 1,
+        "cdb_hex": "E4 01 50 C6 56 00",
+        "evidence": [
+          "gpio_output_latch_usage"
+        ]
+      },
+      {
+        "name": "runtime_flags_mode",
+        "address": "0x0A29",
+        "length": 2,
+        "cdb_hex": "E4 02 50 0A 29 00",
+        "evidence": [
+          "initial_connection_mode_handoff",
+          "main_enable_phase_selection"
+        ]
+      },
+      {
+        "name": "state_0a89",
+        "address": "0x0A89",
+        "length": 1,
+        "cdb_hex": "E4 01 50 0A 89 00",
+        "evidence": [
+          "main_enable_phase_selection",
+          "main_enable_timer"
+        ]
+      },
+      {
+        "name": "dispatch_state",
+        "address": "0x0A8A",
+        "length": 1,
+        "cdb_hex": "E4 01 50 0A 8A 00",
+        "evidence": [
+          "main_recovery_event_timers",
+          "focused_main_dispatch_gates"
+        ]
+      },
+      {
+        "name": "state_0b27_0b2d",
+        "address": "0x0B27",
+        "length": 7,
+        "cdb_hex": "E4 07 50 0B 27 00",
+        "evidence": [
+          "main_enable_phase_selection",
+          "configuration_defaults",
+          "configuration_shared_exit"
+        ]
+      },
+      {
+        "name": "state_0b2e",
+        "address": "0x0B2E",
+        "length": 1,
+        "cdb_hex": "E4 01 50 0B 2E 00",
+        "evidence": [
+          "main_connection_service_gate",
+          "configuration_defaults",
+          "gated_timer_housekeeping"
+        ]
+      },
+      {
+        "name": "state_0b30_0b32",
+        "address": "0x0B30",
+        "length": 3,
+        "cdb_hex": "E4 03 50 0B 30 00",
+        "evidence": [
+          "configuration_defaults",
+          "configuration_shared_exit",
+          "setup_policy_inputs"
+        ]
+      },
+      {
+        "name": "periodic_event",
+        "address": "0x0B3D",
+        "length": 1,
+        "cdb_hex": "E4 01 50 0B 3D 00",
+        "evidence": [
+          "focused_main_dispatch_gates",
+          "main_recovery_event_timers"
+        ]
+      },
+      {
+        "name": "state_0b62",
+        "address": "0x0B62",
+        "length": 1,
+        "cdb_hex": "E4 01 50 0B 62 00",
+        "evidence": [
+          "controller_availability_predicate",
+          "recovery_discovery_counts_and_retries"
+        ]
+      },
+      {
+        "name": "recovery_state",
+        "address": "0x0B8A",
+        "length": 4,
+        "cdb_hex": "E4 04 50 0B 8A 00",
+        "evidence": [
+          "recovery_entry_and_power_cycle",
+          "recovery_availability_early_returns",
+          "recovery_discovery_counts_and_retries"
+        ]
+      },
+      {
+        "name": "enable_timer",
+        "address": "0xCC5D",
+        "length": 1,
+        "cdb_hex": "E4 01 50 CC 5D 00",
+        "evidence": [
+          "main_enable_timer",
+          "main_recovery_event_timers"
+        ]
+      },
+      {
+        "name": "recovery_timer",
+        "address": "0xCC1D",
+        "length": 1,
+        "cdb_hex": "E4 01 50 CC 1D 00",
+        "evidence": [
+          "main_recovery_event_timers"
+        ]
+      },
+      {
+        "name": "state_0872",
+        "address": "0x0872",
+        "length": 1,
+        "cdb_hex": "E4 01 50 08 72 00",
+        "evidence": [
+          "recovery_phase10_handoff",
+          "cleanup_phase10_writer"
+        ]
+      },
+      {
+        "name": "discovered_count",
+        "address": "0x09A3",
+        "length": 1,
+        "cdb_hex": "E4 01 50 09 A3 00",
+        "evidence": [
+          "recovery_discovery_counts_and_retries",
+          "cleanup_phase10_writer"
+        ]
+      },
+      {
+        "name": "saved_handshake",
+        "address": "0x09A7",
+        "length": 1,
+        "cdb_hex": "E4 01 50 09 A7 00",
+        "evidence": [
+          "setup_handshake_and_result"
+        ]
+      },
+      {
+        "name": "state_05b5",
+        "address": "0x05B5",
+        "length": 1,
+        "cdb_hex": "E4 01 50 05 B5 00",
+        "evidence": [
+          "recovery_ready_count_store"
+        ]
+      },
+      {
+        "name": "controller_status",
+        "address": "0xB432",
+        "length": 1,
+        "cdb_hex": "E4 01 50 B4 32 00",
+        "evidence": [
+          "controller_availability_predicate"
+        ]
+      },
+      {
+        "name": "controller_ready",
+        "address": "0xE765",
+        "length": 1,
+        "cdb_hex": "E4 01 50 E7 65 00",
+        "evidence": [
+          "controller_availability_predicate"
+        ]
+      },
+      {
+        "name": "boot_status",
+        "address": "0xE795",
+        "length": 1,
+        "cdb_hex": "E4 01 50 E7 95 00",
+        "evidence": [
+          "startup_off_guard"
+        ]
+      }
+    ]
+  },
+  "capture_read_count": 20,
+  "capture_data_in_bytes": 37,
+  "housekeeping_review": {
+    "conclusion": "E29B is CC23/0B91 timer housekeeping, not alternate PCIe discovery.",
+    "confirmed_gate": "Main 2190 skips E29B when 0B2E==0F.",
+    "root_cause_limit": "This skip is not established as the cause of missing NVMe media.",
+    "source_windows": [
+      "main_connection_service_gate",
+      "gated_timer_housekeeping",
+      "housekeeping_timer_start_code_e795",
+      "housekeeping_timer_stop_forwarder",
+      "housekeeping_timer_stop"
+    ]
+  },
+  "address_space_notes": [
+    {
+      "numeric_address": "0xE795",
+      "code_space": "The CODE E795 function performs timer housekeeping through 0B91 and CC23.",
+      "xdata_space": "The E4 read at XDATA E795 reads the startup boot/status register. It does not call the CODE function."
+    },
+    {
+      "numeric_address": "0x006A",
+      "idata_space": "Main reads IDATA 6A with MOV @R0. Value 0B gates one recovery-event path.",
+      "xdata_space": "An E4 read of XDATA 006A does not read IDATA 6A. No XDATA 006A request is included."
+    }
+  ]
+}

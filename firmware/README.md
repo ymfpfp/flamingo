@@ -4,6 +4,12 @@
 It sends only the read command `0x9F` and three dummy bytes in one SPI transaction.
 It does not change the flash contents or registers.
 
+For the working SDCC UART banner and the slot-power diagnostic, see
+[Standalone UART and HDDPC tests](uart-smoke/README.md).
+The power test uses UART logs and manual voltage measurements to check the slot-power path.
+For the original ADT bridge image with startup HDDPC enabled, see
+[ADT startup-power patch](adt-patches/README.md).
+
 ## Install the Pico adapter firmware
 
 The hardware access scripts require the SPI-adapter firmware on the Pico.
@@ -360,6 +366,8 @@ The [USB command evidence](../outputs/pdx-firmware-research-2026-12-08/analysis/
 | Firmware version | XDATA `0x07F0`, six bytes | The selected PDX image initializes this value to `24 01 29 00 00 00`. |
 | HDDPC control | XDATA `0xC656`, bit 5 | The public PD register map identifies this bit as HDDPC control. Physical PDX output remains unmeasured. |
 | Runtime state | XDATA `0x0A89`, `0x0A2A`, `0x0B27` through `0x0B2D` | These values support comparison with the recovered state checks. Their full meanings remain unresolved. |
+| Readiness gates | XDATA `0x0B62`, `0xB480`, `0x0B3B`, `0x0B8C` | These checks can prevent the readiness request from reaching the HDDPC enable call. |
+| Connection state | Selected port, four port-phase entries, and later readiness conditions | These values distinguish additional return paths that can report no medium. |
 | Primary configuration | Two 128-byte tables | Table 0 uses marker `5A` at byte 126 and an additive checksum at byte 127. Table 1 remains raw. |
 
 Before USB operation, disconnect the SPI programmer signals.
@@ -394,15 +402,55 @@ The firmware can enable SSD power in response to this request.
 If the device reports ready, the tool reads its capacity.
 The tool then reads the HDDPC control again.
 Omit `--probe-media` to omit the readiness and capacity requests.
+Sense `02/3A/00` means that the bridge reports no medium.
+This response does not establish that the SSD is physically absent or faulty.
+The [readiness evidence](../outputs/pdx-firmware-research-2026-12-08/analysis/pdx-readiness-gates.json) records the early return paths and the additional sense path.
 
 If a USB transfer or response frame fails, the tool stops the session.
 The normal output shows diagnostic results and compact state values.
 Add `--verbose` to show command bytes, response bytes, USB status, and transfer lengths.
 No live-device result is implied by the hardware-free protocol tests.
 
+Use `--version-only` to read only the six runtime version bytes.
+It prints the reported version and raw bytes without an expected-version comparison.
+This mode omits presence, configuration, readiness, and capacity reads.
+
 The firmware version reports runtime initialization, not a complete firmware hash.
 A set HDDPC control bit does not establish the pin voltage or slot voltage.
 A valid configuration checksum does not establish compatibility with Flamingo.
+
+### Card-presence input comparison
+
+Flamingo connects `ASM_PRESENT_N` to PDX GPIO2 through the zero-ohm presence link.
+In the single-x4 layout, the PDX datasheet assigns card presence to GPIO2.
+The [PD register map](https://github.com/tinygrad/asm2464pd-firmware/blob/aa25d2027e7efcf21ce579ccabc685db26575002/handmade/src/registers.h#L2520-L2526) places GPIO2 input at `C650`, bit 2.
+This input mapping remains unconfirmed on PDX.
+The PDX firmware itself reads `C650`, but that code tests bit 3.
+
+`--presence-only` reads the expected firmware version and the candidate input byte.
+It omits the configuration reads, readiness request, and capacity request.
+
+1. Disconnect ATX and all USB power.
+2. Remove the PCIe card.
+3. Restore normal board power and the USB connection to the Mac.
+4. Run the focused input read:
+
+```sh
+USB_DIAG_PYTHON="$(uv run firmware/diagnose_pdx_usb.py --print-python)"
+sudo "$USB_DIAG_PYTHON" firmware/diagnose_pdx_usb.py --detach-kernel-driver --presence-only
+```
+
+5. Record the raw byte and candidate bit level.
+6. Disconnect ATX and all USB power.
+7. Insert the PCIe card.
+8. Restore normal board power and the USB connection to the Mac.
+9. Run the same focused input read.
+10. Compare the raw bytes and candidate bit levels.
+
+HIGH with the card removed and LOW with it inserted supports the proposed input mapping and onward presence connection.
+If the bit does not change, the result remains inconclusive.
+An open link and an incorrect PDX input mapping can both cause that result.
+The [presence evidence](../outputs/pdx-firmware-research-2026-12-08/analysis/pdx-presence-input-evidence.json) separates the wiring facts from the mapping inference.
 
 ## Adapter SPI loopback
 

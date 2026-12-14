@@ -3117,7 +3117,7 @@ void ref_unresolved_unresolved_b0_55aa(void)
 void ref_unresolved_unresolved_b0_8732(void)
 
 {
-  ref_write_diagnostic_string(0xff);
+  ref_write_uart_string(0xff);
   return;
 }
 
@@ -3130,7 +3130,7 @@ void ref_unresolved_unresolved_b0_8732(void)
 void ref_unresolved_unresolved_b0_873b(void)
 
 {
-  ref_write_diagnostic_string(0xff);
+  ref_write_uart_string(0xff);
   return;
 }
 
@@ -3144,8 +3144,22 @@ void ref_unresolved_unresolved_b0_873b(void)
 undefined1 ref_unresolved_unresolved_b0_8744(void)
 
 {
-  ref_write_diagnostic_string(0xff);
+  ref_write_uart_string(0xff);
   return XDATA_0AF6;
+}
+
+
+/* FUNCTION ref_unresolved_unresolved_b0_8d59
+ * Original: bank0_8d59; bank0 CPU 0x8d59; body 0x08d59; file 0x08d5d.
+ * Naming: unresolved. Function behavior requires further semantic review.
+ * Grouping: no justified subsystem classification.
+ */
+void ref_unresolved_unresolved_b0_8d59(void)
+
+{
+  ref_write_uart_string(0xff);
+  ref_wait_for_uart_transmit_idle();
+  return;
 }
 
 
@@ -4570,7 +4584,7 @@ char ref_unresolved_unresolved_b0_9a92(void)
 undefined1 ref_unresolved_unresolved_b0_9d4b(void)
 
 {
-  ref_write_diagnostic_string(0xff);
+  ref_write_uart_string(0xff);
   return PROGRAM_ADDRESS_BYTE0;
 }
 
@@ -4584,7 +4598,7 @@ undefined1 ref_unresolved_unresolved_b0_9d4b(void)
 undefined1 ref_unresolved_unresolved_b0_9d59(void)
 
 {
-  ref_write_diagnostic_string(0xff);
+  ref_write_uart_string(0xff);
   return PROGRAM_ADDRESS_BYTE0;
 }
 
@@ -4648,7 +4662,7 @@ void ref_unresolved_unresolved_b0_9d67(undefined1 param_1)
       ref_unresolved_register_blocks_e4xx_b0_dc87(0,3);
       if (bVar2 == 0) goto LAB_CODE_9e91;
       XDATA_0AE7 = 1;
-      ref_write_diagnostic_string(0x21,0x25,0xff,BANK0_R4);
+      ref_write_uart_string(0x21,0x25,0xff,BANK0_R4);
       puVar7 = &XDATA_0AE6;
     }
     else {
@@ -4664,7 +4678,7 @@ void ref_unresolved_unresolved_b0_9d67(undefined1 param_1)
           *puVar7 = uVar3;
           goto LAB_CODE_9e91;
         }
-        ref_write_diagnostic_string(0x4f,0x25,0xff);
+        ref_write_uart_string(0x4f,0x25,0xff);
         ref_unresolved_unresolved_b0_96fe();
       }
     }
@@ -4674,7 +4688,7 @@ LAB_CODE_9e91:
   ref_write_02_to_xdata_0af0();
   ref_unresolved_host_transfer();
   if (XDATA_0AE6 != '\0') {
-    ref_write_diagnostic_string(0x66,0x25,0xff);
+    ref_write_uart_string(0x66,0x25,0xff);
     if (XDATA_0B60 != '\0') {
       XDATA_0B60 = 0;
       return;
@@ -4694,7 +4708,7 @@ LAB_CODE_9e91:
 void ref_unresolved_unresolved_b0_9eb3(void)
 
 {
-  ref_write_diagnostic_string();
+  ref_write_uart_string();
   RAM_CONFIGURATION_MODE = 4;
   return;
 }
@@ -7748,7 +7762,7 @@ byte ref_unresolved_unresolved_b0_e073(void)
 {
   byte bVar1;
   
-  ref_write_diagnostic_string();
+  ref_write_uart_string();
   bVar1 = ref_read_generic_pointer(10,1,2);
   return bVar1 & 0xfb;
 }
@@ -7819,8 +7833,8 @@ void ref_unresolved_unresolved_b0_e175(void)
     RAM_CONNECTION_POLL_HOLD = 1;
     ref_unresolved_register_blocks_b4xx_b0_d741();
     ref_banked_unresolved_gpio_command_followup();
-    ref_write_diagnostic_string(0xe1,0x50,0xff);
-    ref_unresolved_register_blocks_c0xx_b0_e6c9();
+    ref_write_uart_string(0xe1,0x50,0xff);
+    ref_wait_for_uart_transmit_idle();
   }
   return;
 }
@@ -8005,7 +8019,7 @@ void ref_unresolved_unresolved_b0_e473(undefined1 param_1)
   
   cVar1 = '\0';
   XDATA_0AD3 = param_1;
-  ref_unresolved_register_blocks_e7xx_b0_dced();
+  ref_apply_controller_mode_register();
   ref_unresolved_flash_b0_e602();
   if (cVar1 != '\0') {
     RAM_FLASH_RECEIVE_BUFFER = XDATA_0AD3;
@@ -14314,7 +14328,7 @@ void ref_unresolved_unresolved_b1_c68f(void)
         XDATA_0ACE = bVar2 >> 1 & 0xf;
         if ((XDATA_0ACE == 0) || (XDATA_0ACE == 1)) {
           ref_unresolved_gpio_command_followup(XDATA_0ACE);
-          ref_write_diagnostic_string(0xf0,0x3a,0xff);
+          ref_write_uart_string(0xf0,0x3a,0xff);
           ref_banked_unresolved_timers_b0_e48f();
         }
       }
@@ -14330,7 +14344,7 @@ void ref_unresolved_unresolved_b1_c68f(void)
         cVar3 = ref_unresolved_unresolved_b1_d395();
         if (cVar3 == '\0') {
           ref_unresolved_gpio_command_followup();
-          ref_write_diagnostic_string(0xff,0x3a,0xff);
+          ref_write_uart_string(0xff,0x3a,0xff);
           ref_banked_unresolved_timers_b0_e48f();
         }
         ref_banked_unresolved_register_blocks_b4xx_b0_e788();
@@ -14559,7 +14573,7 @@ void ref_unresolved_auxiliary_poll(void)
     ref_unresolved_register_blocks_ccxx_b1_9835();
     bVar4 = 0x13 - (((bVar2 < 0x89) << 7) >> 7);
     if (bVar4 <= bVar3) {
-      ref_write_diagnostic_string(bVar3 - bVar4,0x9d,0x23,0xff);
+      ref_write_uart_string(bVar3 - bVar4,0x9d,0x23,0xff);
       ref_unresolved_register_blocks_caxx_b1_e2ab();
     }
   }
@@ -14591,8 +14605,8 @@ void ref_unresolved_auxiliary_poll(void)
 void ref_unresolved_unresolved_b1_cbce(void)
 
 {
-  ref_write_diagnostic_string(0xff);
-  ref_unresolved_diagnostics_b0_5365(XDATA_0A8B);
+  ref_write_uart_string(0xff);
+  ref_write_uart_hex_byte(XDATA_0A8B);
   return;
 }
 
@@ -14605,7 +14619,7 @@ void ref_unresolved_unresolved_b1_cbce(void)
 void ref_unresolved_unresolved_b1_cc89(void)
 
 {
-  ref_write_diagnostic_string();
+  ref_write_uart_string();
   ref_read_generic_pointer(0x92,0x40,2);
   return;
 }
@@ -15465,7 +15479,7 @@ void ref_unresolved_unresolved_b1_d477(byte param_1)
 undefined1 ref_unresolved_unresolved_b1_d4fc(void)
 
 {
-  ref_write_diagnostic_string(0xff);
+  ref_write_uart_string(0xff);
   return XDATA_0A8C;
 }
 
@@ -16250,7 +16264,7 @@ void ref_unresolved_unresolved_b1_eb32(undefined1 param_1,undefined1 param_2)
   XDATA_0ADC = param_1;
   RAM_SPI_COMMAND_ADDRESS = param_2;
   uVar1 = ref_unresolved_unresolved_b1_eb51(0x7f,0x22);
-  ref_unresolved_diagnostics_b0_5365(uVar1);
+  ref_write_uart_hex_byte(uVar1);
   XDATA_070E = ref_unresolved_unresolved_b1_eb51(0x37,0x22);
   return;
 }
@@ -16265,7 +16279,7 @@ void ref_unresolved_unresolved_b1_eb32(undefined1 param_1,undefined1 param_2)
 undefined1 ref_unresolved_unresolved_b1_eb51(void)
 
 {
-  ref_write_diagnostic_string(0xff);
+  ref_write_uart_string(0xff);
   return RAM_SPI_COMMAND_ADDRESS;
 }
 
@@ -16310,8 +16324,8 @@ void ref_unresolved_unresolved_b1_ebae(void)
     RAM_CONNECTION_POLL_HOLD = 1;
     ref_banked_unresolved_register_blocks_b4xx_b0_d741();
     ref_unresolved_gpio_command_followup();
-    ref_write_diagnostic_string(0x14,0x3b,0xff);
-    ref_banked_unresolved_register_blocks_c0xx_b0_e6c9();
+    ref_write_uart_string(0x14,0x3b,0xff);
+    ref_banked_wait_for_uart_transmit_idle();
   }
   return;
 }
@@ -16686,7 +16700,7 @@ void ref_unresolved_unresolved_b1_eeab(void)
 {
   ref_banked_unresolved_unresolved_b0_e805();
   ref_unresolved_gpio_command_followup();
-  ref_write_diagnostic_string(0xde,0x3a,0xff);
+  ref_write_uart_string(0xde,0x3a,0xff);
   return;
 }
 
@@ -16729,7 +16743,7 @@ void ref_unresolved_unresolved_b1_eed2(void)
 void ref_unresolved_gpio_command_followup(void)
 
 {
-  ref_write_diagnostic_string(0xa3,0x3a,0xff);
+  ref_write_uart_string(0xa3,0x3a,0xff);
   return;
 }
 

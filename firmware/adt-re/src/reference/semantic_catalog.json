@@ -5,17 +5,17 @@
   "function_count": 1690,
   "name_status_counts": {
     "exact_instruction_pattern": 75,
-    "reviewed_alias": 65,
-    "unresolved": 1359,
-    "unresolved_caller_role": 35,
+    "reviewed_alias": 70,
+    "unresolved": 1355,
+    "unresolved_caller_role": 34,
     "verified_bank_trampoline": 156
   },
   "module_counts": {
     "application.c": 2,
     "bank_calls.c": 159,
     "configuration.c": 3,
+    "controller.c": 2,
     "controller_90xx.c": 107,
-    "diagnostics.c": 2,
     "flash.c": 25,
     "gpio.c": 16,
     "interrupts.c": 4,
@@ -24,7 +24,6 @@
     "register_blocks/b2xx.c": 45,
     "register_blocks/b4xx.c": 25,
     "register_blocks/b8xx.c": 1,
-    "register_blocks/c0xx.c": 3,
     "register_blocks/c2xx.c": 39,
     "register_blocks/c3xx.c": 3,
     "register_blocks/c4xx.c": 21,
@@ -38,14 +37,15 @@
     "register_blocks/d8xx.c": 4,
     "register_blocks/e3xx.c": 1,
     "register_blocks/e4xx.c": 39,
-    "register_blocks/e7xx.c": 14,
+    "register_blocks/e7xx.c": 13,
     "register_blocks/eaxx.c": 6,
     "register_blocks/ecxx.c": 1,
     "register_blocks/f0xx.c": 1,
     "runtime.c": 29,
     "startup.c": 2,
-    "timers.c": 35,
-    "unresolved.c": 979
+    "timers.c": 34,
+    "uart.c": 4,
+    "unresolved.c": 980
   },
   "global_symbol_count": 1241,
   "readable_local_snapshots": 46,
@@ -2963,9 +2963,9 @@
     },
     {
       "original_name": "call_bank0_e6c9",
-      "readable_name": "ref_banked_unresolved_register_blocks_c0xx_b0_e6c9",
+      "readable_name": "ref_banked_wait_for_uart_transmit_idle",
       "name_status": "verified_bank_trampoline",
-      "description": "Bank-call trampoline targeting ref_unresolved_register_blocks_c0xx_b0_e6c9.",
+      "description": "Bank-call trampoline targeting ref_wait_for_uart_transmit_idle.",
       "view": "bank0",
       "cpu_address": 1192,
       "body_offset": 1192,
@@ -2986,12 +2986,12 @@
       "calls": [
         "ref_dispatch_call_to_bank0"
       ],
-      "resolved_bank_target": "ref_unresolved_register_blocks_c0xx_b0_e6c9",
+      "resolved_bank_target": "ref_wait_for_uart_transmit_idle",
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "704208f0add7ad5519a2e4a992391841fda655e9dca9acf612911cf38d8da521",
-      "transformed_c_sha256": "5c983343860cdf910ea9a9ae9a1225601e9343b3f44de3b397530dcf581b6ccb"
+      "transformed_c_sha256": "e779b43e640bca82c3fb1262ae5b260ce22343febd84acdf9491e623408cec6c"
     },
     {
       "original_name": "call_bank0_e8a2",
@@ -3027,9 +3027,9 @@
     },
     {
       "original_name": "call_bank0_e4e1",
-      "readable_name": "ref_banked_unresolved_before_configuration_stage1",
+      "readable_name": "ref_banked_initialize_uart",
       "name_status": "verified_bank_trampoline",
-      "description": "Bank-call trampoline targeting ref_unresolved_before_configuration_stage1.",
+      "description": "Bank-call trampoline targeting ref_initialize_uart.",
       "view": "bank0",
       "cpu_address": 1202,
       "body_offset": 1202,
@@ -3050,12 +3050,12 @@
       "calls": [
         "ref_dispatch_call_to_bank0"
       ],
-      "resolved_bank_target": "ref_unresolved_before_configuration_stage1",
+      "resolved_bank_target": "ref_initialize_uart",
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "e06fad7c7f9952962995e8b21d0b34258f54092dbfc181ea1516e4b90a9c98b4",
-      "transformed_c_sha256": "1e5a5b6fc68f98561fd7aa2afdec61a1ceb963d4b166180bedf9ceb28e1ac7e9"
+      "transformed_c_sha256": "8fb75641862dae6ab98aa04c4fa9b1b06dad332f259dcb4734981a676756629d"
     },
     {
       "original_name": "call_bank0_e004",
@@ -12326,7 +12326,7 @@
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "2bea6ec669299b8189d5d9f450fef02c9665d057a00990a72028ef9976c33825",
-      "transformed_c_sha256": "dae23f8b619586738f96d7a730353b1a1797b860c39608dfc2eea4c1adfbc105"
+      "transformed_c_sha256": "a468c1991186b9671659ec94c0d405ae2c0a10d2b5995821d1d6af3169faec6f"
     },
     {
       "original_name": "common_31ea",
@@ -15245,7 +15245,7 @@
         "ref_banked_unresolved_board_finish_stage1",
         "ref_banked_unresolved_after_configuration_stage1",
         "ref_banked_unresolved_before_configuration_stage2",
-        "ref_banked_unresolved_before_configuration_stage1",
+        "ref_banked_initialize_uart",
         "ref_banked_unresolved_timers_b0_e736",
         "ref_banked_modify_reg_bus_feature_control_bf_40",
         "ref_unresolved_before_configuration_stage3",
@@ -15259,7 +15259,7 @@
         "SERVICE_BOARD_INITIALIZATION"
       ],
       "original_c_sha256": "55e1676fb1da16c406a27e60590ac83d36ee827b6a0110ca3dd72e849bd21aac",
-      "transformed_c_sha256": "c9ce2ff310db35c73ca2a30083924804a361d6702b918c6de4bfb560795a0760"
+      "transformed_c_sha256": "3f7cc7f99008a879f30ae0dad1735ece14daf2447ceaaa24b217fda4dc066e2c"
     },
     {
       "original_name": "common_4be4",
@@ -16524,15 +16524,15 @@
     },
     {
       "original_name": "common_5365",
-      "readable_name": "ref_unresolved_diagnostics_b0_5365",
-      "name_status": "unresolved",
-      "description": "Function behavior requires further semantic review.",
+      "readable_name": "ref_write_uart_hex_byte",
+      "name_status": "reviewed_alias",
+      "description": "Byte-verified CPU 5365..538C: encode R7 as two uppercase hexadecimal characters and write them to UART C001.",
       "view": "bank0",
       "cpu_address": 21349,
       "body_offset": 21349,
       "file_offset": 21353,
-      "module": "diagnostics.c",
-      "module_basis": "inferred from the most represented direct hardware register area",
+      "module": "uart.c",
+      "module_basis": "manually inspected routine or exact compiler helper",
       "reviewed_source": null,
       "source_export": "../../images/as_usb4_240129_00_00_00_pdx/bank0/code_5000.c",
       "source_ranges": [
@@ -16544,7 +16544,7 @@
         }
       ],
       "data_accesses": [
-        "DIAGNOSTIC_OUTPUT_BYTE"
+        "REG_UART_TX_DATA"
       ],
       "calls": [],
       "resolved_bank_target": null,
@@ -16552,7 +16552,7 @@
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "85586ec9e848cb2c1a82558009e8e5e824f04cac637b9a4a640f81b83ae1ae3a",
-      "transformed_c_sha256": "ad886badbf17f39e2b9cd5f20cb2f50290107c4c12c483100587176ca9e88a98"
+      "transformed_c_sha256": "df15676018450ce4beaf2422c43a766d9f4a27471b7bd2aafc82d5da2808530f"
     },
     {
       "original_name": "common_538d",
@@ -16962,14 +16962,14 @@
     },
     {
       "original_name": "common_54e9",
-      "readable_name": "ref_write_diagnostic_string",
+      "readable_name": "ref_write_uart_string",
       "name_status": "reviewed_alias",
-      "description": "Read a zero-terminated generic string and write bytes to C001.",
+      "description": "Byte-verified CPU 54E9..5502: read a zero-terminated generic string and write each nonzero byte to UART C001.",
       "view": "bank0",
       "cpu_address": 21737,
       "body_offset": 21737,
       "file_offset": 21741,
-      "module": "diagnostics.c",
+      "module": "uart.c",
       "module_basis": "manually inspected routine or exact compiler helper",
       "reviewed_source": null,
       "source_export": "../../images/as_usb4_240129_00_00_00_pdx/bank0/code_5000.c",
@@ -16982,7 +16982,7 @@
         }
       ],
       "data_accesses": [
-        "DIAGNOSTIC_OUTPUT_BYTE"
+        "REG_UART_TX_DATA"
       ],
       "calls": [
         "ref_read_generic_pointer"
@@ -16992,7 +16992,7 @@
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "fdc55e5bec181d454d1f81896b5d24531c4fe33b63a09c45822b31f7389f7a47",
-      "transformed_c_sha256": "65e595e9682f4d12ae20fa80b70d86a455e1641bd206eee1654c133fb09ffdb3"
+      "transformed_c_sha256": "d311184fa57c515245a5fdf6acdb3f80770a50b1d6bc591795577b3737421a6a"
     },
     {
       "original_name": "common_5503",
@@ -17610,7 +17610,7 @@
         "ref_unresolved_unresolved_b0_e701",
         "ref_unresolved_register_blocks_ccxx_b0_e747",
         "ref_unresolved_unresolved_b0_e864",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [
@@ -17620,7 +17620,7 @@
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "7bf160192dd643b4ae3d27f657d945df70b6a971ffdc75935489609c8bd200cc",
-      "transformed_c_sha256": "94706b54678a024b3dd2f0394918abb018671b37cc31da1ffbc96bfc1006d245"
+      "transformed_c_sha256": "d5e165a6e4188e334f829cd636c1d47050477f3d9a14bed2061388f6d3ebaa99"
     },
     {
       "original_name": "bank0_8732",
@@ -17645,14 +17645,14 @@
       ],
       "data_accesses": [],
       "calls": [
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "fb06db6ed3fb147fd3aa791ebd67c72addda9676a71ffe43cc6ba68f1cfe0548",
-      "transformed_c_sha256": "ccc1522a174d8effaef5e2787e3f1e1348c9ced79d846252c324cb17e9ac3b6f"
+      "transformed_c_sha256": "97ecef979b7626279cd40c8322a03d8396d11d7a60194338d5beb5eef6c29cbf"
     },
     {
       "original_name": "bank0_873b",
@@ -17677,14 +17677,14 @@
       ],
       "data_accesses": [],
       "calls": [
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "e94453fab35ea65268522ead1811d676d73f273c714ee5c1d8953ed66739e0ab",
-      "transformed_c_sha256": "28aab980dd1ecb62b1568f7a13c374d1b30f2e6877fc03fc25cadb68ff4d46b6"
+      "transformed_c_sha256": "977f990790858a7eb24d26da04f86bc295a15346a0b37438e19cd29b7250c07f"
     },
     {
       "original_name": "bank0_8744",
@@ -17711,14 +17711,14 @@
         "XDATA_0AF6"
       ],
       "calls": [
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "1dc8f4de3146feba596a3ddd1f66c9c8e6f8ed0c82c9192562b9e4c5e3715f3c",
-      "transformed_c_sha256": "e9f13a982194fec2498b7f7fde4aa2cec4c370db9a948214f979755b4c14bb05"
+      "transformed_c_sha256": "3f984f8f9ccef07cc25c3c33114c6ec43442b7474ebac134a88264f03f8da25c"
     },
     {
       "original_name": "bank0_874e",
@@ -17991,7 +17991,7 @@
         "XDATA_E764"
       ],
       "calls": [
-        "ref_unresolved_register_blocks_c0xx_b0_8d59",
+        "ref_unresolved_unresolved_b0_8d59",
         "ref_unresolved_register_blocks_caxx_b0_a3d7",
         "ref_unresolved_register_blocks_e4xx_b0_afc2",
         "ref_unresolved_timers_b0_bc7c",
@@ -18010,33 +18010,33 @@
         "ref_unresolved_register_blocks_caxx_b0_bd01",
         "ref_unresolved_register_blocks_c6xx_b0_c8a3",
         "ref_unresolved_timers_b0_cfda",
-        "ref_unresolved_register_blocks_e7xx_b0_dced",
-        "ref_unresolved_register_blocks_c0xx_b0_e6c9",
+        "ref_apply_controller_mode_register",
+        "ref_wait_for_uart_transmit_idle",
         "ref_unresolved_timers_b0_e736",
         "ref_set_xdata_bit2",
         "ref_set_xdata_bit5",
         "ref_banked_unresolved_register_blocks_c2xx_b1_e0c1",
         "ref_write_generic_pointer",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "dacbb30b126816a6f209add65bbae12ee99086560868790f4c977375af022486",
-      "transformed_c_sha256": "970c2efd943c90cf3d67cc74627526d8fbd19a71d8b9590265a60532eeac4c28"
+      "transformed_c_sha256": "e52e7bc55041832684b5f1d802e26fcf3621c779b0e8ef38df5cb4e2b221372d"
     },
     {
       "original_name": "bank0_8d59",
-      "readable_name": "ref_unresolved_register_blocks_c0xx_b0_8d59",
+      "readable_name": "ref_unresolved_unresolved_b0_8d59",
       "name_status": "unresolved",
       "description": "Function behavior requires further semantic review.",
       "view": "bank0",
       "cpu_address": 36185,
       "body_offset": 36185,
       "file_offset": 36189,
-      "module": "register_blocks/c0xx.c",
-      "module_basis": "inferred from a single non-utility subsystem among resolved callees",
+      "module": "unresolved.c",
+      "module_basis": "no justified subsystem classification",
       "reviewed_source": null,
       "source_export": "../../images/as_usb4_240129_00_00_00_pdx/bank0/code_8000.c",
       "source_ranges": [
@@ -18049,15 +18049,15 @@
       ],
       "data_accesses": [],
       "calls": [
-        "ref_unresolved_register_blocks_c0xx_b0_e6c9",
-        "ref_write_diagnostic_string"
+        "ref_wait_for_uart_transmit_idle",
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "623137a10535c86907730d8c3207c58282032e5d96ef74ccea7e236c126a0fd0",
-      "transformed_c_sha256": "4d4efed8a4a9498e58744579c8176ba17ad2d1cda353d6007d98724654030ed7"
+      "transformed_c_sha256": "5c15e1399ff6b67d8b79005bfb94f149a01f2a37b5028e1812b826767e729f37"
     },
     {
       "original_name": "bank0_8d62",
@@ -22818,7 +22818,7 @@
         "ref_unresolved_register_blocks_e4xx_b0_dfd9",
         "ref_unresolved_host_transfer",
         "ref_return_immediately_b0_e8a4",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
@@ -22827,7 +22827,7 @@
       },
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "96b57cdf86f7d13df5995e91f1176b6f10db195e5cb74edd05ca87f7260d5bb9",
-      "transformed_c_sha256": "f1c1d9f2954adc689e0249e55379778af8603e60f21b6739fd8d389d52536f05"
+      "transformed_c_sha256": "afe328b4c47073819cf9b821049e26d57ca2dc2419b8fae6e91735522d902dc9"
     },
     {
       "original_name": "bank0_9d4b",
@@ -22854,14 +22854,14 @@
         "PROGRAM_ADDRESS_BYTE0"
       ],
       "calls": [
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "3316096f4ec57b2aff90d9ef51328e029722d7f934f7a091d0debf7fb75ae49a",
-      "transformed_c_sha256": "8df5f718b99f006dddc61342358bde8d5cafb45542580c9e1a6ae9ba8cb594c7"
+      "transformed_c_sha256": "4605093b0430c470573c7e95e6f032277b657905e616b3fb777b1ebb18092c90"
     },
     {
       "original_name": "bank0_9d59",
@@ -22888,14 +22888,14 @@
         "PROGRAM_ADDRESS_BYTE0"
       ],
       "calls": [
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "1e273ea10f3e2883ea45427cc39f597196a73274f62671e991f36ca0feef1c11",
-      "transformed_c_sha256": "6fe2060d9a238e53d2736b34a96487921a21cdd013785f50e9c00832cc91c1fd"
+      "transformed_c_sha256": "3480a73d10239fc31c5b649038b4d29c22db25e1ab9c13df4c1a03b7eb36e8e6"
     },
     {
       "original_name": "bank0_9d67",
@@ -22950,14 +22950,14 @@
         "ref_unresolved_host_transfer",
         "ref_unresolved_unresolved_b0_e655",
         "ref_unresolved_unresolved_b0_e86b",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "0eaa55d8fa9aad30580ab47fb26e2176c0a707d87f92c411386a12f27e6a5451",
-      "transformed_c_sha256": "0256bb0023d2d3934929c8c671abd8b639c921c2a5d73b3e664fc792cbd6b2a4"
+      "transformed_c_sha256": "c0bc48c58ccf1ad15c9ae6057dd2e20e53edef3904cf8f23868aa50e9f5017d3"
     },
     {
       "original_name": "bank0_9eb3",
@@ -22984,14 +22984,14 @@
         "RAM_CONFIGURATION_MODE"
       ],
       "calls": [
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "1411cb529ac5f3261e7f573498038b78816160b8424aea40d7716dcfea2b9bb6",
-      "transformed_c_sha256": "9907722a503ae1c9fb5d960dead5af405f58e65d827235cb98a1a46fd7c8ff0d"
+      "transformed_c_sha256": "b384bd10cbb7e8c62ae1fbf84b2b2fab7ce287359f8a4a2c6afd2d62d2d277c6"
     },
     {
       "original_name": "bank0_9ec0",
@@ -24561,8 +24561,8 @@
         "ref_unresolved_unresolved_b0_ba1f",
         "ref_unresolved_unresolved_b0_c17f",
         "ref_unresolved_unresolved_b0_cc6d",
-        "ref_unresolved_register_blocks_e7xx_b0_dced",
-        "ref_unresolved_register_blocks_c0xx_b0_e6c9",
+        "ref_apply_controller_mode_register",
+        "ref_wait_for_uart_transmit_idle",
         "ref_unresolved_unresolved_b0_e6dc",
         "ref_banked_unresolved_optional_auxiliary_setup",
         "ref_banked_unresolved_register_blocks_c2xx_b1_bb6d",
@@ -24578,7 +24578,7 @@
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "9e4dbdee16b1f7a9337283f2633249404ae73caddb22abd85efb8b8719a4af36",
-      "transformed_c_sha256": "099d4a85e6e8bb4849a2589e88062540e53ee5c991978e9e39be7a80a81772c2"
+      "transformed_c_sha256": "7369e67fa3e8907d32c018cb182d70a1425fa270d2af5eb928b00b4fe4bcf6e2"
     },
     {
       "original_name": "bank0_a4ff",
@@ -25668,14 +25668,14 @@
         "ref_unresolved_register_blocks_e4xx_b0_e7af",
         "ref_unresolved_unresolved_b0_e82e",
         "ref_unresolved_register_blocks_ccxx_b0_e84a",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "ee75dc9299390a8223bbccf0482fc097bf6e0071f7f77b9ea0457a18b5d2b4cd",
-      "transformed_c_sha256": "f916eadc9ae348a76692c1c66a0ef3cf75f6baef7e7768255acf7bfe301a95f2"
+      "transformed_c_sha256": "bb2e929292f18476a7b127b013738cbbd5a8cf510bcc4a9f89b7522b4eb6d512"
     },
     {
       "original_name": "bank0_a8e2",
@@ -26193,7 +26193,7 @@
         }
       ],
       "data_accesses": [
-        "DIAGNOSTIC_OUTPUT_BYTE",
+        "REG_UART_TX_DATA",
         "XDATA_E314",
         "XDATA_E40F",
         "XDATA_E410",
@@ -26205,15 +26205,15 @@
         "ref_unresolved_register_blocks_ccxx_b0_e363",
         "ref_unresolved_register_blocks_e4xx_b0_e383",
         "ref_unresolved_unresolved_b0_e7a2",
-        "ref_unresolved_diagnostics_b0_5365",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_hex_byte",
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "ca2f52999edab64d2cb97de64a57fa9767e1966d087074095d03075f4744e43f",
-      "transformed_c_sha256": "89168ef34347ca9ed9cbefe0257f994967fc18ac664135842ef4c151f522cec5"
+      "transformed_c_sha256": "a4db80e72b3e69357778bcef727b8d793f6c79954cc61752fa603c72fd2cc5ed"
     },
     {
       "original_name": "bank0_b095",
@@ -26690,14 +26690,14 @@
       "calls": [
         "ref_unresolved_register_blocks_ccxx_b0_e2bd",
         "ref_return_immediately_b0_e8a3",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "335075e3bc209963165c4caffd105305dde3adbb0666f1a6f9b83991723b2b67",
-      "transformed_c_sha256": "acfde23ecfae67b628094e13dbf8f41c6cd993415c1f302afe03e24a604b255c"
+      "transformed_c_sha256": "56405e12718ceefc7dcc61031244382436b6bbbd732fa5704b75be3effb809b3"
     },
     {
       "original_name": "bank0_b705",
@@ -27402,14 +27402,14 @@
         "ref_unresolved_register_blocks_e4xx_b0_dc80",
         "ref_unresolved_register_blocks_e4xx_b0_dfd9",
         "ref_unresolved_unresolved_b0_e86b",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "4cca9174cc19d18df59496aaa02bb8273b244cb21055285fdeadb61c3991dcd1",
-      "transformed_c_sha256": "9f00cf443d6a62660583c59e90e6f9a940c4915054d791992ceaf1ece8fe1af4"
+      "transformed_c_sha256": "1c2faa81995e2b9a1de6c5635af4851309d70b76701cf6d9cca27934c7fc18a4"
     },
     {
       "original_name": "bank0_b98f",
@@ -28232,13 +28232,13 @@
         "ref_unresolved_register_blocks_e4xx_b0_ae16",
         "ref_unresolved_register_blocks_e4xx_b0_b65b",
         "ref_unresolved_link_event",
-        "ref_unresolved_register_blocks_e7xx_b0_dced",
+        "ref_apply_controller_mode_register",
         "ref_unresolved_register_blocks_ccxx_b0_e2df",
         "ref_unresolved_unresolved_b0_e3fe",
         "ref_unresolved_unresolved_b0_e473",
         "ref_unresolved_flash_b0_e617",
         "ref_unresolved_register_blocks_ccxx_b0_e747",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
@@ -28247,7 +28247,7 @@
         "SERVICE_OPTIONAL_FINAL_SETUP"
       ],
       "original_c_sha256": "1fd721d9d796279e0eb99191a19cea3a1d9834d52243f1c9be27c37b41cede51",
-      "transformed_c_sha256": "5a6ffbec9cdce2c8c35075cd69e894013eb5d4ba9b981b56400313ea576e3239"
+      "transformed_c_sha256": "2b5e8212cb110d7431a0151ee9a750d99e072ff2d5d2580233ddb9552a38d7fc"
     },
     {
       "original_name": "bank0_bbec",
@@ -29011,15 +29011,15 @@
         "ref_unresolved_register_blocks_e3xx_b0_be04",
         "ref_unresolved_register_blocks_e4xx_b0_df80",
         "ref_unresolved_unresolved_b0_e655",
-        "ref_unresolved_diagnostics_b0_5365",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_hex_byte",
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "2e5063ff6300a830d10a2717fcfd8494d5a2262a7934d7984f6c7773617c501e",
-      "transformed_c_sha256": "145f6e36dbc1392fd8d01140c94849698ff91874690d303f7c74cea046ba49bb"
+      "transformed_c_sha256": "779eb114e6309a397adb5829a853041d4e4018dd746f2f94b67a92c2327763c2"
     },
     {
       "original_name": "bank0_be04",
@@ -29046,14 +29046,14 @@
         "XDATA_E302"
       ],
       "calls": [
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "505a3c8dceb6896e0e2390d285000a8b427baaa036f385a687d37f49ade6d55e",
-      "transformed_c_sha256": "601960e70b281a6d2dd782b22ae684409cb956d0c7814fb69c772abaa06a79af"
+      "transformed_c_sha256": "496c54fbacdb082eba06ed046441de369db4e47fccc4672747917be82fec0d50"
     },
     {
       "original_name": "bank0_be18",
@@ -31736,7 +31736,7 @@
       ],
       "calls": [
         "ref_modify_indirect_xdata_fd_02_b0_bf8a",
-        "ref_unresolved_register_blocks_e7xx_b0_dced",
+        "ref_apply_controller_mode_register",
         "ref_unresolved_unresolved_b0_e6dc",
         "ref_banked_unresolved_register_blocks_c2xx_b1_b911"
       ],
@@ -31747,7 +31747,7 @@
         "SERVICE_LINK_EVENT"
       ],
       "original_c_sha256": "5e4663a08c6e4f3f87a8f6d65ca0f3234841a39071fd29aa12287356ff2e65b7",
-      "transformed_c_sha256": "4d7f5de1c060cafa7a0792ac0e52eac5363b32ca0afddd7b449c6c857b5ccc56"
+      "transformed_c_sha256": "15f73088dbcb616ee3de5f10a6e5cc26685148b6e5d8310355d30cb5913cc295"
     },
     {
       "original_name": "bank0_cbb2",
@@ -32359,10 +32359,10 @@
         "XDATA_E712"
       ],
       "calls": [
-        "ref_unresolved_timers_b0_ce2f",
+        "ref_apply_early_controller_register_setup",
         "ref_unresolved_timers_b0_cfda",
         "ref_unresolved_unresolved_b0_d219",
-        "ref_unresolved_register_blocks_e7xx_b0_dced",
+        "ref_apply_controller_mode_register",
         "ref_start_timer",
         "ref_unresolved_timers_b0_e736",
         "ref_stop_timer",
@@ -32376,20 +32376,20 @@
         "SERVICE_EARLY_CONTROLLER_SETUP"
       ],
       "original_c_sha256": "959724a1152858e838a823c8517d2f3579d44afb458035d529afc72322737bca",
-      "transformed_c_sha256": "112742b4dddd1c01ba1e3ea8a0fa0155c136644d0c26dbf0d4aa35ddac2db321"
+      "transformed_c_sha256": "26b0f74002d75ad089fc4fd0faabe655d25563c46391835f794f60d98aacced9"
     },
     {
       "original_name": "bank0_ce2f",
-      "readable_name": "ref_unresolved_timers_b0_ce2f",
-      "name_status": "unresolved",
-      "description": "Function behavior requires further semantic review.",
+      "readable_name": "ref_apply_early_controller_register_setup",
+      "name_status": "reviewed_alias",
+      "description": "Complete byte-checked early setup leaf, including helper DPTR changes and the additional CC38 write; see reviewed controller.c.",
       "view": "bank0",
       "cpu_address": 52783,
       "body_offset": 52783,
       "file_offset": 52787,
-      "module": "timers.c",
-      "module_basis": "inferred from the most represented direct hardware register area",
-      "reviewed_source": null,
+      "module": "controller.c",
+      "module_basis": "manually inspected routine or exact compiler helper",
+      "reviewed_source": "../controller.c",
       "source_export": "../../images/as_usb4_240129_00_00_00_pdx/bank0/code_c000.c",
       "source_ranges": [
         {
@@ -32422,7 +32422,7 @@
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "0fdee7f18972b7cea27337344ef2ee8fe28d30715df4cf7fe63fff47fbe77cb5",
-      "transformed_c_sha256": "c643199da0277a8d6c2eb6d00e1da88d57a9fd9db4f56b5dc36ee80f2a263ee4"
+      "transformed_c_sha256": "c56d0eab2104191928073d42ee199e9ac8debe90bfee7ba3564c9c151edc9f5f"
     },
     {
       "original_name": "bank0_ce86",
@@ -33493,7 +33493,7 @@
         "ref_modify_indirect_xdata_fe_01_b0_95d6",
         "ref_unresolved_register_blocks_ccxx_b0_95f5",
         "ref_write_02_to_xdata_cc89",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [
@@ -33502,7 +33502,7 @@
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "ed23a3d2c56117913d39d7a64f5a928ea4b03c4ef46f2dab2dbe257688f263e1",
-      "transformed_c_sha256": "d708fa0aae50200f93b1bc707da7b5eb8083904dd4ce9062675ae18e936725d6"
+      "transformed_c_sha256": "9d45b2831e3b0c2daa09696bae0e2c8421ab7e459a6f85882eca810506497cdb"
     },
     {
       "original_name": "bank0_d672",
@@ -34562,14 +34562,14 @@
         "ref_unresolved_unresolved_b0_e655",
         "ref_unresolved_register_blocks_ccxx_b0_e747",
         "ref_unresolved_unresolved_b0_e864",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "713a64523cdf97798bd965c20d3182653de72d3fb5f0cbbcb24866342fe53fa6",
-      "transformed_c_sha256": "82e67e6b494aa479148d567ece37abadd02cbc795fb45f913e61a84a6fc2b2d9"
+      "transformed_c_sha256": "4a5265e4ca06760a150ab546fce078192f223cbfb71cdbda7a537c473e354eff"
     },
     {
       "original_name": "bank0_dbda",
@@ -34832,16 +34832,16 @@
     },
     {
       "original_name": "bank0_dced",
-      "readable_name": "ref_unresolved_register_blocks_e7xx_b0_dced",
-      "name_status": "unresolved",
-      "description": "Function behavior requires further semantic review.",
+      "readable_name": "ref_apply_controller_mode_register",
+      "name_status": "reviewed_alias",
+      "description": "Complete byte-checked mode-dependent E7E3 write; preserve unhandled modes when 0B36 bit 5 is set; see reviewed controller.c.",
       "view": "bank0",
       "cpu_address": 56557,
       "body_offset": 56557,
       "file_offset": 56561,
-      "module": "register_blocks/e7xx.c",
-      "module_basis": "inferred from the most represented direct hardware register area",
-      "reviewed_source": null,
+      "module": "controller.c",
+      "module_basis": "manually inspected routine or exact compiler helper",
+      "reviewed_source": "../controller.c",
       "source_export": "../../images/as_usb4_240129_00_00_00_pdx/bank0/code_d000.c",
       "source_ranges": [
         {
@@ -34861,7 +34861,7 @@
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "c2ca0f8eb4a72096a4f31b40712201427f105850d3d5bac4b008ea5bec46542b",
-      "transformed_c_sha256": "68a737cfc0417bdbf85e4405f1fcc24a34180dddc5e1dcdf97bf6b6983fdb47e"
+      "transformed_c_sha256": "a0275da414af52a5a452bf747fe782a14c24f0a5c7acc1ae75f9947763a2b2cd"
     },
     {
       "original_name": "bank0_dd23",
@@ -35258,14 +35258,14 @@
         "ref_unresolved_register_blocks_e4xx_b0_b65b",
         "ref_unresolved_register_blocks_ccxx_b0_e747",
         "ref_unresolved_unresolved_b0_e758",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "57e8d36b7bbc4ae4d78c23d6ba51d959f07b282484b59de99fa366aa59b6616c",
-      "transformed_c_sha256": "89e734d7724c14e7af3ff8b2211a6ad5336d369e20598f9a56fe70c6c72a9bc4"
+      "transformed_c_sha256": "2537580a7491d411981a9d3a43f7a4ed5083f94a95059aaecb91e30b40c2b9e2"
     },
     {
       "original_name": "bank0_df21",
@@ -35581,14 +35581,14 @@
       "data_accesses": [],
       "calls": [
         "ref_read_generic_pointer",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "e30dc3d3527641287b037a50bdcc171a0c862120d82b83c41a96a15ca15da650",
-      "transformed_c_sha256": "78591ffba42601a545ae23f23fcc8219baf5579ab76d25d4e8f30df892857eec"
+      "transformed_c_sha256": "623ee25e6268c7efd7d0eff5ef495addca48146a2f60802b98d43f94da723deb"
     },
     {
       "original_name": "bank0_e082",
@@ -35853,18 +35853,18 @@
       "calls": [
         "ref_unresolved_unresolved_b0_ba1f",
         "ref_unresolved_register_blocks_b4xx_b0_d741",
-        "ref_unresolved_register_blocks_c0xx_b0_e6c9",
+        "ref_wait_for_uart_transmit_idle",
         "ref_banked_control_gpio_from_command_arguments",
         "ref_banked_unresolved_unresolved_b1_ee1e",
         "ref_banked_unresolved_gpio_command_followup",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "6a812310d4c8f68eba3e3d15ae268ee77a219e502b99eeba674084b89a833e6f",
-      "transformed_c_sha256": "ddd3b5a6b1a8062f02f321e79e27d0e071250ee823aeab16fd016f97e5bd7f46"
+      "transformed_c_sha256": "57260dec3ad651e3a3e6ac8c2631fa0f7be08e6c6dcb3f67bbe4e83caf8d7ecc"
     },
     {
       "original_name": "bank0_e19d",
@@ -36383,14 +36383,14 @@
         "ref_unresolved_register_blocks_e4xx_b0_9504",
         "ref_unresolved_register_blocks_ccxx_b0_9552",
         "ref_unresolved_register_blocks_e4xx_b0_b65b",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "befb7014b606d4e8c230e0119c19e5371e18af50b95af42c10225ad81ac56faf",
-      "transformed_c_sha256": "783ee99c9c051673b12b075f7588cef75520f22894cc3969f8e2435b8446ccaf"
+      "transformed_c_sha256": "8d80c34003a87c6bbccfcb61d49baa39c9576661a637a80c7ff8062a63b13475"
     },
     {
       "original_name": "bank0_e383",
@@ -36712,7 +36712,7 @@
         "XDATA_0AD3"
       ],
       "calls": [
-        "ref_unresolved_register_blocks_e7xx_b0_dced",
+        "ref_apply_controller_mode_register",
         "ref_unresolved_flash_b0_e3c2",
         "ref_unresolved_flash_b0_e602"
       ],
@@ -36721,7 +36721,7 @@
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "24320823a157aebaa68904cd022e306da816edd67b81c06adab8cf034e2330cb",
-      "transformed_c_sha256": "0ff55382f0fb913262450cb396cabf134c2ec759d479d88114b12de38f5e370f"
+      "transformed_c_sha256": "f08f15c21cef7f70cf14bf3388fa3552802b59c1e1f200a3123a9cacf7f93f9e"
     },
     {
       "original_name": "bank0_e48f",
@@ -36749,8 +36749,8 @@
       ],
       "calls": [
         "ref_unresolved_unresolved_b0_e473",
-        "ref_unresolved_register_blocks_c0xx_b0_e6c9",
-        "ref_write_diagnostic_string"
+        "ref_wait_for_uart_transmit_idle",
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [
@@ -36759,7 +36759,7 @@
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "dba08ff136c574cfcddd2fcfc5f13483db4a319a1739344b5877ba256556293f",
-      "transformed_c_sha256": "fb9ff00e2fdfc8b78a239e4e817e3f6f8acfb2f80d8a4b3e56cecdbb35cd7f3e"
+      "transformed_c_sha256": "cb70a62b2f9ea6c571c5ad90e002e9b42e081039c7a647e3374596cddec52cba"
     },
     {
       "original_name": "bank0_e4ab",
@@ -36831,16 +36831,16 @@
     },
     {
       "original_name": "bank0_e4e1",
-      "readable_name": "ref_unresolved_before_configuration_stage1",
-      "name_status": "unresolved_caller_role",
-      "description": "Unresolved callee named for its observed role in reviewed source: SERVICE_BEFORE_CONFIGURATION_STAGE1.",
+      "readable_name": "ref_initialize_uart",
+      "name_status": "reviewed_alias",
+      "description": "Byte-verified CPU E4E1..E4FA: set C004 bit 1, clear C007 bit 3, and set CA2E bit 0; CA2E's physical function remains unresolved.",
       "view": "bank0",
       "cpu_address": 58593,
       "body_offset": 58593,
       "file_offset": 58597,
-      "module": "register_blocks/c0xx.c",
-      "module_basis": "inferred from the most represented direct hardware register area",
-      "reviewed_source": null,
+      "module": "uart.c",
+      "module_basis": "manually inspected routine or exact compiler helper",
+      "reviewed_source": "../uart.c",
       "source_export": "../../images/as_usb4_240129_00_00_00_pdx/bank0/code_e000.c",
       "source_ranges": [
         {
@@ -36851,19 +36851,17 @@
         }
       ],
       "data_accesses": [
-        "XDATA_C004",
-        "XDATA_C007",
-        "XDATA_CA2E"
+        "REG_UART_FIFO_CONTROL",
+        "REG_UART_LINE_CONTROL",
+        "REG_UART_SETUP_CA2E"
       ],
       "calls": [],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
-      "reviewed_caller_service_roles": [
-        "SERVICE_BEFORE_CONFIGURATION_STAGE1"
-      ],
+      "reviewed_caller_service_roles": [],
       "original_c_sha256": "08f6bb27a584a4c3ea75ee86f1dcaee6f17910b9e84100fdb7ce9381c18ab42c",
-      "transformed_c_sha256": "2ccffdbdd7029b7fcf1eaecc7e6b3974000805b43d9a2eb5d31b5e69fa8ca7c0"
+      "transformed_c_sha256": "a9ba55c3e6f02d6032d188d372fc70dca347b4880fe345b18714d8e783c30436"
     },
     {
       "original_name": "bank0_disable_e4fb",
@@ -37658,15 +37656,15 @@
     },
     {
       "original_name": "bank0_e6c9",
-      "readable_name": "ref_unresolved_register_blocks_c0xx_b0_e6c9",
-      "name_status": "unresolved",
-      "description": "Function behavior requires further semantic review.",
+      "readable_name": "ref_wait_for_uart_transmit_idle",
+      "name_status": "reviewed_alias",
+      "description": "Byte-verified CPU E6C9..E6DB: wait for (C006 & 1F) == 10, then for (C00E & 07) == 0; neither loop has a timeout.",
       "view": "bank0",
       "cpu_address": 59081,
       "body_offset": 59081,
       "file_offset": 59085,
-      "module": "register_blocks/c0xx.c",
-      "module_basis": "inferred from the most represented direct hardware register area",
+      "module": "uart.c",
+      "module_basis": "manually inspected routine or exact compiler helper",
       "reviewed_source": null,
       "source_export": "../../images/as_usb4_240129_00_00_00_pdx/bank0/code_e000.c",
       "source_ranges": [
@@ -37678,8 +37676,8 @@
         }
       ],
       "data_accesses": [
-        "XDATA_C006",
-        "XDATA_C00E"
+        "REG_UART_FIFO_FREE",
+        "REG_UART_TRANSMIT_STATUS"
       ],
       "calls": [],
       "resolved_bank_target": null,
@@ -37687,7 +37685,7 @@
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "c3f64750b2ca0704e453d1c5e0f48d4cee9fe358c9862dd1f9dff6acfb495e13",
-      "transformed_c_sha256": "0b9ec8281d867eaa1462414ac5f6d67e15ac89df6619cb2aabe50d50bd26da30"
+      "transformed_c_sha256": "4e64952265b83c453622e818790fda837229b62c6aca22274b9ca2e299c3ae0a"
     },
     {
       "original_name": "bank0_e6dc",
@@ -39435,7 +39433,7 @@
         "ref_unresolved_register_blocks_ccxx_b1_ee4c",
         "ref_write_generic_pointer",
         "ref_write_generic_pointer_word",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [
@@ -39618,7 +39616,7 @@
         "ref_unresolved_unresolved_b1_ee63",
         "ref_write_generic_pointer",
         "ref_write_generic_pointer_word",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [
@@ -45630,15 +45628,15 @@
         "ref_banked_unresolved_unresolved_b0_d557",
         "ref_read_generic_pointer",
         "ref_write_generic_pointer",
-        "ref_unresolved_diagnostics_b0_5365",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_hex_byte",
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "8000c1a112d917bbbd3327c5bb1b725e4d0c0677054c8fa307bef1ddc4dbca75",
-      "transformed_c_sha256": "527f1ffd50d34d846b4c7373033e6ff923eaff614bcaac44d8316afbb98056c8"
+      "transformed_c_sha256": "dfc48ac1e766776e77d548428bb3b07176e0c2316d2a593b9e93f02f9dc4b2f5"
     },
     {
       "original_name": "bank1_a335",
@@ -45789,14 +45787,14 @@
         "ref_unresolved_register_blocks_c2xx_b1_e20c",
         "ref_unresolved_register_blocks_c2xx_b1_e2f9",
         "ref_write_generic_pointer",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "9035333700de3c1ebcee391c31849ca322da2de6f177c29b0fe72f3d8149d4fc",
-      "transformed_c_sha256": "52ee5f7be65869bbd1748285ba59f7cd9e36e2b1d2df23851fbc0308be17a4cb"
+      "transformed_c_sha256": "4a9861d11bef75a0891208d5df285afc49ec77f7e8d341631c99727c8ef1c994"
     },
     {
       "original_name": "bank1_a7df",
@@ -45860,14 +45858,14 @@
         "ref_banked_unresolved_unresolved_b0_e231",
         "ref_read_generic_pointer",
         "ref_write_generic_pointer",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "2fbb43bf49aa64a9158eb98bc52368c2cc026698a49d8cd805d75b4aa277a429",
-      "transformed_c_sha256": "1e4f8fd65ac3e33688c0a6461f33fa8cb5227ff31e5969b454827f70cd3b7324"
+      "transformed_c_sha256": "b1232b131963fa6ecd0f70f91579ff5c513f8cff83c2a4746be949d9c3e4964d"
     },
     {
       "original_name": "bank1_a9cb",
@@ -48429,14 +48427,14 @@
         "ref_banked_unresolved_timers_b0_e736",
         "ref_read_generic_pointer",
         "ref_write_generic_pointer",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "60fe234299ec385b7f0e180902cd08cc43391c0f493fe0f3fe2940de0bdb9a2f",
-      "transformed_c_sha256": "6d2c229347583a4bc6a03acc73a33734b467bca09e31c65d26b35b6d4368bcf1"
+      "transformed_c_sha256": "e0c629b0594135aff22e1f800ab1518b4ce40e82b405b01329f5aa1230753706"
     },
     {
       "original_name": "bank1_af61",
@@ -48527,8 +48525,8 @@
         "ref_write_generic_pointer",
         "ref_write_generic_pointer_word",
         "common_0d9c",
-        "ref_unresolved_diagnostics_b0_5365",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_hex_byte",
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
@@ -48537,7 +48535,7 @@
         "SERVICE_OPTIONAL_AUXILIARY_SETUP"
       ],
       "original_c_sha256": "447ab6645ec04ef1c891d2f1402c569302b04eb17d1ee468d3b437f446f1388f",
-      "transformed_c_sha256": "7e17d328dd56ad4aaf1b66f5f01b24f179e009246d0c92c5c20d6cebd1edc3df"
+      "transformed_c_sha256": "54342925dc4c35d68cb07fa7af31e04bd2109d837c51008a437243cad2d99fac"
     },
     {
       "original_name": "bank1_b270",
@@ -49795,14 +49793,14 @@
         "ref_unresolved_unresolved_b1_c3de",
         "ref_unresolved_register_blocks_c2xx_b1_e9e4",
         "ref_read_generic_pointer",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "cb1894c4ff75ffa10a1679200e9cc4eeb0b8a83023ecd92cbfc8fef1f1a2dede",
-      "transformed_c_sha256": "451d6566049bb8bdfbcb437cf54c0626a8473c5ab4bb09909bdfa957d7d252fb"
+      "transformed_c_sha256": "3ff5d1bf67483775833c7bfbeecb5a39bbebb16521053ce55e1d8d286c909a82"
     },
     {
       "original_name": "bank1_bb6d",
@@ -49855,14 +49853,14 @@
         "ref_banked_unresolved_register_blocks_c2xx_b0_c34b",
         "ref_read_generic_pointer",
         "ref_write_generic_pointer",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "f074cf416a756e16c60f3392ccbed294962ab005ff6d78f9e94652696733079b",
-      "transformed_c_sha256": "fbc500cfdf0f50345c090d703bdb5a743d942b68706cb2937f264da0401237b0"
+      "transformed_c_sha256": "f67b88366f9fa45b8e987eee5f512f77c8fa44e16fb6066aa26103299431c3d7"
     },
     {
       "original_name": "bank1_bc94",
@@ -53048,14 +53046,14 @@
         "ref_banked_unresolved_timers_b0_e48f",
         "ref_read_generic_pointer",
         "ref_write_generic_pointer",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "ca56f5eb52c0c1c641059959001ff6ba7edf7e850f6925d7d161248d822c0b97",
-      "transformed_c_sha256": "14cffb0a92886ec2990cbcf196c04f956e982342a63aa87f97e536bfae37fc79"
+      "transformed_c_sha256": "ca52711cea1bec574a3a290a1e12c02b0e3490db6e3229024b6d97d775f57b61"
     },
     {
       "original_name": "bank1_c4e0",
@@ -53206,14 +53204,14 @@
         "ref_banked_unresolved_register_blocks_b4xx_b0_e788",
         "ref_banked_unresolved_unresolved_b0_e7bc",
         "ref_add_to_generic_pointer_word",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "4c7715a8385bd5b4883255384727ae3a0986961d2861430141c9fbc0e4eb5582",
-      "transformed_c_sha256": "2a6c2a1a7ed384e2deb40074bf0230c44f76f661fc0caccd89d60dd3d7355dee"
+      "transformed_c_sha256": "f4d48b6fe777ff070a1895b31281e379eefbb4b83410d953ba5b6745551bc4de"
     },
     {
       "original_name": "bank1_c81b",
@@ -53413,14 +53411,14 @@
         "ref_unresolved_gpio_command_followup",
         "ref_banked_unresolved_unresolved_b0_e7bc",
         "ref_banked_unresolved_gpio_b0_e7d5",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "9d0d33261d375c3114170218753347eb4a0a289a9249d59f1dba08ec6501b5ca",
-      "transformed_c_sha256": "f8724f6590d74ac51de8aabffa31a931d5259baff8e3a99061b5aa3244de1a74"
+      "transformed_c_sha256": "7257d51c0c337ba17b34da0d6245919c384298f7ab9f80550b84a084da2e9ef5"
     },
     {
       "original_name": "bank1_cb13",
@@ -53496,7 +53494,7 @@
         "ref_unresolved_register_blocks_caxx_b1_e2ab",
         "ref_unresolved_unresolved_b1_e675",
         "ref_unresolved_register_blocks_ccxx_b1_ee4c",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
@@ -53505,7 +53503,7 @@
         "SERVICE_AUXILIARY_POLL"
       ],
       "original_c_sha256": "bf3226d6c8a0eeb9f7ca416e30cc8f5ee50ac73c3613e863c6e2ecf330e9d3a9",
-      "transformed_c_sha256": "de251699d3214fe7f0352925f1240b9e6b3c062ad864ffbdbd187a3cc5a96ef3"
+      "transformed_c_sha256": "a1755565b8a17bffc55d8267c005ec7d21129b691a0961e2fd8389bab79ae81b"
     },
     {
       "original_name": "bank1_cbce",
@@ -53532,15 +53530,15 @@
         "XDATA_0A8B"
       ],
       "calls": [
-        "ref_unresolved_diagnostics_b0_5365",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_hex_byte",
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "37dce467535e58486a73b8569c21d6e5a64d555c058e84442908afe952e18564",
-      "transformed_c_sha256": "0aaf91a53820618b84f78be3ed6ef45073b7a84568c4e0a3103252fa8e564c79"
+      "transformed_c_sha256": "c20c4ddb206a01e73664cfc2044a909d938de0a65b59d74f607eb8dfdfb3e170"
     },
     {
       "original_name": "bank1_cbdc",
@@ -53575,15 +53573,15 @@
         "ref_unresolved_unresolved_b1_d3de",
         "ref_banked_unresolved_register_blocks_b4xx_b0_e779",
         "ref_banked_unresolved_register_blocks_b4xx_b0_e788",
-        "ref_unresolved_diagnostics_b0_5365",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_hex_byte",
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "920d9c5c929fc050399cf2dc000df0d98201b1893cf8c2ac94fe4e2cbb419d1d",
-      "transformed_c_sha256": "515d4ba2dcf9f65640a106e903ca9c879ee4635616c8e625a596e968e0fa1f43"
+      "transformed_c_sha256": "5411b809e15f9bfe6572928a9a24ed9dadc337d576c2b2f45207598ef8cab116"
     },
     {
       "original_name": "bank1_cc89",
@@ -53609,14 +53607,14 @@
       "data_accesses": [],
       "calls": [
         "ref_read_generic_pointer",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "e9bb251e8ed0c50a53d8d2b414449a3e3b3a935d56405e2c1ac982d544d55653",
-      "transformed_c_sha256": "c6ab504ef0e3c288ce31e17a960602bcb209542f57312c0a85f5d74e71917139"
+      "transformed_c_sha256": "c7fa5cd21bb43f3a69ac327402956db84af31fa3aca94a797be0ee3b603d9c86"
     },
     {
       "original_name": "bank1_cc96",
@@ -55824,14 +55822,14 @@
         "XDATA_0A8C"
       ],
       "calls": [
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "684d23a2e9e099a988b0b443118f765c70ae6d0f480e1f87fb17fddaea0bc2bb",
-      "transformed_c_sha256": "b9b5cef597f36f2b8853763fe6c2513dc9635e15f574d45308605813a14665d2"
+      "transformed_c_sha256": "6cf46d6ce39d8a11688f4b867a5dce72745921a35318c6b150423fde55b23e0e"
     },
     {
       "original_name": "bank1_d507",
@@ -56637,14 +56635,14 @@
         "ref_unresolved_gpio_command_followup",
         "ref_banked_unresolved_gpio_command_enable",
         "ref_banked_unresolved_output_settle_delay",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "2ea1b35665f4e57ac5b29518c926207866d8affd183fe596095f999ae7b71883",
-      "transformed_c_sha256": "e7711bcbff1f00c1f7f75b430175797e68c178622d3172eeff9f4697dbad01ac"
+      "transformed_c_sha256": "b8fb7159089e811469b2c96b3b80ba816eb176683baccb4689f65bf1fd48c4be"
     },
     {
       "original_name": "bank1_ddc2",
@@ -57333,7 +57331,7 @@
       "calls": [
         "ref_banked_unresolved_timers_b0_e736",
         "ref_banked_unresolved_gpio_b0_e7d5",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [
@@ -57342,7 +57340,7 @@
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "1f005a4a645a6849e74be054b5b927127499d923312c48f87a656a2eb42bcb18",
-      "transformed_c_sha256": "813a097cada90e64df91febeace2cd59a5173f4e1d53301a9cbe9b66a08a0f16"
+      "transformed_c_sha256": "1ad3e6d4ecc86539d71020ec84926e58920aa90cce3285642ee16045516f6abc"
     },
     {
       "original_name": "bank1_e38e",
@@ -57611,14 +57609,14 @@
         "ref_unresolved_gpio_command_followup",
         "ref_control_gpio_from_command_arguments",
         "ref_banked_unresolved_register_blocks_ccxx_b0_d125",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "873abde7859f2a34d566f1a8ad556b328e9f6d417232a3df29ba86743aa1b764",
-      "transformed_c_sha256": "90e79cee899b3be4493770f4896d79147321264ffcdacd9bae1bc0d71c0f1754"
+      "transformed_c_sha256": "cf70e7b7f11b823950b2bed539ab2fe11791b71c685a272050d1277846048c05"
     },
     {
       "original_name": "bank1_e572",
@@ -58155,14 +58153,14 @@
       "calls": [
         "ref_unresolved_gpio_command_allowed",
         "ref_unresolved_gpio_command_followup",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "44a5b94d855016a290761b00aab5f4bf8ac1977e99f294fdcdbe7f13b24786ac",
-      "transformed_c_sha256": "c78803d489fa39c33208f2771131fde0fd7bf4c172778ec52989d3bb86458674"
+      "transformed_c_sha256": "02bc5035af4472445b99599f96d19aac8359bfdab444a654969290281e9cafe0"
     },
     {
       "original_name": "bank1_e90f",
@@ -58344,14 +58342,14 @@
         "ref_unresolved_timers_b1_9867",
         "ref_unresolved_unresolved_b1_9a36",
         "ref_banked_unresolved_timers_b0_e736",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "f21ea72fe24432760288464aa9bb21862c61660324cbadd62226587e23f5c39d",
-      "transformed_c_sha256": "61c0b8177326817efbf4cb1a0a045c76b019b4ea12b14b45194a35649d1f30ce"
+      "transformed_c_sha256": "e7c312978107fe544d2ad9c21c81d8430e157594e8615592f9b944960763df4d"
     },
     {
       "original_name": "bank1_ea16",
@@ -58603,14 +58601,14 @@
       ],
       "calls": [
         "ref_unresolved_unresolved_b1_eb51",
-        "ref_unresolved_diagnostics_b0_5365"
+        "ref_write_uart_hex_byte"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "2060e147ca1060fbaece5437058daafd02599e34d6fea25a2ddaaa29bb6f6013",
-      "transformed_c_sha256": "0c91c75617a57d4b3245c6ea1a5a78449831444317e223efcc20a8c7c69e39fe"
+      "transformed_c_sha256": "6dc248583dc19ad9a7f1f1e2663c84b263bd1ced43656c9214a87c12c433cf77"
     },
     {
       "original_name": "bank1_eb51",
@@ -58637,14 +58635,14 @@
         "RAM_SPI_COMMAND_ADDRESS"
       ],
       "calls": [
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "d14871baf30a860601f5a8d266b9f6d900061135efbb593f3120a941b90b8963",
-      "transformed_c_sha256": "15290d02d05166a1548c50e93e45aab71ef41f34d8cdb338be9c56eef00d95ff"
+      "transformed_c_sha256": "9d873998af7019a2101a4822966ab9755a43394ac3313420f1ddd663583d1fc2"
     },
     {
       "original_name": "bank1_eb85",
@@ -58713,15 +58711,15 @@
         "ref_unresolved_gpio_command_followup",
         "ref_control_gpio_from_command_arguments",
         "ref_banked_unresolved_register_blocks_b4xx_b0_d741",
-        "ref_banked_unresolved_register_blocks_c0xx_b0_e6c9",
-        "ref_write_diagnostic_string"
+        "ref_banked_wait_for_uart_transmit_idle",
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "4bf162a71197d4b7a736971958ed9c283617c6e59ee8c3a235e65a5ad6ac8bcb",
-      "transformed_c_sha256": "3ca711ccaceab5ff30539e260a7cfea6e150f5f12f2f02ad86c40ad88ead3ada"
+      "transformed_c_sha256": "29f43ab3a8580458e2902e568818df9cd0138ebcfa988c2f74a7f0a966caf2a9"
     },
     {
       "original_name": "bank1_ebd6",
@@ -59635,14 +59633,14 @@
       "calls": [
         "ref_unresolved_gpio_command_followup",
         "ref_banked_unresolved_unresolved_b0_e805",
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
       "local_snapshot_names": {},
       "reviewed_caller_service_roles": [],
       "original_c_sha256": "10f8437304e16ae3a23cd5c53ce7c7230b9ceee8f9399506c44d84c1a3024f21",
-      "transformed_c_sha256": "9475d40a75c26243b59c118cbbc6976ed0ef0b3fb774aff8caca5fe77251a4a4"
+      "transformed_c_sha256": "3daecf5a176c811ce1fa463a60971148068b301a43d423bd7a1f308a9cb22f91"
     },
     {
       "original_name": "bank1_eeba",
@@ -59804,7 +59802,7 @@
       ],
       "data_accesses": [],
       "calls": [
-        "ref_write_diagnostic_string"
+        "ref_write_uart_string"
       ],
       "resolved_bank_target": null,
       "analysis_warnings": [],
@@ -59813,7 +59811,7 @@
         "SERVICE_GPIO_COMMAND_FOLLOWUP"
       ],
       "original_c_sha256": "d3c91c401c54274d14684eb1e3003ad9ad40e5fd2f42faf59c5686519e69ad18",
-      "transformed_c_sha256": "2af0faf916518abad8010b3deafc15c7eb04243888a18b6e425fbec6b5afc74e"
+      "transformed_c_sha256": "8ea727ff4b1aac3aed6d6a7a8f31504cbb74c66faa0d5f41a323a757b13512e6"
     },
     {
       "original_name": "bank1_ef02",
@@ -64526,35 +64524,40 @@
       "description": "Unresolved byte; physical semantics are not established.",
       "status": "address_only"
     },
-    "DIAGNOSTIC_OUTPUT_BYTE": {
+    "REG_UART_TX_DATA": {
       "space": "XDATA",
       "address": 49153,
-      "description": "The diagnostic string writer writes each nonzero character here.",
-      "status": "reviewed_access_role"
+      "description": "UART transmit data; the string and hexadecimal writers store bytes here.",
+      "status": "reviewed_access_role",
+      "platform_symbol": "REG_UART_TX_DATA"
     },
-    "XDATA_C004": {
+    "REG_UART_FIFO_CONTROL": {
       "space": "XDATA",
       "address": 49156,
-      "description": "Unresolved byte; physical semantics are not established.",
-      "status": "address_only"
+      "description": "UART initializer sets bit 1; other FIFO control meanings remain unresolved.",
+      "status": "reviewed_access_role",
+      "platform_symbol": "REG_UART_FIFO_CONTROL"
     },
-    "XDATA_C006": {
+    "REG_UART_FIFO_FREE": {
       "space": "XDATA",
       "address": 49158,
-      "description": "Unresolved byte; physical semantics are not established.",
-      "status": "address_only"
+      "description": "Transmit-idle helper waits for the low five bits to equal 0x10.",
+      "status": "reviewed_access_role",
+      "platform_symbol": "REG_UART_FIFO_FREE"
     },
-    "XDATA_C007": {
+    "REG_UART_LINE_CONTROL": {
       "space": "XDATA",
       "address": 49159,
-      "description": "Unresolved byte; physical semantics are not established.",
-      "status": "address_only"
+      "description": "UART initializer clears bit 3; other line control meanings remain unresolved.",
+      "status": "reviewed_access_role",
+      "platform_symbol": "REG_UART_LINE_CONTROL"
     },
-    "XDATA_C00E": {
+    "REG_UART_TRANSMIT_STATUS": {
       "space": "XDATA",
       "address": 49166,
-      "description": "Unresolved byte; physical semantics are not established.",
-      "status": "address_only"
+      "description": "Transmit-idle helper waits for the low three bits to become zero.",
+      "status": "reviewed_access_role",
+      "platform_symbol": "REG_UART_TRANSMIT_STATUS"
     },
     "XDATA_C202": {
       "space": "XDATA",
@@ -65705,11 +65708,12 @@
       "description": "Unresolved byte; physical semantics are not established.",
       "status": "address_only"
     },
-    "XDATA_CA2E": {
+    "REG_UART_SETUP_CA2E": {
       "space": "XDATA",
       "address": 51758,
-      "description": "Unresolved byte; physical semantics are not established.",
-      "status": "address_only"
+      "description": "UART initializer sets bit 0; this register's physical function remains unresolved.",
+      "status": "reviewed_access_role",
+      "platform_symbol": "REG_UART_SETUP_CA2E"
     },
     "XDATA_CA60": {
       "space": "XDATA",

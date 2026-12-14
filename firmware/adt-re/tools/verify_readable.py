@@ -143,7 +143,7 @@ def main():
         reports["syntax"] = {"passed": True, "files": [f.name for f in files]}
         reports["flash_gpio"] = check_flash_and_gpio(compiler)
         reports["memory"] = check_memory(compiler)
-        for name in ("startup", "configuration", "application", "board", "connection"):
+        for name in ("startup", "configuration", "application", "board", "connection", "controller"):
             script = ROOT / "tools" / f"verify_{name}.py"
             if not script.exists():
                 raise RuntimeError(f"Missing required verification tool: {script}")

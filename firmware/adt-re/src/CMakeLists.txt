@@ -7,8 +7,10 @@ add_library(pdx_reconstruction STATIC
     board.c
     configuration.c
     connection.c
+    controller.c
     flash.c
     gpio.c
+    uart.c
     memory.c
 )
 target_include_directories(pdx_reconstruction PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")

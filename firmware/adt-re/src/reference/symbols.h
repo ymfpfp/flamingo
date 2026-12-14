@@ -1624,16 +1624,16 @@ extern volatile uint8_t reference_sfr[256];
 #define XDATA_B80E REFERENCE_XDATA_BYTE(0xb80e)
 /* Unresolved byte; physical semantics are not established. */
 #define XDATA_B80F REFERENCE_XDATA_BYTE(0xb80f)
-/* The diagnostic string writer writes each nonzero character here. */
-#define DIAGNOSTIC_OUTPUT_BYTE REFERENCE_XDATA_BYTE(0xc001)
-/* Unresolved byte; physical semantics are not established. */
-#define XDATA_C004 REFERENCE_XDATA_BYTE(0xc004)
-/* Unresolved byte; physical semantics are not established. */
-#define XDATA_C006 REFERENCE_XDATA_BYTE(0xc006)
-/* Unresolved byte; physical semantics are not established. */
-#define XDATA_C007 REFERENCE_XDATA_BYTE(0xc007)
-/* Unresolved byte; physical semantics are not established. */
-#define XDATA_C00E REFERENCE_XDATA_BYTE(0xc00e)
+/* UART transmit data; the string and hexadecimal writers store bytes here. */
+#define REG_UART_TX_DATA REFERENCE_XDATA_BYTE(0xc001)
+/* UART initializer sets bit 1; other FIFO control meanings remain unresolved. */
+#define REG_UART_FIFO_CONTROL REFERENCE_XDATA_BYTE(0xc004)
+/* Transmit-idle helper waits for the low five bits to equal 0x10. */
+#define REG_UART_FIFO_FREE REFERENCE_XDATA_BYTE(0xc006)
+/* UART initializer clears bit 3; other line control meanings remain unresolved. */
+#define REG_UART_LINE_CONTROL REFERENCE_XDATA_BYTE(0xc007)
+/* Transmit-idle helper waits for the low three bits to become zero. */
+#define REG_UART_TRANSMIT_STATUS REFERENCE_XDATA_BYTE(0xc00e)
 /* Unresolved byte; physical semantics are not established. */
 #define XDATA_C202 REFERENCE_XDATA_BYTE(0xc202)
 /* Unresolved byte; physical semantics are not established. */
@@ -2022,8 +2022,8 @@ extern volatile uint8_t reference_sfr[256];
 #define XDATA_CA0D REFERENCE_XDATA_BYTE(0xca0d)
 /* Unresolved byte; physical semantics are not established. */
 #define XDATA_CA0E REFERENCE_XDATA_BYTE(0xca0e)
-/* Unresolved byte; physical semantics are not established. */
-#define XDATA_CA2E REFERENCE_XDATA_BYTE(0xca2e)
+/* UART initializer sets bit 0; this register's physical function remains unresolved. */
+#define REG_UART_SETUP_CA2E REFERENCE_XDATA_BYTE(0xca2e)
 /* Unresolved byte; physical semantics are not established. */
 #define XDATA_CA60 REFERENCE_XDATA_BYTE(0xca60)
 /* Unresolved byte; physical semantics are not established. */

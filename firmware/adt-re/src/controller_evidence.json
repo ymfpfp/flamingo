@@ -1,0 +1,152 @@
+{
+  "source": "outputs/pdx-firmware-research-2026-12-08/firmware/AS_USB4_240129_00_00_00  PDX.bin",
+  "sha256": "8b441038aeaeee522a2c1325e74902322f5fb2bb3294779635d55f24c2ab5982",
+  "scope": "Complete CE2F early setup leaf, all reached bit helpers, and DCED mode-register leaf. Comparison covers ordered XDATA accesses and full XDATA, not physical register roles, timing, reset ABI, or the unresolved CDD7 caller.",
+  "c_file": "src/controller.c",
+  "entry_cpu_address": 52783,
+  "caller_context": {
+    "bank": 0,
+    "cpu_address": 52695,
+    "service": "SERVICE_EARLY_CONTROLLER_SETUP",
+    "status": "Unresolved caller. It invokes additional banked routines, waits and device operations beyond this recovered leaf."
+  },
+  "windows": [
+    {
+      "name": "controller_apply_early_register_setup",
+      "bank": 0,
+      "cpu_start": 52783,
+      "body_start": 52783,
+      "body_end_exclusive": 52870,
+      "file_start": 52787,
+      "sha256": "f30b1b5f2329095333f3e9e364d958ebd4b5b7349a7fadd3d3a9243c1bbc3a4c",
+      "raw_hex": "90 cc 30 12 bc 92 12 bc e5 44 04 f0 90 c6 a8 12 bc 92 90 cc 33 74 04 f0 90 e3 24 e0 54 fb f0 90 cc 3b e0 54 fe f0 12 bc 8f 12 bc d5 12 bc dd e0 54 bf f0 12 bc ec 44 03 f0 90 cc 3e e0 54 fe f0 90 cc 39 12 bc 88 a3 12 bc ab 12 bc f3 44 60 f0 90 ca 81 12 bc 92 22"
+    },
+    {
+      "name": "set_pointed_bit1",
+      "bank": 0,
+      "cpu_start": 48264,
+      "body_start": 48264,
+      "body_end_exclusive": 48271,
+      "file_start": 48268,
+      "sha256": "ba41b2d551a6e995a82286bf38f004593b62c5daf3a20215cedc00a2cf72be78",
+      "raw_hex": "e0 54 fd 44 02 f0 22"
+    },
+    {
+      "name": "set_e717_bit0_and_pointed_bit0",
+      "bank": 0,
+      "cpu_start": 48271,
+      "body_start": 48271,
+      "body_end_exclusive": 48281,
+      "file_start": 48275,
+      "sha256": "a55d28a3c5ae5c1c929a9dbcbf7465598a27404152bf5c984d194b231567da89",
+      "raw_hex": "90 e7 17 e0 54 fe 44 01 f0 22"
+    },
+    {
+      "name": "clear_pointed_bit1_then_cc38",
+      "bank": 0,
+      "cpu_start": 48299,
+      "body_start": 48299,
+      "body_end_exclusive": 48311,
+      "file_start": 48303,
+      "sha256": "85ddc0fd3922ca89cd7ab93977bfe9eb5245c754263a10fa5cf028577cd8b9db",
+      "raw_hex": "e0 54 fd f0 90 cc 38 e0 54 fd f0 22"
+    },
+    {
+      "name": "clear_cc3e_bit1",
+      "bank": 0,
+      "cpu_start": 48341,
+      "body_start": 48341,
+      "body_end_exclusive": 48349,
+      "file_start": 48345,
+      "sha256": "873a00776dc16ec16a84042c79251f0faef4ab51fbc604d4d3d556b1f4c2afd1",
+      "raw_hex": "90 cc 3e e0 54 fd f0 22"
+    },
+    {
+      "name": "clear_cc3b_bit1",
+      "bank": 0,
+      "cpu_start": 48349,
+      "body_start": 48349,
+      "body_end_exclusive": 48357,
+      "file_start": 48353,
+      "sha256": "5bb771f4bc73559b28c08f02276c95fd645a5ba5c8e55905bd9ed93b15e99dd3",
+      "raw_hex": "90 cc 3b e0 54 fd f0 22"
+    },
+    {
+      "name": "read_e710_upper3",
+      "bank": 0,
+      "cpu_start": 48357,
+      "body_start": 48357,
+      "body_end_exclusive": 48364,
+      "file_start": 48361,
+      "sha256": "6ea48ae6039bc848a1defd3a61c622ee92f561c821a5571e7d183a67b0dd125f",
+      "raw_hex": "90 e7 10 e0 54 e0 22"
+    },
+    {
+      "name": "read_e716_upper6",
+      "bank": 0,
+      "cpu_start": 48364,
+      "body_start": 48364,
+      "body_end_exclusive": 48371,
+      "file_start": 48368,
+      "sha256": "776c67fab9b6f2498cc485130a66447da43d57dbe2573e069666c2d17e9249f8",
+      "raw_hex": "90 e7 16 e0 54 fc 22"
+    },
+    {
+      "name": "read_ca06_lower5",
+      "bank": 0,
+      "cpu_start": 48371,
+      "body_start": 48371,
+      "body_end_exclusive": 48378,
+      "file_start": 48375,
+      "sha256": "74f27bfbd81e0ed4569abcde60bd66477cf8cf6af5c825e62f28309ea64e46ab",
+      "raw_hex": "90 ca 06 e0 54 1f 22"
+    },
+    {
+      "name": "controller_apply_mode_register",
+      "bank": 0,
+      "cpu_start": 56557,
+      "body_start": 56557,
+      "body_end_exclusive": 56611,
+      "file_start": 56561,
+      "sha256": "13dc6ca8a418d1dd3712037781f21ca1a0278bd89862496b88bfcd1c426f060a",
+      "raw_hex": "90 0b 36 e0 30 e5 29 ef 60 26 b4 02 02 80 21 ef b4 04 07 90 e7 e3 74 30 f0 22 ef b4 01 07 90 e7 e3 74 cc f0 22 ef b4 ff 0c 90 e7 e3 74 fc f0 22 90 e7 e3 e4 f0 22"
+    }
+  ],
+  "helper_pointer_effects": [
+    "BCE5 selects E710 before the following CE3A write; it does not write the preceding CC30 address.",
+    "BC8F selects E717 and then falls through the bit0 helper at BC92.",
+    "BCD5 and BCDD select CC3E and CC3B respectively; CE61 performs a second distinct CC3B read-modify-write.",
+    "BCEC selects E716, which receives the CE67 write.",
+    "BCAB first clears bit1 at the caller-selected CC3A, then falls through BCAF to clear CC38 bit1 before returning.",
+    "BCF3 selects CA06, which receives the CE7E write."
+  ],
+  "limits": [
+    "Address-based names do not identify undocumented ASMedia register functions.",
+    "These are two complete dependencies under CDD7; recovering them does not implement the complete early-controller setup service.",
+    "The host comparison does not establish hardware timing, IRQ behavior, code-bank calling conventions, or cold-boot success."
+  ],
+  "verify": "python3.13 firmware/adt-re/tools/verify_controller.py",
+  "additional_entries": [
+    {
+      "function": "controller_apply_mode_register",
+      "bank": 0,
+      "cpu_start": 56557,
+      "cpu_end_exclusive": 56611,
+      "argument": "Original R7 byte, represented by the C uint8_t mode argument."
+    }
+  ],
+  "mode_register_effects": {
+    "initial_read": "Read page-zero XDATA at 0x0B36 before testing the original R7 argument.",
+    "target": "0xE7E3",
+    "flag_clear": "If bit 5 at 0x0B36 is clear, write 00 for every argument.",
+    "flag_set": {
+      "0": "00",
+      "1": "CC",
+      "2": "00",
+      "4": "30",
+      "255": "FC",
+      "other": "Return without reading or writing E7E3."
+    },
+    "limits": "The selected values are observed constants. Their physical hardware function is not inferred."
+  }
+}

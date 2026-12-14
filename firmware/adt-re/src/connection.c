@@ -8,8 +8,11 @@ enum {
     CONTROLLER_ABSENT_END_TICK = 0x1d,
     MAX_DISCOVERY_RETRIES = 3,
     NO_PHASE_UPDATE = 0xff,
-    CONNECTION_CONTROLLER_STATUS = 0xb432,
+    CONNECTION_CONTROLLER_SETUP = 0xb432,
     CONNECTION_CONTROLLER_READY = 0xe765,
+    CONTROLLER_SETUP_FIELD_MASK = 0x07,
+    CONTROLLER_REQUIRED_SETUP_VALUE = 0x07,
+    CONTROLLER_READY_FLAG = 0x02,
     CONNECTION_GPIO_LATCH = 0xc659,
     CONNECTION_FEATURE_CONTROL = 0xca06,
     GLOBAL_EVENT_REQUEST_RESTART = 0x12
@@ -61,12 +64,29 @@ static void request_cleanup(struct connection_bus *bus)
 
 static bool controller_is_available(struct connection_bus *bus)
 {
-    /* Complete predicate at E255..E277. Its result comes from R7. */
+    /* Complete firmware availability check at E255..E277; result is R7.
+     * Preserve the early returns and register-read order of the original.
+     */
     if (read_byte(bus, CONNECTION_ENUMERATION_INHIBIT) != 0)
         return false;
-    if ((read_byte(bus, CONNECTION_CONTROLLER_STATUS) & 7u) != 7u)
+
+    /* D5E6 initializes the B432 field with:
+     *     B432 = (B432 & 0xf8) | 0x07;
+     * This check requires the same three-bit value before proceeding.
+     * "Setup" describes that relationship. The individual bits are not
+     * established link-width, power-good, or link-trained indicators.
+     */
+    uint8_t setup_control = read_byte(bus, CONNECTION_CONTROLLER_SETUP);
+    uint8_t setup_field = setup_control & CONTROLLER_SETUP_FIELD_MASK;
+    if (setup_field != CONTROLLER_REQUIRED_SETUP_VALUE)
         return false;
-    return (read_byte(bus, CONNECTION_CONTROLLER_READY) & 2u) != 0;
+
+    /* The firmware also requires E765 bit 1. This is a separate condition
+     * from the B432 setup field; its full hardware meaning is unresolved.
+     * A true result permits the caller's recovery/discovery path to continue.
+     */
+    uint8_t readiness_flags = read_byte(bus, CONNECTION_CONTROLLER_READY);
+    return (readiness_flags & CONTROLLER_READY_FLAG) != 0;
 }
 
 static bool all_connections_are_ready(struct connection_bus *bus)
